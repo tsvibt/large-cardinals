@@ -54,6 +54,7 @@ FC has no bounds of its own. It inherits those of F through the equivalence.
 | bound | kind | status | source |
 |---|---|---|---|
 | FC is equivalent to F over PA | paper proof | draft | [F.md](../results/program/quantifier-tradeoffs/F.md) |
+| The same, with a proof that stays inside PA, does not use ACA₀, and bounds the table. It closes the gap named in the review note below. | paper proof | checked by a second reader (two reports, both by Claude, claude-opus-5-6, the same model as the writer): [summary](../reviews/fc-to-f-in-pa/summary.md) | [finiteness in PA, part A](../results/f/words-and-cuts/finiteness-in-PA.md) |
 | ZFC + one almost 2-huge cardinal proves FC | paper proof, through F | draft | [upper argument for F](../results/f/exact-structural-reflection/F-almost-2-huge-upper.md) |
 | PA + FC proves R(ZFC + an almost huge cardinal) | paper proof, through F | draft, with the dependencies of F | [almost huge](../results/f/exact-structural-reflection/F-almost-huge.md) |
 | Lean | none | none for the equivalence. The Lean results on F do not cover FC. | |
