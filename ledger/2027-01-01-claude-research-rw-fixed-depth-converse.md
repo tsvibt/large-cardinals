@@ -15,7 +15,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 ## Wanted
 
-1. **A reading of [the note](../results/rw/replay-windows/rw-fixed-depth-converse.md) by a Codex job.** Nobody has read the repaired text. Read first section 4: the mirror lemma (4.2), the table in 4.5, and the new item on the numeral in 4.6. Then section 2, then Theorem 7 with its new hypothesis. Done when a report lies in `reviews/`.
+1. **A reading of [the note](../results/rw/replay-windows/rw-fixed-depth-converse.md) by Codex.** Nobody has read the repaired text. Read first section 4: the mirror lemma (4.2), the table in 4.5, and the new item on the numeral in 4.6. Then section 2, then Theorem 7 with its new hypothesis. Done when a report lies in `reviews/`.
 2. **If you like:** does ZFC prove that one ω₁-iterable M_n^#(x), for even n ≥ 2, gives M_{n−1}^#(z) for every real z? This would remove the doubt about (Corr).
 3. **If you like:** a text that states (Strat), or a proof of it. It says that the strategies for games with parameter x are arithmetical in M_n^#(x).
 

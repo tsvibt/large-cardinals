@@ -15,7 +15,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 ## Wanted
 
-**A reading of [the note](../results/laver/inner-moves/inner-moves-weak-form.md) by a Codex job.** Steps most in doubt, in this order: that section 3 never uses fact 6 of Inner Moves in secret, above all Lemma 3 and Lemma 5; the Claim in section 4, where a condition may fix a letter that the generic map moves; forcing over models of ZF without Power Set; step 5 of Theorem 2. Done when a report lies in `reviews/`.
+**A reading of [the note](../results/laver/inner-moves/inner-moves-weak-form.md) by Codex.** Steps most in doubt, in this order: that section 3 never uses fact 6 of Inner Moves in secret, above all Lemma 3 and Lemma 5; the Claim in section 4, where a condition may fix a letter that the generic map moves; forcing over models of ZF without Power Set; step 5 of Theorem 2. Done when a report lies in `reviews/`.
 
 ## Learned
 

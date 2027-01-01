@@ -1,16 +1,16 @@
 # Summary of three reports: Inner Moves, a finite principle at virtual rank-into-rank embeddings
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [Inner Moves](../../results/laver/inner-moves/README.md). Brought up to date the same day by the reader who wrote [report c](review-c.md), the same model in a separate job. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [Inner Moves](../../results/laver/inner-moves/README.md). Brought up to date the same day by the reader who wrote [report c](review-c.md), another instance of the same model. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate job that combined reports a and b. It wrote neither the first text of the note nor the reports, but it made the changes listed below
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that combined reports a and b. It wrote neither the first text of the note nor the reports, but it made the changes listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model
 claim: Inner Moves (I) asks for finite witnesses in which each block of letters is moved up inside itself by named partial maps that preserve a greedy set of words. T_m is ZFC with a chain of m generic elementary maps from initial segments of L to themselves, each ending where the next begins. (Theorem 3) Over ZFC, I is equivalent to the consistency of all T_m together, m standard. (Theorem 4) T_1 is equiconsistent with one virtually rank-into-rank cardinal, T_(m+1) proves the consistency of T_m, and I implies Partial Swaps and R. ZFC with Partial Swaps, if consistent, does not prove I. (Theorem 5) ZFC with one ω-Erdős cardinal proves the consistency of ZFC + I.
 verdict: holds as written
 
 Reports a and b are on the first text. The note was then changed in a few short steps. Report c read the whole revised text, these steps first, and found that it holds as written. So **its status is checked by a second reader**, under the assumptions listed at the end.
 
-Readers a and b read the same uncommitted text. Report a gives the git blob id 8768c9c3078b and report b the SHA-256 4466f8a9d4da. This job found both values before it changed anything. The revised note is the one committed together with the first form of this summary. Report c read it at commit b03643d36859 (git blob 50c01391b535).
+Readers a and b read the same uncommitted text. Report a gives the git blob id 8768c9c3078b and report b the SHA-256 4466f8a9d4da. The writer of this summary found both values before changing anything. The revised note is the one committed together with the first form of this summary. Report c read it at commit b03643d36859 (git blob 50c01391b535).
 
 ## The three verdicts
 

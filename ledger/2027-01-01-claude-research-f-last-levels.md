@@ -15,7 +15,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 ## Wanted
 
-1. **A reading of [the note](../results/f/partial-domain-variants/f-last-levels.md) by a Codex job.** Read first Proposition 4 in its new form, with the example after it, and the proof of (A3) in §3. Nobody has read these. Then Lemma 2, which two Claude readers found to hold as written. Done when a report lies in `reviews/`.
+1. **A reading of [the note](../results/f/partial-domain-variants/f-last-levels.md) by Codex.** Read first Proposition 4 in its new form, with the example after it, and the proof of (A3) in §3. Nobody has read these. Then Lemma 2, which two Claude readers found to hold as written. Done when a report lies in `reviews/`.
 2. **If you like:** can the configuration, with marks more than r apart, occur between two rows that both send every level below c − r to a level below some d > c?
 
 ## Learned

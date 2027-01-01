@@ -3,7 +3,7 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [ramsey-lengths-finite-form.md](../../results/weakly-compact/ramsey-lengths/ramsey-lengths-finite-form.md). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two reports. It wrote neither the first text of the note nor the reports, but it made the changes of wording listed below
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that combined the two reports. It wrote neither the first text of the note nor the reports, but it made the changes of wording listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model
 claim: FRL_m, a statement about finite orders in stages, is Π⁰₂ as written and Π⁰₁ with an explicit size bound. WKL₀ proves that it implies RL_m, and primitive recursive arithmetic proves it from Con(W_m). ZFC proves that FRL_m, RL_m, Con(W_m) and Con(M_m) are equivalent. If a rule may use the functions of its own round, the statement is false (Proposition 3).
 verdict: holds as written
@@ -15,7 +15,7 @@ verdict: holds as written
 | a | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 4 |
 | b | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 3 |
 
-The counts are by this job. Both readers read the same uncommitted text. Report a gives the start of its SHA-256, fe6ac22380c3, and this job found the same value before it changed anything. Each reader says that it read the whole note, and report a that it had seen no other report. They may share blind spots with each other and with the writer, so they do not count as independent readers.
+The counts are by the writer of this summary. Both readers read the same uncommitted text. Report a gives the start of its SHA-256, fe6ac22380c3, and the writer of this summary found the same value before changing anything. Each reader says that it read the whole note, and report a that it had seen no other report. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
 ## Where the reports differ
 
@@ -41,7 +41,7 @@ The remark on a weaker theory (a4) was not taken into the note.
 
 ## Status
 
-- Theorem 1, Theorem 2, Proposition 3, Remark 4 and the complexity claims go from draft to **checked by a second reader**. This job set the status line, because both readers left it alone.
+- Theorem 1, Theorem 2, Proposition 3, Remark 4 and the complexity claims go from draft to **checked by a second reader**. The writer of this summary set the status line, because both readers left it alone.
 - **Open**: whether one short rule, used again in every round, is enough; and how strong the statement is for a fixed number of rounds.
 - A reading by the other vendor is still wanted. The [ledger entry](../../ledger/2027-01-01-claude-research-ramsey-lengths-finite-form.md) asks for it.
 - Nothing under `site/` was changed.

@@ -3,7 +3,7 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [f-square-row.md](../../results/f/full-domain-triples/f-square-row.md), read in the working tree on top of commit 8d333d3a6ca7, before the note had a commit of its own. The SHA-256 of the note began with 0d75e0f96972, that of the script with 854c207b2ef9. Not peer reviewed.
 
 writer: Anthropic Claude (claude-fable-5-2)
-reader: Anthropic Claude (claude-opus-5-6), a fresh job that took no part in the note and read no other report on it
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that took no part in the note and read no other report on it
 other vendor: no. Writer and reader are models of the same vendor, so they can share blind spots
 claim: Lemma 1, Lemma 2, Corollary 3 and Proposition 4 of the note, over PA. The note claims no answer to "does F imply F⁺".
 verdict: holds with repairs named

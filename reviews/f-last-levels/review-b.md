@@ -3,7 +3,7 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [results/f/partial-domain-variants/f-last-levels.md](../../results/f/partial-domain-variants/f-last-levels.md), not yet committed when read (the repository was at commit 046c8415089c). The SHA-256 of the note began with a892ff6dcf4a, that of its script with 63d8125aaa21. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate job that did not write the note and did not look at another report on it
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that did not write the note and did not look at another report on it
 other vendor: no. Writer and reader are the same model, so they can share blind spots
 claim: PA proves: for every r ≥ 1 there is a table with ordinary levels u < a < b < c, any two of them more than r apart, and rows g: a → b → c and h: u → a → c with (g∗h)(a) = c − 1. Also read: Lemma 2 and Propositions 3 and 4.
 verdict: holds with repairs named

@@ -1,6 +1,6 @@
 # A search from subcompact cardinals: finite threads for square-like colourings
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from the [search rules](../../../method/search-rules.md), the [criteria](../../../method/criteria.md) and the published papers named in section 8. Revised the same day by a separate job of the same model, to answer two reports; section 10 lists the changes. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from the [search rules](../../../method/search-rules.md), the [criteria](../../../method/criteria.md) and the published papers named in section 8. Revised the same day by another instance of the same model, to answer two reports; section 10 lists the changes. Not peer reviewed.
 
 Status: draft (Theorems 1 to 5, Proposition 6 and the remarks in section 7). The questions in section 7 are open. Two readers, the same model as the writer, read the first text: one found that it holds as written, the other that it holds with repairs named. Nobody has read the changes listed in section 10.
 Report: [summary](../../../reviews/search-square-sequences/summary.md), [a](../../../reviews/search-square-sequences/review-a.md), [b](../../../reviews/search-square-sequences/review-b.md)
@@ -225,10 +225,10 @@ These checks say nothing about large K or k.
 
 ## 10. Changes after review
 
-Two readers, a and b, read the first text. Both are the same model as the writer. Neither found a false theorem or a proof that fails. The changes below were made by another job of the same model, and nobody has read them.
+Two readers, a and b, read the first text. Both are the same model as the writer. Neither found a false theorem or a proof that fails. The changes below were made by another instance of the same model, and nobody has read them.
 
 1. **The claim in step 2 of Theorem 3** (a2, b1). As worded it asked that all free slots have at most d levels. It was then used while slots with d+1 levels were still free, so the wording did not cover its use. It now speaks of marked slots. The count is the same.
 2. **Theorem 4, from the totality of F to RT** (a2, b2). The first text said that the induction is about numbers below a fixed bound. As worded it was not, because Q_d(z) need not exist for every z in IΣ₁. The claim is now restricted to values up to B, and the text says why this is enough. Step 3 is treated in the same way.
 3. **Strength of CL** (a1, b4). "A lower bound for CL was not tried" is replaced by Proposition 6, which is the argument of report a. Report b had the same for S* = S and left free lifts open. Report a's argument covers them. The sentence "brings no strength" now says compared with what.
-4. **Order types in ZFC** (a3, b5). Both reports gave the argument for order types below κ^ω. It replaces the weaker remark about order type κ. The case of finite χ was added by the job that made the changes.
+4. **Order types in ZFC** (a3, b5). Both reports gave the argument for order types below κ^ω. It replaces the weaker remark about order type κ. The case of finite χ was added by the reviser.
 5. **The script** (b3). It printed "finished" for three blocks that were cut off exactly at the bound. The label is corrected, and section 9 says that four of the seven blocks were cut off. No other output changed.

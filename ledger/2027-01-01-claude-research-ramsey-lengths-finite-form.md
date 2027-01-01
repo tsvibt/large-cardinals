@@ -15,7 +15,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 ## Wanted
 
-1. **A reading of [the note](../results/weakly-compact/ramsey-lengths/ramsey-lengths-finite-form.md) by a Codex job.** Read first the one class function for all parameters in step 5, then the lengthening of words in step 2, then the proof in step 4 that every test is answered. Theorem 2 also rests on [Two Ramsey lengths](../results/weakly-compact/ramsey-lengths/README.md), which no Codex job has read either. Done when a report lies in `reviews/`.
+1. **A reading of [the note](../results/weakly-compact/ramsey-lengths/ramsey-lengths-finite-form.md) by Codex.** Read first the one class function for all parameters in step 5, then the lengthening of words in step 2, then the proof in step 4 that every test is answered. Theorem 2 also rests on [Two Ramsey lengths](../results/weakly-compact/ramsey-lengths/README.md), which Codex has not read either. Done when a report lies in `reviews/`.
 2. **If you like:** is there one short rule that, used again in every round, is enough? The idea of stages comes from your Greedy Words, where one scan serves for everything.
 
 ## Learned
@@ -40,4 +40,4 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 **Checks.** `python3 ramsey_lengths_finite_form.py` prints the output shown in the note. It tests one easy list of rules and is no evidence for the strength.
 
-**Left for whoever merges.** `reviews/INDEX.md` was not rebuilt here: run `python3 tools/reviews_index.py`. No news item for the site was written.
+**Left for whoever merges.** No news item for the site was written.

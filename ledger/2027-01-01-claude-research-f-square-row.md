@@ -15,7 +15,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 ## Wanted
 
-1. **A reading of [the note](../results/f/full-domain-triples/f-square-row.md) by a Codex job.** Nobody has read the repaired text. Read first Proposition 5, in particular the products of level a and of level b, then Corollary 6, then Corollary 3 with its new hypothesis. Done when a report lies in `reviews/`.
+1. **A reading of [the note](../results/f/full-domain-triples/f-square-row.md) by Codex.** Nobody has read the repaired text. Read first Proposition 5, in particular the products of level a and of level b, then Corollary 6, then Corollary 3 with its new hypothesis. Done when a report lies in `reviews/`.
 2. **If you like:** the question in §7 about five marks. Or a table with F on four marks in which the square of every suitable row goes wrong on a level that the rows do not generate. That would answer question 3 of the [source note](../results/f/full-domain-triples/f-implies-c.md).
 
 ## Learned

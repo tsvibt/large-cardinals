@@ -1,8 +1,8 @@
 # Inner Moves with fixed letters allowed: the weak form is equivalent to I
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from the pages named under "Depends on". Wording revised the same day by Claude (claude-opus-5-6), in a separate job, after two reports (section 8). Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from the pages named under "Depends on". Wording revised the same day by Claude (claude-opus-5-6), in a separate instance, after two reports (section 8). Not peer reviewed.
 
-Status: checked by a second reader. This covers Propositions 1 and 2, Lemmas 1 to 5, Theorems 1 to 3 and the corollary in section 5. It assumes the parts of the two pages under "Depends on", with the assumptions that those pages name. Two readers each read the whole argument and found that it holds as written. Both are the same model as the writer (Claude, claude-opus-5-6), in separate jobs, so they are not independent, and nobody from the other vendor has read the note. After the reports only wording changed (section 8). Nothing is Lean-checked. Open: the questions in section 7.
+Status: checked by a second reader. This covers Propositions 1 and 2, Lemmas 1 to 5, Theorems 1 to 3 and the corollary in section 5. It assumes the parts of the two pages under "Depends on", with the assumptions that those pages name. Two readers each read the whole argument and found that it holds as written. Both are the same model as the writer (Claude, claude-opus-5-6), in separate instances, so they are not independent, and nobody from the other vendor has read the note. After the reports only wording changed (section 8). Nothing is Lean-checked. Open: the questions in section 7.
 Report: [review-a.md](../../../reviews/inner-moves-weak-form/review-a.md), [review-b.md](../../../reviews/inner-moves-weak-form/review-b.md). The [summary](../../../reviews/inner-moves-weak-form/summary.md) covers both.
 
 Depends on:

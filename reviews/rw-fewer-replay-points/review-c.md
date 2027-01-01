@@ -2,8 +2,8 @@
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [fewer-replay-points.md](../../results/rw/replay-windows/fewer-replay-points.md) as committed in 109bf58 and c0e60ce (SHA-256 beginning 22ef2f8535ae). Not peer reviewed.
 
-writer: Anthropic Claude (claude-opus-5-6), for the first text and for the repairs, in separate jobs
-reader: Anthropic Claude (claude-opus-5-6), a separate job that wrote no part of the note and no earlier report. It read the earlier reports only after forming its own view
+writer: Anthropic Claude (claude-opus-5-6), for the first text and for the repairs, in separate instances
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that wrote no part of the note and no earlier report. It read the earlier reports only after forming its own view
 other vendor: no. The writer and all three readers are the same model, so they can share blind spots
 claim: Write RW_d for Replay Windows with d whole words after the bits, RW⁰_d for the same with no resumption, and Q for the form in which Challenger brings a new table each round. (Theorem 8) PA proves Q(2m−1, 2k, N) → Q(2m, k, N) for all m, k ≥ 1 and N > 2k. (Corollary 9) PA proves RW_{2m−1} ↔ RW_{2m} for all m ≥ 1, and that RW_1, RW_2, RW⁰_1 and RW⁰_2 are equivalent. (Proposition 6, restated) PA + RW⁰_1 proves every Π⁰₂ theorem of Π¹₁-CA₀ with determinacy of bit games with Σ¹₁ payoff. (Proposition 6′) That theory proves Π¹₂ comprehension, if it proves that every set of numbers has a sharp.
 verdict: holds as written

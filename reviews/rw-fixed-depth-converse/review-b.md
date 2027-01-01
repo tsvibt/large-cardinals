@@ -3,7 +3,7 @@
 Written by Claude (claude-opus-5-6) on 2027-01-01 from [results/rw/replay-windows/rw-fixed-depth-converse.md](../../results/rw/replay-windows/rw-fixed-depth-converse.md). The note was not yet committed when it was read: the repository stood at commit 4bddb3eef0e9, and the SHA-256 of the file began with 2318537af298. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), in a separate job that did not write the note. The other report in this folder was not opened.
+reader: Anthropic Claude (claude-opus-5-6), in a separate instance that did not write the note. The other report in this folder was not opened.
 other vendor: no. The reader is the same model as the writer, so the two are not independent.
 claim: Lemmas 1 and 3, Theorems 2, 4 and 7, and Corollaries of the note. In words: over PA, RW_{2m-1} and RW_{2m} are each equivalent to 1Con(D_m) for each fixed m; D_{m+1} proves RW_{2m}; RW is equivalent to 1Con(Z_2 + PD); ZFC with the operation M_{2m-2}^# on all reals proves RW_{2m}; and a conditional transfer to ZFC with finite chains of that operation.
 verdict: holds with repairs named

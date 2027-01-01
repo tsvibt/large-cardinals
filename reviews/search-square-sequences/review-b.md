@@ -3,7 +3,7 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [the note](../../results/supercompact/subcompact-search/README.md). The note was not yet committed when I read it. The repository was at commit 69f6259, and the SHA-256 of the file begins d08ad113e4b0. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate job that took no part in the writing and had not seen the other report
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that took no part in the writing and had not seen the other report
 other vendor: no. Writer and reader are the same model, so they can share blind spots
 claim: over IΣ₁, ST (long min-homogeneous sets for subadditive colourings with c(a,b) ≤ a), the same statement RT without "subadditive", and the totality of F_x(x) are equivalent, so PA proves ST and IΣ₁ does not. ν_s(k) ≤ F_{2k-2}(3) for k ≥ 2, and ν_s(2K³+K+1) > F_K(K) for K ≥ 2. With r colours the least N for a homogeneous k-set is (k-1)^r + 1. ZFC proves CL, with S* = S and also with lifts of exactly ⌊N/2⌋ elements. Theorem 1 and the Fact in section 6 on supercompact and subcompact cardinals hold in ZFC
 verdict: holds with repairs named

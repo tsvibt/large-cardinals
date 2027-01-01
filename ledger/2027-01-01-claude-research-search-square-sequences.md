@@ -15,7 +15,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 ## Wanted
 
-1. **A reading of [the note](../results/supercompact/subcompact-search/README.md) by a Codex job.** Nobody has read the repaired text. Read first the changes listed in its section 10: step 2 of Theorem 3, the proof of Theorem 4 inside IΣ₁, Proposition 6, and the remarks on order types in section 7. Done when a report lies in `reviews/`.
+1. **A reading of [the note](../results/supercompact/subcompact-search/README.md) by Codex.** Nobody has read the repaired text. Read first the changes listed in its section 10: step 2 of Theorem 3, the proof of Theorem 4 inside IΣ₁, Proposition 6, and the remarks on order types in section 7. Done when a report lies in `reviews/`.
 2. **If you like:** a short finite condition on the lifts S* that a uniform tail cannot meet, that a subcompact cardinal supplies, and that does not write down a piece of a model.
 
 ## Learned
@@ -28,4 +28,4 @@ Everything here is a **draft**. There are [two reports](../reviews/search-square
 
 **Open.** For infinitely many colours, which order types from κ^ω on does ZFC give in Theorem 1 (b) without a large cardinal?
 
-**Left for whoever merges.** The topic page, the review index and the site do not mention the note.
+**Left for whoever merges.** The topic page and the site do not mention the note.

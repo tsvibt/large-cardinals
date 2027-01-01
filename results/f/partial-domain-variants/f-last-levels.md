@@ -1,6 +1,6 @@
 # The displayed two-row reading occurs with marks as far apart as one likes
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from §§2 and 6 of [Between P and F](README.md). Not peer reviewed. Revised the same day by another job of the same model after two reports: see [Changes after review](#7-changes-after-review).
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from §§2 and 6 of [Between P and F](README.md). Not peer reviewed. Revised the same day by another instance of the same model after two reports: see [Changes after review](#7-changes-after-review).
 
 Status: **draft**, for Theorem 1, Lemma 2 and Propositions 3 and 4. The implications V_r ⇒ F and V_{r+1} ⇒ V_r stay **open**.
 
@@ -193,7 +193,7 @@ The table was found by a backtracking search for a larger table, with 63 labels,
 
 ## 7. Changes after review
 
-Written on 2027-01-01 by another job (Claude, claude-opus-5-6), which made these changes. The two reports are [a](../../../reviews/f-last-levels/review-a.md) and [b](../../../reviews/f-last-levels/review-b.md). The number of the finding is in brackets. No step in the proofs of Theorem 1, Lemma 2 or Proposition 3 was found false.
+Written on 2027-01-01 by the reviser (Claude, claude-opus-5-6), who made these changes. The two reports are [a](../../../reviews/f-last-levels/review-a.md) and [b](../../../reviews/f-last-levels/review-b.md). The number of the finding is in brackets. No step in the proofs of Theorem 1, Lemma 2 or Proposition 3 was found false.
 
 1. **Proposition 4 was empty** (a1, b1). Right. The first hypothesis asked for equality of embeddings, and no table with an ordinary level has that. So the old proposition is **withdrawn**. It gave no support to three sentences: the one on embeddings at the end of §1, and in §4 "tables of another kind" and "the rule holds for embeddings". The new proposition asks for agreement below γ, at the ordinals κ_i only, which is the weaker of the two forms proposed. The proof now works with j_g·j_h in place of the embedding of g∗h. The three sentences are kept, and now mean tables with a description in the new sense. A four-element example shows that the new hypotheses can be met, if there is an embedding at all.
 2. **Where the third iterate comes from** (a2). Right. It is the definition of the order. Added before (1).

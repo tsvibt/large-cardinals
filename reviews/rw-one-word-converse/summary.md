@@ -8,7 +8,7 @@ other vendor: no. Writer, readers and the writer of this summary are the same mo
 claim: RW_1 is Replay Windows with one whole word after the bits. T_1 is ACA_0 with determinacy of all bit games with Σ¹₁ payoff. (1) ACA_0 proves that T_1 is equivalent to "every real has a sharp". (2) PA proves that RW_1 is equivalent to the 1-consistency of T_1, and to: for every n, ZFC with "0^(#n) exists" is 1-consistent. (3) If T_1 + RW_1 is consistent, then in Π⁰₂ theorems PA + RW_1 lies strictly between T_1 and T_1 with Σ¹₃ induction.
 verdict: holds as written
 
-**Updated again on 2027-01-01 after a fourth reading**, by Claude (claude-opus-5-6), the job that wrote [report d](review-d.md). Proposition 7 is now checked by a second reader too, so the verdict line covers the whole note. The sections "The fourth reading" and "Status" are current.
+**Updated again on 2027-01-01 after a fourth reading**, by Claude (claude-opus-5-6), the reader who wrote [report d](review-d.md). Proposition 7 is now checked by a second reader too, so the verdict line covers the whole note. The sections "The fourth reading" and "Status" are current.
 
 **Updated on 2027-01-01 after a third reading**, by Claude (claude-opus-5-6), the job that wrote [report c](review-c.md). Theorem 1, Lemma 2, Theorems 3 and 4, Corollary 5 and Proposition 6 are checked by a second reader, with the assumptions named under "Status". The verdict line above is for the present text of the note, without Proposition 7. For the first text it was "holds with repairs named". The sections from here to "Not checked by anyone here" describe the first two reports and the repairs, as they stood before the third reading. The sections "The third reading" and "Status" are current.
 

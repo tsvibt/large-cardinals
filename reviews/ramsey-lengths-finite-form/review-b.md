@@ -3,7 +3,7 @@
 Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/weakly-compact/ramsey-lengths/ramsey-lengths-finite-form.md`, a text not yet committed when it was read, on top of commit 69f6259e42c7. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate job that took no part in writing the note
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that took no part in writing the note
 other vendor: no. Writer and reader are the same model, so this reading is not independent.
 claim: $\mathsf{FRL}_m$ is $\Pi^0_2$ as written and $\Pi^0_1$ with the stated size bound. WKL$_0$ proves $\mathsf{FRL}_m\Rightarrow\mathsf{RL}_m$, and PRA proves $\mathrm{Con}(W_m)\Rightarrow\mathsf{FRL}_m$. With Theorems 1 and 2 of the source note, ZFC proves that $\mathsf{FRL}_m$, $\mathsf{RL}_m$, $\mathrm{Con}(W_m)$ and $\mathrm{Con}(M_m)$ are equivalent. If a rule may use the functions of its own round, the statement is false (Proposition 3).
 verdict: holds as written

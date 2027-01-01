@@ -2,8 +2,8 @@
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [results/unf/one-infinite-family/even-first-moved.md](../../results/unf/one-infinite-family/even-first-moved.md) as committed in b1e6633 (SHA-256 beginning 569595cc7b7b). Not peer reviewed.
 
-writer: Anthropic Claude (claude-opus-5-6), for the first text and for the repairs after two reports, in separate jobs
-reader: Anthropic Claude (claude-opus-5-6), a separate job that wrote no part of the note and no earlier report. It opened the earlier reports only after it had its own verdict
+writer: Anthropic Claude (claude-opus-5-6), for the first text and for the repairs after two reports, in separate instances
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that wrote no part of the note and no earlier report. It opened the earlier reports only after it had its own verdict
 other vendor: no. The writer and all three readers are the same model, so they can share blind spots
 claim: Over RCA₀: (Theorem 1) for one primitive recursive ψ, ID_A holds, with a family computable from A, whenever [t, t+ψ(t)) misses A for infinitely many t. (Corollary) ℕ is the union of two disjoint primitive recursive free sets. (Proposition 1) ID_A implies ID_{A−m}. (Propositions 2 and 3) An infinite closed set, or interval system, with its own supply gives ID. (Corollary of Proposition 2) If ID fails, then in every family one of two named faults of the even numbers occurs beyond every bound. (Proposition 4) Good rows with an odd first moved number occur with arbitrarily large domain. The strength for the even numbers stays open
 verdict: holds as written
@@ -96,7 +96,7 @@ No error and no gap in a definition, statement or proof.
 
 1. Place: "In short", third item, last sentence.
    Problem: The sentence said that where ID fails, every family sends even numbers to odd places, or lacks an answer in an even row, beyond every bound. The corollary of Proposition 2 has one more case: an even row y with d_y odd. The sentence left it out, so it said more than is proved. I do not know whether the stronger sentence is true. The proof does not give it. In the table with S_0 = S_1 = S_3 = ∅, S_2 = {0,1}, S_4 = {2} the even numbers are closed under products, but d_4 = 1. In the collapsed table row 2 is {1}, so 2·1 = 2, while 4·2 = 0 in the old table.
-   Repair: Name the third case. Done in this job, and listed in section 12 of the note. The corollary itself was right and is unchanged.
+   Repair: Name the third case. Done, and listed in section 12 of the note. The corollary itself was right and is unchanged.
 2. Place: section 5, "The row law".
    Problem: The proof treats only active rows p. For an inactive row p the new row is [0, π(P)), and the law is trivial, because Q∘R ≤ Q. This is not said.
    Repair: None needed. Half a sentence would help.

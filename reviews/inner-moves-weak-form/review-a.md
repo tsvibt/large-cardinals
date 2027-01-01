@@ -3,7 +3,7 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [the note](../../results/laver/inner-moves/inner-moves-weak-form.md) as it stood before its first commit (SHA-256 begins 195b50d2b23c; the branch was at commit 69f6259e42c7). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), in a separate job that wrote no part of the note and did not open the other report on it
+reader: Anthropic Claude (claude-opus-5-6), in a separate instance that wrote no part of the note and did not open the other report on it
 other vendor: no. Writer and reader are the same model, so they can share blind spots
 claim: ZFC proves that the weak form W of Inner Moves, where covered letters above the first letter of a block may be fixed, is equivalent to I, hence to the consistency of T_ch (Theorem 3). With it Propositions 1 and 2, Lemmas 1 to 5, Theorems 1 and 2 and the corollary.
 verdict: holds as written

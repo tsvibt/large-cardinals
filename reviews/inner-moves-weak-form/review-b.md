@@ -3,7 +3,7 @@
 Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/laver/inner-moves/inner-moves-weak-form.md`. The file was not yet committed when read. It lay on top of commit 69f6259, and its SHA-256 begins 195b50d2b23c. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Claude (claude-opus-5-6), in a separate job that took no part in the writing. Reader b: computations, small cases and definitions first, then the whole argument
+reader: Claude (claude-opus-5-6), in a separate instance that took no part in the writing. Reader b: computations, small cases and definitions first, then the whole argument
 other vendor: no. The reader is the same model as the writer, so this is not an independent reading
 claim: ZFC proves that the weak form W of Inner Moves (maps with f(x) >= x, the first letter of the block moved when covered, and the family of a letter given by the letters it strictly moves) is equivalent to I, hence to the consistency of the theory of chains. Also Propositions 1 and 2, Lemmas 1 to 5, Theorems 1 to 3 and the corollary
 verdict: holds as written

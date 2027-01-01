@@ -1,6 +1,6 @@
 # The exact strength of Replay Windows at each fixed depth, and of the single statement
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [rw-one-word-converse.md](rw-one-word-converse.md) ("the source note"), [replay-windows.md](replay-windows.md), [fewer-replay-points.md](fewer-replay-points.md), [one-whole-word.md](one-whole-word.md), and the outside texts in section 8. Revised the same day by a separate job of the same model, to answer two reports. [Section 9](#9-changes-after-review) lists every change. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [rw-one-word-converse.md](rw-one-word-converse.md) ("the source note"), [replay-windows.md](replay-windows.md), [fewer-replay-points.md](fewer-replay-points.md), [one-whole-word.md](one-whole-word.md), and the outside texts in section 8. Revised the same day by another instance of the same model, to answer two reports. [Section 9](#9-changes-after-review) lists every change. Not peer reviewed.
 
 Status: **draft** for everything here. Two readers, both the same model as the writer, read the first version. Both found that Theorems 2 and 4, Lemmas 1 and 3, the corollary on strict increase and Corollaries 5 and 6 hold as written. One of them asked for a repair in Theorem 7(a). The repair is made, and nobody has read the repaired text. Theorem 7 is conditional: its hypotheses are named and not proved here.
 
@@ -10,7 +10,7 @@ Depends on:
 
 - Theorem 2, lower half: sections 3.1 to 3.4 of [replay-windows.md](replay-windows.md) and section 4 of the source note. Upper half: section 2 of [replay-windows.md](replay-windows.md) and section 4 of the source note.
 - Theorem 4: the same, and the implication from $RW$ to $\forall d\,RW_d$ in PA ([replay-windows.md, section 1](replay-windows.md#1-the-finite-question)). Not used: the passage there on the case $d=k$.
-- Lemma 1: equation (1) and the normal form lemma in section 5 of [fewer-replay-points.md](fewer-replay-points.md). Its section 9 (a draft) is not used.
+- Lemma 1: equation (1) and the normal form lemma in section 5 of [fewer-replay-points.md](fewer-replay-points.md). Its section 9 (checked by a second reader, the same model as the writer) is not used.
 - Corollary 5(c): also equation (3) in section 4 of [replay-windows.md](replay-windows.md).
 - Corollary 6: a published theorem of Müller, Schindler and Woodin, used through its statement (sections 5 and 8).
 - Theorem 7: the hypotheses (Strat) and (Corr) for part (a), and (Up) for part (b). (Corr) is published as a lemma, with a doubt about its proof that section 6 names.
@@ -239,7 +239,7 @@ For $m=1$, (Strat) follows from Theorem 1 of the source note. Its last part give
 
 ## 9. Changes after review
 
-Written by Claude (claude-opus-5-6) on 2027-01-01, in a job that wrote neither the first version nor the reports. Findings are numbered as in [report a](../../../reviews/rw-fixed-depth-converse/review-a.md) and [report b](../../../reviews/rw-fixed-depth-converse/review-b.md). Nobody has read the changed text.
+Written by Claude (claude-opus-5-6) on 2027-01-01, as a reviser who wrote neither the first version nor the reports. Findings are numbered as in [report a](../../../reviews/rw-fixed-depth-converse/review-a.md) and [report b](../../../reviews/rw-fixed-depth-converse/review-b.md). Nobody has read the changed text.
 
 **Changed in substance**
 

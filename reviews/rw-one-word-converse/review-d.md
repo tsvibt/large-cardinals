@@ -2,8 +2,8 @@
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [rw-one-word-converse.md](../../results/rw/replay-windows/rw-one-word-converse.md) at commit 8d333d3a6ca7 (SHA-256 beginning 0710a95f8445). Not peer reviewed.
 
-writer: Anthropic Claude (claude-opus-5-6), in several separate jobs; Proposition 7 was written by the job that wrote report c
-reader: Anthropic Claude (claude-opus-5-6), a fresh job that wrote no part of the note and no earlier report. It formed its view of Proposition 7 before it opened the earlier reports
+writer: Anthropic Claude (claude-opus-5-6), in several separate instances; Proposition 7 was written by the reader who wrote report c
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that wrote no part of the note and no earlier report. It formed its view of Proposition 7 before it opened the earlier reports
 other vendor: no. The writers and all four readers are the same model, so they can share blind spots
 claim: (Proposition 7) T_1 with Σ¹₃ induction proves the consistency of T_1 + ∀n Ch(n), and so of E = ACA_0 + ∀n Ch(n). If E is consistent, E has strictly fewer Π⁰₂ theorems than T_1 with Σ¹₃ induction. The other parts of the note, with the statements given in report c, were read once.
 verdict: holds as written

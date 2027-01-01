@@ -1,6 +1,6 @@
 # Summary of three reports: even first moved numbers
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [even-first-moved.md](../../results/unf/one-infinite-family/even-first-moved.md). Not peer reviewed. Updated the same day by the job that wrote [report c](review-c.md), same model.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [even-first-moved.md](../../results/unf/one-infinite-family/even-first-moved.md). Not peer reviewed. Updated the same day by the writer of [report c](review-c.md), same model.
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two reports. It wrote neither the first text of the note nor the reports, but it made the changes listed below
@@ -8,11 +8,11 @@ other vendor: no. Writer, readers and the writer of this summary are the same mo
 claim: ID asks for one infinite family of finite sets with the row law that answers all requests (a,b). ID_A asks this only for first moved numbers a in A, and for all requests (b,b). The strength of ID_A for the even numbers is left open. Over RCA₀: (Theorem 1) for one primitive recursive ψ, ID_A holds, with a family computable from A, whenever [t, t+ψ(t)) misses A for infinitely many t. (Corollary) The natural numbers are the union of two disjoint primitive recursive sets for which RCA₀ proves ID_A. (Proposition 1) ID_A implies ID_{A−m}, so even and odd numbers have the same strength. (Propositions 2 and 3) An infinite closed set, or closed system of intervals, that contains its own answers gives ID. (Proposition 4) An odd number that is first moved by one good row is first moved by good rows with arbitrarily large domain. (Corollary of Proposition 2) If ID fails, then in every family the even numbers fail to be closed, or lack an answer in an even row, beyond every bound.
 verdict: holds as written
 
-**Now.** Report c read the whole repaired text and says "holds as written" for Theorem 1, its corollary, Propositions 1 to 4 and the corollary of Proposition 2. The status of these is now **checked by a second reader**, and every reader is the same model as the writer. One sentence in the opening summary of the note said more than the corollary of Proposition 2 proves, and is corrected. The question about the even numbers stays **open**. The sections from "Where reports a and b differ" to "What I checked again" are by the job that made the repairs and are left as it wrote them.
+**Now.** Report c read the whole repaired text and says "holds as written" for Theorem 1, its corollary, Propositions 1 to 4 and the corollary of Proposition 2. The status of these is now **checked by a second reader**, and every reader is the same model as the writer. One sentence in the opening summary of the note said more than the corollary of Proposition 2 proves, and is corrected. The question about the even numbers stays **open**. The sections from "Where reports a and b differ" to "What I checked again" are by the reviser and are left as first written.
 
 **Before report c.** Readers a and b found no error in the statements and proofs of Theorem 1, its corollary and Propositions 1 to 4. Both found the same false conclusion in the text after Proposition 2. It is withdrawn. A true statement with a proof has taken its place. Their verdict was "holds with repairs named", and the status stayed draft until the repaired text was read.
 
-Readers a and b read the same uncommitted text. Its SHA-256 begins with 9f575a26053e, and this job found the same value before it changed anything. The revised note is the one committed together with the first version of this summary (b1e6633), and reader c read it there.
+Readers a and b read the same uncommitted text. Its SHA-256 begins with 9f575a26053e, and the writer of this summary found the same value before changing anything. The revised note is the one committed together with the first version of this summary (b1e6633), and reader c read it there.
 
 ## The three verdicts
 

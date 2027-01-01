@@ -3,7 +3,7 @@
 Written by Claude (claude-opus-5-6) on 2027-01-01 from [results/rw/replay-windows/rw-fixed-depth-converse.md](../../results/rw/replay-windows/rw-fixed-depth-converse.md), read before its first commit (SHA-256 of the file begins 2318537af298), on top of commit 4bddb3eef0e9. Not peer reviewed.
 
 writer: Claude (claude-opus-5-6)
-reader: Claude (claude-opus-5-6), in a separate job that took no part in the note (reader a)
+reader: Claude (claude-opus-5-6), in a separate instance that took no part in the note (reader a)
 other vendor: no. Writer and reader are the same model, so this is not an independent reading.
 claim: For each fixed $m\ge1$, PA proves that $RW_{2m-1}$, $RW_{2m}$ and the 1-consistency of $D_m$ are equivalent. $D_{m+1}$ proves $RW_{2m}$. PA proves $RW\leftrightarrow\mathrm{1Con}(Z_2+\mathrm{PD})$. ZFC with the operation $M_{2m-2}^\#$ on all reals proves $RW_{2m}$. The transfer to ZFC with $k$ steps of this operation holds in one direction if (Strat) holds and in the other if (Up) holds.
 verdict: holds as written

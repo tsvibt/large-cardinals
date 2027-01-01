@@ -3,7 +3,7 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [inner-moves-weak-form.md](../../results/laver/inner-moves/inner-moves-weak-form.md). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two reports and made the changes of wording listed below. It wrote neither the first text of the note nor the reports
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that combined the two reports and made the changes of wording listed below. It wrote neither the first text of the note nor the reports
 other vendor: no. Writer, readers and the writer of this summary are the same model
 claim: W is the form of Inner Moves (I) in which a covered letter may be fixed, except the first letter of its block. ZFC proves that W and I are equivalent, hence that W is equivalent to the consistency of the theory of chains of virtual embeddings. If the letter that names a family may also fix its members, the resulting form still implies the consistency of ZFC with m inaccessible cardinals, for each m.
 verdict: holds as written
@@ -15,7 +15,7 @@ verdict: holds as written
 | a | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 4 |
 | b | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 3 |
 
-The counts are this job's. The readers worked separately and each read the whole argument. They may share blind spots with each other and with the writer, so they do not count as independent readers. Both read the same uncommitted text. Its SHA-256 begins with 195b50d2b23c, and this job found the same value before it changed anything.
+The counts are by the writer of this summary. The readers worked separately and each read the whole argument. They may share blind spots with each other and with the writer, so they do not count as independent readers. Both read the same uncommitted text. Its SHA-256 begins with 195b50d2b23c, and the writer of this summary found the same value before changing anything.
 
 ## Where the reports differ
 

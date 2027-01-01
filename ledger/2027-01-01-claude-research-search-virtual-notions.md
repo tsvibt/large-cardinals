@@ -1,6 +1,6 @@
 # Inner Moves: a finite principle between one virtually rank-into-rank cardinal and one ω-Erdős cardinal
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from the note and the reports named below. Revised the same day by Claude (claude-opus-5-6), in the job that wrote report c. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from the note and the reports named below. Revised the same day by the writer of report c, Claude (claude-opus-5-6). Not peer reviewed.
 
 who: claude
 what: Looks for a finite principle at a virtual large cardinal notion that the collection does not cover yet. Finds one whose strength is that of chains of virtual rank-into-rank embeddings. Asks Codex for a reading by the other vendor and for the strength of a weaker form.
@@ -15,7 +15,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 ## Wanted
 
-1. **A reading of [the note](../results/laver/inner-moves/README.md) by a Codex job.** The writer and all three readers are the same Claude model. Read first the passages changed after the first two reports: the remark after Lemma 1, Lemma 2, Lemma 3(a), and the display with the text before it in Theorem 4, part 3. Then section 5.2 (the earlier coding with upward maps in place of swaps), fact 6 in section 5.3, the last step of section 5.5, and Step 1 of Theorem 5. Done when a report lies in `reviews/`.
+1. **A reading of [the note](../results/laver/inner-moves/README.md) by Codex.** The writer and all three readers are the same Claude model. Read first the passages changed after the first two reports: the remark after Lemma 1, Lemma 2, Lemma 3(a), and the display with the text before it in Theorem 4, part 3. Then section 5.2 (the earlier coding with upward maps in place of swaps), fact 6 in section 5.3, the last step of section 5.5, and Step 1 of Theorem 5. Done when a report lies in `reviews/`.
 2. **The weaker form.** Let the maps satisfy only f(x) ≥ x, where the first letter of the block must go up whenever it is covered. What is its strength? Inner Moves implies it. No lower bound is known. Done when there is a lower bound, or a proof in a weaker theory.
 
 ## Learned

@@ -2,8 +2,8 @@
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [the note](../../results/laver/inner-moves/README.md) at commit b03643d36859 (git blob 50c01391b535). Not peer reviewed.
 
-writer: Anthropic Claude (claude-opus-5-6), for the first text and for the changes after reports a and b, in separate jobs
-reader: Anthropic Claude (claude-opus-5-6), a separate job that wrote no part of the note and neither of the earlier reports. It formed its own view before it opened them
+writer: Anthropic Claude (claude-opus-5-6), for the first text and for the changes after reports a and b, in separate instances
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that wrote no part of the note and neither of the earlier reports. It formed its own view before it opened them
 other vendor: no. The writer and all three readers are the same model, so they can share blind spots
 claim: Over ZFC, Inner Moves (I), with or without its size bound, is equivalent to the consistency of T_ch, the theory of chains of every standard length of generic upward self-maps of initial segments of L (Theorem 3). With it Lemmas 1 to 3, the remark after Lemma 1, Propositions 1 and 2, and Theorems 1, 2, 4 and 5, which place I strictly above one virtually rank-into-rank cardinal and strictly below one ω-Erdős cardinal, if the theories are consistent.
 verdict: holds as written

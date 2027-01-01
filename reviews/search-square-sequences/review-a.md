@@ -3,7 +3,7 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [results/supercompact/subcompact-search/README.md](../../results/supercompact/subcompact-search/README.md), a file not yet committed when read (SHA-256 beginning d08ad113e4b0), in a folder at commit 69f6259e42c7. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate job that wrote no part of the note and had not seen another report on it
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that wrote no part of the note and had not seen another report on it
 other vendor: no. Writer and reader are the same model, so they can share blind spots
 claim: Over IΣ₁, ST (finite threads for subadditive colourings with c(a,b) ≤ a), RT (the same without "subadditive") and the totality of F_x(x) are equivalent, with ν_s(k) ≤ F_{2k−2}(3) for k ≥ 2 and ν_s(2K³+K+1) > F_K(K) for K ≥ 2. With r fixed colours the least N is (k−1)^r + 1. ZFC proves CL, also with lifts of exactly ⌊N/2⌋ elements. Theorem 1 gives bounded sets for subadditive colourings of κ⁺ from κ⁺-supercompact and from subcompact κ.
 verdict: holds as written

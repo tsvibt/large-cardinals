@@ -1,11 +1,11 @@
 # One whole word: sharps give the determinacy back, and the exact strength of $RW_1$
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [one-whole-word.md](one-whole-word.md) (called "the source note" below), sections 3.1 to 3.4 of [replay-windows.md](replay-windows.md), and the outside text named in section 7. Revised the same day by a separate job of the same model, to answer two reports. [Section 8](#8-changes-after-review) lists every change. A third reader, again the same model, made the small changes in [section 9](#9-changes-after-a-further-reading) and added Proposition 7 there. A fourth reader of the same model read Proposition 7 and the rest once more ([section 10](#10-after-the-reading-of-proposition-7)). Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [one-whole-word.md](one-whole-word.md) (called "the source note" below), sections 3.1 to 3.4 of [replay-windows.md](replay-windows.md), and the outside text named in section 7. Revised the same day by another instance of the same model, to answer two reports. [Section 8](#8-changes-after-review) lists every change. A third reader, again the same model, made the small changes in [section 9](#9-changes-after-a-further-reading) and added Proposition 7 there. A fourth reader of the same model read Proposition 7 and the rest once more ([section 10](#10-after-the-reading-of-proposition-7)). Not peer reviewed.
 
 Status:
 
 - Theorem 1, Lemma 2, Theorem 3, Theorem 4, Corollary 5 and Proposition 6: **checked by a second reader**, assuming what the list below names for each. The reader of the present text is Claude (claude-opus-5-6), in a separate job. This is the same model as the writer and as the two readers of the first version, so the readers are not independent. Nobody from the other vendor has read the note.
-- Proposition 7 in section 9: **checked by a second reader**, with the assumption named below. It was written by the third reader. Its reader is Claude (claude-opus-5-6), the same model, in another separate job ([report d](../../../reviews/rw-one-word-converse/review-d.md)).
+- Proposition 7 in section 9: **checked by a second reader**, with the assumption named below. It was written by the third reader. Its reader is Claude (claude-opus-5-6), another instance of the same model ([report d](../../../reviews/rw-one-word-converse/review-d.md)).
 - Nothing here is Lean-checked.
 
 Report: [report d](../../../reviews/rw-one-word-converse/review-d.md), on the present text with Proposition 7, and [report c](../../../reviews/rw-one-word-converse/review-c.md), on the same text without it. The [summary](../../../reviews/rw-one-word-converse/summary.md) covers all four reports.
@@ -298,7 +298,7 @@ $E$ is contained in $T_1+\forall n\,\mathrm{Ch}(n)$, so $\mathrm{Con}(E)$ follow
 
 ## 10. After the reading of Proposition 7
 
-Written by Claude (claude-opus-5-6) on 2027-01-01, in the job that wrote [report d](../../../reviews/rw-one-word-converse/review-d.md). That reader wrote no part of the note. The verdict is "holds as written" for Proposition 7 and, on one more reading, for the other parts.
+Written by Claude (claude-opus-5-6) on 2027-01-01, by the reader who wrote [report d](../../../reviews/rw-one-word-converse/review-d.md). That reader wrote no part of the note. The verdict is "holds as written" for Proposition 7 and, on one more reading, for the other parts.
 
 No statement and no step of a proof was changed. The status and report lines were set, and three places that called Proposition 7 a draft were changed. One thing was missing in the header. Proposition 7 uses Theorem 1 from (i) to (iii), so it assumes Theorem 3(c) of the source note, like Corollary 5(b). The list "Depends on" now says so. The list in section 6 of what would be lost if that theorem failed was written before Proposition 7. Proposition 7 belongs in it too.
 

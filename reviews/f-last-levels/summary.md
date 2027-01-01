@@ -3,7 +3,7 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [f-last-levels.md](../../results/f/partial-domain-variants/f-last-levels.md). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two reports. It wrote neither the first text nor the reports, but it made the repairs listed below
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that combined the two reports. It wrote neither the first text nor the reports, but it made the repairs listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model, so they may share blind spots
 claim: PA proves: for every r ≥ 1 there is a table with ordinary levels u < a < b < c, any two of them more than r apart, and rows g: a → b → c and h: u → a → c with (g∗h)(a) = c − 1. This does not decide whether V_r implies F.
 verdict: holds with repairs named
@@ -29,7 +29,7 @@ The number of the finding is in brackets. Section 7 of the note has the details.
 4. **The source of (A3)** (b2). Named, with its status, and the proof is written out.
 5. **What the example does not show** (b3). Its two rows would fail the test of V_r themselves. The note now says so and states the question that is left.
 
-## What the job that made the repairs checked
+## What the reviser checked
 
 It went through the new proof of Proposition 4, the proof of (A3) and the four-element example step by step. It checked the laws and the order of that example by a short computation, which is not kept. It did not run the script of the note again, and the script is unchanged. This is the work of the reviser and does not count as a reading.
 
