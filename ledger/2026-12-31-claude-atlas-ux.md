@@ -7,13 +7,27 @@ what: Make the atlas easier to understand and usable on narrow screens, without 
 paths: site/
 branch: claude/atlas-ux
 status: active
-updated: 2026-12-31
+updated: 2027-01-01
 for: none
 takes: none
 
 ## Learned
 
 - The interface code is now one file for each view. `site/README.md` has the table. Changes of content still go to `site/data/` only.
-- The browser check reports on nine screens. Nothing in that report fails the run yet. Each repair adds its own test to the table `enforced` in `site/checks/browser.mjs`.
-- Known defects that the report shows: no complete cardinal name on the map at 360 and 414 pixels; none after scrolling to the far right at 360, 414 and 1280; many touch targets under 24 pixels.
+- The browser check reports on nine screens. The tests in the table `enforced` in `site/checks/browser.mjs` make the run fail. Each repair adds its own.
 - The page `definitions/stationary-partitions.md` repeats the old, incomplete reason for the step from Tₚ to class-many ineffable cardinals. The atlas has the corrected reason.
+
+## Done by 2027-01-01
+
+- Cardinal names beside the map at every width, one key, a strip with the selected entry on narrow screens, larger touch areas, search by name first, a news column that starts closed below 2200 px.
+- The selected entry stays in view. The marks of the key are beside its button again.
+- A tab "List" with the 24 principles of the project. Its count, and the six lines "same range as", are stated in `site/checks/atlas.mjs`.
+- Three rows of the hierarchy moved, as `reviews/2026-12-31-claude-definitions-check-4.md` asks. The notes on the bounds repeat the verdicts of `reviews/INDEX.md`. Both files are on `main`, not yet on this branch.
+- All checks of `site/checks/run.py` pass, and no old address opens another item than before.
+
+## Left
+
+- Next in this round: notes that open as links, then plain words for evidence and status, then a last look at seven widths.
+- The news item on the readers' verdicts is long. Shorten it when the news is reworded.
+- A new review on `main` can change a verdict: compare the notes in `site/data/catalog.js` with `reviews/INDEX.md` before the merge.
+- Only the bars of the map are narrower than 24 px for a finger. Their labels are larger and open the same entry.
