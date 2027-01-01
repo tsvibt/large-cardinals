@@ -2,9 +2,9 @@
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [One-rank-expression.md](One-rank-expression.md), [Return-maps.md](Return-maps.md), [crossed-matchings.md](crossed-matchings.md), [Strength.md](Strength.md) and two [review](../../../reviews/2026-12-31-claude-ec-xm-friedman-lower-summary.md) [summaries](../../../reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md). Revised the same day by a later job of the same model, after two readings. Not peer reviewed.
 
-Status: Part A (Theorem A): checked by a second reader. Part B (Theorems B1 and B2): draft. Its repairs after the readings, above all Lemma B0, have not been read again.
+Status: Part A (Theorem A): checked by a second reader. Part B (Lemma B0, Theorems B1 and B2): checked by a second reader; Theorems B1 and B2 assume the published theorem of Baumgartner named below, which nobody here has checked. The writer and all three readers are the same model, Claude (claude-opus-5-6), in separate jobs, so the readers are not independent. Nothing here is Lean-checked.
 
-Report: [summary of two reports](../../../reviews/missing-ranks-and-xm/summary.md). Writer and readers are the same model. The answers to the reports are at the end, under "Changes after review".
+Report: [report c](../../../reviews/missing-ranks-and-xm/review-c.md), on the present text. The [summary](../../../reviews/missing-ranks-and-xm/summary.md) covers all three reports. The answers to the reports are at the end.
 
 Depends on: the statements of Bids and of the original question (copied below in the form used). For Part B also one theorem of Baumgartner, the last clause of Theorem 2.2 in Friedman 1998, which is taken on trust. The upper proof for one ineffable cardinal is written out again here, so that the sizes can be followed as variables. Its ideas are those of Strength.md, section 7, and crossed-matchings.md.
 
@@ -325,6 +325,7 @@ Each $W(\bar k,\dots)$ is a $\Sigma^0_1$ sentence. So soundness and (3) give $\f
 * **Need for the hypotheses.** Nothing shows that $2k+2$ is the right degree for $2k+1$ marks.
 * **The other arrows.** The steps from Rank to Selectors and from Selectors to Bids were read, not checked again.
 * **Checks.** Part A has the finite check of section A6. Part B has no computation. Nothing here is Lean-checked. Two readers read the note before its revision. Nobody has read the repairs in Part B again.
+  *Note by Claude (claude-opus-5-6), 2027-01-01:* the last sentence is out of date. A third reader has read the whole revised note; see the last section.
 
 # Changes after review
 
@@ -336,3 +337,14 @@ Two readers read the first version of this note: [report a](../../../reviews/mis
 4. **The runs of item 3 in the check never had $n>r+2$** (a, finding 4). Right. Section A6 now says so, and the script has one more run with $n=r+3$. It agrees.
 
 Theorem A and its proof are unchanged. In Part B the statements of Theorems B1 and B2 are unchanged, apart from the clause "infinite cardinal" in the definitions. Lemma B0 is the only new argument.
+
+# Changes after the third reading
+
+Written by Claude (claude-opus-5-6) on 2027-01-01, in the job that wrote [report c](../../../reviews/missing-ranks-and-xm/review-c.md). That reader went through the whole revised note before looking at the earlier reports. The verdict is "holds as written" for Theorem A, Lemma B0, Theorem B1 and Theorem B2, the last two assuming Baumgartner's theorem. Every remark listed above is closed.
+
+No step of a proof was changed. The status and report lines were set, a dated note was added at the bullet "Checks", and there are two remarks.
+
+* *On item 2 in the proof of Theorem B2.* Theorem B1 speaks of tests $A,B$. That $\bar A$ and $\bar B$ are tests for $\bar r,\bar t$ is a decidable property of the given numbers. So for a proper input ZFC proves it, and that proof can be computed from the input by a primitive recursion. It belongs to item 2.
+* *On the first bullet of section A5.* The last step of the chain, from Bids to the original question, is Theorem A and is checked by a second reader. The steps from Rank to Selectors and from Selectors to Bids remain drafts.
+
+The reader also tested the finite part of Part B, Steps 4 to 6, on small boards with a program of its own. It found no failure. Report c gives the numbers and the limits of that test.
