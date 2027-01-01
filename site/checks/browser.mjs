@@ -191,12 +191,13 @@ const tests = {
   namesRight: "map, scrolled to the far right: a complete cardinal name and the label of an entry are on screen",
   overlap: "map, first load and scrolled right: no two cardinal names overlap",
   mapTouch: "touch screens, map: every row, fold button and entry label is at least 36 px wide and high",
+  strip: "up to 1030 px: pressing an entry, a box, a row or a bar names it in the strip over the map, the map and the page stay, and the focus is kept; Details leads to the panel and back. Wider: no strip",
   touch24: "touch screens: nothing to press is under 24 px wide or high",
   touch36: "touch screens: nothing to press is under 36 px wide or high (advice only)",
 };
 // A miss is a line in the report. It makes the run fail only on the screens named here.
 // Whoever repairs a test adds its screens, or "all". touch36 stays advice.
-const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"], mapTouch: ["all"] };
+const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"], mapTouch: ["all"], strip: ["all"] };
 const screens = [
   ...[360, 414, 768].map((width) => ({ name: String(width), width, touch: true })),
   ...[1024, 1280, 1440, 1920, 3440].map((width) => ({ name: String(width), width })),
@@ -261,6 +262,68 @@ async function touchTargets(screen, view, part = "body") {
     result(screen, view, test, !total, `${total} of ${count}: ` + some.map((e) => `${e[field]} ${e.kind} (smallest ${e.box}${e.text ? `, "${e.text}"` : ""})`).join("; "));
   }
 }
+// Press the map where a finger would: on the part of each thing that is on screen and not covered.
+async function stripTest(screen) {
+  const miss = [];
+  const tap = async (find) => {
+    const spot = await evaluate(looking + `
+      for (const e of all(${JSON.stringify(find)})) {
+        const r = e.getBoundingClientRect(), x = (r.left + r.right) / 2;
+        for (let y = Math.max(r.top + 8, 0); y < Math.min(r.bottom, innerHeight); y += 12) if (at(e, x, y)) return { x, y };
+      }`);
+    if (!spot) return miss.push("nothing to press: " + find);
+    if (screen.touch) {
+      await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [spot] });
+      await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    } else {
+      for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, ...spot, button: "left", clickCount: 1 });
+    }
+    await sleep(200);
+  };
+  const now = () => evaluate(looking + `const box = document.querySelector("#strip").getBoundingClientRect();
+    return { id: location.hash.split("/")[1], page: Math.round(scrollY), row: Math.round(all(".row")[20].getBoundingClientRect().top), left: document.querySelector("#chart").scrollLeft,
+      strip: document.querySelector("#strip strong").textContent, heading: document.querySelector("#detail h2").textContent, shown: box.height > 0 && box.top >= 0 && box.bottom <= innerHeight,
+      focus: document.activeElement.id || document.activeElement.className, panel: Math.round(document.querySelector("#detail").getBoundingClientRect().top),
+      end: scrollY + innerHeight >= document.documentElement.scrollHeight - 2, height: Math.round(box.height) }`);
+  // A little way down, so that a jump to either end shows.
+  await evaluate(`document.querySelector("#chart").scrollTop = 260; await new Promise((done) => setTimeout(done, 100));`);
+  for (const [what, ...presses] of [["entry", ".head:not(.active, .groupHead)"], ["row", ".row:not(.active)"], ["bar", ".interval:not(.active):not(:has(.groupHead)) .track"],
+    ["box", ".interval:not(.active) .groupHead", ".groupEntry"]]) {
+    // Boxes may be off to the right or further down.
+    if (what === "box") {
+      await evaluate(`const chart = document.querySelector("#chart"), a = chart.getBoundingClientRect(), b = document.querySelector(${JSON.stringify(presses[0])}).getBoundingClientRect();
+        chart.scrollBy(b.right - a.right + 20, b.top - a.top - a.height / 2); await new Promise((done) => setTimeout(done, 100));`);
+    }
+    const before = await now();
+    for (const press of presses) await tap(press);
+    const after = await now();
+    if (after.id === before.id) miss.push(what + ": nothing was selected");
+    if (!after.shown || !after.strip.includes(after.heading)) miss.push(`${what}: the strip says "${after.strip}"`);
+    if (Math.abs(after.page - before.page) > 1 || Math.abs(after.row - before.row) > 1 || Math.abs(after.left - before.left) > 1) {
+      miss.push(`${what}: moved, page ${before.page} to ${after.page}, row ${before.row} to ${after.row}, left ${before.left} to ${after.left}`);
+    }
+    await picture(`w${screen.name}-strip-${what}`);
+  }
+  const enter = async (find) => {
+    await evaluate(`document.querySelector(${JSON.stringify(find)}).focus({ preventScroll: true })`);
+    for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, ...(type === "keyDown" ? { text: "\r" } : {}) });
+    await sleep(200);
+    return await now();
+  };
+  const row = await enter(".row:not(.active)");
+  if (!row.focus.includes("row active")) miss.push("after Enter on a row the focus is on " + row.focus);
+  await evaluate(`location.hash = "#map/F/bounds/down/plg/-/dra/all"; await new Promise((done) => setTimeout(done, 200));`);
+  await tap("#stripDetails");
+  const panel = await now();
+  if (panel.focus !== "detail" || (Math.abs(panel.panel) > 2 && !panel.end)) miss.push(`Details: focus on ${panel.focus}, panel at ${panel.panel}`);
+  await picture(`w${screen.name}-strip-details`);
+  const linked = await enter("#detail .end button");
+  if (linked.id === "F" || linked.focus !== "detail" || (Math.abs(linked.panel) > 2 && !linked.end)) miss.push(`link in the panel: focus on ${linked.focus}, panel at ${linked.panel}`);
+  await tap("#detail .return");
+  const back = await now();
+  if (!back.shown || back.focus !== "stripDetails") miss.push("the way back does not show the strip");
+  return miss;
+}
 const origin = new URL(base).origin;
 for (const screen of screens) {
   await send("Emulation.setDeviceMetricsOverride", { width: screen.width, height: 900, deviceScaleFactor: 1, mobile: !!screen.touch });
@@ -306,6 +369,13 @@ for (const screen of screens) {
       result(screen, view, "mapTouch", !tight.length, `${tight.length} too small: ${tight.slice(0, 4).join("; ")}`);
     }
     if (screen.touch) await touchTargets(screen, view);
+    if (view === "strength") {
+      const hidden = await evaluate(`return !document.querySelector("#strip").offsetHeight`);
+      const narrow = screen.width / (screen.zoom ?? 100) * 100 <= 1030;
+      if (narrow && !hidden) await visit(address, view);
+      const miss = narrow ? (hidden ? ["no strip"] : await stripTest(screen)) : hidden ? [] : ["a strip"];
+      result(screen, view, "strip", !miss.length, miss.join("; "));
+    }
   }
   if (screen.touch) {
     for (const [name, [part, code]] of Object.entries(extras)) {

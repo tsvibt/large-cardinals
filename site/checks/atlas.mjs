@@ -106,6 +106,7 @@ class Stub {
     this.open = false;
   }
   focus() {}
+  scrollIntoView() {}
 }
 const nodes = {};
 const $ = (q) => nodes[q] ??= new Stub(q);

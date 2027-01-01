@@ -24,10 +24,10 @@ function track(p, r, at, group) {
   const node = hint(
     button("", group?.open ?? (() => {
       select(p.id);
+      if (stacked()) return; // the strip over the map has the bounds
       setTimeout(() => {
         const item = detail.querySelector(".claim." + r.kind);
-        if (item && stacked()) item.scrollIntoView({ block: "nearest" });
-        else if (item) {
+        if (item) {
           detail.scrollTop = Math.max(0, item.offsetTop - detail.clientHeight + item.offsetHeight + 12);
         }
       }, 40);

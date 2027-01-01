@@ -205,7 +205,10 @@ export function inspect(selectedGroup) {
       );
     }
   }
-  hero.append(button("↑ Back to chart", () => $("#workspace").scrollIntoView(), "small return"));
+  hero.append(button(state.view === "map" ? "↑ Back to map" : "↑ Back to list", () => {
+    $("#workspace").scrollIntoView();
+    $("#stripDetails").focus({ preventScroll: true });
+  }, "small return"));
   if (item.shape) principle(item);
   else {
     const columns = div("columns definition");

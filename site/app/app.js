@@ -1,18 +1,43 @@
 // Starts the atlas and draws it again at every change of the address.
 // Written by OpenAI Codex (GPT model), 29-31 December 2026. Ported to a static site, and split by view, by Claude
 // (claude-opus-5-6).
-import { $, chart, data, follow, prefs, stacked, state, takeAnchor, title, useSite } from "./core.js";
+import { $, chart, data, detail, follow, prefs, stacked, state, takeAnchor, title, useSite } from "./core.js";
 import { toolbar } from "./bar.js";
 import { map } from "./map.js";
 import { explorer } from "./implications.js";
 import { originList } from "./origins.js";
 import { inspect } from "./selection.js";
+import { strip } from "./strip.js";
 import { libraryView } from "./library.js";
 import { showNews, startNews } from "./news.js";
 import { pageScale } from "./panels.js";
 
+// Whether the last press was on the map. Then the map already shows what was pressed, and need not move.
+let onMap = false;
+document.addEventListener("click", (event) => {
+  onMap = !!event.target.closest?.("#chart .plot, .groupEntry");
+}, true);
+
+// Drawing replaces the element that has the keyboard focus. Give the focus to the one drawn in its place, or to the
+// panel when the pressed link was there and is gone.
+function keepFocus() {
+  const old = document.activeElement;
+  if (!old?.closest?.("main")) return () => {};
+  const name = (e) => e.getAttribute("aria-label") || e.textContent;
+  const sort = old.tagName + (old.classList[0] ? "." + CSS.escape(old.classList[0]) : "");
+  const wanted = name(old), inPanel = detail.contains(old);
+  return () => {
+    if (old.isConnected) return;
+    const same = [...$("main").querySelectorAll(sort)].filter((e) => name(e) === wanted);
+    (same.find((e) => detail.contains(e) === inPanel) ?? (inPanel ? detail : same[0]))?.focus({ preventScroll: true });
+  };
+}
+
 function render() {
   const old = follow();
+  const refocus = keepFocus(), chartTop = chart.getBoundingClientRect().top;
+  const pressed = onMap && stacked() && state.view === "map";
+  onMap = false;
   const x = chart.scrollLeft, y = chart.scrollTop;
   $("main").classList.toggle("mapping", state.view === "map");
   $("#intro").hidden = state.view !== "map";
@@ -27,6 +52,8 @@ function render() {
   else if (state.view === "implications") explorer();
   else originList();
   inspect(selectedGroup);
+  strip();
+  refocus();
   document.title = title(state.id) + " · Large cardinal atlas";
   if (state.view === "implications" && state.tab !== "catalogue") {
     chart.scrollTop = 0;
@@ -36,7 +63,9 @@ function render() {
     chart.scrollTop = 0;
   } else if (old.view === state.view) {
     chart.scrollLeft = x;
-    chart.scrollTop = old.reverse === state.reverse ? y : 0;
+    // The strip over the chart may have become taller or lower. The rows stay where they were on the screen.
+    const shift = (chart.getBoundingClientRect().top - chartTop) / pageScale();
+    chart.scrollTop = old.reverse === state.reverse ? y + shift : 0;
   }
   const anchor = takeAnchor();
   if (anchor) {
@@ -45,7 +74,8 @@ function render() {
       chart.scrollTop += (button.getBoundingClientRect().top - anchor.y) / pageScale();
       button.focus({ preventScroll: true });
     }
-  } else if (
+  } else if (pressed) return;
+  else if (
     old.view !== state.view || old.id !== state.id || old.reverse !== state.reverse ||
     old.open?.join() !== state.open.join() || old.scope !== state.scope || old.status !== state.status
   ) {

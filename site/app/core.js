@@ -131,9 +131,16 @@ export const stacked = () => document.body?.clientWidth <= 1030;
 export function go(patch, focus = false) {
   const next = { ...state, ...patch };
   location.hash = hash(next);
-  if (focus && stacked()) {
-    setTimeout(() => detail.scrollIntoView({ block: "start" }), 25);
-  }
+  if (stacked()) setTimeout(() => reveal(focus, "view" in patch), 25);
+}
+// Below 1031 px the panel is under the chart. The strip over the chart names the new entry, so the page stays where
+// it is while the strip is on screen. Further down the page, a link to a view leads up to the chart, and any other
+// link to an entry leads to the top of the panel.
+function reveal(focus, toView) {
+  const box = $("#strip").getBoundingClientRect();
+  const above = box.top < 0, below = box.bottom > globalThis.innerHeight;
+  if (!above && !below) return;
+  if (toView ? above || focus : focus) (toView || !above ? $("#workspace") : detail).scrollIntoView({ block: "start" });
 }
 export const select = (id) => {
   if (state.view === "literature" && !ids[id].status) {

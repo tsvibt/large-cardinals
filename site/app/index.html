@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="bar.css">
 <link rel="stylesheet" href="map.css">
 <link rel="stylesheet" href="selection.css">
+<link rel="stylesheet" href="strip.css">
 <link rel="stylesheet" href="lists.css">
 <script type="module" src="app.js"></script>
 </head>
@@ -32,11 +33,12 @@
       <div id="mapKey" role="group" aria-label="What the marks mean"></div>
     </div>
     <div id="arrows"></div>
+    <div id="strip" role="group" aria-label="Selected entry"><p id="stripText" aria-live="polite"></p><button id="stripDetails">Details</button></div>
     <div id="chart"></div>
     <div id="legend"></div>
   </section>
   <div class="splitter" aria-label="Chart width" aria-controls="workspace"></div>
-  <aside id="detail" aria-label="Selection"></aside>
+  <aside id="detail" aria-label="Selection" tabindex="-1"></aside>
   <div id="newsSplitter" class="splitter" aria-label="Selection width" aria-controls="detail" hidden></div>
   <aside id="news" aria-label="News" hidden>
     <div class="newsTop"><h2>News</h2><div id="newsFilters"></div></div>
