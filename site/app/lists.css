@@ -1,0 +1,316 @@
+/* The implication, origin and literature lists, the group list and the news column. Loaded last.
+   Written by OpenAI Codex (GPT model), 29-31 December 2026, as part of style.css. Split by Claude (claude-opus-5-6). */
+.listIntro { padding: 15px 18px; }
+.listIntro p { margin-top: 5px; color: var(--secondary); }
+.tree,
+.rel {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,.82fr) minmax(0,1fr) minmax(0,1.6fr);
+  gap: 14px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--soft);
+  overflow-wrap: break-word;
+}
+.rel {
+  grid-template-columns: minmax(0,1fr) minmax(0,.95fr) minmax(0,1fr);
+  padding: 5px 18px;
+}
+.tree.active,
+.rel.active {
+  background: #1b302f;
+}
+.tree .small,
+.rel .small {
+  justify-content: start;
+  text-align: left;
+  line-height: 1.35;
+  font-size: 13px;
+}
+:is(.tree,.rel).active .small:not(.active) { border-color: #466360; }
+.tree .active,
+.rel .active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tree .note {
+  display: block;
+  text-align: left;
+  color: #bdcad9;
+  font-size: 12.5px;
+}
+.tree .note:hover {
+  color: white;
+}
+/* Grey, unless a class for the kind of implication sets --edge. */
+.arrow {
+  font: 11px var(--mono);
+  color: var(--edge, #9ba8b6);
+  text-align: center;
+}
+.arrow:after {
+  content: "";
+  display: block;
+  height: 6px;
+  background: currentColor;
+  margin-top: 4px;
+  clip-path: polygon(0 42%,94% 42%,94% 0,100% 50%,94% 100%,94% 58%,0 58%);
+}
+.arrow:is(button) {
+  display: block;
+}
+.arrow:is(button):hover {
+  filter: brightness(1.22);
+}
+/* Where the list is narrow, the reason goes below the arrow. */
+@container workspace (max-width:775px) {
+  .tree {
+    grid-template-columns: minmax(0,1fr) minmax(0,.82fr) minmax(0,1fr);
+    gap: 4px 14px;
+  }
+  .tree .note { grid-column: 1/-1; padding: 9px 0; }
+  .tree .small, .rel .small, .rel .arrow { min-height: 36px; }
+}
+/* Narrower still, each line is a card: source, arrow word, target, reason. */
+@container workspace (max-width:520px) {
+  .tree, .rel {
+    grid-template-columns: minmax(0,1fr);
+    justify-items: start;
+    gap: 3px;
+    padding: 12px 14px;
+    border-bottom-color: var(--line);
+  }
+  .tree .small, .rel .small { max-width: 100%; }
+  .tree .arrow, .rel .arrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-left: 12px;
+    min-height: 28px;
+    font-size: 12px;
+    text-align: left;
+  }
+  .rel .arrow:is(button) { min-height: 36px; }
+  .arrow:after {
+    order: -1;
+    flex: none;
+    width: 9px;
+    height: 20px;
+    margin: 0;
+    clip-path: polygon(42% 0,58% 0,58% 62%,100% 62%,50% 100%,0 62%,42% 62%);
+  }
+}
+@container atlas (width > 1030px) {
+  /* News scrolls independently of the map and the selected result. */
+  main.withNews {
+    grid-template-columns: minmax(0,1fr) var(--grip) clamp(310px,calc(23vw / var(--zf, 1)),460px) var(--grip) clamp(258px,calc(20vw / var(--zf, 1)),390px);
+  }
+  /* Give space left over by a filtered map to the selected principle. */
+  main.mapping.withNews {
+    --news-width: clamp(258px,calc(20vw / var(--zf, 1)),390px);
+    grid-template-columns: minmax(0,min(var(--map-width),calc(100% - var(--news-width) - 336px)))
+      var(--grip) minmax(0,1fr) var(--grip) var(--news-width);
+  }
+}
+#toggleNews[aria-expanded=true], #newsFilters button[aria-pressed=true] {
+  color: var(--accent);
+  background: #9ae7cf15;
+}
+.newsTop {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 13px 10px;
+}
+.newsDate { color: var(--faint); }
+/* On phones the date goes below the word, so that the title keeps its two lines. */
+@container atlas (max-width:600px) {
+  #toggleNews { flex-direction: column; gap: 0; min-height: 36px; padding: 2px 7px; line-height: 1.2; }
+  .newsDate { font-size: 11px; }
+}
+.closeNews {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  font-size: 21px;
+  color: var(--secondary);
+  border-radius: 7px;
+}
+.closeNews:hover { background: #252e39; }
+.newsTop h2 { font: normal 23px var(--serif); margin-bottom: 9px; }
+#newsFilters { display: flex; flex-wrap: wrap; gap: 3px; }
+#newsFilters button {
+  font-size: 12px;
+  color: var(--secondary);
+  padding: 5px 6px;
+  border-radius: 5px;
+}
+.newsDay {
+  padding: 10px 15px;
+  font-size: 12px;
+  background: var(--soft);
+  color: var(--secondary);
+  font-weight: 600;
+}
+#newsList article { padding: 13px 15px; border-bottom: 1px solid var(--line); }
+.newsMeta { font: 11px/1.45 var(--mono); overflow-wrap: anywhere; }
+.newsMeta { display: flex; justify-content: space-between; color: var(--faint); }
+.newsMeta span { color: var(--c,var(--goal)); text-transform: uppercase; letter-spacing: .08em; }
+.newsRead { font: 12px system-ui; color: var(--secondary); }
+.newsRead:hover { text-decoration: underline; }
+.finding h4 { font-size: 15px; line-height: 1.35; margin: 7px 0 5px; }
+.finding p { color: var(--secondary); font-size: 13px; line-height: 1.5; }
+/* Up to 1030 px the news has a view of its own. news.js sets the class. */
+html:has(.newsOver) { overflow: hidden; }
+.newsOver #news {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overscroll-behavior: contain;
+}
+.newsOver #newsFilters button { min-width: 36px; min-height: 36px; padding-inline: 9px; }
+.newsOver :is(.newsRead, .related .pill) { min-height: 36px; display: inline-flex; align-items: center; }
+.newsOver .newsMeta { align-items: center; }
+
+/* Implication explorer */
+#layers .exploreTab { --c: var(--accent); }
+.landmark {
+  max-width: min(245px,calc(70vw / var(--zf, 1)));
+  border: 1px solid #3e505b;
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 13px system-ui;
+}
+.proofGroup, .proofLink {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+.proofGroup {
+  color: var(--edge);
+  background: #1b222b;
+  position: sticky;
+  top: 0;
+  font: 12px var(--mono);
+}
+.proofLink {
+  text-align: left;
+  width: 100%;
+  font-size: 14px;
+  border-bottom: 1px solid var(--soft);
+}
+.proofLink small { flex: none; margin: 0; }
+.proofLink:hover, .proofLink:focus-visible { color: var(--edge); background: var(--soft); }
+.proofStep { margin: 15px 0; padding: 12px 0 0; border-top: 1px solid var(--line); }
+.proofKind, .proofKind small { color: var(--edge); }
+.proofStep .eyebrow, .proofResult { color: var(--secondary); font-size: 12px; }
+.proofResult { margin-top: 7px; }
+#layers:has(.exploreTab) { flex: 1; }
+.proofSearch {
+  flex: 1 1 150px;
+  min-width: 120px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+.projectGroup .entryStatus > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--c);
+  font-size: 12px;
+}
+.groupList #content {
+  padding: 4px 0;
+}
+.groupEntry {
+  display: grid;
+  grid-template-columns: 30px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.groupEntry:last-child { border: 0; }
+.groupEntry:is(:hover,:focus-visible) { background: var(--soft); }
+.groupEntry[aria-current] { background: #9ae7cf0d; box-shadow: inset 3px 0 var(--accent); }
+.groupEntry svg { color: var(--lit); }
+.groupEntry strong { font-weight: 550; }
+.groupEntry small { display: block; color: var(--secondary); }
+.entryStatus {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+@container atlas (max-width:520px) {
+  .groupEntry { grid-template-columns: 30px minmax(0,1fr); padding-inline: 12px; }
+  .entryStatus { grid-column: 2; flex-flow: row wrap; }
+}
+.reportTitle { display:flex; align-items:center; flex-wrap:wrap; gap:6px 9px; }
+.byline { font-size:12px; color:var(--secondary); margin: 5px 0; }
+#layers .litFilter { --c: var(--lit,var(--accent)); color:var(--c); }
+.litIntro { padding:15px 18px; color: var(--secondary); font-size:13px; }
+.litIntro strong { color:var(--ink); }
+.litIntro p { margin-top:4px; }
+.litTopic {
+  font: 550 12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--accent);
+  background:#1a2229;
+  border-block:1px solid var(--line);
+  padding:7px 17px;
+  letter-spacing:.35px;
+}
+.report {
+  width:100%;
+  display:grid;
+  grid-template-columns:42px 1fr;
+  align-items:start;
+  gap:13px;
+  text-align:left;
+  padding:15px;
+  border-radius:0;
+  border-bottom:1px solid var(--line);
+  line-height:1.45;
+}
+.report:hover { background:var(--soft); }
+.report.active { background:#1a2c2d; box-shadow:inset 3px 0 var(--accent); }
+.reportMain { display:grid; gap:3px; min-width:0; }
+.reportIcon { display:grid; justify-items:center; color:var(--lit); font:12px var(--mono); gap:6px; }
+.reportTitle strong { color:var(--ink); font-size:15px; }
+.reportSummary { font-size:13px; color:#ced9e4; }
+.placement { color:#9cbadc; font: 12px/1.5 var(--mono); margin-top:3px; }
+.byline { margin:0; }
+@container atlas (max-width:440px) {
+  .report {grid-template-columns:32px 1fr; gap:10px; padding:13px 10px;}
+}
+.report.lit-issue .placement { color:var(--lit); }
+.finding.literature { --c:#f1c57d; }
+.finding.literature .newsRead { color:#9ac6ff; }
+.finding.literature .newsRead:visited { color:#c8aff4; }
+#layers .lit-review { --lit:#9ae7cf; }
+a.report { text-decoration:none; }
+a.report:visited .reportTitle strong { color:#c5b5e9; }
+@container atlas (min-width:1900px) {
+  main:has(.report) {grid-template-columns:minmax(0,1fr) var(--grip) minmax(720px,calc(40vw / var(--zf, 1)));}
+  main.withNews:has(.report) {grid-template-columns:minmax(0,1fr) var(--grip) minmax(730px,calc(36vw / var(--zf, 1))) var(--grip) clamp(285px,calc(18vw / var(--zf, 1)),460px);}
+}
+@container workspace (min-width:880px) {
+  #chart:has(.report) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;}
+  .litTopic, .litIntro {grid-column:1/span 2;}
+  .report.active {align-content:start;}
+  .report {border-right:1px solid var(--line);}
+}

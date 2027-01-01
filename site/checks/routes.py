@@ -6,8 +6,8 @@ Claude (claude-opus-5-6), 31 December 2026.
 import hashlib
 import http.client
 import json
+import posixpath
 import re
-import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -58,7 +58,7 @@ def run(port, build):
         check(kinds[PREFIX + name.removeprefix("site/")].split(";")[0] == MIME[name.rsplit(".", 1)[-1]], name + ": content type")
     check(get(PREFIX) == served["index.html"], "the folder address gives index.html")
     for path in ["/", "/index.html", PREFIX + "../MANIFEST.sha256", PREFIX + "%2e%2e/MANIFEST.sha256", PREFIX + "app/../../SECURITY.md",
-                 PREFIX + ".hidden", PREFIX + "app/", PREFIX + "app", PREFIX + "review/", PREFIX + "review", PREFIX + "index.html/", PREFIX + "data/sources/unknown.json",
+                 PREFIX + ".hidden", PREFIX + "app/", PREFIX + "app", PREFIX + "review/", PREFIX + "review", PREFIX + "note/", PREFIX + "note", PREFIX + "note/unknown.html", PREFIX + "index.html/", PREFIX + "data/sources/unknown.json",
                  PREFIX + "/etc/hosts", PREFIX + "app%2fapp.js%00", "/_cardinalsx/index.html"]:
         get(path, 404)
     for method in ["POST", "PUT", "DELETE", "PATCH", "OPTIONS"]:
@@ -82,26 +82,29 @@ def run(port, build):
             if record["text"]:
                 with_text += 1
                 check((SITE.parent / entry["public_path"]).read_text(encoding="utf-8") == record["text"], key + ": text differs from the public copy")
+                check(source.get("page") == f"note/{key}.html" and source["page"] in served, key + ": page")
+                page = served[source["page"]].decode()
+                check(page.count('class="provenance"') == 1 and "**Provenance" not in page and page.count("not peer reviewed.") >= 1, key + ": status and provenance of the page")
+            else:
+                check("page" not in source, key + ": a page without a text")
     report.append(f"{len(where)} sources, {with_text} with text")
-
-    log = subprocess.run(["git", "-C", str(SITE.parent), "log", "--format=%H"], capture_output=True, text=True).stdout.split()
-    commits = json.loads(served["data/activity.json"])["commits"]
-    check(len(commits) <= 250 and all(c["sha"] in log for c in commits), "the activity list holds only commits of this repository")
-    report.append(f"{len(commits)} commits in the activity list, all from this repository")
 
     zoom = '<script src="../app/zoom.js"></script>'
     check(served["index.html"].index(b"zoom.js") < served["index.html"].index(b"app/app.js"), "zoom first")
-    pages = {name: body.decode() for name, body in served.items() if name.startswith("review/")}
-    check({f"review/{slug}.html" for slug in site["pages"]} == set(pages), "reading pages")
+    pages = {name: body.decode() for name, body in served.items() if name.startswith(("review/", "note/"))}
+    notes = {source["page"] for source in site["sources"].values() if "page" in source}
+    check({f"review/{slug}.html" for slug in site["pages"]} | notes == set(pages), "reading pages and notes")
+    raw = {name: body.count('<code class="tex">') for name, body in pages.items()}
+    check(sum(raw.values()) <= 30, f"{sum(raw.values())} formulas shown as TeX source, more than 30")
     for name, body in pages.items():
         check(body.count(zoom) == 1 and "<script" not in body.replace(zoom, ""), name + ": scripts")
         for link in re.findall(r'href="([^"]+)"', body):
             parts = urlsplit(link)
-            if parts.scheme == "https" or link.startswith("../"):
+            if parts.scheme == "https" or re.match(r"\.\./(?:$|#|app/)", link):
                 continue
             check(not parts.scheme and not parts.netloc, name + ": " + link)
-            target = "review/" + parts.path if parts.path else name
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(name), parts.path)) if parts.path else name
             check(target in pages and (not parts.fragment or f'id="{parts.fragment}"' in pages[target]), name + ": " + link)
-    report.append(f"{len(pages)} reading pages, internal links and sections present")
+    report.append(f"{len(pages) - len(notes)} reading pages and {len(notes)} notes, {sum(raw.values())} formulas as TeX source, internal links and sections present")
     check(not any(b"/api/" in body for name, body in served.items() if name.startswith(("app/", "index"))), "a route of the old server")
     return report

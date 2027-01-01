@@ -26,15 +26,38 @@ a:hover { text-decoration: underline; }
 li { margin: .45rem 0; }
 table { width: 100%; border-collapse: collapse; font-size: .92em; }
 td,th { padding: .65em; border: 1px solid #36404b; vertical-align: top; text-align: left; }
-th { background: #1a232b; }
+th { background: #1a232b; overflow-wrap: break-word; }
 table { max-width: 100%; overflow-x: auto; }
-.formula { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .6em; }
+.formula { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .8em; }
+.formula.numbered { display: flex; align-items: center; gap: 1.5em; }
+.numbered > math { flex: 1 0 auto; }
+.tag { flex: none; color: #b6c5cc; }
+mtd.cell-l { text-align: left; padding-inline: 0 1em; }
+mtd.cell-r { text-align: right; padding-inline: 1em 0; }
+mtable.array > mtr > mtd { padding-inline: .6em; }
+mtd.bar { border-left: 1px solid #72808c; }
+mtd.line { border-top: 1px solid #72808c; }
+.boxed { border: 1px solid #72808c; padding: .45em .6em; }
+pre { max-width: 100%; box-sizing: border-box; overflow-x: auto; padding: .8em 1em; background: #171e25; border-radius: 6px; line-height: 1.45; }
+code { font-size: .9em; }
+details { margin: 1em 0; }
+summary { cursor: pointer; color: #9ac6ff; }
+.home { font-family: Georgia,serif; color: #f1f5f7; }
+.entry { margin-left: auto; }
+article > h1:first-child { margin-top: .3em; }
+article > .status { margin: 0 0 1.5rem; color: #e9d8a0; }
+article > .provenance { margin: 3.5rem 0 0; padding-top: 1rem; border-top: 1px solid #303a44; font-size: .78em; line-height: 1.5; color: #9fb0ba; }
 .center { text-align: center; }
 .right { text-align: right; }
 article > blockquote:first-child { margin: 0 0 1.5rem; padding-left: 1em; border-left: 3px solid #303a44; font-size: .85em; color: #b6c5cc; }
 @container reading (max-width: 760px) {
   table { display: block; }
+  td,th { overflow-wrap: break-word; }
   nav span { display: none; }
+  nav { gap: 5px 16px; position: static; }
+  blockquote { margin: 1em 0; padding-left: 1em; border-left: 3px solid #303a44; }
+  .formula.numbered { gap: .7em; }
+  nav a { padding-block: 4px; }
   article { font-size: 15px; }
 }
 #zoomind {

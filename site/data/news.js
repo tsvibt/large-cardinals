@@ -1,10 +1,33 @@
 // Provenance: ported 2026-12-31 into the public repository from the project's local atlas, file news.js.
 // Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
-// Changes at the port: the date of the last reviewed commit moved here from app.js.
-// Commits of the public repository after this time (Unix seconds) are listed as not yet summarized.
-export const reviewedThrough = 1798651546;
-// Dates of project notes or milestones. Source keys open the pinned note. A full commit id is shown as text.
+// Updated 2026-12-31 by Claude (claude-opus-5-6): three items added, two items on F marked as settled.
+// Updated 2027-01-01 by Claude (claude-opus-5-6): one item on the reviews of 62 claims, from reviews/INDEX.md.
+// Dates of project notes or milestones. Source keys open the pinned note. A full commit id has no note to open.
 export const findings = [
+  [
+    "2027-01-01",
+    "Paper",
+    "Two AI readers went through 62 claims",
+    "Each claim was read by two AI readers (Claude) in separate jobs. For 52 claims the combined verdict is “holds as written”, often assuming a published theorem, a preprint or an earlier draft. For 10 it is “holds with repairs named”. No claim was found wrong, and no false step was found in the central proofs. The ten are: the upper bounds of Deletion and JI, the note on the lower bound of EC and XM, FC ⇒ F, the bounds of GW, the one-Woodin lower bound of RW, two early steps in the lower bounds of F, a counterexample about DD, and the words around the Lean theorems on F and on RW. The errors found are a false sentence for JI, which a later note avoids, a side route for EC, and a wrong number beside the DD proof. This is not peer review, and both readers are models of one vendor.",
+    "591d394fb60d4bbdac96b11286042b4f83e39482",
+    ["RW", "F", "FC", "JI", "EC", "XM", "GW", "DD"],
+  ],
+  [
+    "2026-12-31",
+    "Lean",
+    "F · The Mahlo bound is now one theorem of PA",
+    "PA proves that F implies arithmetic Σ₁ reflection for ZFC with unbounded diagonal Mahlo iteration. The missing lemma, EnumerationClosure, is proved. Lean-checked, as the sources report; not yet rebuilt in this repository's continuous integration.",
+    "mahloNote",
+    ["F"],
+  ],
+  [
+    "2026-12-31",
+    "Lean",
+    "Replay Windows inside models of ZFC",
+    "If a model of ZFC has an increasing sequence of Woodin cardinals indexed by its own ω, then RW holds for the model’s own numbers and boards, including nonstandard ones. A formal derivation of the arithmetic sentence RW from infinitely many Woodin cardinals still needs two steps. Lean-checked, as the sources report; not yet rebuilt in this repository's continuous integration.",
+    "steel",
+    ["RW"],
+  ],
   [
     "2026-12-30",
     "Literature",
@@ -112,8 +135,8 @@ export const findings = [
   [
     "2026-12-29",
     "Lean",
-    "F · One closure lemma remains",
-    "Lean checked the PA test for each fixed finite subtheory. The uniform diagonal theorem assumes EnumerationClosure. The source build passed the full audit and replayed 73 focused modules.",
+    "F · One closure lemma remained (settled 31 December)",
+    "Lean checked the PA test for each fixed finite subtheory. At this date the uniform diagonal theorem still assumed EnumerationClosure. The source build passed the full audit and replayed 73 focused modules. Settled on 31 December 2026: the lemma is proved in Lean, as the sources report.",
     "internal",
     ["F"],
   ],
@@ -137,7 +160,7 @@ export const findings = [
     "2026-12-29",
     "Lean",
     "F reaches diagonal Mahlo reflection",
-    "F gives arithmetic Σ₁ soundness for ZFC with unbounded diagonal Mahlo iteration. The single PA proof for this target remains open.",
+    "F gives arithmetic Σ₁ soundness for ZFC with unbounded diagonal Mahlo iteration. At this date the single PA proof for this target was open. Settled on 31 December 2026: Lean has that proof, as the sources report.",
     "mahloNote",
   ],
   [
@@ -189,6 +212,14 @@ export const findings = [
     "Replay Windows at every depth",
     "Infinitely many Woodin cardinals suffice for both diagonal and registration versions in Mathlib’s universe of sets.",
     "rwlean",
+  ],
+  [
+    "2026-12-27",
+    "Paper",
+    "F · Almost 2-huge above, almost huge below",
+    "Two drafts give the current paper bounds. ZFC with an almost 2-huge cardinal proves F. PA + F gives Σ₁ reflection for ZFC with an almost huge cardinal. An AI referee report supports the new steps of both. It did not fully recheck the earlier interpretation or its translation into PA.",
+    "joint",
+    ["F"],
   ],
   [
     "2026-12-27",

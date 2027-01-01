@@ -8,7 +8,7 @@ The atlas was built by OpenAI Codex (GPT models) with a small local server. Clau
     python3 tools/preview.py ../deploy/builds/2026-12-31b
     python3 site/checks/run.py ../deploy/builds/2026-12-31b
 
-Run these from the root of the repository. The build writes `site/` (the files to upload), `MANIFEST.sha256` and `SECURITY.md` into `deploy/builds/<stamp>/` beside the repository. Use `--out` for another folder. The same inputs and stamp give the same bytes. The list of commits is an input.
+Run these from the root of the repository. The build writes `site/` (the files to upload), `MANIFEST.sha256` and `SECURITY.md` into `deploy/builds/<stamp>/` beside the repository. Use `--out` for another folder. The same inputs and stamp give the same bytes.
 
 The preview listens on this computer only and prints its address. It refuses what the web server refuses and sends the same file types and headers. It is not required: a build is plain static files, so any static file server on your own computer shows it too. `tools/preview.py` only adds the production headers.
 
@@ -19,6 +19,15 @@ Only the Python standard library is used, plus the `markdown` module for the rea
 | place | content |
 |---|---|
 | `app/` | interface code and style sheets, no content |
+| `app/core.js`, `base.css` | shared pieces: building elements, the address, saved settings; colours, header, buttons, dialogs |
+| `app/bar.js`, `bar.css` | tabs, controls above the chart, and the keys |
+| `app/map.js`, `map.css` | the strength map, with its row and column sizes |
+| `app/selection.js`, `selection.css` | the panel for the selected entry |
+| `app/strip.js`, `strip.css` | the selected entry in short, over the chart on screens up to 1030 px wide |
+| `app/list.js`, `list.css` | the list of the project's principles: a table, or cards where the list is narrow |
+| `app/implications.js`, `origins.js`, `library.js`, `news.js`, `lists.css` | the other views and the news column, which is open at first from 2200 pixels and has a view of its own up to 1030 |
+| `app/dialogs.js` | source notes, reading guide, search, and the hover text |
+| `app/app.js` | starts the atlas and draws it again when the address changes |
 | `data/catalog.js` | landmarks (`rows`), principles, origins, and the table of references |
 | `data/hierarchy.js`, `data/implications.js`, `data/archive.js`, `data/local.js` | more landmarks, the proved comparisons between them, older comparisons |
 | `data/literature.js` | entries from the literature, with their status |
@@ -27,7 +36,9 @@ Only the Python standard library is used, plus the `markdown` module for the rea
 | `data/sources.json` | one record for each source note: label, title, branch, commit, path |
 | `data/source-map.json` | where the public copy of each source is, and its status |
 | `data/pages.json` | the reading pages and their Markdown files under `literature/` |
-| `texmath.py` | turns the TeX in reading pages into MathML |
+| `texmath.py` | turns the TeX in reading pages and notes into MathML |
+
+The style sheets load in the order base, bar, map, selection, strip, lists, list, and a later one wins over an earlier one of equal weight. In `app/`, `core.js` imports none of the view files. `layout.js`, `relations.js`, `inference.js`, `art.js`, `panels.js` and `zoom.js` hold the arrangement of the map, the arrows, the computed implications, the drawings, the dividers and the page zoom.
 
 ## Add a principle
 
@@ -44,9 +55,9 @@ Put the file in the repository, then set its row in `data/source-map.json`:
 
     "rw": { "public_path": "principles/rw/note.md", "status": "draft" }
 
-The atlas then links to the file on GitHub and shows its text. The build reads the text from that file, so there is no second copy to keep in step. The file must open with its provenance paragraph (`> **Provenance.** ...`), which is shown with the text. If that paragraph names another branch, commit or path than `data/sources.json`, the dialog names both versions. While `public_path` is `null`, the atlas says "source text not yet published" and the build contains no text for it. Use these status words: draft, Lean-checked, checked by a second reader, open, refuted, retracted.
+The atlas then links to the file on GitHub and shows its text. Add `"entry": "RW"` to name the entry that the note belongs to. The build also makes a typeset page `note/<id>.html`, with the status under the title and the provenance in plain words at the foot. Links between notes lead to these pages. In `data/site.json` its address is `page`. The build reads the text from that file, so there is no second copy to keep in step. The file must open with its provenance paragraph (`> **Provenance.** ...`), which is shown with the text. If that paragraph names another branch, commit or path than `data/sources.json`, the dialog names both versions. While `public_path` is `null`, the atlas says "source text not yet published" and the build contains no text for it. Use these status words: draft, Lean-checked, checked by a second reader, open, refuted, retracted.
 
-A reading page is made from its Markdown file under `literature/`. Without that file its links are hidden. Links to other files of this repository go to GitHub. A formula that `texmath.py` cannot read is shown as TeX, and the build prints a note.
+A reading page is made from its Markdown file under `literature/`. Without that file its links are hidden. Links to other files of this repository go to GitHub. A formula that `texmath.py` cannot read is shown as TeX, and the build prints a note. The checks allow at most 30 of them in all pages.
 
 ## The checks
 
@@ -55,7 +66,7 @@ A reading page is made from its Markdown file under `literature/`. Without that 
 - `routes.py`: every file, byte for byte, with the exact headers and types. Paths outside the folder and other methods are refused. Sources, links and sections agree.
 - `atlas.mjs`: the built scripts with a stand-in for the browser page. It tests the data, every entry, grouping, filters, dialogs, news and panels.
 - `laver.py`: two finite tests on small Laver tables.
-- `browser.mjs`: Chrome visits every view and entry and reports errors, policy violations and outside requests. It also looks for formulas that are cut off and pages wider than the window, at 1440 and 414 pixels. The result is `BROWSER.md` in the build folder, with a summary at the end of `SECURITY.md`. Skip it with `--no-browser`.
+- `browser.mjs`: Chrome visits every view and entry and reports errors, policy violations and outside requests. It also looks for formulas that are cut off and pages wider than the window, at 1440 and 414 pixels. Then it opens every view as a first visit on screens from 360 to 3440 pixels wide, with touch below 1024, and looks for missing cardinal names, overlaps and small touch targets. These tests only report, unless the table `enforced` in the file names them: then a miss makes the run fail. The result is `BROWSER.md` in the build folder, with a summary at the end of `SECURITY.md`. Skip it with `--no-browser`.
 
 Run `tools/check.py` as well before a push.
 

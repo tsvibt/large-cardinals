@@ -1,0 +1,600 @@
+/* The strength map: column widths, cardinal names, arrows at the left, principles and their bars.
+   Written by OpenAI Codex (GPT model), 29-31 December 2026, as part of style.css. Split by Claude (claude-opus-5-6). */
+/* --step: height of a row. --lane: width of an entry column. --axis: width of the name column, with the arrows.
+   --rail: width of the arrows. --narrowest: width an entry column keeps when the map has to scroll sideways.
+   --fold, --fold-height: size of a fold button. --head: height of the label of a project entry. --track: width to
+   press around a bar. --above: room above the first row. Rows are tight for a mouse, and tall for a finger. */
+:root {
+  --step: 25px;
+  --fold: 30px;
+  --fold-height: 19px;
+  --head: 22px;
+  --track: 14px;
+  --above: 32px;
+  --narrowest: 56px;
+  --lane: clamp(58px,calc(3.5vw / var(--zf, 1)),68px);
+  --rail: 82px;
+  --axis: clamp(302px,calc(17vw / var(--zf, 1)),320px);
+}
+@container atlas (min-width:1700px) {
+  header, main {
+    --step: 27px;
+  }
+}
+@container atlas (max-width:1310px) {
+  header, main {
+    --rail: 68px;
+    --axis: 273px;
+  }
+}
+@container atlas (max-width:775px) {
+  header, main {
+    --rail: 47px;
+    --axis: 213px;
+  }
+}
+@container atlas (min-width:1031px) and (max-width:1370px) {
+  header, main {
+    --rail: 65px;
+    --axis: 267px;
+  }
+}
+/* The same sizes twice: for every narrow screen, and for touch at any width. */
+@container atlas (max-width:775px) {
+  header, main {
+    --step: 36px;
+    --fold: 40px;
+    --fold-height: 100%;
+    --head: 36px;
+    --track: 24px;
+    --above: 42px;
+  }
+}
+@media (pointer:coarse) {
+  header, main {
+    --step: 36px;
+    --fold: 40px;
+    --fold-height: 100%;
+    --head: 36px;
+    --track: 24px;
+    --above: 42px;
+  }
+}
+#chart:has(.plot) {
+  background: linear-gradient(90deg,#171d24 var(--axis),#10151a var(--axis));
+}
+.plot {
+  padding-block: var(--above) 8px;
+  display: grid;
+  /* As wide as its columns. Were it only as wide as its frame, the name column would scroll away with it. */
+  min-width: calc(var(--axis) + var(--count) * var(--narrowest));
+  grid-template-columns: var(--axis) minmax(calc(var(--count) * var(--narrowest)),calc(var(--count) * var(--lane)));
+  isolation: isolate;
+}
+.axis {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  background: #171d24;
+  box-shadow: 1px 0 var(--line);
+}
+/* The column also covers the space above and below the rows, where entry names would show through. */
+.axis::before {
+  content: "";
+  position: absolute;
+  inset: -50px 0 -8px;
+  z-index: -1;
+  background: inherit;
+  box-shadow: inherit;
+}
+.line {
+  height: var(--step);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: inset 0 -1px var(--soft);
+  padding: 0 9px;
+}
+.line:hover,
+.line.chosen {
+  background: #243b3c;
+}
+.line:has(.marks) {
+  background: #1e3035;
+}
+.line:has(.marks):hover {
+  background: #264145;
+}
+.twig,
+.foldone {
+  width: var(--fold);
+  flex: none;
+}
+.twig:after {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 5px;
+  border: 1px solid #7d8e9e;
+  border-radius: 50%;
+  margin: auto;
+}
+.foldone {
+  height: var(--fold-height);
+  font: 11px/17px var(--mono);
+  color: var(--accent);
+  border-radius: 5px;
+  background: #87e7cd0c;
+  border: 1px solid #87e7cd25;
+}
+.foldone:hover,
+.foldone[aria-expanded=true] {
+  color: #b3fce7;
+  background: #27433f;
+}
+.row {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-size: 13px;
+  text-align: left;
+  justify-content: start;
+  color: #e1e7ed;
+  letter-spacing: -.09px;
+  padding: 0 3px;
+  gap: 5px;
+}
+.rowname {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.row.active,
+.line:hover .row {
+  color: #b0f5df;
+}
+.minor {
+  background: #12181f;
+}
+.minor .row {
+  font-size: 12px;
+  color: #abbaca;
+  padding-left: 12px;
+}
+.minor .twig:after {
+  border: 0;
+  border-left: 1px solid #3a4653;
+  width: 7px;
+  border-bottom: 1px solid #3a4653;
+  border-radius: 0;
+  height: 9px;
+  margin-left: 21px;
+  transform: translateY(-2px);
+}
+.minor .row.active {
+  color: var(--accent);
+}
+.side .row,
+.branch {
+  color: #ceb3ef;
+}
+.marks {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+.marks span {
+  display: flex;
+  color: var(--c);
+}
+.marks .key {
+  width: 6px;
+  height: 6px;
+}
+.body {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count),minmax(0,1fr));
+  height: calc(var(--levels) * var(--step));
+  background: linear-gradient(to bottom,transparent calc(100% - 1px),var(--soft) 0) 0 0/100% var(--step);
+}
+.band {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--step);
+}
+.band.side {
+  background: repeating-linear-gradient(135deg,transparent 0 6px,#c6a4ff08 6px 7px);
+}
+.band.active,
+.band.lit {
+  background: #8ce8cc10;
+  box-shadow: inset 0 1px #87e7cd33,inset 0 -1px #87e7cd33;
+}
+.lane {
+  position: relative;
+  min-width: 0;
+  border-right: 1px solid #ffffff08;
+}
+.lane:last-child {
+  border: 0;
+}
+.lane:nth-child(even) {
+  background: #ffffff02;
+}
+.interval {
+  display: flex;
+  position: absolute;
+  align-items: stretch;
+  gap: 2px;
+  left: 0;
+  right: 0;
+  justify-content: center;
+  isolation: isolate;
+}
+.interval:before {
+  content: "";
+  position: absolute;
+  inset: 0 2px;
+  border-radius: 7px;
+  pointer-events: none;
+  z-index: -1;
+}
+.interval:hover:before,
+.interval.active:before {
+  background: #9ae7cf0a;
+  box-shadow: inset 0 0 0 1px #9ae7cf20;
+}
+.head {
+  width: 100%;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - var(--step) / 2 + 10px);
+  font: 600 12px var(--mono);
+  color: #d0dce9;
+  letter-spacing: .05px;
+  gap: 4px;
+  z-index: 2;
+  height: var(--head);
+  border-radius: 5px;
+}
+.reversed .interval.tagAbove .head {
+  bottom: calc(100% - var(--step) / 2 + 21px);
+}
+.head > svg {
+  color: #afc4df;
+  width: 22px;
+  height: 22px;
+}
+.head.active,
+.interval:hover .head,
+.interval:hover .head > svg,
+.head.active > svg {
+  color: var(--accent);
+}
+.head.active > svg {
+  filter: drop-shadow(0 0 5px #77e0bc55);
+}
+.track {
+  height: 100%;
+  position: relative;
+  flex: 0 1 var(--track);
+  min-width: 14px;
+  color: var(--c);
+  display: block;
+  border-radius: 6px;
+}
+.track:hover,
+.track:focus-visible {
+  color: var(--c);
+  background: color-mix(in srgb,currentColor 10%,transparent);
+}
+.stem,
+.pin,
+.consequence {
+  position: absolute;
+  left: 50%;
+}
+.stem {
+  transform: translateX(-50%);
+  width: 7px;
+  background: color-mix(in srgb,currentColor 40%,transparent);
+  border-inline: 1px solid color-mix(in srgb,currentColor 72%,transparent);
+}
+.track:hover .stem,
+.interval.active .stem {
+  background: color-mix(in srgb,currentColor 63%,transparent);
+}
+.pin {
+  transform: translate(-50%,-50%);
+  width: 11px;
+  height: 11px;
+  background: currentColor;
+  box-shadow: 0 0 0 1.5px #10151a;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.lean .pin {
+  border-radius: 2px;
+}
+.pin.review:after {
+  content: "";
+  width: 5px;
+  height: 2.5px;
+  border: solid #10151a;
+  border-width: 0 0 1.5px 1.5px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.pin.conditional,
+.goal .pin {
+  border: 2px solid;
+  background: #10151a;
+}
+.goal .pin {
+  transform: translate(-50%,-50%) rotate(45deg);
+  border-radius: 2px;
+}
+.pin.exact {
+  box-shadow: 0 0 0 2px #10151a,0 0 0 3.5px currentColor;
+}
+.pin.solo {
+  height: 4px;
+  width: 15px;
+  border-radius: 2px;
+}
+.pin.solo.review {
+  height: 9px;
+}
+.consequence {
+  transform: translate(-50%,7px);
+  font: 600 11px/11px var(--mono);
+  color: var(--c);
+  padding: 0 1px;
+  background: #10151a;
+  border-radius: 2px;
+}
+.reversed .consequence {
+  transform: translate(-50%,-18px);
+}
+@container atlas (min-width:1700px) {
+  .row {
+    font-size: 14px;
+  }
+}
+@container atlas (max-width:1270px) {
+  .row {
+    font-size: 12px;
+  }
+  .line {
+    padding: 0 5px;
+  }
+}
+@container atlas (max-width:775px) {
+  .row {
+    font-size: 11.5px;
+    line-height: 12px;
+  }
+  .rowname {
+    white-space: normal;
+    max-height: 36px;
+  }
+  .minor .row {
+    font-size: 11px;
+    padding-left: 4px;
+  }
+  .line {
+    gap: 1px;
+  }
+}
+@container atlas (width > 1030px) {
+  main.mapping {
+    --map-width: max(400px, calc(var(--axis) + var(--tracks) * var(--lane) + 2px));
+    grid-template-columns: minmax(0,min(var(--map-width),calc(100% - 352px))) var(--grip) minmax(0,1fr);
+  }
+}
+.line {
+  padding-left: calc(var(--rail) + 5px);
+}
+.line.marked {
+  background: #304046;
+}
+.rail {
+  width: var(--rail);
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #0e141980;
+  pointer-events: none;
+}
+.edge {
+  color: var(--edge);
+  fill: currentColor;
+  pointer-events: visiblePainted;
+  cursor: pointer;
+  opacity: .85;
+}
+.edge .arc {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.35;
+}
+.edge .hit {
+  pointer-events: stroke;
+  stroke: transparent;
+  stroke-width: 8;
+  fill: none;
+}
+.edge.connected,
+.edge:hover,
+.edge:focus {
+  opacity: 1;
+  filter: drop-shadow(0 0 2px currentColor);
+}
+.edge.connected .arc,
+.edge:hover .arc,
+.edge:focus .arc {
+  stroke-width: 2;
+}
+.rail:has(.edge:hover) .edge:not(:hover) {
+  opacity: .29;
+}
+.axis:not(:has(.rail)) .line {
+  padding-left: 12px;
+}
+.edge .arc {
+  stroke-opacity: 1;
+}
+@container atlas (min-width:1031px) and (max-width:1370px) {
+  .line {
+    padding-left: calc(var(--rail) + 3px);
+  }
+  .row {
+    font-size: 12px;
+  }
+}
+.head > .literatureTag {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 14px;
+  padding: 0;
+  border-radius: 5px 5px 0 0;
+}
+.plot:has(.literatureTag) { padding-block-start: 50px; }
+.head[class*="lit-"] {
+  border: 1px var(--border) var(--lit);
+  background: color-mix(in srgb,var(--lit) 8%,#12181e);
+  color: var(--lit);
+  gap: 3px;
+  left: 2px;
+  right: 2px;
+  width: calc(100% - 4px);
+  height: 36px;
+  padding-top: 14px;
+}
+.head[class*="lit-"] > svg { color: var(--lit); width: 19px; height:19px; }
+.head[class*="lit-"].active, .head[class*="lit-"]:hover { box-shadow: 0 0 0 1px var(--accent); }
+.head.groupHead {
+  font-size: 11px;
+  gap: 4px;
+}
+.head.projectGroup {
+  left: 2px;
+  width: calc(100% - 4px);
+  background: #1c2732;
+  border: 1px solid #465566;
+}
+.head.projectGroup:is(:hover,:focus-visible,.active) { border-color: var(--accent); }
+.head.groupHead.lit-mixed {
+  --lit: #d5dfea;
+  --border: dotted;
+  border-style: dotted dashed;
+}
+.groupCount {
+  font: 700 11px/15px var(--mono);
+  padding-inline: 3px;
+  color: #10151a;
+  background: var(--lit);
+  border-radius: 4px;
+}
+.groupHead:is(:hover,:focus-visible,.active) .groupCount {
+  background: var(--accent);
+}
+.head.hasConjecture::after, .head.hasIssue::after {
+  content: "?";
+  position: absolute;
+  top: -4px;
+  right: -2px;
+}
+/* The mark sits beside the LIT tab, which gives up the room for it. */
+.head:is(.hasConjecture,.hasIssue) > .literatureTag {
+  right: 15px;
+  gap: 2px;
+  letter-spacing: .2px;
+}
+.head:is(.hasConjecture,.hasIssue) > .literatureTag svg { width: 11px; }
+.head:is(.hasConjecture,.hasIssue):has(> .literatureTag)::after { top: -1px; right: -1px; }
+.questionMark, .head.hasConjecture::after, .issueMark, .head.hasIssue::after {
+  text-align: center;
+  border-radius:50%;
+  width:13px;
+  font:700 11px/13px var(--mono);
+  box-shadow:0 0 0 1px var(--bg);
+  background:#ff9fab;
+  color:#2d1222;
+}
+.issueMark, .head.hasIssue::after { background:#ff9689; }
+.head.hasIssue::after { content:"!"; }
+.railSwitch {
+  display: none;
+}
+/* Narrow screens: a slim name column with names on two lines. The arrows are off until the switch turns them on. */
+@container atlas (max-width:600px) {
+  header, main {
+    --rail: 0px;
+    --axis: 118px;
+    --narrowest: 54px;
+  }
+  main.railed {
+    --rail: 47px;
+    --axis: 165px;
+  }
+  main.mapping:not(.railed) :is(.rail,.edgeKey) {
+    display: none;
+  }
+  /* The controls share their lines, so that the map starts higher. */
+  main.mapping .bar {
+    justify-content: flex-start;
+  }
+  main.mapping #layers {
+    display: contents;
+  }
+  main.mapping #arrows:not(:empty) {
+    padding-block: 3px;
+  }
+  .railSwitch {
+    display: inline-flex;
+    order: -1; /* stays in place when the three kinds appear after it */
+    gap: 4px;
+    min-height: 28px;
+    padding: 0 9px;
+    font-size: 12px;
+    color: var(--secondary);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .railSwitch[aria-pressed=true] {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .line,
+  .axis:not(:has(.rail)) .line {
+    gap: 0;
+    padding: 0 0 0 calc(var(--rail) + 3px);
+  }
+  .row,
+  .minor .row {
+    position: relative;
+    font-size: 11px;
+    letter-spacing: -.2px;
+    padding: 0;
+    gap: 2px;
+  }
+  .minor .row {
+    padding-left: 5px;
+  }
+  /* Under the name, so that a long name keeps the whole width. */
+  .marks {
+    position: absolute;
+    right: 3px;
+    bottom: 2px;
+    gap: 3px;
+  }
+}

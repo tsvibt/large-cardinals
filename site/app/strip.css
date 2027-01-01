@@ -1,0 +1,76 @@
+/* The strip over the chart on narrow screens, with the selected entry in short.
+   Written by Claude (claude-opus-5-6), 1 January 2027. */
+#strip {
+  display: none;
+}
+@container atlas (max-width:1030px) {
+  /* The strip stays in sight while any of the chart is. A frame with hidden overflow would hold it back. */
+  #workspace {
+    overflow: clip;
+  }
+  #strip {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+    min-height: 54px;
+    padding: 6px 10px 6px 12px;
+    background: #1b262c;
+    border-block: 1px solid var(--line);
+  }
+  #stripText {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #d2dce6;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #stripText.short {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  #stripText strong {
+    font-weight: 600;
+    color: white;
+  }
+  #stripText .literatureTag {
+    vertical-align: -3px;
+  }
+  .stripRange b {
+    font-weight: 550;
+    color: var(--c);
+    white-space: nowrap;
+  }
+  .stripRange .key {
+    margin: 0 5px 0 3px;
+    color: var(--c);
+  }
+  #stripDetails {
+    flex: none;
+    min-height: 36px;
+    padding: 0 11px;
+    font-size: 13px;
+    color: var(--accent);
+    border: 1px solid #87e7cd55;
+    border-radius: 7px;
+  }
+}
+@container atlas (max-width:600px) {
+  #strip {
+    min-height: 62px;
+    gap: 8px;
+    padding: 5px 8px 5px 10px;
+  }
+  #stripText {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+}

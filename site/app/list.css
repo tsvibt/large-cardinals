@@ -1,0 +1,52 @@
+/* The list of the project's principles: a table, and cards where the list is narrow.
+   Written by Claude (claude-opus-5-6), 1 January 2027. */
+.listMore { margin: 0; padding: 0 18px 13px; color: var(--secondary); }
+.listHead, .listed {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,2fr);
+  gap: 0 16px;
+}
+.listHead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 18px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--secondary);
+  background: #1a2229;
+  border-block: 1px solid var(--line);
+}
+.listed {
+  padding: 11px 18px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.listed:hover { background: var(--soft); }
+.listed.active { background: #1a2c2d; box-shadow: inset 3px 0 var(--accent); }
+.listName strong { font-size: 15px; font-weight: 600; }
+.listCode { margin-left: 8px; font: 12px var(--mono); }
+.listQuestion { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--secondary); }
+.listRanges { display: grid; gap: 5px; align-content: start; padding-top: 2px; font-size: 13px; line-height: 1.45; }
+.listRange { display: grid; grid-template-columns: 74px minmax(0,1fr) minmax(0,1.35fr); gap: 0 16px; }
+.listKind { color: var(--c); font-size: 12px; line-height: 19px; }
+.listKind .key { margin-right: 6px; }
+.listGoal { grid-column: 2/-1; }
+.listLower.none, .listTwin { color: var(--faint); }
+.listTwin { padding-left: 90px; font-size: 12px; }
+/* Read aloud with each bound, and drawn on cards only. */
+.listLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container workspace (max-width:775px) {
+  .listHead { display: none; }
+  .listMore { border-bottom: 1px solid var(--line); }
+  .listed { grid-template-columns: minmax(0,1fr); gap: 8px; padding: 12px 14px; }
+  .listRange { grid-template-columns: 62px minmax(0,1fr); gap: 1px 10px; }
+  .listRange > :not(.listKind) { grid-column: 2; }
+  .listLabel { position: static; width: auto; height: auto; clip-path: none; color: var(--faint); }
+  .listGoal .listLabel { display: none; }
+  .listTwin { padding-left: 72px; }
+}
+/* The shortest tab is wide enough for a finger. */
+@container atlas (max-width:1030px) { #list { min-width: 36px; } }
+/* On a phone the order and the three filters fit on one line. */
+@container atlas (max-width:440px) { .listOrder { max-width: 122px; padding-inline: 3px 0; font-size: 11.5px; } }

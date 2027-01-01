@@ -73,6 +73,9 @@ class Stub {
   append(...kids) {
     this.children.push(...kids);
   }
+  appendChild(kid) {
+    this.children.push(kid);
+  }
   prepend(...kids) {
     this.children.unshift(...kids);
   }
@@ -99,6 +102,9 @@ class Stub {
   querySelector(q) {
     return this.all().find((c) => c.matches(q));
   }
+  closest() {
+    return null; // the stub has no parents
+  }
   showModal() {
     this.open = true;
   }
@@ -106,16 +112,25 @@ class Stub {
     this.open = false;
   }
   focus() {}
+  scrollIntoView() {}
 }
 const nodes = {};
 const $ = (q) => nodes[q] ??= new Stub(q);
 $("main").append($("#workspace"), $(".splitter"), $("#detail"), $("#newsSplitter"), $("#news"));
-const storage = new Map(), events = {};
+const storage = new Map(), events = {}, resized = [];
 Object.defineProperty(globalThis, "localStorage", {
   value: { getItem: (k) => storage.get(k), setItem: (k, v) => storage.set(k, v), removeItem: (k) => storage.delete(k) },
 });
+const body = Object.assign(new Stub("body"), { clientWidth: 1440 });
 Object.assign(globalThis, {
+  ResizeObserver: class {
+    constructor(fn) {
+      resized.push(fn);
+    }
+    observe() {}
+  },
   document: {
+    body,
     querySelector: $,
     createElement: (tag) => new Stub(tag),
     createElementNS: (_, tag) => new Stub(tag),
@@ -124,19 +139,7 @@ Object.assign(globalThis, {
 
   location: { hash: "#literature/GT/bounds/down/plg/-/dra/review/review" },
   matchMedia: () => ({ matches: false }),
-  fetch: (url) =>
-    String(url).endsWith("data/activity.json")
-      ? Promise.resolve({
-        ok: true,
-        json: () => ({
-          commits: Array.from({ length: 25 }, (_, i) => ({
-            sha: String(i).padStart(40, "0"),
-            time: 1798651547 + i,
-            title: "Draft",
-          })),
-        }),
-      })
-      : serve(base + String(url).slice(local.href.length)),
+  fetch: (url) => serve(base + String(url).slice(local.href.length)),
   addEventListener: (name, fn) => events[name] = fn,
 });
 await module("app/app.js");
@@ -404,6 +407,70 @@ events.hashchange();
 checkHeads(principles.filter((p) => !p.status), "project filter");
 check(!query(".literatureTag").length && !$("#mapKey").querySelector(".statusKey"), "project only");
 check($("#detail").querySelector(".originLabel").textContent.includes("Our project"), "project detail");
+// The key explains the marks that are on the map, and no others.
+for (const scope of ["all", "project", "literature", "review"]) {
+  for (const kinds of ["plg", "p", "l", "g"]) {
+    for (const way of ["down", "up"]) {
+      load("#map/" + { literature: "FB", review: "GT" }[scope] + "/bounds/" + way + "/" + kinds + "/-/dra/" + scope);
+      const key = $("#mapKey"), where = [scope, kinds, way].join(" ");
+      const same = (mark, sample, shown = query(mark).length > 0) => check(!!key.querySelector(sample ?? mark) === shown, `key: ${mark} in ${where}`);
+      same(".literatureTag");
+      same(".groupCount", ".countSample");
+      for (const type of ["exact", "conditional", "review", "solo"]) same(".pin." + type);
+      same(".stem");
+      same(".badge", ".statusKey", query(".literatureTag").length > 0);
+      for (const status of ["published", "claim", "announced", "mixed"]) {
+        same(".head.lit-" + status, status === "mixed" ? ".mixedSample" : ".badge.lit-" + status);
+      }
+      same(".head.hasIssue", ".issueMark");
+      same(".side", ".hatchSample");
+      same(".foldone", ".foldSample");
+      same("project entries", ".plainSample", query(".head").some((h) => headIds(h).some((id) => !literature.some((p) => p.id === id))));
+      const ends = key.querySelector(".barEnds");
+      if (ends) check(ends.children[way === "up" ? 1 : 0].textContent === "this assumption proves it", "key: direction " + where);
+    }
+  }
+}
+// The list has each entry of the project once, in the order of the map's rows, with the ranges that the map shows.
+const own = principles.filter((p) => !p.status);
+check(own.length === 24, "24 project entries");
+const listed = () => query(".listed").map((a) => a.dataset.entry);
+for (const way of ["down", "up"]) {
+  for (const kinds of ["p", "l", "g", "pl", "pg", "lg", "plg"]) {
+    const where = "list " + way + " " + kinds;
+    load("#list/F/bounds/" + way + "/" + kinds + "/-/dra/project");
+    const shown = (p) => p.ranges.filter((r) => kinds.includes(r.kind[0]));
+    const expected = own.filter((p) => shown(p).length), found = listed();
+    check(found.length === expected.length && expected.every((p) => found.includes(p.id)), where + ": each entry once");
+    const onMap = arrange({ scope: "project", open: [], reverse: false, enabled: ["paper", "lean", "goal"].filter((k) => kinds.includes(k[0])) });
+    check(onMap.lanes.flat().flatMap((box) => box.members).every((p) => found.includes(p.id)), where + ": the entries of the map");
+    const tops = found.map((id) => index.indexOf(shown(principles.find((p) => p.id === id))[0].top));
+    check(tops.every((x, i) => !i || (way === "down" ? tops[i - 1] <= x : tops[i - 1] >= x)), where + ": order");
+    for (const a of query(".listed")) {
+      const p = principles.find((p) => p.id === a.dataset.entry);
+      const words = a.all().map((n) => n.textContent ?? "").join("\n");
+      check(a.all().filter((n) => n.matches(".listRange")).length === shown(p).length, where + ": ranges of " + p.id);
+      for (const r of shown(p).filter((r) => r.kind !== "goal")) {
+        for (const end of [r.top, r.bottom]) check(!end || words.includes(rows.find((x) => x.id === end).name), where + ": " + p.id + " " + end);
+        check(!r.conditional || words.includes("(conditional)"), where + ": conditional " + p.id);
+      }
+    }
+  }
+}
+load("#list/F/bounds/down/plg/-/dra/literature");
+check(listed().length === 24 && query(".listed.active")[0].dataset.entry === "F", "the list has the project's entries only");
+check(query(".listTwin").length === 6, "entries with the same range as the one above");
+const listOrder = $("#layers").children.find((e) => e.attributes["aria-label"] === "Order of the list");
+listOrder.value = "name";
+listOrder.onchange();
+check(listed()[0] === "P" && $("#flip").hidden, "list by name");
+listOrder.value = "lower";
+listOrder.onchange();
+check(principles.find((p) => p.id === listed()[0]).ranges[0].bottom === "ah", "list by lower bound");
+listOrder.value = "upper";
+listOrder.onchange();
+query(".listed").find((a) => a.dataset.entry === "RW").onclick();
+check(location.hash.startsWith("#list/RW/"), "a press in the list stays in the list");
 load("#origins/F/history");
 check(query(".tree").length === origins.length, "history");
 load("#implications/e/from/down/plg/-/dra");
@@ -416,6 +483,7 @@ check(
     query(".proofLink").every((b) => b.children[0].textContent.toLowerCase().includes("woodin")),
   "filter names",
 );
+check(query(".proofLink")[0].children[0].textContent === "Woodin", "filter puts the exact name first");
 proofSearch.value = "";
 proofSearch.oninput();
 query(".proofLink").find((b) => b.children[0].textContent === "Superstrong").onclick();
@@ -595,6 +663,20 @@ for (const scope of ["project", "literature", "review"]) {
     }
   }
 }
+// Names come before entries that only mention the word. Those say where.
+const { search } = await module("app/dialogs.js");
+for (
+  const [query, id] of Object.entries({
+    woodin: "w", f: "F", rw: "RW", huge: "h", vopenka: "v", laver: "LT", "2-huge": "h2", "paris harrington": "PH",
+    jonsson: "jonsson", atr0: "atr", wc: "wc",
+  })
+) {
+  const hits = search(query);
+  check(hits[0]?.item.id === id, "search " + query + " starts with " + hits[0]?.item.id);
+  const firstReason = hits.findIndex((h) => h.reason);
+  check(firstReason < 0 || hits.slice(firstReason).every((h) => h.reason), "search " + query + " mixes names and texts");
+}
+check(search("").length === principles.length + rows.length, "search without a query");
 console.error({
   reports: literature.length,
   plotted: placed.length,
@@ -626,9 +708,9 @@ for (const id of ["ET", "FP"]) {
 check(has("usub", "tsub", "exists") && !has("tsub", "usub", "exists"), "scheme direction");
 check(has("ds", "dp", "exists") && !has("dp", "ds", "exists"), "normality direction");
 const newsItems = (cls) => $("#newsList").all().filter((n) => n.matches(cls));
-check(newsItems(".finding").length === findings.length && newsItems(".update").length === 2, "news");
+check(newsItems(".finding").length === findings.length, "news");
 $("#newsFilters").children.find((n) => n.textContent === "Literature").onclick();
-check(newsItems(".finding.literature").length === 2 && !newsItems(".update").length, "literature news");
+check(newsItems(".finding.literature").length === 2, "literature news");
 for (const b of newsItems(".pill").filter((n) => n.textContent.endsWith(" report ›"))) {
   b.onclick();
   events.hashchange();
@@ -646,19 +728,30 @@ for (const b of $("#newsFilters").children.slice(1, 4)) {
   b.onclick();
   const count = findings.filter((f) => f[1] === b.textContent).length;
   check(
-    count > 0 && newsItems(".finding").length === count && !newsItems(".update").length,
+    count > 0 && newsItems(".finding").length === count,
     b.textContent,
   );
 }
-$("#newsFilters").children[4].onclick();
-check(newsItems(".update").length === 20, "commit list");
-newsItems(".moreNews")[0].onclick();
-check(newsItems(".update").length === 25, "more commits");
+check(!$("#newsFilters").children.some((n) => n.textContent === "Commits"), "no commit filter");
+// Closed at first, open from 2200 px, and never open at first where it would cover the page. A choice wins.
+const wide = (width) => {
+  document.body.clientWidth = width;
+  resized.forEach((fn) => fn());
+  return !$("#news").hidden;
+};
+check($("#news").hidden && wide(3440) && wide(2200) && !wide(2199) && !wide(360), "news follows the width");
 $("#toggleNews").onclick();
-check($("#news").hidden, "hide news");
+check(!$("#news").hidden && $("#workspace").inert && !storage.has("cardinals:news"), "news covers a narrow page");
+newsItems(".pill")[0].onclick();
+check($("#news").hidden && !$("#workspace").inert, "a choice in the news leads back to the page");
+wide(1440);
+$("#toggleNews").onclick();
+check(storage.get("cardinals:news") === "open" && wide(1100) && !wide(1030) && wide(1440), "an open column is remembered");
+$("#toggleNews").onclick();
+check(!wide(3440) && !wide(1440), "a closed column is remembered");
 $("#toggleNews").onclick();
 check(!$("#news").hidden, "show news");
-console.error("News sources, filters, pagination and visibility passed");
+console.error("News sources, filters, widths and visibility passed");
 
 // Simulate pointer capture at known panel widths, exercising the page's handlers.
 const leftGrip = $(".splitter"), rightGrip = $("#newsSplitter");

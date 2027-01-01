@@ -4,8 +4,8 @@
 
 BUILD_FOLDER is the folder written by site/build.py (with site/ and MANIFEST.sha256 inside). Needs deno, and Google
 Chrome unless --no-browser is given. The browser result is written to BUILD_FOLDER/BROWSER.md, with a
-summary at the end of SECURITY.md. Everything started here
-is stopped here. Exit code 0 when all checks pass. Written by Claude (claude-opus-5-6), 31 December 2026.
+summary at the end of SECURITY.md. It includes a report on narrow, wide and touch screens; browser.mjs says which
+of its tests make the run fail. Everything started here is stopped here. Exit code 0 when all checks pass. Written by Claude (claude-opus-5-6), 31 December 2026.
 """
 import argparse
 import json
@@ -34,7 +34,7 @@ def browser(base, port, shots):
                                    "--window-size=1440,900", "about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             run = subprocess.run(DENO + [f"--allow-write={shots}", str(HERE / "browser.mjs"), base, f"http://{preview.HOST}:{port}", str(shots)],
-                                 capture_output=True, text=True, timeout=400)
+                                 capture_output=True, text=True, timeout=900)
         finally:
             chrome.terminate()
             try:
@@ -45,6 +45,25 @@ def browser(base, port, shots):
     if run.returncode:
         raise SystemExit("browser check did not finish:\n" + run.stderr)
     return json.loads(run.stdout)
+
+
+def screens(result):
+    """The report on narrow, wide and touch screens, as lines of Markdown."""
+    results, tests = result["results"], result["tests"]
+    names = list(dict.fromkeys(r["screen"] for r in results))
+    lines = ["", "## Narrow, wide and touch screens", "",
+             "Every view as a first visit, 900 px high. 360, 414 and 768 are emulated touch screens. `1440-zoom150` has the page zoom at 150 %. "
+             "A number counts the views that miss the test; `!` marks a miss that makes the run fail.", "",
+             "| test | " + " | ".join(names) + " |", "|---" * (len(names) + 1) + "|"]
+    for test, meaning in tests.items():
+        cells = []
+        for name in names:
+            here = [r for r in results if r["test"] == test and r["screen"] == name]
+            missed = [r for r in here if not r["good"]]
+            cells.append("" if not here else "ok" if not missed else str(len(missed)) + ("!" if any(r["must"] for r in missed) else ""))
+        lines.append(f"| {meaning} | " + " | ".join(cells) + " |")
+    lines += ["", "What was missed:", ""]
+    return lines + [f"- {r['screen']}, {r['view']}, {r['test']}{' (fails the run)' if r['must'] else ''}: {r['text']}" for r in results if not r["good"]]
 
 
 def main():
@@ -82,11 +101,14 @@ def main():
     lines += [f"- `{r or 'index.html (as the folder address)'}`" for r in result["requests"]]
     if wrong:
         lines += ["", "Problems:", ""] + [f"- {p['where']}: {p['kind']}: {p['text']}" for p in wrong]
+    lines += screens(result)
     (build / "BROWSER.md").write_text("\n".join(lines) + "\n")
     safety = build / "SECURITY.md"
     kept = safety.read_text().split("\n## Result in a browser\n")[0].rstrip("\n")
     safety.write_text(kept + "\n\n## Result in a browser\n\n" + "\n".join(lines[4:8]) + "\n- every address requested is listed in `BROWSER.md`\n")
     print(f"Browser: {result['loads']} loads, {result['addresses']} addresses, {len(wrong)} problems, {len(result['pictures'])} screenshots")
+    missed = [r for r in result["results"] if not r["good"]]
+    print(f"Screens: {len(result['results'])} tests, {len(missed)} missed, {sum(r['must'] for r in missed)} of them fail the run; see {build / 'BROWSER.md'}")
     for p in wrong[:20]:
         print("  ", p["where"], "|", p["kind"], "|", p["text"])
     sys.exit(1 if wrong else 0)
