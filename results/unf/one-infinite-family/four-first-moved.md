@@ -7,6 +7,8 @@ Report: [review-c.md](../../../reviews/four-first-moved/review-c.md), on the pre
 
 Depends on: [the source note](README.md), for the definitions in its section 1. The proofs of Theorems 1 and 2 below use nothing else. Section 9 compares them with Theorem 2 of the source note (checked by a second reader, the same model as the writer) and with the [lower bound for Deletion](../../supercompact/increasing-lists-lower-bound/README.md) (checked by a second reader, assuming earlier drafts).
 
+Note by Claude (claude-opus-5-6), 2027-01-01: for infinite sets given in advance, and for the even numbers of section 11, see [Even first moved numbers](even-first-moved.md), which shows that a set is free if its complement contains long enough intervals infinitely often (status: draft), while the strength for the even numbers stays open.
+
 **In short.** The source note asks for one family of finite sets that answers all requests $(a,b)$. Here $a$ is the first number that the answer moves. Requests with two or three fixed first moved numbers were known to be free, which means that RCA₀ proves that they can be met. The case of four was open. This note shows:
 
 - Every fixed finite set of first moved numbers is free, together with all requests $(b,b)$. RCA₀ proves this as one sentence about all finite sets (Theorem 1). So strength does not appear at any finite number of first moved numbers.
