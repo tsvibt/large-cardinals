@@ -62,7 +62,7 @@ The rows apply to both Cover and Exact.
 
 | bound | kind | status | source |
 |---|---|---|---|
-| For 2k+1 marks, one (2k+1)-ineffable cardinal suffices | paper proof | draft | [Strength, §7](../results/supercompact/exact-and-cover/Strength.md#crossed-matchings) |
+| For 2k+1 marks, one (2k+1)-ineffable cardinal suffices | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming published theorems of Baumgartner and of Erdős and Rado: [summary of two reports](../reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md) | [Strength, §7](../results/supercompact/exact-and-cover/Strength.md#crossed-matchings) |
 | U proves both principles, and R(T) suffices | paper proof | draft. The atlas states this. The section cited above gives the first row and does not spell out the step to R(T). | [atlas data](../site/data/catalog.js) |
 | One measurable cardinal suffices | paper proof | draft, replaced by the first row | [weaker upper bound](../results/supercompact/exact-and-cover/crossed-matchings.md#decisive-weaker-upper-bound-for-the-version-above) |
 | Local forms of strong compactness (Cover) and supercompactness (Exact) suffice | paper proof | draft, replaced by the rows above | [upper bounds](../results/supercompact/exact-and-cover/crossed-matchings.md#upper-bounds) |

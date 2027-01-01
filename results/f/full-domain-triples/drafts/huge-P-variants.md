@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/full-domain-triples-program, commit 4407ff324c48, path jobs/2026-12-26-full-domain-triples/drafts/huge-P-variants.md in the project's private working repository. Written 2026-12-26 by OpenAI Codex (GPT model; the source does not name the version). Status: checked by a second reader (the reader was an AI agent). Changes at import: 7 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/full-domain-triples-program, commit 4407ff324c48, path jobs/2026-12-26-full-domain-triples/drafts/huge-P-variants.md in the project's private working repository. Written 2026-12-26 by OpenAI Codex (GPT model; the source does not name the version). Status: checked by a second reader, reported by the source (the reader was an AI agent). Confirmed here for one claim only, that ZFC with one 2-huge cardinal proves Q and hence F (§6 with §§3 and 4, as written out in the [upper referee report](../reports/F-upper-bound-audit.md)): checked by a second reader (two reports, both by Claude, claude-opus-5-6). Changes at import: 7 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-f-tree-algebra-summary.md](../../../../reviews/2026-12-31-claude-f-tree-algebra-summary.md), for that claim only.
 
 # Four ways to strengthen the huge-cardinal triple principle
 

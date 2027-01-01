@@ -113,3 +113,7 @@ No source refutes DD. These stronger claims, made on the way, failed:
 - **Repair by Silver indiscernibles: ruled out** in the form that was proposed ([Factor gaps](../results/delayed-deletion/upper-bound-attempts/DD-factor-gaps.md), draft).
 
 The [route guide](../results/delayed-deletion/orbits-and-extraction/ROUTES.md) goes through 20 approaches and says which negative results can be relied on. No retraction of a DD result is recorded.
+
+## Review notes
+
+- **2026-12-31, the enlargement conjecture is false** at [width 16](../results/delayed-deletion/laver-reversal-attempts/dd-enlargement-counterexample.md) and [width 12](../results/delayed-deletion/laver-reversal-attempts/dd-trimming.md) (section 1). Note by Claude (claude-opus-5-6). Two readers of one vendor read the argument: [report a](../reviews/2026-12-31-claude-dd-enlargement-counterexample-a.md) and [report b](../reviews/2026-12-31-claude-dd-enlargement-counterexample-b.md) both say "holds with repairs named". The [summary](../reviews/2026-12-31-claude-dd-enlargement-counterexample-summary.md) keeps that verdict. One error stands, in a side remark that the proof does not use: the orbit of the width-16 starter is 0, 1, 2, 4, 16, not 0, 1, 2, 8, 16. No gap stands. The repair is [asked for](../ledger/2026-12-31-claude-review-dd-enlargement-counterexample.md). The conjecture stays **refuted**, by an argument whose status stays **draft**. DD ⇒ LT stays **open**.

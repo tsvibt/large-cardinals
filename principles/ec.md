@@ -76,8 +76,8 @@ Each row applies to both Exact and Cover unless it says otherwise. Here n is the
 
 | bound | kind | status | source |
 |---|---|---|---|
-| One (n+1)-subtle cardinal suffices for the instance n, even for separated Exact. So U proves both principles. | paper proof | draft | [Strength, §§2–6](../results/supercompact/exact-and-cover/Strength.md) |
-| R(T) implies both principles | paper proof, over ZFC. The source adds that PA is enough. | draft | [Strength, §6](../results/supercompact/exact-and-cover/Strength.md#6-consequences-and-logical-accounting) |
+| One (n+1)-subtle cardinal suffices for the instance n, even for separated Exact. So U proves both principles. | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming published theorems of Baumgartner and of Erdős and Rado: [summary of two reports](../reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md) | [Strength, §§2–6](../results/supercompact/exact-and-cover/Strength.md) |
+| R(T) implies both principles | paper proof, over ZFC. The source adds that PA is enough. | over ZFC: checked by a second reader, as in the first row. Over PA: draft | [Strength, §6](../results/supercompact/exact-and-cover/Strength.md#6-consequences-and-logical-accounting) |
 | Both principles imply Con(T), over ZFC | paper proof | draft. It uses the later part of a published proof by Friedman, which the source did not verify in full. | [Strength, §6](../results/supercompact/exact-and-cover/Strength.md#6-consequences-and-logical-accounting) |
 | The strength is exactly R(T) | conjectured, as a guess of the source | open | [Strength, opening](../results/supercompact/exact-and-cover/Strength.md) |
 | One supercompact cardinal for Exact, one strongly compact cardinal for Cover | paper proof | draft, replaced by the first row | [ordinary ranks, §4](../results/supercompact/exact-and-cover/Rank-Exact-Cover.md) |

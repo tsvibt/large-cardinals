@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/measurable-grid-and-path-windows, commit c7341864933b, path jobs/2026-12-28-measurable-grid/One-board-leftmost-paths.md in the project's private working repository. Written 2026-12-28 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 1 link remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/measurable-grid-and-path-windows, commit c7341864933b, path jobs/2026-12-28-measurable-grid/One-board-leftmost-paths.md in the project's private working repository. Written 2026-12-28 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for the bounds stated under “Result and qualifications”. Three claims are checked by a second reader (Claude, claude-opus-5-6), for each fixed d: over PA, L_(d+1)^+ implies R(T_d); over PA, R(T_d) implies L_d; and d measurable cardinals with a Ramsey cardinal above them, or d+1 measurable cardinals, prove L_d^+. They assume sections 3 to 7 and 9 of Grid-measurable-reflection.md, which is a draft, and the upper bounds also assume two published theorems of Martin. The version with a side chosen for each play (§2) and the reductions in §7 stay draft. Changes at import: 1 link remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-lp-measurable-bounds-summary.md](../../../reviews/2026-12-31-claude-lp-measurable-bounds-summary.md), for those claims only.
 
 # One board, one strategy, and the first surviving path
 

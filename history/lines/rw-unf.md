@@ -23,6 +23,7 @@ This page covers three things: the finite game Replay Windows (RW) and its simpl
 - **Approach:** turn infinite games with determinacy into finite games in which decisions can be replayed.
 - **Outcome:** draft. ZFC with infinitely many Woodin cardinals proves RW. PA with RW proves the consistency of ZFC with one Woodin cardinal, using a theorem of Koellner and Woodin. RW lies strictly below the Laver period principle, given Hu's preprint and a consistency assumption.
   - Note by Claude (claude-opus-5-6), 2026-12-31: the first claim, RW from infinitely many Woodin cardinals, is now checked by a second reader, assuming the published Martin–Steel theorem ([report](../../reviews/2026-12-31-claude-rw-upper-woodin-summary.md)). The other two stay draft.
+  - Later note by Claude (claude-opus-5-6), 2026-12-31: the third claim, RW strictly below the Laver period principle, is now checked by a second reader too, assuming Hu's preprint, the Martin–Steel theorem and, for strictness, the consistency of ZFC with infinitely many Woodin cardinals ([report](../../reviews/2026-12-31-claude-rw-below-laver-periods-summary.md)). The lower bound from one Woodin cardinal stays draft.
 - **What is too weak:** ZFC already proves the versions with one game, with a fixed number of different following games, with one answer bit, or with bounded memory. So the strength must come from new games that enter during play. See [one game](../../results/rw/replay-windows/one-game-investigation.md) and [how many games](../../results/rw/replay-windows/section-count-boundary.md).
 - **Dead ends:** nine earlier attempts are kept in [precursors](../../results/rw/replay-windows/precursors/README.md).
   - Folding games were dropped as candidates: both versions turned out provable in a [weak theory](../../results/rw/replay-windows/precursors/folds-zfc.md).
@@ -45,6 +46,7 @@ This page covers three things: the finite game Replay Windows (RW) and its simpl
 - **Question:** can RW be stated more simply?
 - **Approach:** lower the number of colors, levels and questions step by step.
 - **Outcome:** draft. RW is equivalent over PA to each of these: a version with [three colors and three levels](../../results/rw/three-questions/UNIFORM.md), a [four-coloring of 0-1 matrices](../../results/rw/three-questions/MATRIX.md) with one column, a version with [three yes-or-no questions](../../results/rw/three-questions/QUESTIONS.md), and [symmetric versions](../../results/rw/three-questions/SYMMETRY.md). Smaller parameters make the statement elementary.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: the equivalence of the three-questions version with RW over PA is now checked by a second reader ([report](../../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md)). The symmetric versions and the remarks on smaller parameters stay draft.
 - **Dead end:** it did not work to [hide the published strategies for the rows](../../results/rw/three-questions/PRECISION.md).
 - **Text:** start with [STATEMENTS.md](../../results/rw/three-questions/STATEMENTS.md). The [README](../../results/rw/three-questions/README.md) is the oldest and longest version.
 
@@ -63,6 +65,7 @@ This page covers three things: the finite game Replay Windows (RW) and its simpl
 - **Question:** can the word "computable" be removed from the previous form?
 - **Approach:** one finite bound that serves all colorings.
 - **Outcome:** draft. Yes: the result is still equivalent to RW over PA. It is a short corollary, and no checks are recorded.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: this equivalence is now checked by a second reader ([report](../../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md)).
 - **Text:** [results/rw/finite-pile](../../results/rw/finite-pile/README.md).
 
 ### cardinals/rw-extremal-trees
@@ -71,6 +74,7 @@ This page covers three things: the finite game Replay Windows (RW) and its simpl
 - **Question:** can the game be removed altogether?
 - **Approach:** replace strategies by largest families of finite trees in which any two conflict.
 - **Outcome:** draft. RW is equivalent over PA to such a statement. It is now called **Conflicting Trees**, and both selection notes below use it. The size of a largest family is known exactly.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: the equivalence with RW over PA is now checked by a second reader ([report](../../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md)). The other claims of the note stay draft.
 - **Refuted variants:** a version that asks for covers fails if overlaps are not bounded. A stronger closure condition is false. Both are in [Alternatives.md](../../results/rw/conflicting-trees/Alternatives.md).
 - **Text:** [results/rw/conflicting-trees](../../results/rw/conflicting-trees/README.md).
 
@@ -105,6 +109,7 @@ UNF itself was introduced on an earlier branch; its notes are in [results/unf/co
 - **Question:** can two finite principles, Exact and Cover, capture supercompact and strongly compact cardinals?
 - **Approach:** finite colorings with a return condition, later restated with ordinary ranks.
 - **Outcome:** the aim failed for the main family. A paper argument (draft) proves the main version at order n from an (n+1)-subtle cardinal. The family then lies between the consistency of ZFC with the finite subtlety scheme and a slightly stronger soundness statement for it. That is far below strongly compact cardinals. The lower bound is Friedman's published one.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: the upper bound for the main family is now checked by a second reader, assuming published theorems of Baumgartner and of Erdős and Rado ([report](../../reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md)). So is the bound for Crossed Matchings with 2k+1 marks from one (2k+1)-ineffable cardinal. The lower bound stays draft.
 - **Also found (draft):** versions with a common source follow from an Erdős-type property below a measurable cardinal.
 - **Superseded:** the early upper bounds from strongly compact and supercompact cardinals, in [Return-maps.md](../../results/supercompact/exact-and-cover/Return-maps.md) and [Rank-Exact-Cover.md](../../results/supercompact/exact-and-cover/Rank-Exact-Cover.md), are kept as history.
 - **Open:** the strength of one related principle, full Shared Team Prices.

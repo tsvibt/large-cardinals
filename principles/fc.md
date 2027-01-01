@@ -69,3 +69,7 @@ FC itself is **open**, like F. Whether one huge cardinal suffices is open as wel
 - FC needs one more quantifier than F. The gain is that no finite table is mentioned.
 - The source says that its argument is a paper argument about provability, not a formalization.
 - No refutation or retraction was found.
+
+## Review notes
+
+- **2026-12-31, FC is equivalent to F over PA** ([the coloring note](../results/program/quantifier-tradeoffs/F.md), read together with [the partial function note](../results/f/partial-functions/README.md) for [PF](pf.md)). Note by Claude (claude-opus-5-6). Two readers of one vendor read both: [report a](../reviews/2026-12-31-claude-f-expression-and-partial-forms-a.md) and [report b](../reviews/2026-12-31-claude-f-expression-and-partial-forms-b.md) both say "holds with repairs named". The [summary](../reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md) keeps that verdict. No false step was found. One gap stands, in the direction from FC to F: the induction that proves the table finite speaks about all algebras at once, and ACA₀ does not have that induction. So the text does not yet justify "over PA". Both reports give a repair, which is [asked for](../ledger/2026-12-31-claude-review-f-expression-and-partial-forms.md). The lower bound above uses this direction. The upper bound does not. Nothing was found against the equivalence of F and PF. The status stays **draft**.

@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rank-exact-cover, commit 7c345ed10832, path jobs/2026-12-30-rank-exact-cover/Strength.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: none. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rank-exact-cover, commit 7c345ed10832, path jobs/2026-12-30-rank-exact-cover/Strength.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for three upper bounds, which are checked by a second reader (Claude, claude-opus-5-6), assuming published theorems of Baumgartner and of Erdős and Rado: separated Rank Exact at order n from one (n+1)-subtle cardinal (sections 2 to 5); Rank Exact and Rank Cover from U, and over ZFC from Σ⁰₁ soundness of T (section 6); Crossed Matchings with 2k+1 marks from one (2k+1)-ineffable cardinal (section 7). The lower bound Con(T) stays draft. Changes at import: none. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md](../../../reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md), for those three bounds only.
 
 # How strong are Exact and Cover?
 

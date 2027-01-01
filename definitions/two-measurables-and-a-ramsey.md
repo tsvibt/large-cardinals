@@ -33,4 +33,4 @@ Project notes cited by the atlas for this entry: [Leftmost Paths](../results/mea
 
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
-- **[Leftmost Paths with two grids plus one entry](../principles/lp-plus.md)** (L₂⁺). Upper bound: this hypothesis suffices. For each fixed d, d measurable cardinals with a Ramsey cardinal above suffice for L_d⁺. Status: draft, [One board, one strategy](../results/measurable/grid-and-path-windows/One-board-leftmost-paths.md).
+- **[Leftmost Paths with two grids plus one entry](../principles/lp-plus.md)** (L₂⁺). Upper bound: this hypothesis suffices. For each fixed d, d measurable cardinals with a Ramsey cardinal above suffice for L_d⁺. Status: checked by a second reader (Claude), assuming part of an earlier draft and published theorems of Martin ([report](../reviews/2026-12-31-claude-lp-measurable-bounds-summary.md)), [One board, one strategy](../results/measurable/grid-and-path-windows/One-board-leftmost-paths.md).

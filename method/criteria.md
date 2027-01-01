@@ -57,7 +57,7 @@ The project looks for short questions about finite objects whose answers need la
 
 9. **No foreign ingredients.** *(An AI system's generalization, not a rule he set. The direction for Replay Windows alone was to do without the game and to reconsider the computability condition.)* A computability condition or a game inside the statement is a warning sign. Try to replace it by ordinary structure.
    - *Why:* such a part may be carrying the strength by itself, and it makes the statement harder to take in.
-   - *Example:* successive versions of Replay Windows dropped a computability condition and then the game, ending as Conflicting Trees. The equivalences over Peano arithmetic are drafts.
+   - *Example:* successive versions of Replay Windows dropped a computability condition and then the game, ending as Conflicting Trees. The equivalence of Conflicting Trees with Replay Windows over Peano arithmetic is checked by a second reader ([report](../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md)).
 
 ## Where the strength comes from
 

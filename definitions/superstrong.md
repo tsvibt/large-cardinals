@@ -40,5 +40,5 @@ Project notes cited by the atlas for this entry: [Finite schemes](../results/lav
 
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
-- **Deletion** (D). The model built in the lower bound also has a proper class of superstrong cardinals (draft, [the choice note](../results/supercompact/increasing-lists-lower-bound/choice.md)).
+- **[Deletion](../principles/deletion.md)** (D). The model built in the lower bound also has a proper class of superstrong cardinals (draft, [the choice note](../results/supercompact/increasing-lists-lower-bound/choice.md)).
 - An infinite extension problem that moves from measurable to superstrong: [Superstrongness, binary tables and first disagreements](../results/measurable/grid-and-path-windows/superstrong/Superstrong-and-first-disagreements.md) (draft). Its finite versions give no new independence result.

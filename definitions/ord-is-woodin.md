@@ -35,5 +35,5 @@ Project notes cited by the atlas for this entry: [Matrix copies](../results/rw/r
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
 - **[Boolean matrix copies](../principles/bm.md)** (BM). Claimed over Peano arithmetic to be *equivalent* to the consistency of this class theory. Status: draft, [How far can a graph copy its own Boolean matrices?](../results/rw/replay-windows/precursors/woodin-matrix-copies.md).
-- **Deletion** (D). Its lower bound theory includes the scheme that Ord is Woodin and the weak Vopěnka principle for definable classes (draft, [Deletion, lower bound](../results/supercompact/increasing-lists-lower-bound/README.md)).
+- **[Deletion](../principles/deletion.md)** (D). Its lower bound theory includes the scheme that Ord is Woodin and the weak Vopěnka principle for definable classes (draft, [Deletion, lower bound](../results/supercompact/increasing-lists-lower-bound/README.md)).
 - **[Unique Normal Forms](../principles/unf.md)** (UNF). An earlier draft claims Π⁰₂ reflection for ZFC with the weak Vopěnka principle: [core model argument](../results/unf/copying-jumps/UNF-core.md).

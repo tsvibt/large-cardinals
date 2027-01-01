@@ -44,7 +44,7 @@ Kind of origin: **a large cardinal, and a variant of an earlier principle.**
 
 | bound | kind | status | source |
 |---|---|---|---|
-| ZFC + one 2-huge cardinal proves Q | paper proof | draft, with an AI referee report that supports it | [variants note, §6](../results/f/full-domain-triples/drafts/huge-P-variants.md#6-draft-upper-bound-from-one-2-huge-cardinal), [upper referee report](../results/f/full-domain-triples/reports/F-upper-bound-audit.md) |
+| ZFC + one 2-huge cardinal proves Q | paper proof | checked by a second reader (two reports, both by Claude, claude-opus-5-6): [summary](../reviews/2026-12-31-claude-f-tree-algebra-summary.md) | [variants note, §6](../results/f/full-domain-triples/drafts/huge-P-variants.md#6-draft-upper-bound-from-one-2-huge-cardinal), [upper referee report](../results/f/full-domain-triples/reports/F-upper-bound-audit.md) |
 | ZFC + H(2) proves Q, where H(2) asserts one normal measure of 2-huge type | Lean | Lean-checked: `twoHuge_proves_Q` | [TwoHuge.lean](../lean/cardinals/Cardinals/Triples/TwoHuge.lean) |
 | Q implies F, already in the weak arithmetic IΣ₁ (induction for Σ₁ formulas only) | Lean | Lean-checked: `q_implies_f_isigma1`, and `q_implies_f` for PA | [Statements.lean](../lean/cardinals/Cardinals/Triples/Statements.lean) |
 | PA + Q proves everything that PA + F proves, for example R(ZFC + an almost huge cardinal) | paper proof | draft, with all the dependencies of F | [the page on F](f.md#what-f-implies-paper) |

@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-rank-and-extensions, commit 6f4d14151a99, path jobs/2026-12-28-f-square-counterexample/README.md in the project's private working repository. Written 2026-12-28 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 2 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-rank-and-extensions, commit 6f4d14151a99, path jobs/2026-12-28-f-square-counterexample/README.md in the project's private working repository. Written 2026-12-28 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The Theorem of §1, proved in §§2 to 5, is checked by a second reader (two reports, both by Claude, claude-opus-5-6). §§6 and 7 stay draft. Changes at import: 2 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-square-generators-counterexample-summary.md](../../../reviews/2026-12-31-claude-square-generators-counterexample-summary.md), for that claim only.
 
 # Two generators, arbitrarily many levels, and a common endpoint
 

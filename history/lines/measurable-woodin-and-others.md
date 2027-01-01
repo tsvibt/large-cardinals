@@ -61,6 +61,7 @@ Each entry is one branch of the project's private working repository. None of th
 - **Approach:** an upper bound through a four-mark statement Q; lower bounds by interpreting set theories in a hypothetical failure.
 - **Outcome:**
   - From above: ZFC with one 2-huge cardinal proves F. The paper proof was **checked by a second reader** (an AI system; [report](../../results/f/full-domain-triples/reports/F-upper-bound-audit.md)).
+    - Note by Claude (claude-opus-5-6), 2026-12-31: that reading is reported by the source. Two reports written here confirm it ([summary](../../reviews/2026-12-31-claude-f-tree-algebra-summary.md)).
   - From below: over PA, F implies R(T) for ZFC with Mahlo cardinals, and then for ZFC with all finite degrees of subtlety. Both are **drafts** (status lowered at import: the second reader asked for revisions). That reader, an AI system, supports them on paper and names the repairs ([report](../../results/f/full-domain-triples/reports/F-lower-bound-audit.md)).
   - A further lower bound, for iterated ineffability, is a **draft** with no review.
 - **Dead ends:** a greedy strategy on the highest level fails. A comparison with Friedman's principles is kept as history.
@@ -82,6 +83,7 @@ Each entry is one branch of the project's private working repository. None of th
 - **Question:** in a finite game whose bids fill a square grid, does one extra entry after the grid add strength?
 - **Approach:** place the game (G) and its extension (G+) against ZFC with one measurable cardinal, then restate both with paths in graphs.
 - **Outcome, draft:** over PA, G+ implies R(ZFC + one measurable), which implies G. A graph form ("Path Windows") is equivalent to each. A version with one board gives a hierarchy: level d + 1 with the extra entry implies R(ZFC + d measurables), which implies level d.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: the bounds for the version with one board are now checked by a second reader, assuming parts of the earlier grid draft and published theorems of Martin ([report](../../reviews/2026-12-31-claude-lp-measurable-bounds-summary.md)). The rest stays draft.
 - **Step most in doubt, by the authors' own account:** whether the arithmetic cut supports the coded iteration.
 - **Dead ends kept on the branch:** first disagreements for superstrong cardinals (the finite problem is solved exactly and has no strength), and cubes for Vopěnka cardinals (the finite versions are either proved or false).
 - **Still open:** a measurable lower bound for the literal one-board grid game.

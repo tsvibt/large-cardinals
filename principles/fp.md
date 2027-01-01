@@ -30,7 +30,7 @@ The same source adds that $N$ is fixed before the coloring, and that $t$ must be
 
 ## An equivalent description
 
-- **Draft:** over PA, this statement is equivalent to RW ([Equivalence over PA](../results/rw/finite-pile/README.md#equivalence-over-pa)). The proof passes through the matrix game called $V_4$ in [One column](../results/rw/three-questions/MATRIX.md), and uses the earlier reductions to RW without rechecking them.
+- **Checked by a second reader** ([report](../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md)): over PA, this statement is equivalent to RW ([Equivalence over PA](../results/rw/finite-pile/README.md#equivalence-over-pa)). The proof passes through the matrix game called $V_4$ in [One column](../results/rw/three-questions/MATRIX.md), and uses the earlier reductions to RW without rechecking them.
 - **Draft:** an [earlier form on all natural numbers](../results/rw/choose-scale-last/README.md) uses computable colorings. It gives two other ways to say the condition on the chosen sets. One reads the binary digits of the members of $S$ from the lowest up: at each digit, either both choices must occur or only one, and these two demands alternate, ending with one. The other is a tiling condition by sums.
 
 ## Where it came from
@@ -49,7 +49,7 @@ No Lean theorem covers this version.
 
 | bound | kind | status | where |
 |---|---|---|---|
-| Equivalent to RW over PA | paper proof | draft | [finite pile](../results/rw/finite-pile/README.md#equivalence-over-pa) |
+| Equivalent to RW over PA | paper proof | checked by a second reader (Claude, claude-opus-5-6): [summary of two reports](../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md) | [finite pile](../results/rw/finite-pile/README.md#equivalence-over-pa) |
 | ZFC with infinitely many Woodin cardinals proves it | paper proof, through RW | draft | [RW overview](../results/rw/replay-windows/README.md#claims-to-check) |
 | PA with this statement proves Con(ZFC with one Woodin cardinal) | paper proof, through RW and a theorem of Koellner and Woodin | draft | [RW overview](../results/rw/replay-windows/README.md#claims-to-check), [the conditional Lean result for RW itself](../lean/replay-windows/ONE-WOODIN.md) |
 

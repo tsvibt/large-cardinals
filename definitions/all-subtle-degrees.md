@@ -36,7 +36,7 @@ Project notes cited by the atlas for this entry: [Finite subtlety](../results/su
 
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
-- **[Exact and Cover](../principles/ec.md)** (rank versions), **[Crossed matchings](../principles/xm.md)**. Upper bound: U proves them. At order n one (n+1)-subtle cardinal is enough for the separated Rank Exact form. Status: draft, [How strong are Exact and Cover?](../results/supercompact/exact-and-cover/Strength.md). A weaker sufficient condition is Σ₁ soundness of the scheme.
+- **[Exact and Cover](../principles/ec.md)** (rank versions), **[Crossed matchings](../principles/xm.md)**. Upper bound: U proves them. At order n one (n+1)-subtle cardinal is enough for the separated Rank Exact form. Status: checked by a second reader for Exact and Cover, assuming published theorems ([report](../reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md)); draft for Crossed matchings from U. Source: [How strong are Exact and Cover?](../results/supercompact/exact-and-cover/Strength.md). A weaker sufficient condition is Σ₁ soundness of the scheme.
 - **[Insertion on disjoint stars](../principles/ds.md)** (DS). Same upper bound. Status: draft, [star argument](../literature/finite-stars.md).
 
 From the literature, not from this project, the atlas places here: Few regressive values (published; upper end); Two orders for the drops (published; upper end); Greedy trees · common ancestors (claim; upper end); Williamson’s selection rule (claim; upper end).

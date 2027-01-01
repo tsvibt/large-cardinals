@@ -61,7 +61,7 @@ This is an example of an exact calibration: the two bounds meet. The project has
 | direction | statement | status |
 |---|---|---|
 | upper | ZFC + one [2-huge](n-huge.md) cardinal proves F | Lean-checked, as the source reports: `twoHuge_proves_F` in [`TwoHuge.lean`](../lean/cardinals/Cardinals/Triples/TwoHuge.lean) |
-| upper | ZFC + one [almost 2-huge](almost-2-huge.md) cardinal proves F | checked by a second reader, assuming the tree construction in the [upper referee report](../results/f/full-domain-triples/reports/F-upper-bound-audit.md), which is a draft ([report](../reviews/2026-12-31-claude-f-upper-almost-2-huge-summary.md)) |
+| upper | ZFC + one [almost 2-huge](almost-2-huge.md) cardinal proves F | checked by a second reader, assuming the tree construction in the [upper referee report](../results/f/full-domain-triples/reports/F-upper-bound-audit.md), which is also checked by a second reader ([report](../reviews/2026-12-31-claude-f-upper-almost-2-huge-summary.md)) |
 | lower, over PA | R(ZFC + the [diagonal Mahlo](diagonal-mahlo.md) assertion) | Lean-checked, as the source reports: `f_implies_diagonalReflection` in [`ConstructEnumeration.lean`](../lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean) |
 | lower, over PA | R(ZFC + an [almost huge](almost-huge.md) cardinal), and more | draft |
 | either way at one [huge](huge.md) cardinal | | open |

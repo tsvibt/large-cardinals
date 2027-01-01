@@ -60,7 +60,7 @@ Project notes cited by the atlas for this entry: [F statement](../results/f/full
 
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
-- **[Exact and Cover](../principles/ec.md)**: one (n+1)-subtle cardinal gives order n of the separated Rank Exact form (draft, [How strong are Exact and Cover?](../results/supercompact/exact-and-cover/Strength.md)).
-- **[Crossed matchings](../principles/xm.md)**: (2k+1)-ineffability for 2k+1 marks (draft, [crossed matchings](../results/supercompact/exact-and-cover/crossed-matchings.md)).
+- **[Exact and Cover](../principles/ec.md)**: one (n+1)-subtle cardinal gives order n of the separated Rank Exact form (checked by a second reader, assuming published theorems, [report](../reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md); source: [How strong are Exact and Cover?](../results/supercompact/exact-and-cover/Strength.md)).
+- **[Crossed matchings](../principles/xm.md)**: (2k+1)-ineffability for 2k+1 marks (checked by a second reader, assuming published theorems, [report](../reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md); source: [How strong are Exact and Cover?, section 7](../results/supercompact/exact-and-cover/Strength.md#crossed-matchings)).
 - **Team Prices** with weaker rules on the marks: finite levels of ineffability suffice (draft, [shared models](../results/supercompact/exact-and-cover/shared-models.md)).
 - An early lower bound for **[Full-Domain Triples](../principles/f.md)**: Σ₁ reflection for ZFC with a proper class of cardinals that are m-subtle for every m (draft, [all finite subtleties](../results/f/full-domain-triples/drafts/F-all-finite-subtleties.md)). Later drafts claim more.
