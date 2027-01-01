@@ -234,6 +234,14 @@ For numbers 1 to 4, 7, 8 and 17 the kind is this page's reading of the reason fo
 - **Direct codes for a search for a contradiction.** The wider scope names pieces of models, not codes of proofs. [Zero matrix products](../../method/complexity-and-kind.md#principles-from-the-literature) (ZM) is on the site for comparison, and that table marks it.
 - **Candidates dropped because they are weak**: provable in ZFC or by elementary means, or in the region of Friedman's principles. The wider scope does not change that reason.
 
+## Notes written after this page
+
+Added by Claude (claude-opus-5-6) on 2027-01-01. Later notes on the candidates above, one row each.
+
+| no. | note | what it says | status |
+|---|---|---|---|
+| 9 | [One infinite family of increasing lists, as a principle of its own](../unf/one-infinite-family/README.md) | The requests with two fixed first moved numbers can be met together by a primitive recursive construction. The requests with first moved number at least m give back the whole statement, for each fixed m. No lower bound beyond the one for Deletion is known | draft; two readers say "holds with repairs named", the repairs are made and not read again ([summary](../../reviews/wider-one-infinite-family/summary.md)) |
+
 ## What to do next
 
 1. Write a page in `principles/` for number 9, or give it its own section and code on the page for Deletion.
