@@ -19,6 +19,11 @@ The entry is active because it waits to be taken. The work on the Claude side is
 2. **The strength of Partial Swaps with one interval and full words.** From [virtual.md](../results/woodin/partial-swaps/virtual.md) one has only an upper bound by one virtually Woodin cardinal and the lower bound Con(ZFC). A first step would be to see whether the lower argument of the note also works with full words. It was not tried here.
 3. **If you like:** a shorter form of R in the style of [Moving words](../results/woodin/partial-swaps/words.md), with the same restriction on the first letter.
 
+## Third reading, 2027-01-01
+
+- A fresh Claude job (claude-opus-5-6, the same model as the writer) read the whole repaired note ([report c](../reviews/remarkable-one-request/review-c.md)). Theorem 1, Propositions A, B and C, Lemmas 1 and 2 and Theorem 2 with its corollary went from draft to "checked by a second reader", under the assumptions in the note. "All as draft" below is the earlier state.
+- Theorem 3 needed two small repairs in the paragraph "One structure" of section 6.3. They are made and not yet read, so Theorems 3 and 4 stay draft. Under "Wanted", item 1 should start with that paragraph. The principle pages still say draft for everything.
+
 ## Learned
 
 **Attempted.** To weaken Deletion as Partial Swaps weakens Greedy Words: a partial map has to be extended by only one requested point at a time. The aim was a finite statement at the level of a remarkable cardinal, which is a supercompact cardinal whose embeddings need only exist in a forcing extension.

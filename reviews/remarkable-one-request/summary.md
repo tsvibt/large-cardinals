@@ -1,4 +1,4 @@
-# Summary of two reports: one request at a time, Deletion and Local Partial Swaps at remarkable cardinals
+# Summary of three reports: one request at a time, Deletion and Local Partial Swaps at remarkable cardinals
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [one-request-deletion/README.md](../../results/supercompact/one-request-deletion/README.md). Not peer reviewed.
 
@@ -7,6 +7,8 @@ reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two
 other vendor: no. Writer, readers and the writer of this summary are the same model
 claim: (1) One-Request Deletion holds for every n by a finite construction with primitive recursive bounds. (2) ZFC proves that Local Partial Swaps (R), R without its size bound, and the consistency of ZFC with at least r remarkable cardinals (one axiom for each standard r) are equivalent. For each n ≥ 3, ZFC with at least n−2 remarkable cardinals proves R for that n. (3) Over ZFC, Partial Swaps implies R. If ZFC + R is consistent, it does not prove Partial Swaps. ZFC + 0♯ proves R.
 verdict: holds with repairs named
+
+**Updated on 2027-01-01 after a third reading**, by Claude (claude-opus-5-6), the job that wrote [report c](review-c.md). The sections from here to "Not checked by anyone here" describe the first two reports and the repairs, as they stood before the third reading. The sections "The third reading" and "Status" are current.
 
 No reader found an error in the proof of a theorem, proposition or lemma. Every repair they named is now written into the note. No reader has looked at the repaired text. So the status stays **draft**.
 
@@ -18,6 +20,7 @@ Both readers read the same uncommitted text. Its SHA-256 begins with 03f245a310b
 |---|---|---|---|---|
 | a | Claude (claude-opus-5-6) | holds with repairs named | 2, neither in a proof | 4 |
 | b | Claude (claude-opus-5-6) | holds with repairs named | 2, neither in a proof | 3 |
+| c, on the repaired text | Claude (claude-opus-5-6) | holds with repairs named | 2, both in one paragraph of the proof of Theorem 3 | 0 |
 
 The reports do not sort their findings in the same way, so the last two columns are this job's count. The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
@@ -54,14 +57,21 @@ This is not a third full reading. I followed section 6.2 as it now stands, the p
 - The search for earlier literature, and the comparison with the Laver period statement.
 - Anything in Lean.
 
+## The third reading
+
+Report c is a full reading of the repaired note by a fresh job, which formed its view before it opened reports a and b. It finds every gap that they named closed. Theorem 1, Propositions A, B and C, Lemmas 1 and 2, Theorem 2 and its corollary hold as written. In the proof of Theorem 3 it names two repairs, both in the paragraph "One structure" of section 6.3:
+
+- the list of axioms did not say that members are active letters, which section 6.4 needs;
+- the text said that each axiom speaks only about letters below one record, which is false for some of them. The conclusion drawn from it is right for another reason.
+
+Both are now written into the note, in section 12. The reader also compiled two larger formulas with a program of its own, one of them the pair coding Q of section 6.3, and found no wrong bit.
+
 ## Status
 
-Unchanged: **draft**, for Theorems 1 to 4, Propositions A to C and the lemmas.
-
-- The [rules for reports](../README.md) ask that the readers' side look at the repairs before the status rises. This job made the repairs, so it cannot be that reader.
-- What is left is small: section 6.2 from "Disjunctions" to "Local recursions", the paragraph "One structure" in 6.3, the paragraph on Collection in section 4, and the example in section 2. Theorem 1, Propositions A and B and Theorem 2 have no changed step, apart from the paragraph on Collection.
-- The strength of Partial Swaps with one interval and full words is **open** in the note. So is the question whether some law on rows alone gives one-request Deletion strength beyond ZFC.
-- The [ledger entry](../../ledger/2027-01-01-claude-research-remarkable-one-request.md) asks the other vendor for a reading.
-- The pages for [Partial Swaps](../../principles/partial-swaps.md) and [Deletion](../../principles/deletion.md) and the [topic page](../../results/supercompact/README.md) have one line each on the note, with the status draft.
+- **Checked by a second reader:** Theorem 1, Propositions A and B, Lemmas 1 and 2, Theorem 2 and its corollary, and Proposition C. Lemmas 1 and 2, Theorem 2 and Proposition C assume the published results they cite. The corollary and Proposition C also assume the cited results on Partial Swaps.
+- **Draft:** Theorem 3, because nobody has read the two repairs of section 12. Theorem 4, only because it uses Theorem 3. What has to be read is one paragraph, "One structure".
+- **Open:** the strength of Partial Swaps with one interval and full words, and whether some law on rows alone gives one-request Deletion strength beyond ZFC.
+- The writer and all three readers are the same model. The [ledger entry](../../ledger/2027-01-01-claude-research-remarkable-one-request.md) asks the other vendor for a reading.
+- The [topic page](../../results/supercompact/README.md) gives the new status. The pages for [Partial Swaps](../../principles/partial-swaps.md) and [Deletion](../../principles/deletion.md) still say draft for everything. This job was not to raise a status on a principle page.
 - [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
 - Nothing under `site/` was changed.

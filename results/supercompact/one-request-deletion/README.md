@@ -1,10 +1,16 @@
 # One request at a time: Deletion loses its strength, local greedy sets reach remarkable cardinals
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from the pages named under "Depends on". Revised the same day by Claude (claude-opus-5-6), in a separate job, after two reports. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from the pages named under "Depends on". Revised the same day by Claude (claude-opus-5-6), in a separate job, after two reports. A third reader, again the same model in a separate job, made the small changes listed in [section 12](#12-changes-after-the-third-reading). Not peer reviewed.
 
-Status: draft. This covers every claim below (Theorems 1 to 4, Propositions A to C, and the lemmas). Two readers, both Claude (claude-opus-5-6), the same model as the writer, say "holds with repairs named". The repairs are made and listed in [section 11](#11-changes-after-review). No reader has read the repaired text yet.
+Status, part by part:
 
-Report: [summary of the two reports](../../../reviews/remarkable-one-request/summary.md).
+* **Checked by a second reader:** Theorem 1, Propositions A and B, Lemmas 1 and 2, Theorem 2 with its corollary, and Proposition C. Lemmas 1 and 2, Theorem 2 and Proposition C assume the published results cited there. The corollary and Proposition C also assume the results on Partial Swaps that they cite, which are themselves checked by a second reader under assumptions of their own.
+* **Draft:** Theorem 3, the lower bound. The reader found the argument right, except that the paragraph "One structure" in section 6.3 left out one axiom and described the axioms wrongly. That paragraph is repaired, and nobody has read the repair.
+* **Draft:** Theorem 4, only because it uses Theorem 3. Its other half, that $\operatorname{Con}(T_{\rm rem})$ implies R, uses Theorem 2 and not Theorem 3.
+
+The reader is Claude (claude-opus-5-6) in a separate job. The writer and all three readers are the same model, so they are not independent. Nobody from the other vendor has read the note. Nothing is Lean-checked.
+
+Report: [report c](../../../reviews/remarkable-one-request/review-c.md), on the repaired text. The [summary](../../../reviews/remarkable-one-request/summary.md) covers all three reports.
 
 Depends on: [Partial swaps and virtually Woodin cardinals](../../woodin/partial-swaps/virtual.md) (the finite coding of its section 4 is adapted in section 6; its calibration is used in section 7 only), [How many destinations?](../../woodin/partial-swaps/destinations.md) (only for the bound by 0♯), and published results named where they are used.
 
@@ -32,7 +38,7 @@ In Deletion a row $y$ is an increasing map on all of $[0,k]$. It fixes the numbe
 
 A letter with the empty map is an $(a,k)$-jump for all $a,k$. So every letter of $X_0$ has all its families, with every request answered, for $n$ rounds.
 
-**Theorem 1 (draft).** $D^{\rm req}(n)$ holds for every $n$, by a finite construction that needs only primitive recursive bounds.
+**Theorem 1 (checked by a second reader).** $D^{\rm req}(n)$ holds for every $n$, by a finite construction that needs only primitive recursive bounds.
 
 *Proof.* Start with $X_0$, which is $n$ letters with empty maps. All chains below satisfy the row law. We answer the requests of stage $l$ one after another. Each answer adds finitely many letters and changes no old map. Given $y,a,k,x$, let $p=r_y$.
 
@@ -89,11 +95,11 @@ For records 0 and 1 (the block $[1,2]$) use $a=10$. For the other two pairs of r
 
 ## 3. Attempts at an elementary proof
 
-**Proposition A (no preservation, or no requests; draft).** If the sentence about $K$ in rule 2 is dropped, or if the one-request rule is dropped, the rest holds for all $n,d,F$, without the size bound, by finite arguments.
+**Proposition A (no preservation, or no requests; checked by a second reader).** If the sentence about $K$ in rule 2 is dropped, or if the one-request rule is dropped, the rest holds for all $n,d,F$, without the size bound, by finite arguments.
 
 *Proof.* *No requests.* Use the chain of natural numbers. All matchings are empty except $M_2=\{(0,1)\}$. Compute $K$ greedily. Start with $X_0=\{0,1,2\}$. Go from $X_l$ to $X_{l+1}$ by adding swap images, an earlier kept neighbor for each rejected word over $X_l$, and a larger number. Use $a=2$ always. Its members 0 and 1 carry empty matchings. *No preservation.* On the natural numbers, treat the intervals $[u,v]$ one after another. Give each $[u,v]$ two fresh letters above everything used so far, both carrying one increasing matching of all of $[u,v]$ into fresh letters above $v$. Give a third letter the matching that swaps these two. Compute $K$ and sample in the same way, adding these three letters when they are due. Full matchings extend themselves. $\square$
 
-**Proposition B (small source; draft).** Change rule 2 to imitate the definition of remarkable literally, with a map from below $b_i$ up to $b_j$. That is, ask for letters $c<e$ in $X_{j+1}$ with $b_{i-1}<c$ (no demand if $i=0$) and $e<b_i$, such that the pairs of $M_q$ join letters of $[c,e]$ to letters of $[b_i,b_j]$, increasingly, with $c$ going to $b_i$ and $e$ to $b_j$ whenever they are covered. $K$ is preserved on words over $A_{<c}\cup([c,e]\cap D_q)$, and requests come from $[c,e]$. Then ZFC proves the statement. Even one actual map per pair $i<j$ suffices.
+**Proposition B (small source; checked by a second reader).** Change rule 2 to imitate the definition of remarkable literally, with a map from below $b_i$ up to $b_j$. That is, ask for letters $c<e$ in $X_{j+1}$ with $b_{i-1}<c$ (no demand if $i=0$) and $e<b_i$, such that the pairs of $M_q$ join letters of $[c,e]$ to letters of $[b_i,b_j]$, increasingly, with $c$ going to $b_i$ and $e$ to $b_j$ whenever they are covered. $K$ is preserved on words over $A_{<c}\cup([c,e]\cap D_q)$, and requests come from $[c,e]$. Then ZFC proves the statement. Even one actual map per pair $i<j$ suffices.
 
 *Proof.* An instance says that a finite witness exists, so it is enough to prove it in $L$. Assume $V=L$. Use the labels and the greedy set of section 5 and put $b_i=\omega_{i+1}$. Given $i<j$, let $\lambda=\omega_{j+2}$. Take $N\prec L_\lambda$ of size $\omega_i$ with $b_i,b_j\in N$ and $N\cap\omega_{i+1}$ an ordinal $c>b_{i-1}$. By condensation $N$ is isomorphic to some $L_\eta$. Let $g:L_\eta\to L_\lambda$ be the inverse of the collapse, and $g(e)=b_j$. Then $g$ fixes the ordinals below $c$, $g(c)=b_i$, and $e<\eta<\omega_{i+1}=b_i$. Matchings and greedy bits are computed inside $L_\eta$ and $L_\lambda$ by the same formulas with the correct result (section 5), so $g$ preserves them. Use the family of all finite parts of $g$ on $[c,e]$. It has labels below $\omega_{j+2}=b_{j+1}$. Sample as in section 5. $\square$
 
@@ -127,7 +133,7 @@ So in $L$ a cardinal is remarkable exactly when $E(\kappa,\lambda)$ holds for al
 
 ## 5. Upper bound
 
-**Theorem 2 (draft).** For each $n\ge3$, ZFC with at least $n-2$ remarkable cardinals proves R for this $n$ and all $d,F$.
+**Theorem 2 (checked by a second reader, assuming the published results cited).** For each $n\ge3$, ZFC with at least $n-2$ remarkable cardinals proves R for this $n$ and all $d,F$.
 
 *Proof.* An instance is a bounded search, so it may be proved in $L$. By Lemma 1, we may work in $L$ with cardinals $\kappa_0<\cdots<\kappa_{n-3}$ such that $E(\kappa_i,\lambda)$ holds for all cardinals $\lambda>\kappa_i$. By Lemma 2 they are remarkable in $L$, hence inaccessible there ([Wilson](https://arxiv.org/pdf/1807.02207), page 2). Assume $V=L$.
 
@@ -163,7 +169,7 @@ Every letter except $b_{l+1}$ is below $b_{l+1}$. An earlier neighbor has no let
 
 **Restriction.** Let $A=X_n$. Keep only the pairs with both letters in $A$ and the words of $K$ over $A$. For letters $a,x\in X_{n-1}$ the partner $s_a(x)$ is in $A$, so nothing changes for them. Whether two words over $A$ are neighbors depends only on pairs in $A$. So rule 1 holds: a rejected word over $X_l$ has its witness over $X_{l+1}$, and a kept word has no earlier kept neighbor at all. In rule 2, the letter $a_{ij}$, the tested members $q$ and the tested words are over $X_{n-1}$. The images are in $A$, and restriction keeps inclusions of matchings. $\square$
 
-**Corollary (draft).** ZFC with 0♯ proves R. By [How many destinations?](../../woodin/partial-swaps/destinations.md#a-substantially-lower-upper-bound-for-the-uncapped-problem) it proves Partial Swaps, and by section 7 Partial Swaps implies R over ZFC.
+**Corollary (checked by a second reader, assuming the results cited).** ZFC with 0♯ proves R. By [How many destinations?](../../woodin/partial-swaps/destinations.md#a-substantially-lower-upper-bound-for-the-uncapped-problem) it proves Partial Swaps, and by section 7 Partial Swaps implies R over ZFC.
 
 ## 6. Lower bound
 
@@ -225,11 +231,11 @@ So distinct active letters have distinct members, and members are earlier letter
 5. *Coding.* If $u<b_i$ and $\vec q<u$, then $\{x<u\text{ active}:\phi^{<u}(x,\vec q)\}$ is the member set of an active letter below $b_i$, for each instruction $\phi$. Take $z$ as above. By 2, $z<b_i$ and $\alpha=p(u,z)<b_i$, and $\alpha>p(u,0)\ge u$. If $\alpha$ is inactive, either an earlier active letter has these members, or they are an initial segment of reserved letters below $u$. The latter is the member set of $o(r)$ for the least $r$ with $o(r)$ not in it, and $r\le u$.
 6. *Bounded subsets do not escape.* If $y$ is active and all its members are below some $v<b_i$, then $y<b_i$. Suppose $y\ge b_i$, and choose $j>i$ with $y\le b_j$. Take $f$ in a family for $(i,j)$ that covers $y$. Then $f(y)>b_j\ge y$ is active, its members are below $f(v)=v$, and for $x<v$ we have $x\mathrel Ey\iff x\mathrel Ef(y)$, because $f(x)=x$. So $y$ and $f(y)$ are distinct active letters with the same members. Contradiction. (All fixed $x<v$ may be used in the one map $f$, since $f$ is the identity on all of $L_{<b_i}$.)
 
-**One structure.** Consider the language $<,D,Q,U_0,E$ with constants $\beta_0<\beta_1<\cdots$, and the following axiom schemes: $<$ is a linear order; the basic facts on $D$ listed below; least letters for bounded formulas; the clause for $Q$ and facts 1 to 4; extensionality, "members are earlier" and the rows of reserved letters; facts 5 and 6, with $\beta_i$ for $b_i$; and, for each finite list $\Phi$ of bounded formulas in the whole language and each $i<j$, a letter $a<\beta_{j+2}$ whose nonempty family has the properties of 6.1 and satisfies (1) for $\Phi$. The letter $a$ may depend on $\Phi$.
+**One structure.** Consider the language $<,D,Q,U_0,E$ with constants $\beta_0<\beta_1<\cdots$, and the following axiom schemes: $<$ is a linear order; the basic facts on $D$ listed below; least letters for bounded formulas; the clause for $Q$ and facts 1 to 4; extensionality; "if $x\mathrel Ey$, then $x$ and $y$ are active and $x<y$"; the rows of reserved letters; facts 5 and 6, with $\beta_i$ for $b_i$; and, for each finite list $\Phi$ of bounded formulas in the whole language and each $i<j$, a letter $a<\beta_{j+2}$ whose nonempty family has the properties of 6.1 and satisfies (1) for $\Phi$. The letter $a$ may depend on $\Phi$.
 
 The *basic facts on $D$* are: $D(x,y,z)$ holds when two of the letters agree; $D(x,y,z)$ implies $D(x,z,y)$; if $x,y,z$ are distinct and $D(x,y,z)$ holds, then $y<x$ and $z<x$ (moved letters are earlier than the letter that moves them); if also $D(x,y,z')$ holds with $z'\ne x,y$, then $z=z'$ (a letter has at most one partner). They hold in every finite witness, and hence in every limit order of 6.1. They say that each letter $q$ names a matching of earlier letters. So in the new structure $D_q$, $s_q$ and $f_q$ are defined from $D$ by bounded formulas, and $f_q$ is a function with values below $q$ on the letters it moves.
 
-Finitely many of these axioms hold in some $L$ as above with $\beta_i=b_{h+i}$ for a fixed $h$, if the graph is chosen for all the formulas that occur. By compactness there is one structure that satisfies them all. Every axiom has bounded quantifiers and speaks only about letters below one $\beta_k$, where $k$ depends on the axiom. So all axioms stay true if we keep exactly the letters that lie below **at least one** of $\beta_0,\beta_1,\ldots$ and discard the others. No fixed $k$ is chosen here. In the result the letters $\beta_k$ are cofinal. Write $L$ again for it.
+Finitely many of these axioms hold in some $L$ as above with $\beta_i=b_{h+i}$ for a fixed $h$, if the graph is chosen for all the formulas that occur. By compactness there is one structure that satisfies them all. Every axiom is of one of two kinds. Either it speaks only about letters below one $\beta_k$, where $k$ depends on the axiom. Or it says something about all letters $\vec x$, and its other quantifiers are bounded by letters among $\vec x$ or by some $\beta_k$. Linearity of the order, the facts on $D$, least letters and extensionality are of the second kind. Axioms of both kinds stay true if we keep exactly the letters that lie below **at least one** of $\beta_0,\beta_1,\ldots$ and discard the others. No fixed $k$ is chosen here. In the result the letters $\beta_k$ are cofinal. Write $L$ again for it.
 
 ### 6.4 Models of ZFC
 
@@ -280,7 +286,7 @@ Let $T_{\rm rem}$ be ZFC together with the axioms "there are at least $r$ remark
 
 For fixed $n$ the two directions do not match, and no claim is made.
 
-**Proposition C (strictly below Partial Swaps; draft).** ZFC with one virtually Woodin cardinal proves $\operatorname{Con}(\mathrm{ZFC}+R)$. Hence over ZFC Partial Swaps implies R. If ZFC + R is consistent, it does not prove Partial Swaps.
+**Proposition C (strictly below Partial Swaps; checked by a second reader, assuming the results cited).** ZFC with one virtually Woodin cardinal proves $\operatorname{Con}(\mathrm{ZFC}+R)$. Hence over ZFC Partial Swaps implies R. If ZFC + R is consistent, it does not prove Partial Swaps.
 
 *Proof.* Let $\delta$ be virtually Woodin. Then $\delta$ is inaccessible, and unboundedly many $\kappa<\delta$ have, for each regular $\theta\in(\kappa,\delta)$, a generic elementary $H_\theta\to H_\nu$ with critical point $\kappa$ that sends $\kappa$ above $\theta$ ([definition page](../../../definitions/virtually-woodin.md)). Restrict it to $L_\lambda$ for an $L$-cardinal $\lambda<\theta$. By remark (i), $E(\kappa,\lambda)$ holds for all $L$-cardinals $\lambda\in(\kappa,\delta)$. By Lemma 2 these $\kappa$ are remarkable in $L_\delta$, which is a model of ZFC. So $\operatorname{Con}(T_{\rm rem})$ holds, hence R, and R holds in $V_\delta$ too. This proves the first sentence. Partial Swaps implies over ZFC the consistency of ZFC with one virtually Woodin cardinal ([virtual.md](../../woodin/partial-swaps/virtual.md), section 6). That theory proves R, and a false $\Pi^0_1$ sentence would be refutable, so R is true. If ZFC + R proved Partial Swaps, it would prove this consistency statement, hence its own consistency. $\square$
 
@@ -317,9 +323,9 @@ Numbers refer to [method/criteria.md](../../../method/criteria.md).
 
 ## 10. What is not shown
 
-* **Two readers of the same model as the writer read the first version. Nobody has read the repaired text, and nothing is checked in Lean.** The step with the greatest risk is the finite coding in 6.2. It adapts a coding that two readers accepted, but the restriction to words with first letter largest is new. Each reader of this note built one complete graph for a small recursion with a program of their own, including a call that lowers the first letter, and found no wrong bit on 12 random systems with 14 letters. Those programs are not in this repository. No graph for the full list of formulas of 6.3 and 6.5 was built.
+* **Two readers of the same model as the writer read the first version, and a third one, again the same model, read the repaired text. Nobody has read the repair of section 12, and nothing is checked in Lean.** The step with the greatest risk is the finite coding in 6.2. It adapts a coding that two readers accepted, but the restriction to words with first letter largest is new. Each reader of this note built one complete graph for a small recursion with a program of their own, including a call that lowers the first letter, and found no wrong bit on 12 random systems with 14 letters. The third reader compiled two larger recursions, one of them the relation $Q$ of section 6.3, and also found no wrong bit (see report c). Those programs are not in this repository. No graph for the full list of formulas of 6.3 and 6.5 was built.
 * The strength of Partial Swaps with one interval and full words is open here. So it is not known how much of the drop from virtually Woodin to remarkable is due to local words.
-* Other steps to read closely are the passage to one structure at the end of 6.3 and the meaning of the relations on the target side in 6.5.
+* Another step to read closely is the passage to one structure at the end of 6.3, which was changed last.
 * No statement is made about one remarkable cardinal alone, or about the strength of R for a fixed $n$.
 * All comparisons are over ZFC. Nothing is claimed over PA.
 * R is not derived from Deletion or UNF, and no finite reduction between R and Partial Swaps is given. The comparison in section 7 goes through consistency.
@@ -342,3 +348,16 @@ Two reports were written on the first version: [report a](../../../reviews/remar
 8. **The row $y=k$ in Deletion** (a6). Right. Section 1 now names the exception. Theorem 1 speaks only of the new form, where every jump sends $k$ above $k$, so it is not affected.
 
 One more change was made without a request. The sentence on 0♯ at the end of section 3 rests on a fact for which no source was opened. It now says "if that is right". Nothing uses it.
+
+## 12. Changes after the third reading
+
+Written by Claude (claude-opus-5-6) on 2027-01-01, in the job that wrote [report c](../../../reviews/remarkable-one-request/review-c.md). That reader went through the whole repaired note before opening the earlier reports. Every gap named in reports a and b is closed by the present text. No statement of a theorem, proposition or lemma changed.
+
+1. **A missing axiom in "One structure"** (section 6.3, used in 6.4). The list had "members are earlier", but not that members are *active*. In section 6.4, $N_i$ consists of active letters only. So without this axiom the new structure is not shown to have $N_i$ transitive, and Extensionality does not follow. The axiom is added. It holds in every limit order, because the members of a letter are defined as active letters.
+2. **A wrong description of the axioms** (same paragraph). It said that every axiom speaks only about letters below one $\beta_k$. That is false for "$<$ is a linear order", for the facts on $D$, for least letters and for extensionality, which speak about all letters. They are universal statements whose inner quantifiers are bounded by their variables. Such statements stay true in an initial segment, so the conclusion stands.
+
+Both repairs touch Theorem 3 only. It stays a draft until someone has read them. Three remarks, which change nothing:
+
+- *On Proposition B.* It also holds with the size bound. The letters $c,e$ add at most $2l$ letters at stage $l$, and the term $(1+n^2)q_l^2$ has room for them.
+- *On the guard in 6.2.* A call that lowers the first letter, read positively, already has the value $G\wedge R^{u'}$. The guard matters where the value of $R^{u'}$ itself is meant, as in the comparison of levels.
+- *On Proposition C.* It uses the implication from $\operatorname{Con}(T_{\rm rem})$ to R and the lower bound for Partial Swaps. It does not use Theorem 3.
