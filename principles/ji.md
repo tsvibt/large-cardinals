@@ -42,6 +42,7 @@ Nothing about it is checked in Lean.
 | bound | kind | status | where |
 |---|---|---|---|
 | ZFC with one Vopěnka cardinal proves it | paper proof | draft. Two readers found an error in one step of this text. A later note proves that step correctly (see below) | [upper argument](../results/program/quantifier-tradeoffs/Jumps.md#upper-argument) |
+| The same bound, in a later note written out without the false step | paper proof | checked by a second reader, assuming a published theorem of Hamkins. Two readings, both by the same model as the writer (Claude) | [short domains](../results/program/quantifier-tradeoffs/Jumps-short-domains.md) |
 | It implies finite UNF, over ZFC | paper proof, in ZFC | draft | [why it implies finite UNF](../results/program/quantifier-tradeoffs/Jumps.md#why-it-implies-finite-unf) |
 | Through UNF: uniform $\Pi^0_2$ reflection for ZFC with proper classes of strong and of Woodin cardinals | paper proof, through the row above and the bound for UNF | draft: the step from this statement to UNF. The [bound for UNF](unf.md#status-and-bounds) is checked by a second reader, assuming a published theorem | [two successive collapses](../results/unf/copying-jumps/UNF-squares.md#1-proposed-result) |
 | Finite UNF implies it | not claimed | open | [opening paragraph](../results/program/quantifier-tradeoffs/Jumps.md) |
