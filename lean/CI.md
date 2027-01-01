@@ -2,7 +2,29 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the scripts and guides in this folder, the workflow file, and the public release pages and source files of the tools named below. Not peer reviewed.
 
-The workflow [lean.yml](../.github/workflows/lean.yml) asks GitHub Actions, GitHub's build service, to build the Lean packages on a clean machine. **It has not run yet.** Nothing on this page raises the status of a theorem. The build state is kept in [README.md](README.md#build-state).
+Updated on 2027-01-01 by Anthropic Claude (model claude-opus-5-6) after the first run, from a record of its jobs, steps and times.
+
+The workflow [lean.yml](../.github/workflows/lean.yml) asks GitHub Actions, GitHub's build service, to build the Lean packages on a clean machine. **It ran for the first time on 1 January 2027, and all three jobs succeeded** ([the first run](#the-first-run)). Nothing on this page raises the status of a theorem. The build state is kept in [README.md](README.md#build-state).
+
+## The first run
+
+The run was started by hand on 1 January 2027, without the option `replay`, on `main` as first published to the project's repository. Every step of every job ended with success.
+
+| job | package | result | time |
+|---|---|---|---|
+| `cardinals` | `cardinals` | success | 42 min 56 s |
+| `replay-windows` | `replay` | success | 4 min 44 s |
+| `replay-windows/steel` | `replaySteel` | success | 19 min 8 s |
+
+From that run up to this update, no Lean file, build script or workflow file changed, only three `.md` files under `lean/`.
+
+**What this shows.** The three packages compile on a clean machine with the pinned versions of Lean and of the libraries. The checks that the scripts run also passed: examples and audits of the axioms used, and for `cardinals` its focused audit scripts as well. For `steel`, the script also runs `leanchecker` on `ReplaySteel`, so the proofs there went through the kernel again.
+
+**What this does not show.**
+
+- `leanchecker` did not re-check `cardinals` and `replay`, because the option `replay` was off.
+- It says nothing about whether the Lean statements mean what the prose says. That is a comparison for readers ([reports](../reviews/INDEX.md)).
+- This page was updated from the record of steps and times. The text that the audits printed was not read for it.
 
 ## When it runs
 
@@ -95,16 +117,17 @@ The smaller inherited packages are also pinned to one commit each in the manifes
 - **The third-party sources may disappear.** The `steel` build fails if those repositories are deleted or the commits removed.
 - **Lean archives fetched by elan are not checked against a digest.** The workflow does not check them, and no such check was found in elan's two source files on downloading and installing. The rest of elan was not read.
 - **Compiled Mathlib files are trusted.** They come from Mathlib's server. `leanchecker` checks the project's own modules against them, not the files themselves.
-- **Time is unknown.** No build time is recorded in the sources. Foundation has 336 Lean files. DerivedModel and SetModel have 649 together, of which Lake compiles only those needed. GitHub stops any job after 6 hours. If a job reaches its limit, it starts from nothing next time. The remedy would be to cache compiled files with the official `actions/cache`.
-- **Memory is unknown.** GitHub's standard Linux machine has 4 processors and 16 GB for a public repository, but 2 and 8 GB for a private one ([GitHub's table](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)). The workflow allows 3 parallel Lean processes in the first case and 2 in the second. A manual run with `replay` loads all of `cardinals` in one `leanchecker` process, which may need more than there is.
-- **Disk is tight.** The same table gives 14 GB. Each job prints its disk use at the end.
-- **Builds are long.** One push can start three jobs of several hours.
-- **The Mathlib download may fail.** The sources report that it failed for `cardinals` on their machine. `check.sh` stops in that case.
+- **Time.** The first run took between 5 and 43 minutes per job. A run with `replay` has not been timed. Foundation has 336 Lean files. DerivedModel and SetModel have 649 together, of which Lake compiles only those needed. GitHub stops any job after 6 hours. If a job reaches its limit, it starts from nothing next time. The remedy would be to cache compiled files with the official `actions/cache`.
+- **Memory.** The first run stayed within the limits, without `replay`. How much it used was not read. GitHub's standard Linux machine has 4 processors and 16 GB for a public repository, but 2 and 8 GB for a private one ([GitHub's table](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)). The workflow allows 3 parallel Lean processes in the first case and 2 in the second. A manual run with `replay` loads all of `cardinals` in one `leanchecker` process, which may need more than there is.
+- **Disk is tight.** The same table gives 14 GB. The first run fitted. Each job prints its disk use at the end.
+- **Builds are long.** One push can start three jobs, the longest about three quarters of an hour.
+- **The Mathlib download may fail.** The sources report that it failed for `cardinals` on their machine. `check.sh` stops in that case. In the first run here it worked.
 
 ## What was not verified
 
-- The workflow has never run. It was written without Lean or a workflow checker at hand.
-- Whether the jobs fit the time, memory and disk limits.
-- Whether the `cardinals` build works from start to finish in one go. The sources report that its steps passed, but not in a single run of `check.sh`.
+- A run with the option `replay`, and whether it fits the time and memory limits.
+- The printed output of the axiom audits in the first run. Only the success of the steps is recorded.
 
-After a build has passed, record its commit and date in [README.md](README.md#build-state).
+Two earlier doubts are settled by the first run. The jobs fit the limits without `replay`. The `cardinals` build works from start to finish in one run of `check.sh`, which the sources had not reported.
+
+After a later build that matters, record its date in [README.md](README.md#build-state).

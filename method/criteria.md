@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's written guidance of 24 to 30 December 2026, a guide to simplification written by an AI system on 29 December, and a checked list of the project lead's directions, with examples from the project's notes up to 31 December. The sources are in the private working repository. Not peer reviewed.
 
+Revised on 2027-01-01 by Anthropic Claude (model claude-opus-5-6): on that day Tsvi Benson-Tilsen widened the scope. New is the section [Scope](#scope-since-1-january-2027); criteria 3, 4 and 6 now point to it. What held before is told under [How the guidance changed](#how-the-guidance-changed).
+
 The project looks for short questions about finite objects whose answers need large cardinals: axioms of infinity that go beyond ZFC, the usual axioms of set theory. This page says what counts as a good find.
 
 **What the criteria are for.** They are tests for *new candidates*. They do not gate proof work. A proof, a counterexample or a Lean formalization about a principle already in the project is worth having whether or not the principle meets every criterion.
@@ -29,7 +31,7 @@ The project looks for short questions about finite objects whose answers need la
    - *Why:* otherwise the question is only a code for the axiom behind it.
    - *Example:* Conflicting Trees asks about the largest families of finite trees that pairwise conflict.
 
-3. **Really finite.** *(Direction.)* Finite data and finite checks. No countable family, infinite strategy or infinite side condition may be hidden inside.
+3. **Really finite.** *(Direction.)* Finite data and finite checks. No countable family, infinite strategy or infinite side condition may be hidden inside. Since 1 January 2027 there is one exception: a statement may ask *openly* for one countably infinite object, under the conditions in [Scope](#scope-since-1-january-2027).
    - *Why:* the surprise is that finite objects need large infinities.
    - *Example:* one version of Replay Windows speaks of computable colorings of integer tuples. The next form needs only one finite board size that serves every coloring.
 
@@ -37,13 +39,13 @@ The project looks for short questions about finite objects whose answers need la
    - *Why:* any strong theory can be coded this way, so the strength would teach nothing.
    - *What is allowed:* finite approximations to one particular mathematical object, and proofs that rebuild models from the finite answer.
    - *Example of a failure:* an early graph principle, "First hits and partners", had rules for membership, witnesses and collecting. With the one rule that came from the large cardinal removed, the rest still had a proposed link to the soundness of ZFC.
-   - *What happens to such ideas:* they are still recorded. The atlas may show them, drawn as the least elegant kind of principle, and Lean proofs about them are welcome. *(Direction.)*
+   - *What happens to such ideas:* they are still recorded. The atlas may show them, drawn as the least elegant kind of principle, and Lean proofs about them are welcome. Since 1 January 2027 they may also be included in the collection, if they carry a visible mark of their own ([Scope](#scope-since-1-january-2027)). *(Direction.)*
 
 5. **Few rules, and natural ones.** *(Direction.)* Each rule should come naturally to someone who studies the finite operation for its own sake. It should not be there only to help a lower-bound proof. Best of all, a few laws force everything.
    - *Why:* added machinery is the usual way in for a disguised model.
    - *Example:* two laws determine every Laver table.
 
-6. **Quantifiers: no limit, but each one has a cost.** *(Direction; the details of the trade are guidance.)* A quantifier is a "for every" or a "there is". No candidate is ruled out for having many. Between two candidates that are otherwise alike, take the one with the shorter quantifier prefix, or with fewer unbounded switches between the two kinds. What follows the prefix counts as well: the plainer that part is, the better. These two aims can pull apart. No fixed rule says which wins, so say what was traded.
+6. **Quantifiers: no limit, but each one has a cost.** *(Direction; the details of the trade are guidance.)* A quantifier is a "for every" or a "there is". No candidate is ruled out for having many. Between two candidates that are otherwise alike, take the one with the shorter quantifier prefix, or with fewer unbounded switches between the two kinds. What follows the prefix counts as well: the plainer that part is, the better. These two aims can pull apart. No fixed rule says which wins, so say what was traded. Which classes are in scope, and when, is said in [Scope](#scope-since-1-january-2027).
    - *Why:* extra quantifiers can make a statement much simpler to read, and few quantifiers make it more concrete.
    - *Example:* "Moving words", a form of the Partial Swaps principle, says that a search of stated, bounded size succeeds for every n. One failed search would refute it. Purely universal statements like this are welcome and worth pointing out.
 
@@ -97,6 +99,32 @@ The project looks for short questions about finite objects whose answers need la
     - *Why:* the long-term picture is a range of finite questions of different strengths.
     - *Example:* a comparison of 31 December put the Woodin and Vopěnka regions first for this reason.
 
+## Scope since 1 January 2027
+
+This section says which statements may enter the collection at all. Criteria 1 to 17 then say how good they are. The words "may be included" mean exactly that: nobody has to include such a statement.
+
+**The classes.** A statement is sorted by its unbounded quantifiers over numbers or finite objects. What follows them must be a check that a computer can finish.
+
+- **Π⁰₁**: "for every x, the check succeeds". **Π⁰₂**: "for every x there is a y". These two stay the normal case.
+- **Π⁰₃**: "for every x there is a y such that for every z". **Π⁰₄** adds one more "there is".
+- **Σ¹₁**: "there is an infinite set of numbers such that", followed by a condition about numbers only. This is the one class here that speaks of an infinite object.
+
+**Higher classes.** *(Direction; the wording and the examples are the writer's.)* A statement of class Π⁰₃, Π⁰₄ or Σ¹₁ may be included when it is a particularly good one. Examples of good reasons, alone or together:
+
+- it has a strength that nothing else in the collection has;
+- apart from its quantifiers it is simpler than the Π⁰₂ or Π⁰₁ statements it would stand beside.
+
+*Example:* the infinite form of [Deletion](../principles/deletion.md) is Σ¹₁. It replaces "some index survives any given number of rounds" by "every index survives the first round".
+
+**Finite pieces of models.** *(Direction.)* A statement may also be included when it openly builds finite pieces of a countable model of some theory. The condition is a mark that tells every reader that the statement ranks lower in interest, for want of simplicity. The mark must be a sign made for this purpose. An inelegant statement does not count as marked.
+
+- In the texts, the mark is the phrase **model-fragment construction** in the column "kind" of [complexity and kind](complexity-and-kind.md), and the same phrase on the principle's own page.
+- On the site, the mark has to be a visible sign of its own.
+
+**What did not change.** *(The writer's reading.)* Criterion 4 still describes a fault in a candidate that is meant to be simple. A model fragment does not become a good principle by being marked. Statements above Σ¹₁, such as "every game of this infinite kind has a winning strategy", are still outside the scope.
+
+**What to record.** For every new principle: its class as written, a lower class if one is proved (with the base theory and the source), and its kind. [Complexity and kind](complexity-and-kind.md) has the list so far. [Candidates under the wider scope](../results/program/wider-scope-candidates.md) lists older ideas that the change may let in.
+
 ## In short
 
 The shortest version of the test uses criteria 1, 13 and 15: a question that is easy to state, a proof that it gives back a lot of strength, and no earlier publication of it. *(Direction.)* It sums up the list and does not replace it.
@@ -107,7 +135,9 @@ The shortest version of the test uses criteria 1, 13 and 15: a question that is 
 
 **Stage two, from 28 December 2026.** The main work became proving things about F and RW. The criteria became optional reading for people designing new principles. They are no longer a reason to drop a proof. If ZFC turns out to prove F or RW, or if one of them turns out to imply the Laver period statement, that counts as a valuable result. The criteria stayed in use as the test for new candidates when the search went on.
 
-Two points of detail:
+**Stage three, from 1 January 2027.** The scope became wider, as the section [Scope](#scope-since-1-january-2027) says. Before that day no candidate was ruled out for the number of its quantifiers, but its objects had to be finite, so an infinite object was outside the scope. Statements that build pieces of models were recorded, and shown at most as the least elegant kind. Both kinds may now be included on the conditions given there. The criteria for a good find stayed the same.
 
-- **Models.** The first stage already allowed proofs that rebuild models. The second stage encourages this more plainly. In both stages they are kept out of the finite statement.
+Two points of detail on the first two stages:
+
+- **Models.** The first stage already allowed proofs that rebuild models. The second stage encourages this more plainly. In both of these stages they are kept out of the finite statement.
 - **Quantifiers.** Until 30 December the guidance leaned toward statements of the form "for every k there is a w", with purely universal ones also welcome. Since then there is no limit, as criterion 6 says.

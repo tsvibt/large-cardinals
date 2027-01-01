@@ -28,7 +28,7 @@ To work on an open question, try [what one huge cardinal gives for F](results/f/
 
 ## Path 2: checking the Lean proofs
 
-"Lean-checked" on this path repeats what the sources report. **The workflow that builds the packages here is prepared and has not run yet.** So no build in this repository confirms any of it. F and RW themselves are not proved in Lean. What is checked is what implies them and what they imply.
+"Lean-checked" on this path first repeated what the sources report. **On 1 January 2027 all three packages were also built in this repository's continuous integration, with success** ([what the run shows](lean/CI.md#the-first-run)). F and RW themselves are not proved in Lean. What is checked is what implies them and what they imply.
 
 1. [Lean formalizations: what is checked, and what is not](lean/README.md). The list of theorems, their hypotheses, and the build state. Read the "assumes" columns. *Explanation; it is the reference for the build state.*
 2. [The statement of F in words](principles/f.md#finite-statement), beside its Lean definition, `Table.IsF` in [Basic.lean](lean/cardinals/Cardinals/Triples/Basic.lean). Lean checks proofs, not meanings, so compare the two yourself. Step 5 links what two AI readers found. *F is open.*
@@ -40,7 +40,7 @@ To work on an open question, try [what one huge cardinal gives for F](results/f/
 8. [WLower.lean](lean/replay-windows/Replay/WLower.lean), theorem `W.lower`, with its guide [ONE-WOODIN.md](lean/replay-windows/ONE-WOODIN.md). The lower bound for RW. A theorem of Koellner and Woodin enters as an unproved hypothesis, which an axiom report does not show. *Lean-checked only as an implication from that hypothesis, reported by the source.*
 9. [Do the Lean theorems about RW say what the prose says?](reviews/2026-12-31-claude-rw-lean-statements-summary.md) The same comparison for RW. *Verdict: holds with repairs named. No error and no gap stands, only points of wording. No proof was read and no build was run.*
 10. [`sorry` and axioms](lean/README.md#sorry-and-axioms). What a text search found, and what such a search cannot show. *Explanation.*
-11. [How the packages are built in the open](lean/CI.md). Pinned versions, downloads and risks. To build by hand, use the commands under "How to build" in [step 1](lean/README.md), because a plain `lake build` does not work for every package. *Explanation; it says that the workflow had not run when it was written.*
+11. [How the packages are built in the open](lean/CI.md). Pinned versions, downloads and risks. To build by hand, use the commands under "How to build" in [step 1](lean/README.md), because a plain `lake build` does not work for every package. *Explanation; it has the result of the first run.*
 
 ## Path 3: how AI systems produced this, and how far to trust it
 

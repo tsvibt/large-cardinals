@@ -4,12 +4,13 @@
     python3 tools/reviews_index.py            rewrite the tables
     python3 tools/reviews_index.py --check    change nothing; exit code 1 if the page is out of date
 
-It reads every reviews/*-summary.md and every ledger entry, and replaces the text between the two marker lines of
-reviews/INDEX.md. Nothing outside the markers is touched. It copies what the summaries say and decides nothing itself,
-with one exception: the principle column comes from the file name of the summary (see PAGES and EXTRA below).
+It reads every reviews/*-summary.md, every reviews/<folder>/summary.md and every ledger entry, and replaces the text
+between the two marker lines of reviews/INDEX.md. Nothing outside the markers is touched. It copies what the summaries say and decides nothing itself,
+with one exception: the principle column comes from the name of the summary's file or folder (see PAGES and EXTRA below).
 Exit code 2 means that a summary could not be read in full; the page is then left as it was.
-Standard library only. Written by Claude (claude-opus-5-6), 31 December 2026.
+Standard library only. Written by Claude (claude-opus-5-6), 31 December 2026; folders added 1 January 2027.
 """
+import os
 import re
 import sys
 from pathlib import Path
@@ -27,9 +28,22 @@ PAGES = {"lp": "lp-plus", "ps": "partial-swaps", "d": "deletion", "a": "arrows",
 EXTRA = {
     "f-expression-and-partial-forms": ["fc", "pf"],
     "f-tree-algebra": ["q"],
+    "f-partial-domain": ["p"],
+    "fc-to-f-in-pa": ["f"],
+    "missing-ranks-and-xm": ["ec", "xm"],
+    "remarkable-one-request": ["deletion", "partial-swaps"],
+    "wider-greedy-kernels-exact-strength": ["gw"],
+    "wider-one-infinite-family": ["deletion"],
     "nearby-versions-refuted": ["arrows", "et"],
     "rw-below-laver-periods": ["lt"],
     "rw-equivalent-forms": ["3q", "et", "fp"],
+    "three-first-moved": ["deletion"],
+    "four-first-moved": ["deletion"],
+    "one-interval-full-words": ["partial-swaps"],
+    "search-large-notions": ["lt", "l2"],
+    "even-first-moved": ["deletion"],
+    "largest-first-implies-r": ["partial-swaps"],
+    "search-virtual-notions": ["partial-swaps"],
 }
 
 
@@ -69,7 +83,7 @@ def readers(text, path):
         raise ValueError(f"{path.name}: no table with the columns report, reader, verdict")
     out = []
     for row in rows[start + 2:]:
-        if len(row) < 3 or not re.fullmatch(r"[a-z]", row[0]):
+        if len(row) < 3 or not re.fullmatch(r"[a-z](, on the (repaired|revised) text)?", row[0]):
             break
         out.append(row[:3])
     if len(out) < 2:
@@ -92,13 +106,39 @@ def remark(text):
     return " ".join([first, *more])
 
 
+def name_of(path):
+    """The path of a summary below reviews/, as the index links it."""
+    return path.relative_to(REVIEWS).as_posix()
+
+
+def slug_of(path):
+    """The name of a review without date, agent and ending: from the folder, or else from the file name."""
+    if path.parent != REVIEWS:
+        return path.parent.name
+    return re.sub(r"^\d{4}-\d\d-\d\d-[a-z]+-|-summary\.md$", "", path.name)
+
+
+def relink(text, path):
+    """Make the relative links of a summary in a folder right for a page that lies directly in reviews/."""
+    if path.parent == REVIEWS:
+        return text
+
+    def new(found):
+        target, mark, anchor = found.group(1).partition("#")
+        if re.match(r"[a-z]+:", target):
+            return found.group(0)
+        full = os.path.normpath(os.path.join(path.parent.name, target or path.name))
+        return f"]({full}{mark}{anchor})"
+    return re.sub(r"\]\(([^)\s]+)\)", new, text)
+
+
 def ledger_entries(name, slug):
     """Ledger entries about this review (by file name, or linked above their first heading) that ask for work."""
     out = []
     for path in sorted((ROOT / "ledger").glob("2*.md")):
         text = path.read_text(encoding="utf-8")
         wanted = re.search(r"^for:[ \t]*(codex|claude|anyone)\b", text, re.M)
-        about = path.stem.endswith("-review-" + slug) or name in text.split("\n## ")[0]
+        about = path.stem.endswith(("-review-" + slug, "-research-" + slug)) or name in text.split("\n## ")[0]
         if about and wanted:
             status = field(text, "status", path)
             out.append(f"[yes](../ledger/{path.name}), for {wanted.group(1)}, {status}")
@@ -107,21 +147,21 @@ def ledger_entries(name, slug):
 
 def build():
     rows, claims, count = [], [], dict.fromkeys(VERDICTS, 0)
-    summaries = sorted(REVIEWS.glob("*-summary.md"))
+    summaries = sorted(REVIEWS.glob("*-summary.md")) + sorted(REVIEWS.glob("*/summary.md"))
     for path in summaries:
-        text = path.read_text(encoding="utf-8")
+        text, name = relink(path.read_text(encoding="utf-8"), path), name_of(path)
         title = re.sub(r"^#\s*(Summary of \w+ reports:\s*)?", "", text.splitlines()[0])
         title = cell(title[:1].upper() + title[1:])
-        slug = re.sub(r"^\d{4}-\d\d-\d\d-[a-z]+-|-summary\.md$", "", path.name)
+        slug = slug_of(path)
         verdict = field(text, "verdict", path)
         kind = next((v for v in VERDICTS if verdict.startswith(v)), None)
         if kind is None:
-            raise ValueError(f"{path.name}: unknown verdict '{verdict}'")
+            raise ValueError(f"{name}: unknown verdict '{verdict}'")
         count[kind] += 1
         each = "<br>".join(f"{a}, {cell(r)}: {cell(v)}" for a, r, v in readers(text, path))
-        rows.append(f"| {title} | {principles(slug)} | {each} | **{cell(verdict)}** | {ledger_entries(path.name, slug)} "
-                    f"| [summary]({path.name}) |")
-        claims.append(f"- **{title}** ([summary]({path.name}))\n"
+        rows.append(f"| {title} | {principles(slug)} | {each} | **{cell(verdict)}** | {ledger_entries(name, slug)} "
+                    f"| [summary]({name}) |")
+        claims.append(f"- **{title}** ([summary]({name}))\n"
                       f"  - Claim: {' '.join(field(text, 'claim', path).split())}\n"
                       f"  - Verdict: {verdict}. {remark(text)}".rstrip())
     done = {p.name[: -len("-summary.md")] for p in summaries}

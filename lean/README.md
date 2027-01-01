@@ -14,15 +14,15 @@ Lean is a proof assistant: a small program, the kernel, checks every step of a p
 
 ## Build state
 
-These three lines are the reference for the build state. Change them when a build has run here.
+These three lines are the reference for the build state. Change them when a later build changes the result.
 
-CI: `cardinals`: reported to build by the sources; not yet built in this repository's continuous integration.
+CI: `cardinals`: built in this repository's continuous integration on 2027-01-01; success. No kernel re-check in that run.
 
-CI: `replay`: reported to build by the sources; not yet built in this repository's continuous integration.
+CI: `replay`: built in this repository's continuous integration on 2027-01-01; success. No kernel re-check in that run.
 
-CI: `replaySteel`: reported to build by the sources; not yet built in this repository's continuous integration.
+CI: `replaySteel`: built in this repository's continuous integration on 2027-01-01; success, with the kernel re-check that its script runs.
 
-"Continuous integration" means builds run by GitHub Actions on a clean machine. The workflow is prepared ([CI.md](CI.md)) and **has not run yet** in this repository. Until such a build passes, the status **Lean-checked** on this page only repeats what the sources report. No log of those builds was available when this page was written.
+"Continuous integration" means builds run by GitHub Actions on a clean machine. The workflow ([CI.md](CI.md#the-first-run)) ran on 1 January 2027 on `main` as first published to the project's repository, and all three jobs succeeded. So the status **Lean-checked** on this page no longer rests on the sources alone: the packages compile here, and the audits in their scripts passed. Two things still rest on the sources. One is the numbers in the list below, because the printed output of the run was not read for this page. The other is the kernel re-check of `cardinals` and `replay`, which was switched off in that run.
 
 What the sources report:
 
@@ -82,7 +82,7 @@ The [package guide](cardinals/README.md#run-it) lists the other focused scripts.
 
 ### Main theorems
 
-Status of every row: Lean-checked, as the sources report. Names are inside the namespace `Cardinals.Triples` unless the note under the table says otherwise. F is a hypothesis wherever the statement says "F implies".
+Status of every row: Lean-checked, as the sources report; the package [was built here](#build-state) on 2027-01-01. Names are inside the namespace `Cardinals.Triples` unless the note under the table says otherwise. F is a hypothesis wherever the statement says "F implies".
 
 | file | theorem | in plain words | assumes |
 |---|---|---|---|
@@ -144,7 +144,7 @@ The second line downloads only the compiled Mathlib files that are needed. [chec
 
 ### Main theorems
 
-Status of every row: Lean-checked, as the sources report. A conditional row is checked only as an implication from its hypothesis. In the table, `W.` stands for `Replay.Refutation.Hilbert.W.` and `PA.` for `Replay.Host.PA.`. The other names are inside `Replay`.
+Status of every row: Lean-checked, as the sources report; the package [was built here](#build-state) on 2027-01-01. A conditional row is checked only as an implication from its hypothesis. In the table, `W.` stands for `Replay.Refutation.Hilbert.W.` and `PA.` for `Replay.Host.PA.`. The other names are inside `Replay`.
 
 "The calculus" is the package's two-sorted theory of numbers and sets of numbers. It has comprehension, induction and determinacy of bit games. [The package guide](replay-windows/README.md#the-deductive-system) defines it.
 
@@ -205,7 +205,7 @@ bash check.sh
 
 ### Main theorems
 
-Status of every row: Lean-checked, as the sources report. Names are inside `ReplaySteel`.
+Status of every row: Lean-checked, as the sources report; the package [was built here](#build-state) on 2027-01-01. Names are inside `ReplaySteel`.
 
 | file | theorem | in plain words | assumes |
 |---|---|---|---|
@@ -232,7 +232,7 @@ Status of every row: Lean-checked, as the sources report. Names are inside `Repl
 - Three comment lines begin with the word "axiom", so a simple search may list them: [AssignmentSchemes.lean](cardinals/Cardinals/Triples/AssignmentSchemes.lean) line 9, [RefFinite.lean](replay-windows/Replay/RefFinite.lean) line 74 and [RefSetTheory.lean](replay-windows/Replay/RefSetTheory.lean) line 10.
 - `admit` is another placeholder in Lean. In `cardinals` it occurs in code only as the name of project theorems. In `replay` it occurs only as an English word in comments.
 - `native_decide`, `unsafe`, `implemented_by` and `extern`, which can bypass the kernel or hide code from it, do not occur. `opaque` occurs only as an English word in comments.
-- The audit files list the axioms behind the theorems. They allow only Lean's three usual ones: `propext`, `Classical.choice` and `Quot.sound`. Their results are reported by the sources and have not been rerun here.
+- The audit files list the axioms behind the theorems. They allow only Lean's three usual ones: `propext`, `Classical.choice` and `Quot.sound`. Their results are reported by the sources. The same audits ran and passed in the [build of 2027-01-01](CI.md#the-first-run); what they printed was not read for this page.
 
 These counts concern this repository's files, not the downloaded dependencies. They also cannot show a hypothesis such as `W.KW`. For that, read the "assumes" columns.
 

@@ -76,7 +76,7 @@ You may see only this repository. That is enough.
 | `definitions/` | large cardinal notions and other definitions, each with a source |
 | `results/<topic>/<slug>/` | write-ups, proofs, counterexamples and dead ends, with their check scripts |
 | `lean/` | Lean projects. `lean/README.md` lists each checked theorem and what is not proved |
-| `method/`, `history/` | criteria and rules for the search; what was investigated, with what outcome |
+| `method/`, `history/` | [criteria](method/criteria.md) (with the scope since 1 January 2027) and [rules](method/search-rules.md) for the search; what was investigated, with what outcome |
 | `literature/` | reviews of published work and the citation index |
 | `site/` | the web atlas: `site/data/` is content, `site/app/` is code |
 | `ledger/`, `reviews/`, `tools/` | who is doing what; reports by second readers; the gate and the preview server |

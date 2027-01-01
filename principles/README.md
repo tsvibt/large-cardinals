@@ -16,10 +16,10 @@ There are 31 pages: 29 on principles of this project, and 2 on questions from th
 - **Con(T)** says that the theory T proves no contradiction. **R(T)** says more: whenever T proves that a mechanical search succeeds, it does succeed.
 - **PA** is Peano arithmetic. **ZFC** is the usual set theory.
 - **T** is ZFC with the [finite subtlety scheme](../definitions/finite-subtlety-scheme.md): for each standard number d, an axiom that there is a d-subtle cardinal. These cardinals lie far below measurable ones.
-- **Status** is the status of the bounds in the row, in the words defined in [AGENTS.md](../AGENTS.md#status-words). "Draft" means an argument on paper by an AI system, not independently checked. "Checked by a second reader" means by an AI system; [the index of reviews](../reviews/INDEX.md) lists the reviews made here. "Lean-checked" here means: reported by the source, and **not yet rebuilt in this repository's continuous integration**, whose workflow is prepared and has not run.
+- **Status** is the status of the bounds in the row, in the words defined in [AGENTS.md](../AGENTS.md#status-words). "Draft" means an argument on paper by an AI system, not independently checked. "Checked by a second reader" means by an AI system; [the index of reviews](../reviews/INDEX.md) lists the reviews made here. "Lean-checked" here means: reported by the source, in a package that **was rebuilt with success in this repository's continuous integration on 1 January 2027** ([what that shows](../lean/CI.md#the-first-run)).
 - The principles themselves are open unless the row says otherwise: no proof from ZFC alone and no refutation is known here.
 
-The pages give the sources, the exact base theories and the weaker bounds.
+The pages give the sources, the exact base theories and the weaker bounds. How many quantifiers each statement has, and which ones build pieces of a model, is listed in [complexity and kind](../method/complexity-and-kind.md).
 
 ## Project principles
 
@@ -30,7 +30,7 @@ The pages give the sources, the exact base theories and the weaker bounds.
 | F | Full-Domain Triples | [huge](../definitions/huge.md) and [2-huge](../definitions/n-huge.md) | Above: one [almost 2-huge](../definitions/almost-2-huge.md) cardinal, or a weaker rank hypothesis. Below: R(ZFC + an [almost huge](../definitions/almost-huge.md) cardinal), and more. In Lean, above: one measure of 2-huge type; below: R(ZFC + a [diagonal Mahlo](../definitions/diagonal-mahlo.md) iteration). | checked by a second reader: the upper bound on paper, with the tree construction it assumes, the growth of the tables, and the comparison with LT, which assumes a theorem from Hu's preprint. draft: the lower bound on paper. The two Lean bounds are Lean-checked | [f.md](f.md) |
 | Q | Marked Quadruples | [2-huge](../definitions/n-huge.md) | Above: one 2-huge cardinal. Q implies F, so it has every lower bound of F. | the upper bound in Lean's form, and Q ⇒ F, are Lean-checked. checked by a second reader: the upper bound on paper, the growth of the tables, and the comparison with LT, which assumes a theorem from Hu's preprint. The rest is draft | [q.md](q.md) |
 | PF | Partial Functions | the same as F | Equivalent to F over PA. | the equivalence is checked by a second reader (AI, [summary](../reviews/2026-12-31-claude-pf-equivalence-alone-summary.md)); the bounds are draft | [pf.md](pf.md) |
-| FC | Expression Colors | the same as F | Equivalent to F over PA. | draft | [fc.md](fc.md) |
+| FC | Expression Colors | the same as F | Equivalent to F over PA. | checked by a second reader ([summary](../reviews/fc-to-f-in-pa/summary.md)) | [fc.md](fc.md) |
 | P | Bare Triples | [huge](../definitions/huge.md) | Provable by elementary means, so it has no large cardinal strength. | checked by a second reader: the construction, assuming parts of earlier notes that are drafts. draft: that the proof can be carried out in Peano arithmetic | [p.md](p.md) |
 
 ### Replay Windows and its relatives (Woodin cardinals)

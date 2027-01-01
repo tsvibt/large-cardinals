@@ -95,7 +95,7 @@ Names of large cardinals are marked with "(cardinal)". In these entries an *embe
 - **Conditional theorem**: a theorem that takes an unproved statement as a hypothesis. The Lean lower bound for RW is the main case. [More](lean/README.md#words-used-in-the-tables)
 - **Consistency**: a theory is consistent if no proof from it ends in a contradiction. Written Con(T). [More](definitions/finitary-principle.md#strength-statements)
 - **Consistency strength**: an order between theories. T is at least as strong as S if a weak base theory proves "if T is consistent, then S is consistent". It gives no distance. [More](definitions/finitary-principle.md#strength-statements)
-- **Continuous integration, or CI**: automatic builds on a clean machine, here by GitHub Actions. The workflow for the Lean packages is prepared and has not run yet. [More](lean/CI.md)
+- **Continuous integration, or CI**: automatic builds on a clean machine, here by GitHub Actions. The workflow for the Lean packages built all three of them on 1 January 2027. [More](lean/CI.md)
 - **Control**: a variant of a principle that is known to be weak. It shows which rule carries the strength. [Example](principles/s.md)
 - **Critical point**: the first ordinal that an elementary embedding moves. Most large cardinals here are critical points. [More](principles/f.md#definitions)
 
@@ -162,7 +162,7 @@ Names of large cardinals are marked with "(cardinal)". In these entries an *embe
 - **Mathlib**: the large library of Lean mathematics, by other people, on which the Lean packages build. [More](lean/README.md#versions)
 - **Measurable (cardinal)**: an uncountable κ whose subsets can be split into large and small ones so that fewer than κ large sets always have a large intersection. [More](definitions/measurable.md)
 - **Mitchell order**: a measure of how many layers of normal measures a measurable cardinal carries. [More](definitions/mitchell-order.md)
-- **Model in disguise**: a finite statement that mostly encodes a piece of a model of set theory. The project avoids such principles. [More](method/criteria.md#the-statement-itself)
+- **Model in disguise**: a finite statement that mostly encodes a piece of a model of set theory. The project avoids such principles when it looks for simple ones. Since 1 January 2027 they may be included if they are visibly marked. [More](method/criteria.md#the-statement-itself)
 
 ### N
 

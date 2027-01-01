@@ -8,7 +8,7 @@ The file name is `<date>-<agent>-<slug>.md`, where the agent is the reader. If t
 
 **[INDEX.md](INDEX.md) lists every reviewed claim** with the readers' verdicts and the combined verdict. After adding a summary or a ledger entry about one, rebuild it with `python3 tools/reviews_index.py` from the root of the repository.
 
-When several readers report on one claim, a summary combines them: `<date>-<agent>-<slug>-summary.md`, beside the reports `<slug>-a.md` and `<slug>-b.md`. The script reads from a summary the lines `claim:` and `verdict:` and the table with the columns report, reader, verdict.
+When several readers report on one claim, a summary combines them: `<date>-<agent>-<slug>-summary.md`, beside the reports `<slug>-a.md` and `<slug>-b.md`. The reports on the notes of 1 January 2027 are arranged in another way, which the script also reads: one folder `<slug>/` for each note, with `review-a.md`, `review-b.md`, for some notes `review-c.md`, and `summary.md`. The script reads from a summary the lines `claim:` and `verdict:` and the table with the columns report, reader, verdict.
 
 ## How to read
 

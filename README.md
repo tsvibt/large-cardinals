@@ -25,12 +25,12 @@ The two bounds usually differ, and then the exact strength is unknown. A princip
 |---|---|---|
 | [Principles](principles/README.md) with a page | 31: 29 of this project, 2 from the literature | most bounds are draft; some are checked by a second reader (an AI system) |
 | [Write-ups](results/README.md) and their scripts | 688 imported files in 15 topics | by file: 668 draft, 10 open, 7 checked by a second reader (an AI system), 2 refuted, 1 retracted. Some files marked draft hold single claims that are checked |
-| [Lean proofs](lean/README.md) | 3 packages, about two principles and close variants | Lean-checked as the sources report. **The automatic build is prepared here and has not run yet** |
-| [Claims reviewed in this repository](reviews/INDEX.md) | 62, each read by two AI readers (Claude models) | combined verdicts: 52 "holds as written", 10 "holds with repairs named". More reviews are being added; the linked table has the current count |
+| [Lean proofs](lean/README.md) | 3 packages, about two principles and close variants | Lean-checked. **The automatic build here succeeded for all three on 1 January 2027** |
+| [Claims reviewed in this repository](reviews/INDEX.md) | 89, each read by at least two AI readers (Claude models) | combined verdicts: 76 "holds as written", 13 "holds with repairs named". More reviews are being added; the linked table has the current count |
 
 **Draft** means a written argument that nobody has independently checked. It may be wrong. "Holds as written" is the verdict of a report and not a status: some claims with that verdict stay draft, because they rest on other drafts. The status words are explained in [the results page](results/README.md#status-words).
 
-**What Lean covers.** Lean is a program that checks every step of a proof written in its language. The Lean proofs are about [Full-Domain Triples](principles/f.md) (F) and [Replay Windows](principles/rw.md) (RW). They do not prove F or RW outright. As the sources report, Lean has accepted the proofs listed below. The workflow that would rebuild them [in the open](lean/CI.md) has not run yet, so no build in this repository confirms it.
+**What Lean covers.** Lean is a program that checks every step of a proof written in its language. The Lean proofs are about [Full-Domain Triples](principles/f.md) (F) and [Replay Windows](principles/rw.md) (RW). They do not prove F or RW outright. As the sources report, Lean has accepted the proofs listed below. On 1 January 2027 this repository's own workflow rebuilt all three packages [in the open](lean/CI.md#the-first-run), with success.
 
 - A cardinal assumption near "2-huge" proves F. In the other direction, F implies that ZFC with an iterated form of Mahlo cardinals is sound for statements that a search succeeds. These two bounds are very far apart.
 - Infinitely many Woodin cardinals give RW. In the other direction, RW implies that ZFC with one Woodin cardinal is consistent, but **only if** a theorem of Koellner and Woodin is taken as an unproved hypothesis.
