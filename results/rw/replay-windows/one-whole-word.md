@@ -287,7 +287,7 @@ The first two credit the original arguments to Martin, Harrington, Silver and St
 
 - No equality of $\Pi^0_2$ consequences between $\mathrm{PA}+RW_1$ and $T_1$. *Smallest open question:* can the induction in Theorem 1(c) be lowered, or does the cut of section 4 satisfy $\Sigma^1_3$ induction for a better choice of the run? (It satisfies $\Sigma^1_2$ induction by Proposition 6.)
 - The converse in section 7 is a sketch.
-- Nothing is shown here about $RW_2$, except that it implies $RW_1$. The note [fewer-replay-points.md](fewer-replay-points.md) argues that the two are equivalent over PA (Corollary 9 there, a draft). In particular no lower bound from a Woodin cardinal is shown at a fixed small depth.
+- Nothing is shown here about $RW_2$, except that it implies $RW_1$. The note [fewer-replay-points.md](fewer-replay-points.md) argues that the two are equivalent over PA (Corollary 9 there, since checked by a second reader). In particular no lower bound from a Woodin cardinal is shown at a fixed small depth.
 - The least $N$ at $d=1$, $k=3$ is not known. It is at least 13.
 - The standard facts listed in 5.1 are used without proof, and all but one without a reference. The general theory of sharps in a model of ZFC is used in the same way. Both readers took these facts on trust.
 - A reader who takes a second look should read, in this order: the paragraphs "Sentences for every possible index", "Generic trees" and "Reading off $X$" in Lemma B; the definition of a hierarchy and the end of the proof of Lemma A in 5.2; the paragraph on the levels of $L[b]$ in 5.4; Proposition 6; and the sentence on joins under "Histories" in section 3.

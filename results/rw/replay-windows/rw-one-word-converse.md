@@ -241,7 +241,7 @@ So the induction of Theorem 1(c) in the source note can be lowered to induction 
 - The upper bound $T_1+\Sigma^1_3$-induction is more than is needed. $\mathrm{ACA}_0$ with $\forall n\,\mathrm{Ch}(n)$ is enough, by Proposition 6. $\mathrm{PA}+\mathrm{1Con}(T_1)$ is enough too, and it is exact.
 - The open question in section 10 there is answered. Its second half asks for a better choice of the run. Suppose that for each countable nonstandard model of $\mathrm{PA}+RW_1$ and each element $a$ of it some run gave a cut that contains $a$ and satisfies $T_1$ with $\Sigma^1_3$ induction. Then the proof of Theorem 2 there would put all $\Pi^0_2$ theorems of that theory into $\mathrm{PA}+RW_1$. By Corollary 5(c) this is false, if $T_1+RW_1$ is consistent. For some models such a run may still exist.
 - The one-line proof of Theorem 1(c) there describes its induction formula without the clause "each completed live row has unboundedly many 1s". The clause belongs there as well. Part (a) there has it in Keeper's prescription, and the formula stays $\Sigma^1_3$.
-- By Corollary 9 of [fewer-replay-points.md](fewer-replay-points.md), a draft, all this would hold for $RW_2$ too.
+- By Corollary 9 of [fewer-replay-points.md](fewer-replay-points.md), since checked by a second reader, all this holds for $RW_2$ too, with the status it has for $RW_1$.
 
 **What is not shown:**
 

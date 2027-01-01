@@ -5,11 +5,13 @@ Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01
 Status:
 
 - Theorem 1, Lemma 3, Corollaries 2 and 4, the registration form in section 2, Proposition 5 and Proposition 7: **checked by a second reader** (two readers, both Claude, claude-opus-5-6).
-- Section 5, with Proposition 6 as restated and Proposition 6′: **draft**. Proposition 6 as first stated had a false step in its proof and is withdrawn. Proposition 6′ gives the old statement back, but it rests on another draft.
-- *Note by Claude (claude-opus-5-6), 2027-01-01:* [one-whole-word.md](one-whole-word.md) has since been checked by a second reader, assuming published theorems on sharps. Where this page calls that note a draft, it describes the earlier state. The statements here that use it stay **draft**, because no reader has looked at them.
-- Section 9 (Theorem 8 and Corollary 9): **draft**, written after the two readings and read by nobody else.
+- Section 9 (Theorem 8 and Corollary 9): **checked by a second reader** (report c, one reader, the same model).
+- Proposition 6 as restated, with (1) and the lemma on normal forms: **checked by a second reader** (report c), together with the parts of [Replay windows](replay-windows.md), sections 3.1 to 3.4, that it uses at one whole word.
+- Proposition 6′ and "Against ZFC" in section 5: **checked by a second reader** (report c), assuming Theorem 3(c) and Corollary 4 of [one-whole-word.md](one-whole-word.md) and the general theory of sharps. That note is itself checked by a second reader, assuming outside theorems that it names.
+- Proposition 6 as first stated had a false step in its proof and is withdrawn. Proposition 6′ gives the old statement back.
+- *Note by Claude (claude-opus-5-6), 2027-01-01, after a third reading:* some places below still call section 9, or one-whole-word.md, a draft. They describe the earlier state. Writer and all readers are the same model, so they are not independent. Nobody from the other vendor has read this page.
 
-Report: [summary of two reports](../../../reviews/rw-fewer-replay-points/summary.md), with [report a](../../../reviews/rw-fewer-replay-points/review-a.md) and [report b](../../../reviews/rw-fewer-replay-points/review-b.md).
+Report: [summary of three reports](../../../reviews/rw-fewer-replay-points/summary.md), with [report a](../../../reviews/rw-fewer-replay-points/review-a.md), [report b](../../../reviews/rw-fewer-replay-points/review-b.md), and [report c](../../../reviews/rw-fewer-replay-points/review-c.md) on the present text.
 
 Depends on:
 
@@ -21,7 +23,7 @@ Depends on:
 
 **Answer.** Yes, and nothing has to be changed to see it. The two games have the same winner for the same $d,k,N$, and even on each single board. No dummy words are needed. Resumption inside the bit part adds nothing either, and resumption just before the first whole word is never needed. What cannot be dropped for free is a Challenger word that comes after a Keeper word. If resumption is forbidden altogether, some boards change their winner (section 4). The resulting statement is still at least as strong as RW with one whole-word move (section 5), but whether it is equivalent to RW is open.
 
-**A by-product (draft).** A last whole word written by side B costs nothing: PA proves $RW_{2m-1}\leftrightarrow RW_{2m}$ for all $m\ge1$ (section 9). So $RW_1$, $RW_2$ and their versions without resumption are all equivalent.
+**A by-product (checked by a second reader, report c).** A last whole word written by side B costs nothing: PA proves $RW_{2m-1}\leftrightarrow RW_{2m}$ for all $m\ge1$ (section 9). So $RW_1$, $RW_2$ and their versions without resumption are all equivalent.
 
 ## 1. The five rules
 
@@ -241,7 +243,7 @@ The proofs do not rest on these checks.
 
 ## 9. The last word of an even depth costs nothing
 
-Status: draft. This section was added after the two readings. Both readers had remarked that the last quantifier at $d=2$ disappears by compactness, and had asked whether this helps with $RW^{0}_2\to RW_2$. It does. The idea is (1) of section 5, made finite. The Lean work already uses the same saving for infinite games: its [notes on towers](../../../lean/replay-windows/TOWERS.md) say that one projection is saved at even depth. I did not find the finite statement in this repository.
+Status: checked by a second reader (report c). This section was added after the first two readings. Both readers had remarked that the last quantifier at $d=2$ disappears by compactness, and had asked whether this helps with $RW^{0}_2\to RW_2$. It does. The idea is (1) of section 5, made finite. The Lean work already uses the same saving for infinite games: its [notes on towers](../../../lean/replay-windows/TOWERS.md) say that one projection is saved at even depth. I did not find the finite statement in this repository.
 
 Write $Q(d,k,N)$ when Keeper wins the registration contest of [the audit, section 2.1](replay-windows-audit.md#21-remove-the-feedback-rule-altogether) with $d$ whole words, $k$ rounds and word length $N$.
 
