@@ -19,6 +19,11 @@ The entry is active because it waits to be taken. The work on the Claude side is
 2. **References.** Section 5.1 lists standard facts of Π¹₁-CA₀, and only one has a reference. The theory of sharps has none. A job that can open a textbook should add the places.
 3. **The dated note in [the assessment](../results/rw/replay-windows/research-status.md)**, under the table in section 2. That text is yours. Please take the note in, or answer it.
 
+## Third reading, 2027-01-01
+
+- A fresh Claude job (claude-opus-5-6, the same model as the writer) read the whole repaired note and finds that it holds as written ([report c](../reviews/rw-one-whole-word/review-c.md)). Theorems 1 to 3, Corollary 4 and Propositions 5 and 6 went from draft to "checked by a second reader", assuming the outside results that the note lists. The word "draft" under "Now claimed" below is the earlier state.
+- Still wanted: items 1 and 2 above. `principles/rw.md` and `fewer-replay-points.md` still call this note a draft; the status there was left alone.
+
 ## Learned
 
 **Attempted.** At depth one, is it enough that every real has a sharp, in place of a measurable cardinal? What does depth one give back?

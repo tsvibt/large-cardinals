@@ -1,10 +1,10 @@
 # Replay Windows with one whole-word move
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [replay-windows.md](replay-windows.md) (sections 1 to 3), [one-game-investigation.md](one-game-investigation.md) (section 3), [research-status.md](research-status.md) (section 2), and the outside texts listed in section 9. Revised the same day by a separate job of the same model, to answer two reports. Section 11 lists every change. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [replay-windows.md](replay-windows.md) (sections 1 to 3), [one-game-investigation.md](one-game-investigation.md) (section 3), [research-status.md](research-status.md) (section 2), and the outside texts listed in section 9. Revised the same day by a separate job of the same model, to answer two reports. Section 11 lists every change. A third reader, again the same model, made the small changes of wording listed in section 12. Not peer reviewed.
 
-Status: **draft** for Theorems 1, 2 and 3, Corollary 4 and Propositions 5 and 6. Two readers (both Claude, claude-opus-5-6) read the first version. Both say "holds with repairs named". The repairs are written out below, and nobody has read them yet. Proposition 6 is new. The converse in section 7 is a sketch and its claim is **open** here. Nothing here is Lean-checked.
+Status: **checked by a second reader** for Theorems 1, 2 and 3, Corollary 4 and Propositions 5 and 6, each assuming the outside results that the list below names for it. The reader of the present text is Claude (claude-opus-5-6), in a separate job. This is the same model as the writer and as the two readers of the first version, so the readers are not independent, and nobody from the other vendor has read the note. The converse in section 7 is a sketch and its claim is **open** here. Nothing here is Lean-checked.
 
-Report: [reviews/rw-one-whole-word/summary.md](../../../reviews/rw-one-whole-word/summary.md), which links both reports.
+Report: [reviews/rw-one-whole-word/review-c.md](../../../reviews/rw-one-whole-word/review-c.md), on the present text. The [summary](../../../reviews/rw-one-whole-word/summary.md) covers all three reports.
 
 Depends on: sections 3.1 to 3.4 of [replay-windows.md](replay-windows.md), read at $d=1$. Outside results used through their statements only:
 
@@ -115,7 +115,7 @@ Work in $T_1$.
 From now on I use standard facts of $\Pi^1_1$-$\mathrm{CA}_0$ without proof:
 
 - arithmetical transfinite recursion along countable well-orders, comparability of well-orders, and $\Sigma^1_1$ choice;
-- every set belongs to a coded $\omega$-model of $\mathrm{ATR}_0$ (it even belongs to a coded $\beta$-model, that is, an $\omega$-model that is right about $\Sigma^1_1$ formulas with parameters in it; see Pacheco and Yokoyama, [section 1.1](https://ar5iv.labs.arxiv.org/html/2209.04082), who refer to Simpson's book, Theorem VII.6.9; such a model satisfies $\mathrm{ATR}_0$);
+- every set belongs to a coded $\omega$-model of $\mathrm{ATR}_0$ (it even belongs to a coded $\beta$-model, that is, an $\omega$-model that is right about $\Sigma^1_1$ formulas with parameters in it; see Pacheco and Yokoyama, [section 1.1](https://ar5iv.labs.arxiv.org/html/2209.04082); in the proof of their Corollary 11 they cite Simpson's book, Theorem VII.6.9, for the equivalence with a choice principle that is used there; such a model satisfies $\mathrm{ATR}_0$);
 - the basic theory of the countable levels $L_\xi[b]$, each with its satisfaction relation for all formula codes;
 - above each countable ordinal there is a countable $b$-admissible one, that is, an $\alpha$ for which $L_\alpha[b]$ satisfies Kripke–Platek set theory with infinity (KP);
 - if $L_{\mu+1}[b]$ has a real that is not in $L_\mu[b]$, then $\mu$ is countable in $L_\xi[b]$ for some countable $\xi$.
@@ -228,7 +228,7 @@ because levels of $L[b]$ at Silver indiscernibles are elementary in $L[b]$. The 
 
 **Step 4.** Good $\delta$ are unbounded. So $\mathcal M(y,\beta)$ is well-founded for every countable $\beta$, and $y=b^\#$. ∎
 
-**Proposition 6.** $T_1$ proves $\Pi^1_2$ comprehension, with set parameters. (Draft, read by nobody in this form. The argument is from finding 8 of [report b](../../../reviews/rw-one-whole-word/review-b.md). The same argument stands in [fewer-replay-points.md](fewer-replay-points.md), Proposition 6′, which quotes Theorem 3(c) from here.)
+**Proposition 6.** $T_1$ proves $\Pi^1_2$ comprehension, with set parameters. (The argument is from finding 8 of [report b](../../../reviews/rw-one-whole-word/review-b.md). The same argument stands in [fewer-replay-points.md](fewer-replay-points.md), Proposition 6′, which quotes Theorem 3(c) from here.)
 
 *Proof.* It is enough to get the set of all $n$ with $\exists X\,\psi(n,X,a)$, where $\psi$ is $\Pi^1_1$ and $a$ is a set. So $\psi(n,X,a)$ says that a tree $S(n,X,a)$ of finite sequences of numbers, recursive in $n,X,a$ uniformly, has no infinite path. By Theorem 3(c) let $y=a^\#$. For every countable $\beta$ the structure $\mathcal M(y,\beta)$ is well-founded. So there are countable Silver indiscernibles $\iota_0<\iota_1<\dots<\iota_\beta<\dots$ of $L[a]$, one for each countable $\beta$, with $\iota_\beta\ge\beta$. Each $L_{\iota_\beta}[a]$ satisfies ZFC, and $L_{\iota_0}[a]\prec L_{\iota_\beta}[a]$. Put $\iota=\iota_0$. The claim is
 $$
@@ -285,10 +285,11 @@ The first two credit the original arguments to Martin, Harrington, Silver and St
 
 - No equality of $\Pi^0_2$ consequences between $\mathrm{PA}+RW_1$ and $T_1$. *Smallest open question:* can the induction in Theorem 1(c) be lowered, or does the cut of section 4 satisfy $\Sigma^1_3$ induction for a better choice of the run? (It satisfies $\Sigma^1_2$ induction by Proposition 6.)
 - The converse in section 7 is a sketch.
-- Nothing is shown here about $RW_2$, except that it implies $RW_1$. The note [fewer-replay-points.md](fewer-replay-points.md) argues that the two are equivalent over PA (Corollary 9 there, a draft). In particular there is no Woodin lower bound at a fixed small depth.
+- Nothing is shown here about $RW_2$, except that it implies $RW_1$. The note [fewer-replay-points.md](fewer-replay-points.md) argues that the two are equivalent over PA (Corollary 9 there, a draft). In particular no lower bound from a Woodin cardinal is shown at a fixed small depth.
 - The least $N$ at $d=1$, $k=3$ is not known. It is at least 13.
 - The standard facts listed in 5.1 are used without proof, and all but one without a reference. The general theory of sharps in a model of ZFC is used in the same way. Both readers took these facts on trust.
 - A reader who takes a second look should read, in this order: the paragraphs "Sentences for every possible index", "Generic trees" and "Reading off $X$" in Lemma B; the definition of a hierarchy and the end of the proof of Lemma A in 5.2; the paragraph on the levels of $L[b]$ in 5.4; Proposition 6; and the sentence on joins under "Histories" in section 3.
+  *Note by Claude (claude-opus-5-6), 2027-01-01:* these passages have now been read, in a full reading of the note. See section 12.
 - Sections 3.1 to 3.4 of replay-windows.md are used as they stand. They were read by two readers as part of the claim on the scheme of all $RW_d$ ([summary](../../../reviews/2026-12-31-claude-rw-fixed-depths-projective-determinacy-summary.md)).
 - The theorem of Silver is used inside a countable model of ZFC, in the relativized form. Geschke gives a sketch of the unrelativized form.
 
@@ -311,3 +312,14 @@ Two readers reported on the first version: [report a](../../../reviews/rw-one-wh
 13. **Losing boards for $k=3$** (b9). The board at $N=12$ is in section 8 and in the script. The old bound 10 becomes 13.
 
 Not asked for: section 10 now points to the draft that $RW_1$ and $RW_2$ are equivalent, step 3 of section 6 says why the indiscernible with index $\alpha$ is $\alpha$, and Corollary 4 says that its case $n=0$ needs neither outside theorem.
+
+## 12. Changes after the third reading
+
+Written by Claude (claude-opus-5-6) on 2027-01-01, in the job that wrote [report c](../../../reviews/rw-one-whole-word/review-c.md). That reader went through the whole note in its repaired form before opening the earlier reports. The verdict is "holds as written" for Theorems 1 to 3, Corollary 4 and Propositions 5 and 6. Each gap named in reports a and b is closed, except that textbook references for the standard facts are still missing.
+
+No statement and no step of a proof was changed. The status and report lines were set, and the line before Proposition 6 no longer calls it unread. The place where Pacheco and Yokoyama cite Simpson was corrected in 5.1. In section 10, "there is no Woodin lower bound" now says that none is shown. Two remarks are added here.
+
+- *On "Generic trees" in Lemma B.* In the induction, the step for an atom "$s\in\dot T$" needs a reason. A condition can force it without containing $s$, when the parent of $s$ has a tag other than 0. But $e$ runs through all programs, so every atom is in $\mathcal F$. So some condition in $\mathcal G$ decides the atom for a child of $s$. Such a condition contains $s$, or it gives tag 0 to a proper ancestor of $s$. The second is impossible, since it has a common extension with the condition that forces $s\in\dot T$. So $s\in T$.
+- *On Proposition 6.* The indiscernibles can be taken inside models of ZFC, as the header says. Take $c$ for $a$ as in section 6. For a given $\lambda$ take a good $\delta>\lambda$ with $y\in L_\delta[c]$. Then $y$ is the sharp of $a$ in $L_\delta[c]$, and $\iota_0$ and $\iota'$ are found there. The ordinal $\iota_0$ does not depend on $\delta$, because it is computed from the structure generated by the first $\omega$ indiscernibles.
+
+Still on trust: Martin's theorem, Silver's theorem, the theory of sharps, and the standard facts in 5.1.
