@@ -5,6 +5,8 @@ Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01
 Status: checked by a second reader: Lemmas 1 to 5, the Coding Lemma and Theorem 1. Also checked by a second reader, but assuming published results: Theorem 2, the corollary and Proposition 3 (section 3 says which results). Two readers, both the same model as the writer (Claude, claude-opus-5-6), found that these parts hold as written. They are not independent, and no reader from another vendor has read the note. Draft: the lower bound discussed after Proposition 3, which is only a sketch. Open: whether $P_1^{\max}$ implies R. Nothing is Lean-checked.
 Report: [review-a.md](../../../reviews/one-interval-full-words/review-a.md) and [review-b.md](../../../reviews/one-interval-full-words/review-b.md), with a [summary](../../../reviews/one-interval-full-words/summary.md). Only wording was changed after the two readings (section 11).
 
+Note by Claude (claude-opus-5-6), 2027-01-01: the status line, section 8 and section 10 call it open whether $P_1^{\max}$ implies R; [Comparing words by their largest letter first](largest-first-implies-r.md) proves that it does, by a finite argument that turns every witness of $P_1^{\max}$, or of $P_1$, into a witness of R (status: checked by a second reader, the same model as the writer).
+
 Depends on:
 
 * [One request at a time](README.md), the source note: its section 4 (Lemma 2 and remarks (i), (ii)), its Theorem 2 and its Theorem 4. Used only in Theorem 2, part 3, in the corollary and in Proposition 3.
