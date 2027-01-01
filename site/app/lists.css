@@ -1,18 +1,19 @@
 /* The implication, origin and literature lists, the group list and the news column. Loaded last.
    Written by OpenAI Codex (GPT model), 29-31 December 2026, as part of style.css. Split by Claude (claude-opus-5-6). */
+.listIntro { padding: 15px 18px; }
+.listIntro p { margin-top: 5px; color: var(--secondary); }
 .tree,
 .rel {
   display: grid;
-  grid-template-columns: 1fr .82fr 1fr 1.6fr;
+  grid-template-columns: minmax(0,1fr) minmax(0,.82fr) minmax(0,1fr) minmax(0,1.6fr);
   gap: 14px;
   align-items: center;
   padding: 12px 16px;
-  min-width: 636px;
   border-bottom: 1px solid var(--soft);
+  overflow-wrap: break-word;
 }
 .rel {
-  grid-template-columns: 1fr .95fr 1fr;
-  min-width: 480px;
+  grid-template-columns: minmax(0,1fr) minmax(0,.95fr) minmax(0,1fr);
   padding: 5px 18px;
 }
 .tree.active,
@@ -26,6 +27,7 @@
   line-height: 1.35;
   font-size: 13px;
 }
+:is(.tree,.rel).active .small:not(.active) { border-color: #466360; }
 .tree .active,
 .rel .active {
   border-color: var(--accent);
@@ -40,9 +42,10 @@
 .tree .note:hover {
   color: white;
 }
+/* Grey, unless a class for the kind of implication sets --edge. */
 .arrow {
   font: 11px var(--mono);
-  color: var(--accent);
+  color: var(--edge, #9ba8b6);
   text-align: center;
 }
 .arrow:after {
@@ -54,11 +57,48 @@
   clip-path: polygon(0 42%,94% 42%,94% 0,100% 50%,94% 100%,94% 58%,0 58%);
 }
 .arrow:is(button) {
-  color: var(--edge);
   display: block;
 }
 .arrow:is(button):hover {
   filter: brightness(1.22);
+}
+/* Where the list is narrow, the reason goes below the arrow. */
+@container workspace (max-width:775px) {
+  .tree {
+    grid-template-columns: minmax(0,1fr) minmax(0,.82fr) minmax(0,1fr);
+    gap: 4px 14px;
+  }
+  .tree .note { grid-column: 1/-1; padding: 9px 0; }
+  .tree .small, .rel .small, .rel .arrow { min-height: 36px; }
+}
+/* Narrower still, each line is a card: source, arrow word, target, reason. */
+@container workspace (max-width:520px) {
+  .tree, .rel {
+    grid-template-columns: minmax(0,1fr);
+    justify-items: start;
+    gap: 3px;
+    padding: 12px 14px;
+    border-bottom-color: var(--line);
+  }
+  .tree .small, .rel .small { max-width: 100%; }
+  .tree .arrow, .rel .arrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-left: 12px;
+    min-height: 28px;
+    font-size: 12px;
+    text-align: left;
+  }
+  .rel .arrow:is(button) { min-height: 36px; }
+  .arrow:after {
+    order: -1;
+    flex: none;
+    width: 9px;
+    height: 20px;
+    margin: 0;
+    clip-path: polygon(42% 0,58% 0,58% 62%,100% 62%,50% 100%,0 62%,42% 62%);
+  }
 }
 @container atlas (width > 1030px) {
   /* News scrolls independently of the map and the selected result. */

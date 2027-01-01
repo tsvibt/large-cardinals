@@ -4,6 +4,7 @@
 import { $, button, chart, content, dialog, div, el, explore, go, ids, node, order, state, title } from "./core.js";
 import { modal, refs } from "./dialogs.js";
 import { edgeButtons } from "./bar.js";
+import { listIntro, selectedFirst } from "./origins.js";
 import { conclusions, wording } from "./inference.js";
 import { relations } from "./relations.js";
 import { rows } from "../data/catalog.js";
@@ -87,13 +88,6 @@ export function explorer() {
   }
   if (state.tab === "catalogue") {
     catalogue();
-    $("#legend").append(
-      el(
-        "span",
-        "",
-        "Original comparisons, including drafts and interpretations. Use From or To for computed chains.",
-      ),
-    );
     return;
   }
   layers.append(choose);
@@ -161,21 +155,29 @@ export function explorer() {
 }
 
 function catalogue() {
-  for (const [from, to, label] of order().flatMap((r) => r.links.map(([to, label]) => [r.id, to, label]))) {
+  listIntro(
+    "Catalogue",
+    "Comparisons as first recorded, including drafts and interpretations; a grey arrow has no computed implication behind it.",
+  );
+  const lines = order().flatMap((r) => r.links.map(([to, label]) => [r.id, to, label]));
+  selectedFirst(lines, ([from, to, label]) => {
     const line = div("rel" + ([from, to].includes(state.id) ? " active" : ""));
+    const inRank = label.includes("in Vκ");
     const edge = relations.find((e) =>
       e.from === from && e.to === to &&
       (label === "proper class in V"
         ? e.mode === "ambient"
-        : label.includes("in Vκ") || label === "unbounded below κ"
+        : inRank || label === "unbounded below κ"
         ? e.kind === "rank"
         : e.kind === "direct" && !label.includes("draft"))
     );
     line.append(
       node(from),
-      edge ? button(label, () => edgeInfo(edge), "arrow " + edge.kind) : div("arrow", label),
+      edge
+        ? button(label, () => edgeInfo(edge), "arrow " + edge.kind)
+        : div("arrow" + (inRank ? " rank" : ""), label),
       node(to),
     );
-    chart.append(line);
-  }
+    return line;
+  });
 }
