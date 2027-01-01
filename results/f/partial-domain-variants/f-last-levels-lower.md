@@ -2,8 +2,8 @@
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [Between P and F](README.md), [the two-copies lower bound for F as one proof in PA](../full-domain-triples/two-copies-uniform-proof.md) and [the lemma on finite subtleties](../full-domain-triples/f-finite-subtleties-lemma.md). Not peer reviewed. Revised the same day by another instance of the same model after two reports: see [Changes after review](#9-changes-after-review).
 
-Status: **draft**, for every numbered statement below. Two readers read the first text, and both said "holds with repairs named". Corollary 5(d) was false as first written and has been corrected. Nobody but the reviser has read the corrected Corollary 5(d), the reworded last sentences of Corollary 6, the reworded end of §6, or the new sentence on the classical tables in §8. Everything else is as the readers saw it, and both found that it holds as written.
-Report: [summary](../../../reviews/f-last-levels-lower/summary.md), [report a](../../../reviews/f-last-levels-lower/review-a.md), [report b](../../../reviews/f-last-levels-lower/review-b.md)
+Status: **checked by a second reader**, for every numbered statement below, assuming §§1 to 11 of the two-copies note, which is itself checked by a second reader of the same model. Corollary 6 also assumes the note on finite subtleties and the standard translation of ZFC proofs into ZF proofs. A third reader read the whole present text and says "holds as written". Two readers of the first text said "holds with repairs named": Corollary 5(d) was false as first written and has been corrected (§9). All readers are the same model as the writer, so they are not independent. V_r ⇒ F is **open**.
+Report: [summary](../../../reviews/f-last-levels-lower/summary.md), [report a](../../../reviews/f-last-levels-lower/review-a.md), [report b](../../../reviews/f-last-levels-lower/review-b.md), [report c, on the present text](../../../reviews/f-last-levels-lower/review-c.md)
 
 Depends on:
 
@@ -11,7 +11,7 @@ Depends on:
 - [The two-copies note](../full-domain-triples/two-copies-uniform-proof.md), called **U**: §§1 to 11, except for 2.2 and 2.3, which are replaced here. Checked by a second reader. U names its own sources. I did not open them.
 - [The lemma on finite subtleties](../full-domain-triples/f-finite-subtleties-lemma.md), called **Θ-note**: only for Corollary 6. Checked by a second reader, assuming the standard translation of ZFC proofs into ZF proofs.
 
-All these readers, and the two readers of this note, are the same model as the writers and as the writer of this note. An error in U would be an error here.
+All these readers, and the three readers of this note, are the same model as the writers and as the writer of this note. An error in U would be an error here.
 
 Computation: [f-last-levels-lower.py](f-last-levels-lower.py), plain Python 3, about one second. §8 says what it printed. No proof rests on it.
 
