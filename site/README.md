@@ -26,7 +26,7 @@ Only the Python standard library is used, plus the `markdown` module for the rea
 | `app/record.js` | loads the record of a principle, builds its text from a fixed list of elements, and makes the small frame with the class of a statement, such as Π⁰₂ |
 | `app/selection.js`, `selection.css` | the panel of a landmark. It hands a principle to `principle.js` |
 | `app/math.css` | formulas, in the atlas and in the reading pages |
-| `app/strip.js`, `strip.css` | the selected entry in short, over the chart on screens up to 1030 px wide |
+| `app/strip.js`, `strip.css` | the selected entry in short, over the chart on screens up to 1030 px wide. A press anywhere on it leads to the panel with the definition |
 | `app/list.js`, `list.css` | the list of the project's principles: a table, or cards where the list is narrow |
 | `app/implications.js`, `origins.js`, `library.js`, `news.js`, `lists.css` | the other views, and the news: closed at first at every width, a column behind a tab at the right edge, and a page of its own up to 1030 pixels |
 | `app/dialogs.js` | reading guide, search, lists of sources, and the hover text |
@@ -47,6 +47,10 @@ Only the Python standard library is used, plus the `markdown` module for the rea
 | `texmath.py` | turns the TeX in reading pages, notes and records into MathML |
 
 The style sheets load in the order base, bar, map, math, selection, principle, strip, lists, list, and a later one wins over an earlier one of equal weight. In `app/`, `core.js` imports none of the view files. `layout.js`, `relations.js`, `inference.js`, `art.js`, `panels.js` and `zoom.js` hold the arrangement of the map, the arrows, the computed implications, the drawings, the dividers and the page zoom.
+
+## Addresses
+
+An address such as `#map/FC` names a view and an entry. Small letters do as well: `#map/fc` is the same entry. Three landmarks have the code of a principle as their id, in small letters: `#map/s`, `#map/ds` and `#map/sh` are the landmarks, and `#map/S`, `#map/DS` and `#map/SH` the principles. An address that names nothing known opens F.
 
 ## Add a principle
 
@@ -127,7 +131,7 @@ A reading page is made from its Markdown file under `literature/`. Without that 
 - `badrecords.py`: the build refuses records that break a rule.
 - `atlas.mjs`: the built scripts with a stand-in for the browser page. It tests the data, every entry, grouping, filters, dialogs, news and panels.
 - `laver.py`: two finite tests on small Laver tables.
-- `browser.mjs`: Chrome visits every view and entry and reports errors, policy violations and outside requests. It also looks for formulas that are cut off and pages wider than the window, at 1440 and 414 pixels. Then it opens every view as a first visit on screens from 360 to 3440 pixels wide, with touch below 1024, and looks for missing cardinal names, overlaps and small touch targets. It tests the panel of six principles at every width, and with the panel dragged to its largest and smallest. At 360, 1280 and 1440 pixels it tests all of them, at 1280 also beside the open news, and no formula may need a scroll there. It opens sources from the panel, the news and Origins and goes back, and it looks at the mark and the links to GitHub in both builds at every width. These tests only report, unless the table `enforced` in the file names them: then a miss makes the run fail. The result is `BROWSER.md` in the build folder, with a summary at the end of `SECURITY.md`. Skip it with `--no-browser`.
+- `browser.mjs`: Chrome visits every view and entry and reports errors, policy violations and outside requests. It also looks for formulas that are cut off and pages wider than the window, at 1440 and 414 pixels. Then it opens every view as a first visit on screens from 360 to 3440 pixels wide, with touch below 1024, and looks for missing cardinal names, overlaps and small touch targets. It tests the panel of six principles at every width, and with the panel dragged to its largest and smallest. At 360, 1280 and 1440 pixels it tests all of them, at 1280 also beside the open news, and no formula may need a scroll there. It opens the address of every principle in capital and in small letters, and on phones it presses the strip after a first visit to see that the definition comes into view. It opens sources from the panel, the news and Origins and goes back, and it looks at the mark and the links to GitHub in both builds at every width. These tests only report, unless the table `enforced` in the file names them: then a miss makes the run fail. The result is `BROWSER.md` in the build folder, with a summary at the end of `SECURITY.md`. Skip it with `--no-browser`.
 
 Run `tools/check.py` as well before a push.
 

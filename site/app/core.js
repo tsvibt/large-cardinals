@@ -38,6 +38,13 @@ export function noteLink(key, label, cls = "pill") {
   return a;
 }
 export const ids = Object.fromEntries([...rows, ...principles].map((x) => [x.id, x]));
+// The id that an address names. Small and capital letters count as the same, except for s, ds and sh: each is the id of
+// a landmark, and in capitals the code of a principle. Some programs write the plus sign of LP+ as %2B.
+const anyCase = new Map(Object.keys(ids).map((id) => [id.toLowerCase(), id]));
+const named = (text = "") => {
+  const id = text.replace(/%2b/i, "+");
+  return Object.hasOwn(ids, id) ? id : anyCase.get(id.toLowerCase());
+};
 export const title = (id) => ids[id]?.name || id;
 export const labels = { paper: "Paper", lean: "Lean", goal: "Open" };
 export const controls = Object.keys(labels);
@@ -111,11 +118,11 @@ export const arrowKinds = Object.keys(kinds);
 export const newsItem = () => location.hash.match(/^#news(?:\/|$)(.*)/)?.[1] ?? null;
 
 function read() {
-  const [view, id, tab, sort, filter, folds, arrows, scope, status] =
+  const [view, code, tab, sort, filter, folds, arrows, scope, status] =
     (newsItem() === null ? location.hash.slice(1) : "").split("/");
   const enabled = controls.filter((k) => (filter || prefs.getItem("layers") || "plg").includes(k[0]));
   const raw = folds ?? prefs.getItem("families") ?? "-";
-  const item = Object.hasOwn(ids, id) ? ids[id] : null;
+  const id = named(code), item = ids[id] ?? null;
   const library = view === "literature" || (view === "map" && item?.ranges?.length === 0);
   const selected = library ? (item?.status ? item : ids.LT) : item;
   const subset =
