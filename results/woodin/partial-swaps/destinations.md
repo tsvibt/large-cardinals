@@ -1,0 +1,61 @@
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/virtual-woodin-partial-swaps, commit ac280d448445, path jobs/2026-12-31-virtual-woodin-partial-swaps/destinations.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 2 links remapped. Not peer reviewed.
+
+# How many destinations does one letter need?
+
+31 December 2026 · Paper extension of [Partial swaps](virtual.md)
+
+The main comparison is between a family of extendible partial matchings and a single simultaneous matching. In fact **any fixed finite cap on the number of possible partners of each source letter brings back the full simultaneous strength**, even when the cap may vary with the graph and the number of intervals. The cap counts different destinations, not the number of labels in the family.
+
+## Statement and conclusion
+
+Use the notation of [§1](virtual.md#1-finite-question). At a chosen family $a$ for $B=[b_i,b_j]$, set
+$$
+ w(a,B)=\max_{x\in B}\big|\{s_b(x): b\in D_a,\ x\in D_b\}\big|.
+$$
+For an instance take the minimum, over witnesses and their choices of families, of the maximum of these widths. Use infinity for an impossible instance. Denote this minimum by $w(m,d,F,n)$. The following assertions have different proposed calibrations over ZFC.
+
+| Assertion | Proposed equivalent |
+| --- | --- |
+| Every instance has finite width ($P$) | $\operatorname{Con}(T_{\rm fin})$ for virtually Woodin cardinals |
+| For each $m,d,F$, $\sup_{n\ge3}w(m,d,F,n)<\infty$ ($B$) | $\operatorname{Con}(V_{\rm fin})$ for Vopěnka cardinals |
+| Every instance has width at most one ($B_1$) | $\operatorname{Con}(V_{\rm fin})$ |
+
+Here $V_m$ means ZFC plus at least $m$ inaccessible Vopěnka cardinals and $V_{\rm fin}$ is their union with separate numeral axioms, just as in the definition of $T_{\rm fin}$. $B_1$ has a bounded witness search, as does $P$. The thinning in the main note cannot create new destinations. $B$ has a natural $\forall\exists\forall$ form. Its last universal quantifier can even ask for **arbitrarily large** $n$ with the given cap (a $\forall\exists\forall\exists$ presentation). The same proof below applies because one may take an unbounded subsequence in the first ultraproduct. All these statements are about the diagonal, not the optimal width of any one instance.
+
+## Upper bound with one destination
+
+In [§3](virtual.md#3-upper-proof), for each of the $m$ Vopěnka cardinals use actual predicate-extendibility below that cardinal, by [Brooke-Taylor, Proposition 7](https://arxiv.org/pdf/1003.4707#page=4). Code all the stated sections and an ordinal lower bound into the predicate. The latter ensures arbitrarily high critical points, by taking a source rank above the named bound. Restrict a witnessing embedding to the block. The resulting increasing injection goes above the block inside the interval. Its range is bounded by the image of the last point. Use the family of all finite pieces of this **one** map. Every request extends, and a covered point has just one possible destination. All required families were indexed before making the greedy set. The finite sampling, thinning and consistency-to-diagonal argument in the main note give $\operatorname{Con}(V_{\rm fin})\Rightarrow B_1$. Clearly $B_1\Rightarrow B$.
+
+## Why a graph-dependent cap is enough
+
+Follow [§§4–5](virtual.md#4-from-the-finite-problem-to-a-linear-order-with-partial-symmetries). For fixed $m,d,F$, the cap $r$ is independent of the stage count. Each chosen family in the union of the standard stages of the ultraproduct therefore has at most $r$ possible images per input. A violation would already be witnessed by $r+1$ labels. Restriction to a shorter requested block preserves this property.
+
+There is a quantifier issue in taking the **second** compactness step. The complexity of the graph used for a finite list of formulas can increase with that list. There need not be a single external bound $r$ working through compactness. Add the following requirement to each instance of the family assertion in the language of the ordered letters, pairing, activity and membership. For each input in the requested block, require its possible images, in reserved ordinal coordinates, to be covered by the range of a function in the active universe whose domain is a finite ordinal of that universe. One can say that the domain is an ordinal every nonempty subset of which has a greatest element.
+
+Here is why this extra requirement works in finite satisfiability, without a circular dependence on $r$. Always include the empty set and the single bounded-coding instruction for adjoining one point to a set. In the notation of §4, take the formula $x\mathrel E u\lor x=v$ and a bound above $u,v$. Require extensionality and membership lowering the letter, as there. These fixed instructions already supply all externally finite sets of active points by repeated adjunction. They also supply standard finite von Neumann ordinals, ordered pairs and the finite graphs enumerating any externally finite list. Membership in each such constructed set consists exactly of the stipulated members. No extra instructions are needed as $r$ grows. The graph can therefore be chosen first, then its finite cap used to verify the additional first-order assertion at **every** point. These enumerations need not be coherent across points. In the compactness model, which internally satisfies ZFC, this proves that each possible-image set is internally finite, possibly of nonstandard size.
+
+Now work wholly in that interpreted model. For the family in the ordinal criterion, let $Y_x$ be the set of possible images of $x$ under members defined there, with singleton $\{x\}$ on the fixed prefix. These are nonempty finite sets. In the compact product $\prod_{x\le\beta}Y_x$ impose the closed conditions that the assignment be increasing, preserve and reflect $R$ on each tuple, fix the prefix, and move the critical point above $\beta$. Each finite list of constraints involves only finitely many inputs. Start anywhere in the family and extend successively to cover them, keeping all old pairs. This argument is **internal finite induction** on a set of that model, using the family and extension property from §5. Fill the unused coordinates arbitrarily. Compactness gives an actual map in the model. No generic extension is now required.
+
+For completeness, the actual-map criterion gives a Vopěnka cardinal. The same cofinality and incidence tests as in §5 give inaccessibility of the boundary $\delta$. Given $\delta$ distinct structures in $V_\delta$ in a common small language, tag a five-place relation to encode the indexed family, carriers, finite assignment codes, length, evaluation and satisfaction. Work with indices in $\delta$ for elements of $V_\delta$, using the indexing ordinals themselves for structure numbers. Formula codes and tags are bounded by regularity. Take a critical point above them. Choose the endpoint to cover the structure numbered by that critical point, all its elements and finite assignments, and the number itself. The actual map takes the number to a larger one. Assignment lengths and coordinates are preserved and satisfaction agrees, so restriction to the carrier gives the required elementary embedding. This is the [ordinary Greedy Words argument](../../vopenka/greedy-words-swaps/strength.md#the-internal-cardinal-criterion).
+
+Every proper boundary thus gives an ordinary Vopěnka cardinal. Taking $m+1$ intervals for each $m$ yields $B\Rightarrow\operatorname{Con}(V_{\rm fin})$. This also handles the version allowing the bound only on unboundedly many stage counts.
+
+## A substantially lower upper bound for the uncapped problem
+
+In fact $\mathrm{ZFC}+0^\sharp$ proves $P$. The following argument uses Silver indiscernibles, in the manner of [Dimopoulos, Gitman and Nielsen, Proposition 5.3](https://arxiv.org/pdf/2109.06079#page=19). It is important to move the critical point **past any specified endpoint** while fixing the predicate. The stronger fact that every Silver indiscernible is virtually Woodin in $L$ is recorded in [Wilson’s 2023 Fields Institute abstract](https://www2.fields.utoronto.ca/talks/Virtual-Woodin-cardinals-and-partition-relations). Here is a direct check for enough of them.
+
+Let $\delta$ be an uncountable limit cardinal of the ambient universe with uncountable cardinals unbounded below it, for example $\aleph_\omega$. We show that in $L$ it is virtually Woodin, using the ordinal criterion proved sufficient in [§5](virtual.md#5-the-internal-forcing-and-its-consequence). Given $R\subseteq\delta^5$ in $L$, take an ambient cardinal $\eta>\delta$ with $R\in L_\eta$. By [Silver's theorem, Jech Chapter 18, Theorem 18.1](https://fa.ewi.tudelft.nl/~hart/onderwijs/set_theory/Jech/18-large_cardinals_and_L.pdf#page=1), the Silver indiscernibles $I$ contain the uncountable cardinals, $I\cap\eta$ generates $L_\eta$, and $L_\kappa\prec L_\eta$ for uncountable cardinals $\kappa<\eta$. Choose finitely many indiscernible parameters defining $R$ there. Take any uncountable ambient cardinal $\kappa<\delta$ above the parameters below $\delta$.
+
+For each $\beta\in[\kappa,\delta)$ move $I\cap[\kappa,\delta)$ increasingly into $I\cap(\beta,\delta)$, fixing all other indiscernibles below $\eta$. Both intervals have order type $\delta$, since $|I\cap\delta|=\delta$. The induced elementary self-embedding of $L_\eta$ fixes $R$ and $\delta$. It fixes everything in $L_\kappa$ by definability from lower indiscernibles and elementarity. It moves $\kappa$ above $\beta$. Restrict to $\beta+1$.
+
+Although this map is only available externally, force over the ambient universe with the constructible collapse of $\beta+1$ to be countable. In $L[G]$ take the tree of coherent finite approximations on successive initial parts of the generic enumeration, checking all the required ordinal and relation conditions where defined. This set tree has a branch in the outer extension by the map just found. If well-founded in $L[G]$, its ordinal ranking would remain a ranking outside. Thus $L[G]$ has a branch. Equivalently the collapse in $L$ forces the required map, since no condition can force failure by the same argument below it. For every constructible predicate this supplies unboundedly many choices of $\kappa$ before the endpoint. The ordinal criterion applies in $L$.
+
+Consequently $L$ has arbitrarily long finite sequences of virtually Woodin cardinals. The **uniform** upper proof in §3 gives the whole numerical sentence there, hence also in the ambient universe. This argument uses no lower-bound compilation.
+
+## Separation and the project benchmark
+
+One inaccessible Vopěnka cardinal suffices to prove $P$ by the preceding argument. It gives a measurable by restricting an embedding from Proposition 7 at a rank far enough above its critical point to derive its measure (use the same critical point at every height). A measurable gives $0^\sharp$ by the usual indiscernibles theorem. If $V_1$ is consistent, it cannot prove $B$ since $B$ gives $\operatorname{Con}(V_1)$. Thus under this consistency assumption ZFC cannot prove $P\Rightarrow B$. Even a bound chosen separately for each graph is a genuine extra demand in this proof-theoretic sense. This does **not** assert a particular standard finite graph with unbounded minimum width in the intended natural numbers.
+
+Likewise, if ZFC plus one measurable is consistent, no ZFC reduction of $P$ to a consequence implying that theory's consistency can run in the direction from $P$ to that consequence. In particular this rules out $P\Rightarrow\mathrm{LT}$ on the project's [Hu comparison](../../program/questions-by-cardinal/README.md#which-strengths-are-already-represented), which uses the claimed implication from LT to soundness for all finite orders of hugeness. The comparison is conditional on that input. Conversely the stated strength for LT gives the finite virtually Woodin consistency statement using the much weaker upper argument. No unconditional strict separation of true arithmetic sentences is intended.
+
+The main checks still needed are the compilation in the linked draft and the finite-fragment argument for the added covering assertion. There is no Lean verification.
