@@ -1,10 +1,14 @@
 # One whole word: sharps give the determinacy back, and the exact strength of $RW_1$
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [one-whole-word.md](one-whole-word.md) (called "the source note" below), sections 3.1 to 3.4 of [replay-windows.md](replay-windows.md), and the outside text named in section 7. Revised the same day by a separate job of the same model, to answer two reports. [Section 8](#8-changes-after-review) lists every change. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [one-whole-word.md](one-whole-word.md) (called "the source note" below), sections 3.1 to 3.4 of [replay-windows.md](replay-windows.md), and the outside text named in section 7. Revised the same day by a separate job of the same model, to answer two reports. [Section 8](#8-changes-after-review) lists every change. A third reader, again the same model, made the small changes in [section 9](#9-changes-after-a-further-reading) and added Proposition 7 there. Not peer reviewed.
 
-Status: **draft** for Theorem 1, Lemma 2, Theorem 3, Theorem 4, Corollary 5 and Proposition 6. Two readers, both Claude (claude-opus-5-6), the same model as the writer, went through the first version. Both say "holds with repairs named". The repairs are made, and nobody has read the repaired text. Proposition 6 is new since the readings. Nothing here is Lean-checked.
+Status:
 
-Report: [summary of two reports](../../../reviews/rw-one-word-converse/summary.md), with [report a](../../../reviews/rw-one-word-converse/review-a.md) and [report b](../../../reviews/rw-one-word-converse/review-b.md).
+- Theorem 1, Lemma 2, Theorem 3, Theorem 4, Corollary 5 and Proposition 6: **checked by a second reader**, assuming what the list below names for each. The reader of the present text is Claude (claude-opus-5-6), in a separate job. This is the same model as the writer and as the two readers of the first version, so the readers are not independent. Nobody from the other vendor has read the note.
+- Proposition 7 in section 9: **draft**. It was written by the third reader and nobody else has read it.
+- Nothing here is Lean-checked.
+
+Report: [report c](../../../reviews/rw-one-word-converse/review-c.md), on the present text. The [summary](../../../reviews/rw-one-word-converse/summary.md) covers all three reports.
 
 Depends on: the source note, as follows.
 
@@ -131,7 +135,7 @@ Compare $p_i$ with $q^*$ for $q=(x_0,y_0,\dots,x_{i-1},y_{i-1})$. Let $w_0<_{KB}
 
 So every $p_i$ belongs to the set $P\in M$ of positions that follow $\tau$ and in which B's rule has been kept. In $M$ the strategy $\tau$ is winning, so the tree $P$ has no infinite branch in $M$. By ZFC in $M$ there is a function in $M$ from $P$ to the ordinals of $M$ that decreases strictly along proper extensions. Its values at $p_0,p_1,p_2,\dots$ form an infinite descending sequence of ordinals of $M$. It exists by arithmetical comprehension from the satisfaction relation of $M$. This contradicts well-foundedness. So $T_{x,y}$ has an infinite path, and A wins. ∎
 
-**Where the sketch was changed.** The sketch plays below an indiscernible $\iota$ of $L[b]$ in $L[b]$ itself, over $\Pi^1_1$-$\mathrm{CA}_0$. Here $L[b]$ is replaced by the countable structures $\mathcal M(h,\beta)$. They exist by recursion, and they come with their truth. (B3) is used for one $\beta$ for each play, and in case 2.4 for $\beta=1$ only. Comprehension is used only for sets arithmetical in $h$, in the play and in $R$. That is why $\mathrm{ACA}_0$ is enough. The stronger comprehension then follows from Theorem 3(a) and Proposition 6 of the source note.
+**Where the sketch was changed.** The sketch plays below an indiscernible $\iota$ of $L[b]$ in $L[b]$ itself, over $\Pi^1_1$-$\mathrm{CA}_0$. Here $L[b]$ is replaced by the countable structures $\mathcal M(h,\beta)$. They exist by recursion, and they come with their truth. (B3) is used for finite $\beta$, to read off the answers, and in case 2.5 for one more $\beta$ for each play. In case 2.4 only $\beta=1$ is used. Comprehension is used only for sets arithmetical in $h$, in the play and in $R$. That is why $\mathrm{ACA}_0$ is enough. The stronger comprehension then follows from Theorem 3(a) and Proposition 6 of the source note.
 
 ## 3. Proof of Lemma 2
 
@@ -225,11 +229,11 @@ Suppose that $T_1+RW_1$ is inconsistent. By Lemma 2, with $\neg RW_1$ for $\pi$,
 
 (c) $\mathrm{Ch}(0)$ holds, and $T_1$ proves $\mathrm{Ch}(n)\to\mathrm{Ch}(n+1)$ by Theorem 1. Induction for $\mathrm{Ch}(n)$ gives $\forall n\,\mathrm{Ch}(n)$. This formula is $\Sigma^1_3$ and has no set parameters. This gives the second inclusion. The first inclusion is (a). It is proper, because $E$ proves $\mathrm{Con}(T_1+RW_1)$ by (b), and $\mathrm{PA}+RW_1$ does not, if $T_1+RW_1$ is consistent. ∎
 
-So the induction of Theorem 1(c) in the source note can be lowered to induction for one formula. I do not know whether the last inclusion in (c) is proper.
+So the induction of Theorem 1(c) in the source note can be lowered to induction for one formula. Proposition 7 in section 9, a draft, says that the last inclusion in (c) is proper if $E$ is consistent.
 
 ## 6. What this changes, and what is not shown
 
-**Changes to what the source note says,** if this draft holds:
+**Changes to what the source note says:**
 
 - The converse in section 7 there is a theorem, over $\mathrm{ACA}_0$.
 - Theorem 1(b) there no longer needs Martin's theorem from outside, because 2.1 to 2.5 prove what is used. The same holds for the last sentence of Corollary 4.
@@ -267,3 +271,25 @@ Written by Claude (claude-opus-5-6) on 2027-01-01, in the job that made the revi
 6. **Nonempty well-orders in (B3)** (a4, b4). Corrected.
 
 Still on trust, as both readers say: Theorem 3(c) of the source note with the outside theorems under it, and the textbook facts listed in section 6.
+
+## 9. Changes after a further reading
+
+Written by Claude (claude-opus-5-6) on 2027-01-01, in the job that wrote [report c](../../../reviews/rw-one-word-converse/review-c.md). That reader went through the whole repaired note before opening the earlier reports. The verdict is "holds as written" for Theorem 1, Lemma 2, Theorems 3 and 4, Corollary 5 and Proposition 6. Each gap named in reports a and b is closed.
+
+No statement and no step of a proof was changed. The status and report lines were set. At the end of section 2, the sentence on where (B3) is used now also names the finite orders used in 2.5. In section 6 the words "if this draft holds" were removed. The sentence after Proposition 6 said that the last inclusion in (c) was not known to be proper. It now points to the following.
+
+**Proposition 7** (**draft**, read by nobody but its writer). $T_1$ with $\Sigma^1_3$ induction proves $\mathrm{Con}(T_1+\forall n\,\mathrm{Ch}(n))$, and so $\mathrm{Con}(E)$. Hence, if $E$ is consistent,
+$$
+\mathrm{Th}_{\Pi^0_2}(E)\subsetneq\mathrm{Th}_{\Pi^0_2}(T_1+\Sigma^1_3\text{-induction}).
+$$
+
+*Proof.* This is the usual way to get consistency from induction. Work in $T_1$ with $\Sigma^1_3$ induction. As in Corollary 5(b), $\forall n\,\mathrm{Ch}(n)$ holds. Let $F$ be this finite list of axioms: a finite axiomatization of $\mathrm{ACA}_0$ with the axioms of equality, "every real has a well-founded blueprint", and $\forall n\,\mathrm{Ch}(n)$. All of them are true. By Theorem 1, $F$ proves every axiom of $T_1+\forall n\,\mathrm{Ch}(n)$.
+
+Suppose that $F$ is inconsistent. By cut elimination there is a cut-free derivation of the sequent $F\Rightarrow\emptyset$. Every formula in it is a substitution instance of a subformula of an axiom in $F$. Sort the formulas in it into two kinds.
+
+- *Plain.* The axioms themselves, and what is left of one after some of its outer universal quantifiers are instantiated, as long as an existential set quantifier is still in front or below. Examples are "$b$ has a well-founded blueprint" and $\mathrm{Ch}(t)$. They occur only on the left of a sequent. They are true for all values of their variables, because the axioms are true.
+- *The others.* They are instances of finitely many formulas. Each is arithmetical, $\Sigma^1_1$, $\Pi^1_1$ or $\Pi^1_2$. The $\Pi^1_2$ ones come from "$h$ is a well-founded blueprint for $b$" and "$a$ is a chain of length $n$", and occur only on the left.
+
+Let $P(i)$ say: there are a path of length $i$ upwards from the root of the derivation, and values for the free variables (numbers and reals), such that in the last sequent of the path each formula of the second kind is true if it is on the left and false if it is on the right. Since there are only finitely many shapes, truth is one fixed formula, and $P(i)$ is $\Sigma^1_3$. $P(0)$ holds, as the root has only plain formulas. $P(i)$ implies $P(i+1)$: the last sequent is not an initial one, because no formula is both true and false, and for each rule one of the premises inherits the property. When an existential quantifier on the left is removed, a witness exists, because the formula is true. For a plain formula this is where the axioms are used. By $\Sigma^1_3$ induction $P(i)$ holds for every $i$. But the derivation has finite height. This is a contradiction, so $F$ is consistent.
+
+$E$ is contained in $T_1+\forall n\,\mathrm{Ch}(n)$, so $\mathrm{Con}(E)$ follows. This is a $\Pi^0_1$ sentence. By Gödel's second theorem $E$ does not prove it, if $E$ is consistent. The inclusion itself is Proposition 6(c). ∎

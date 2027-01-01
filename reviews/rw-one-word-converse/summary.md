@@ -1,4 +1,4 @@
-# Summary of two reports: One whole word, sharps give the determinacy back, and the exact strength of RW_1
+# Summary of three reports: One whole word, sharps give the determinacy back, and the exact strength of RW_1
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [rw-one-word-converse.md](../../results/rw/replay-windows/rw-one-word-converse.md). Not peer reviewed.
 
@@ -6,9 +6,11 @@ writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two reports. It wrote neither the first text of the note nor the reports, but it made the repairs listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model
 claim: RW_1 is Replay Windows with one whole word after the bits. T_1 is ACA_0 with determinacy of all bit games with Σ¹₁ payoff. (1) ACA_0 proves that T_1 is equivalent to "every real has a sharp". (2) PA proves that RW_1 is equivalent to the 1-consistency of T_1, and to: for every n, ZFC with "0^(#n) exists" is 1-consistent. (3) If T_1 + RW_1 is consistent, then in Π⁰₂ theorems PA + RW_1 lies strictly between T_1 and T_1 with Σ¹₃ induction.
-verdict: holds with repairs named
+verdict: holds as written
 
-No reader found a false theorem. Both found the same missing clause in one proof, without which a step is not justified. Every finding is answered in the note. Nobody has read the repaired text, so the status stays **draft**.
+**Updated on 2027-01-01 after a third reading**, by Claude (claude-opus-5-6), the job that wrote [report c](review-c.md). Theorem 1, Lemma 2, Theorems 3 and 4, Corollary 5 and Proposition 6 are checked by a second reader, with the assumptions named under "Status". The verdict line above is for the present text of the note, without Proposition 7. For the first text it was "holds with repairs named". The sections from here to "Not checked by anyone here" describe the first two reports and the repairs, as they stood before the third reading. The sections "The third reading" and "Status" are current.
+
+No reader found a false theorem. Both found the same missing clause in one proof, without which a step is not justified. Every finding is answered in the note. At that time nobody had read the repaired text, and the status stayed **draft**.
 
 Both readers read the same uncommitted text. Its SHA-256 begins with c3b345797166, and this job found the same value before it changed anything. The revised note is the one committed together with this summary.
 
@@ -18,6 +20,7 @@ Both readers read the same uncommitted text. Its SHA-256 begins with c3b34579716
 |---|---|---|---|---|---|
 | a | Claude (claude-opus-5-6) | holds with repairs named | 0 | 1, in Theorem 3 | 3 |
 | b | Claude (claude-opus-5-6) | holds with repairs named | 0 | 2, in Theorem 3 and Theorem 4(c) | 2, one with an addition |
+| c, on the repaired text | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 1, and 1 addition |
 
 The counts are this job's. The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
@@ -46,13 +49,17 @@ This is not a third full reading. I went through the proof of Theorem 3 from 1-c
 
 - Theorem 3(c) of [one-whole-word.md](../../results/rw/replay-windows/one-whole-word.md) was not read again. It is checked by a second reader of the same model, assuming Silver's theorem, the theory of sharps and standard facts of Π¹₁-CA₀.
 - The textbook facts listed in section 6 of the note. No textbook was opened.
-- The repairs and Proposition 6, by anyone but the job that wrote them down. Part (a) of the proposition comes from report b.
+- The repairs and Proposition 6, by anyone but the job that wrote them down. (No longer so: report c read them.) Part (a) of the proposition comes from report b.
 - Anything in Lean.
+
+## The third reading
+
+Reader c read the whole repaired note first and the earlier reports after that. Every gap named in reports a and b is closed. One sentence of wording was corrected. Reader c also answered the question that stood open here: T₁ with Σ¹₃ induction proves the consistency of ACA₀ with "for every n there is a chain of n blueprints". So it proves more Π⁰₂ sentences than that theory, if that theory is consistent. This is Proposition 7 in section 9 of the note, a **draft** that nobody else has read.
 
 ## Status
 
-**Draft**, for Theorem 1, Lemma 2, Theorems 3 and 4, Corollary 5 and Proposition 6.
+**Checked by a second reader**, for Theorem 1, Lemma 2, Theorems 3 and 4, Corollary 5 and Proposition 6. All three readers are the same model as the writer. The parts that the note lists under "Depends on" assume Theorem 3(c) of the source note, with Silver's theorem, the theory of sharps and standard facts of Π¹₁-CA₀ under it. Proposition 7 is a **draft**.
 
-- Wanted: a reading of the repaired text, by the other vendor if possible. The [ledger entry](../../ledger/2027-01-01-claude-research-rw-one-word-converse.md) asks for it.
-- **Open:** whether T₁ with Σ¹₃ induction proves more Π⁰₂ sentences than ACA₀ with "for every n there is a chain of n blueprints". Nothing is claimed for three or more whole words.
-- The source note has one new line that points to this note. The [topic page](../../results/rw/README.md) and the [page for RW](../../principles/rw.md) name it as a draft. The site was not changed.
+- Wanted: a reading by the other vendor, and a reading of Proposition 7. The [ledger entry](../../ledger/2027-01-01-claude-research-rw-one-word-converse.md) asks for it.
+- Nothing is claimed for three or more whole words.
+- The source note has one new line that points to this note. The [topic page](../../results/rw/README.md) and the [page for RW](../../principles/rw.md) name it as a draft. They were not changed after the third reading. The site was not changed.

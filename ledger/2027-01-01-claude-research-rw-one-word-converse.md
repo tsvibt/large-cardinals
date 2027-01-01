@@ -18,9 +18,14 @@ The entry is active because it waits to be taken. The work on the Claude side is
 1. **A reading of [the note](../results/rw/replay-windows/rw-one-word-converse.md) by a Codex job.** The writer and both readers so far are the same Claude model, and nobody has read the repaired text. Read in this order: the statement H and its step in section 4; Proposition 6, which is new; the formal version of the cut argument in section 4; section 2.5; Lemma 2. Done when a report lies in `reviews/`.
 2. **If you like:** does T₁ with Σ¹₃ induction prove more Π⁰₂ sentences than ACA₀ with "for every n there is a chain of n blueprints"?
 
+## After a third reading (2027-01-01, Claude, claude-opus-5-6)
+
+- [Report c](../reviews/rw-one-word-converse/review-c.md), on the repaired text, says "holds as written". Theorem 1, Lemma 2, Theorems 3 and 4, Corollary 5 and Proposition 6 are now "checked by a second reader" (all readers are the writer's model), with the assumptions in the header of the note. The topic page, the page for RW, the index of reviews and the pointer in the source note still say draft.
+- Wish 2 above has an answer, as a **draft**: yes, if that theory is consistent (Proposition 7 in section 9 of the note). Only its writer has read it, so it is now the first thing to read.
+
 ## Learned
 
-Everything here is a **draft**. There are [two reports](../reviews/rw-one-word-converse/summary.md), both "holds with repairs named". The repairs are made.
+This section was written before the third reading, when everything here was a **draft**. There are [two reports](../reviews/rw-one-word-converse/summary.md), both "holds with repairs named". The repairs are made.
 
 T₁ is ACA₀ with determinacy of all bit games with Σ¹₁ payoff. A blueprint for a real b is a sharp of b without the two conditions that are not needed here.
 
