@@ -34,7 +34,7 @@ Only the Python standard library is used, plus the `markdown` module for the rea
 | `data/sources.json` | one record for each source note: label, title, branch, commit, path |
 | `data/source-map.json` | where the public copy of each source is, and its status |
 | `data/pages.json` | the reading pages and their Markdown files under `literature/` |
-| `texmath.py` | turns the TeX in reading pages into MathML |
+| `texmath.py` | turns the TeX in reading pages and notes into MathML |
 
 The style sheets load in the order base, bar, map, selection, lists, and a later one wins over an earlier one of equal weight. In `app/`, `core.js` imports none of the view files. `layout.js`, `relations.js`, `inference.js`, `art.js`, `panels.js` and `zoom.js` hold the arrangement of the map, the arrows, the computed implications, the drawings, the dividers and the page zoom.
 
@@ -53,9 +53,9 @@ Put the file in the repository, then set its row in `data/source-map.json`:
 
     "rw": { "public_path": "principles/rw/note.md", "status": "draft" }
 
-The atlas then links to the file on GitHub and shows its text. The build reads the text from that file, so there is no second copy to keep in step. The file must open with its provenance paragraph (`> **Provenance.** ...`), which is shown with the text. If that paragraph names another branch, commit or path than `data/sources.json`, the dialog names both versions. While `public_path` is `null`, the atlas says "source text not yet published" and the build contains no text for it. Use these status words: draft, Lean-checked, checked by a second reader, open, refuted, retracted.
+The atlas then links to the file on GitHub and shows its text. Add `"entry": "RW"` to name the entry that the note belongs to. The build also makes a typeset page `note/<id>.html`, with the status under the title and the provenance in plain words at the foot. Links between notes lead to these pages. In `data/site.json` its address is `page`. The build reads the text from that file, so there is no second copy to keep in step. The file must open with its provenance paragraph (`> **Provenance.** ...`), which is shown with the text. If that paragraph names another branch, commit or path than `data/sources.json`, the dialog names both versions. While `public_path` is `null`, the atlas says "source text not yet published" and the build contains no text for it. Use these status words: draft, Lean-checked, checked by a second reader, open, refuted, retracted.
 
-A reading page is made from its Markdown file under `literature/`. Without that file its links are hidden. Links to other files of this repository go to GitHub. A formula that `texmath.py` cannot read is shown as TeX, and the build prints a note.
+A reading page is made from its Markdown file under `literature/`. Without that file its links are hidden. Links to other files of this repository go to GitHub. A formula that `texmath.py` cannot read is shown as TeX, and the build prints a note. The checks allow at most 30 of them in all pages.
 
 ## The checks
 

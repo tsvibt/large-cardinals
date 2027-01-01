@@ -9,6 +9,7 @@ message when the data is inconsistent or when a file breaks one of the rules in 
 Written by Claude (claude-opus-5-6), 31 December 2026. It replaces the local server of the first version of the atlas.
 """
 import argparse
+import calendar
 import hashlib
 import html
 import json
@@ -17,9 +18,10 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 SITE = Path(__file__).resolve().parent
 REPO = SITE.parent
@@ -62,6 +64,10 @@ def repo_file(name):
         stop(f"path leaves the repository: {name}")
     path = REPO / name
     return path if path.is_file() and not path.is_symlink() and REPO in path.resolve().parents else None
+
+
+HEADER = re.compile(r"> \*\*Provenance\.\*\* Imported (\d{4}-\d\d-\d\d)\. Source: (.+?) in the project's private working repository\. "
+                    r"Written (\d{4}-\d\d-\d\d) by (.+?)\. Status: (.+?)\. Changes at import: (.+)\. Not peer reviewed\.\s*\Z", re.S)
 
 
 def origin(path, text):
@@ -107,6 +113,7 @@ def load_sources():
                 pin = {k: source.get(k, "") for k in ("branch", "commit", "path")}
                 if made_from and not (made_from["branch"] == pin["branch"] and made_from["path"] == pin["path"] and pin["commit"].startswith(made_from["commit"])):
                     entry["copy"] = made_from
+                entry["page"] = f"note/{key}.html"
         public[key], files[key] = entry, record
     return public, files
 
@@ -127,8 +134,8 @@ def activity():
 class Checked(HTMLParser):
     """Refuses everything in a rendered page that is not plain text markup."""
     TAGS = set("""article h1 h2 h3 h4 h5 h6 p a strong em code pre ul ol li table thead tbody tr th td blockquote hr br sup sub
-        span div math semantics annotation mrow mi mo mn mtext msub msup msubsup mfrac mspace msqrt mover mtable mtr mtd""".split())
-    ATTRS = set("href id class display encoding mathvariant stretchy width linethickness start rel".split())
+        span details summary div math semantics annotation mrow mi mo mn mtext msub msup msubsup mfrac mspace msqrt mover mtable mtr mtd""".split())
+    ATTRS = set("href id class display encoding mathvariant stretchy width linethickness start rel form lspace rspace".split())
 
     def __init__(self, name):
         super().__init__()
@@ -141,13 +148,39 @@ class Checked(HTMLParser):
             if key not in self.ATTRS:
                 stop(f"reading page {self.name}: attribute {key} on <{tag}>")
             if key == "id":
+                if value in self.ids:
+                    stop(f"reading page {self.name}: two sections with the id {value}")
                 self.ids.add(value)
             if key == "href":
                 self.links.append(value)
 
 
-def render(slug, page, text, present):
-    """One reading page from Markdown with $TeX$. Raw HTML in the source is shown as text."""
+def shell(title, nav, article):
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script src="../app/zoom.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)} · Large cardinal atlas</title>
+<link rel="icon" href="../app/mark.svg">
+<link rel="stylesheet" href="../app/reading.css"></head>
+<body>{nav}
+{article}</body></html>
+"""
+
+
+def same_section(a, b):
+    """GitHub and the markdown module make section names a little differently: accents, symbols, doubled dashes."""
+    def plain(name):
+        name = unicodedata.normalize("NFKD", unquote(name)).encode("ascii", "ignore").decode().lower()
+        return re.sub(r"[^a-z0-9]+", "-", name).strip("-")
+    return plain(a) == plain(b)
+
+
+def typeset(slug, source, text, near):
+    """Markdown with $TeX$ as an <article>. Raw HTML in the source is shown as text.
+
+    `source` is the path of the Markdown file, `near(path)` the address of the page made from a file of this repository,
+    or None. Returns (article, what Checked saw, formulas that stay TeX source)."""
     import markdown
     from markdown.extensions.tables import TableExtension
     from markdown.extensions.toc import TocExtension
@@ -162,9 +195,10 @@ def render(slug, page, text, present):
         tex = match[1] if block else match[2]
         try:
             made = texmath.mathml(tex, block)
-            return keep(f'<span class="formula">{made}</span>' if block else made)
+            kind = "formula numbered" if 'class="tag"' in made else "formula"
+            return keep(f'<span class="{kind}">{made}</span>' if block else made)
         except texmath.Unsupported as error:
-            unknown.append(f"{error}")
+            unknown.append(f"{error} in {' '.join(tex.split())[:70]}")
             return keep('<code class="tex">' + html.escape(tex.strip()) + "</code>")
 
     # Code is set aside first, so that a dollar sign in it is left alone.
@@ -177,6 +211,12 @@ def render(slug, page, text, present):
     body = tool.convert("".join(pieces))
     body = re.sub(r'<(t[hd]) align="(left|center|right)">', r'<\1 class="\2">', body)  # the policy allows no style attributes
 
+    # The one piece of HTML that is kept: a part that opens on a click.
+    body = re.sub(r"<p>&lt;details&gt;\s*&lt;summary&gt;([^<]*?)&lt;/summary&gt;</p>", r"<details><summary>\1</summary>", body)
+    body = body.replace("<p>&lt;/details&gt;</p>", "</details>")
+    if body.count("<details>") != body.count("</details>"):
+        stop(f"reading page {slug}: an unfinished <details>")
+
     def target(match):
         address, label = html.unescape(match[1]), match[2]
         parts = urlsplit(address)
@@ -184,12 +224,12 @@ def render(slug, page, text, present):
             return f'<a href="{html.escape(address)}" rel="noopener noreferrer">{label}</a>'
         if not parts.scheme and not parts.netloc:
             anchor = "#" + parts.fragment if parts.fragment else ""
-            name = re.sub(r"^\d{4}-\d\d-\d\d-", "", posixpath.basename(parts.path)).removesuffix(".md")
             if not parts.path:
                 return f'<a href="{html.escape(anchor)}">{label}</a>'
-            if name in present:
-                return f'<a href="{name}.html{html.escape(anchor)}">{label}</a>'
-            inside = posixpath.normpath(posixpath.join(posixpath.dirname(page["source"]), parts.path))
+            inside = posixpath.normpath(posixpath.join(posixpath.dirname(source), parts.path))
+            page = near(inside)
+            if page:
+                return f'<a href="{page}{html.escape(anchor)}">{label}</a>'
             if not inside.startswith("..") and repo_file(inside):
                 return f'<a href="{GITHUB}blob/main/{html.escape(inside + anchor)}" rel="noopener noreferrer">{label}</a>'
         return label
@@ -202,46 +242,107 @@ def render(slug, page, text, present):
     article = f"<article>{body}</article>"
     seen = Checked(slug)
     seen.feed(article)
+    return article, seen, unknown
+
+
+def render(slug, page, text, near, present):
+    """One of the reading pages under review/."""
+    article, seen, unknown = typeset(slug, page["source"], text, near)
     title = re.search(r"^# (.+)$", text, re.M)
     scope = "review/review" if page["scope"] == "review" else "all/all"
     nav = "".join(f'\n<a href="{s}.html">{html.escape(t)}</a>' for s, t in
                   [("finitary-search", "Review"), ("finite-stars", "Star argument"), ("citation-index", "Citation index")] if s in present)
-    return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<script src="../app/zoom.js"></script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title[1] if title else slug)} · Large cardinal atlas</title>
-<link rel="icon" href="../app/mark.svg">
-<link rel="stylesheet" href="../app/reading.css"></head>
-<body><nav><a href="../#{page['view']}/{page['entry']}/bounds/down/plg/-/dra/{scope}">← Atlas · {page['entry']}</a>{nav}<span>{html.escape(page['date'])}</span></nav>
-{article}</body></html>
-""", seen, unknown
+    nav = (f"""<nav><a href="../#{page['view']}/{page['entry']}/bounds/down/plg/-/dra/{scope}">← Atlas · {page['entry']}</a>{nav}"""
+           f"<span>{html.escape(page['date'])}</span></nav>")
+    return shell(title[1] if title else slug, nav, article), seen, unknown
 
 
-def reading_pages(extra):
-    """The pages of data/pages.json whose Markdown source is in the repository (or in the test folder `extra`)."""
+def long_date(day):
+    year, month, number = day.split("-")
+    return f"{int(number)} {calendar.month_name[int(month)]} {year}"
+
+
+def note(key, where, source, record, near):
+    """The page of one source note. Its status stands under the title, its provenance in plain words at the foot."""
+    head, text = record["text"].split("\n\n", 1)
+    article, seen, unknown = typeset(key, where["public_path"], text, near)
+    said, status = HEADER.match(head), where["status"]
+    day = long_date(said[3]) if said else ""
+    if said and not said[5].startswith(status):
+        stop(f"source {key}: the status is {status!r} in source-map.json and {said[5]!r} in the file")
+    first = f"AI-written draft, {day}, not peer reviewed." if said and status == "draft" else (
+        f"AI-written, {day}, not peer reviewed. Status: {said[5]}." if said else f"AI-written, not peer reviewed. Status: {status}.")
+    small = (f"Written by {said[4]}. Copied on {long_date(said[1])} from the project's private working repository: {said[2]}. "
+             f"Changes made to the copy: {said[6]}." if said else re.sub(r"^> ?|\*\*", "", head, flags=re.M))
+    if "copy" in source:
+        small += f" The atlas entry was written from another version: branch cardinals/{source['branch']}, commit {source['commit'][:12]}, path {source['path']}."
+    under = f'<p class="status">{html.escape(first)}</p>'
+    foot = (f'<p class="provenance">{html.escape(small)} '
+            f'<a href="{html.escape(source["url"])}" rel="noopener noreferrer">This text on GitHub</a></p>')
+    article, count = re.subn(r"</h1>", lambda m: m[0] + under, article, count=1)
+    if not count:
+        stop(f"source {key}: the note has no title")
+    article = article.removesuffix("</article>") + foot + "</article>"
+    entry = where.get("entry")
+    at = "/" + entry if entry else ""
+    nav = ('<nav><a class="home" href="../">Large cardinals</a>'
+           f'<a href="../#map{at}">Strength</a><a href="../#literature">Literature</a><a href="../#implications">Implications</a><a href="../#origins{at}">Origins</a>'
+           + (f'<a class="entry" href="../#map/{entry}/bounds/down/plg/-/dra/all">Entry {html.escape(entry)}</a>' if entry else "") + "</nav>")
+    return shell(source["title"], nav, article), seen, unknown
+
+
+def all_pages(extra, sources, records):
+    """Every typeset page: (reading pages by slug, notes by source id)."""
+    where = read_json(SITE / "data/source-map.json")
+    catalog = read(SITE / "data/catalog.js") + read(SITE / "data/literature.js")
+    for key, row in where.items():
+        if row.get("entry") and f'"{row["entry"]}"' not in catalog:
+            stop(f"source-map.json: {key}: no entry {row['entry']} in the atlas")
     pages, texts = read_json(SITE / "data/pages.json"), {}
     for slug, page in pages.items():
         path = extra / Path(page["source"]).name if extra else repo_file(page["source"])
         if path and path.is_file():
             texts[slug] = read(path)
             origin(page["source"], texts[slug])
-    out, seen = {}, {}
+    made = {pages[slug]["source"]: f"review/{slug}.html" for slug in texts}
+    made |= {where[key]["public_path"]: source["page"] for key, source in sources.items() if "page" in source}
+
+    def near(path):
+        return "../" + made[path] if path in made else None
+    out, found = {}, {}
     for slug, text in texts.items():
-        out[slug], seen[slug], unknown = render(slug, pages[slug], text, texts)
-        if unknown:
-            print(f"note: {slug}: {len(unknown)} formulas shown as TeX source: {', '.join(sorted(set(unknown)))}")
-    for slug, page in seen.items():
-        for link in page.links:
+        name = f"review/{slug}.html"
+        out[name], found[name], unknown = render(slug, pages[slug], text, near, texts)
+        report(slug, unknown)
+    for key, source in sources.items():
+        if "page" in source:
+            name = source["page"]
+            out[name], found[name], unknown = note(key, where[key], source, records[key], near)
+            report(key, unknown)
+    for name, page in found.items():
+        for link in set(page.links):
             parts = urlsplit(link)
-            if not parts.scheme and parts.fragment and parts.fragment not in seen[parts.path.removesuffix(".html") or slug].ids:
-                stop(f"reading page {slug}: no section {link}")
+            if parts.scheme or not parts.fragment:
+                continue
+            goal = posixpath.normpath(posixpath.join(posixpath.dirname(name), parts.path)) if parts.path else name
+            ids = found[goal].ids
+            if parts.fragment not in ids:
+                fits = [i for i in ids if same_section(i, parts.fragment)]
+                if len(fits) != 1:
+                    stop(f"{name}: no section {link}")
+                out[name] = out[name].replace(f'href="{html.escape(link)}"', f'href="{html.escape(parts.path)}#{fits[0]}"')
+    seen = {slug: found[f"review/{slug}.html"] for slug in texts}
     for slug, anchor in re.findall(r'"review/([a-z-]+)\.html(?:#([^"]+))?"', read(SITE / "data/catalog.js")):
         if slug not in pages:
             stop(f"catalog.js: reading page {slug} is not in pages.json")
         if slug in seen and anchor and anchor not in seen[slug].ids:
             stop(f"catalog.js: {slug} has no section #{anchor}")
-    return out
+    return out, list(texts)
+
+
+def report(name, unknown):
+    if unknown:
+        print(f"note: {name}: {len(unknown)} formulas shown as TeX source: " + "; ".join(sorted(set(unknown))))
 
 
 # ---- what is checked before anything is written out ------------------------------------------------------------------
@@ -360,6 +461,9 @@ def security(stamp, files, facts, sources, pages):
               f"| index.html, with its scripts, styles and data | {sum(len(files[n]) for n in first):,} |",
               f"| the text of a source, on a click | {min(len(b) for n, b in files.items() if '/sources/' in n):,} to {max(len(b) for n, b in files.items() if '/sources/' in n):,} |"]
     lines += [f"| {n}, with zoom.js, reading.css and mark.svg | {len(b) + sum(len(files[x]) for x in ('app/zoom.js', 'app/reading.css', 'app/mark.svg')):,} |" for n, b in files.items() if n.startswith("review/")]
+    notes = [len(b) for n, b in files.items() if n.startswith("note/")]
+    if notes:
+        lines.append(f"| one of the {len(notes)} pages in note/, with the same three files | {min(notes) + sum(len(files[x]) for x in ('app/zoom.js', 'app/reading.css', 'app/mark.svg')):,} to {max(notes) + sum(len(files[x]) for x in ('app/zoom.js', 'app/reading.css', 'app/mark.svg')):,} |")
     lines += ["", "No other type is present. Every file and folder name starts with a letter or digit and uses only letters, digits, dot, underscore and dash. No link between the files goes to a folder without an `index.html`.",
               "", "## Every address the pages and scripts can request", "",
               "Loaded by the HTML pages (all relative, all present in the build):", ""] + [f"- {x}" for x in facts["loads"]]
@@ -401,12 +505,12 @@ def main():
         files[path.parent.name + "/" + path.name] = read(path).encode()
     files["index.html"] = re.sub(r'\b(href|src)="([a-z]+\.(?:js|css|svg))"', r'\1="app/\2"', read(SITE / "app/index.html")).encode()
     sources, texts = load_sources()
-    pages = reading_pages(args.test_pages)
-    for slug, page in pages.items():
-        files[f"review/{slug}.html"] = page.encode()
+    made, pages = all_pages(args.test_pages, sources, texts)
+    for name, page in made.items():
+        files[name] = page.encode()
     for key, record in texts.items():
         files[f"data/sources/{key}.json"] = dump(record).encode()
-    files["data/site.json"] = dump({"stamp": args.stamp, "sources": sources, "pages": list(pages)}).encode()
+    files["data/site.json"] = dump({"stamp": args.stamp, "sources": sources, "pages": pages}).encode()
     files["data/activity.json"] = dump(activity()).encode()
     files["data/health.json"] = dump({"ok": True, "stamp": args.stamp, "files": len(files) + 1}).encode()
     files = dict(sorted(files.items()))
@@ -425,7 +529,7 @@ def main():
         path.write_bytes(body)
     (out / "MANIFEST.sha256").write_text("".join(f"{hashlib.sha256(body).hexdigest()}  site/{name}\n" for name, body in files.items()))
     (out / "SECURITY.md").write_text(security(args.stamp, files, facts, sources, pages))
-    print(f"{out}: {len(files)} files, {sum(map(len, files.values())):,} bytes, {len(pages)} reading pages, "
+    print(f"{out}: {len(files)} files, {sum(map(len, files.values())):,} bytes, {len(pages)} reading pages, {len(made) - len(pages)} note pages, "
           f"{sum(s['text'] for s in sources.values())} of {len(sources)} sources with text")
 
 

@@ -2,6 +2,9 @@
 
     mathml(r"\\Sigma_1^0", display=False) -> "<math ...>...</math>"
 
+A long formula inside a line becomes several <math> elements, cut after relation signs, commas and words, so that the browser
+can break the line there. The number of \\tag{1} is set beside a display formula.
+
 Raises Unsupported for anything it does not know. build.py then shows the TeX source instead of guessing.
 Standard library only. Written by Claude (claude-opus-5-6), 31 December 2026.
 """
@@ -29,16 +32,21 @@ OPERATORS = dict(
     parallel="∥", forall="∀", exists="∃", neg="¬", lnot="¬", land="∧", wedge="∧", lor="∨", vee="∨", notin="∉",
     ni="∋", equiv="≡", sim="∼", approx="≈", cong="≅", prec="≺", preceq="⪯", succ="≻", ldots="…", dots="…",
     cdots="⋯", sum="∑", prod="∏", pm="±", colon=":", triangleleft="◁", restriction="↾", upharpoonright="↾",
-    lfloor="⌊", rfloor="⌋", lceil="⌈", rceil="⌉", langle="⟨", rangle="⟩", prime="′", oplus="⊕", otimes="⊗", div="÷")
+    triangleright="▷", Longleftrightarrow="⟺", longleftrightarrow="⟷", longmapsto="⟼", succeq="⪰", lbrace="{", rbrace="}",
+    lbrack="[", rbrack="]", rightharpoonup="⇀", frown="⌢", smile="⌣", simeq="≃", square="□", Box="□", gets="←", vert="|", lvert="|", rvert="|",
+    Vert="∥", bigoplus="⨁", bigotimes="⨂", bigwedge="⋀", bigvee="⋁", supsetneq="⊋", sqsubseteq="⊑", uparrow="↑", downarrow="↓", lfloor="⌊", rfloor="⌋", lceil="⌈", rceil="⌉", langle="⟨", rangle="⟩", prime="′", oplus="⊕", otimes="⊗", div="÷")
 OPERATORS["in"] = "∈"
 FUNCTIONS = set("max min sup inf lim log exp gcd deg dim ker det limsup liminf sin cos".split())
-SPACES = {",": "0.167em", ":": "0.222em", ";": "0.278em", " ": "0.25em", "!": "-0.167em", "quad": "1em", "qquad": "2em"}
+SPACES = {",": "0.167em", ":": "0.222em", ";": "0.278em", " ": "0.25em", "\n": "0.25em", "\t": "0.25em", "!": "-0.167em", "quad": "1em", "qquad": "2em"}
 STYLES = dict(mathbb="double-struck", mathcal="script", mathscr="script", mathfrak="fraktur", mathbf="bold", mathsf="sans-serif", mathit="italic")
 CAPITAL = dict(mathbb="DOUBLE-STRUCK CAPITAL ", mathcal="SCRIPT CAPITAL ", mathscr="SCRIPT CAPITAL ", mathfrak="FRAKTUR CAPITAL ")
 MATH_ALPHABET = {"mathbb": "MATHEMATICAL DOUBLE-STRUCK CAPITAL ", "mathcal": "MATHEMATICAL SCRIPT CAPITAL ",
                  "mathscr": "MATHEMATICAL SCRIPT CAPITAL ", "mathfrak": "MATHEMATICAL FRAKTUR CAPITAL ",
                  "mathbf": "MATHEMATICAL BOLD CAPITAL ", "mathsf": "MATHEMATICAL SANS-SERIF CAPITAL "}
 IGNORED = {"big", "Big", "bigg", "Bigg", "bigl", "bigr", "Bigl", "Bigr", "left", "right", "displaystyle", "textstyle", "limits", "nolimits"}
+RELATIONS = set("= < > ≤ ≥ ≠ ≪ ≫ ⊆ ⊂ ⊇ ⊃ ⊊ ⊋ → ← ↦ ⇒ ⟹ ⇐ ⇔ ⟺ ↔ ⟷ ⟶ ⟼ ⊢ ⊬ ⊨ ∈ ∉ ≡ ≢ ∼ ≈ ≅ ≃ ≺ ⪯ ≻ ⪰ , ;".split())
+LONG = 14  # an inline formula with more visible characters than this may be cut
+SIDE = '<mspace width="0.4em"></mspace>'
 TOKEN = re.compile(r"\\[a-zA-Z]+|\\.|\d+(?:\.\d+)?|\s+|.", re.S)
 
 
@@ -66,6 +74,7 @@ class Parser:
     def __init__(self, tex):
         self.tokens = [t for t in TOKEN.findall(tex)]
         self.i = 0
+        self.roman = False  # after \\rm, to the end of the group
 
     def peek(self):
         return self.tokens[self.i] if self.i < len(self.tokens) else None
@@ -79,8 +88,15 @@ class Parser:
         while self.peek() is not None and self.peek().isspace():
             self.i += 1
 
-    def row(self, end=None):
-        """Parse up to the token `end` (or the end of the text); returns a list of elements."""
+    def row(self, end=None, stops=()):
+        """Parse up to the token `end` (or the end of the text); returns a list of elements. A token in `stops` is left."""
+        roman = self.roman
+        try:
+            return self.items(end, stops)
+        finally:
+            self.roman = roman
+
+    def items(self, end, stops):
         out = []
         while True:
             self.skip()
@@ -89,16 +105,73 @@ class Parser:
                 if end:
                     raise Unsupported("missing " + end)
                 return out
+            if token in stops:
+                return out
             if token == end:
                 self.i += 1
                 return out
             if token == "}":
                 raise Unsupported("stray }")
-            out.append(self.scripts())
+            made = self.scripts()
+            before = re.search(r"<mo[^>]*>([^<]*)</mo>\Z", out[-1]) if out else None
+            if made in ("<mo>−</mo>", "<mo>+</mo>", "<mo>±</mo>") and (not out or before and before[1] not in (")", "]", "}", "|", "⟩", "′", "∗", "⋅", "∅")):
+                made = made.replace("<mo>", '<mo form="prefix">')  # a sign, not a difference
+            out.append(made)
             self.skip()
             after = self.peek() or ""
             if token[1:] in FUNCTIONS and (after.isalnum() or after[1:] in LETTERS):  # "max u", not "maxu"
                 out.append('<mspace width="0.167em"></mspace>')
+
+    def table(self, stops):
+        """Rows of cells up to a token in `stops`, which is left. A row is (line above it, cells)."""
+        rows, line = [], False
+        while True:
+            self.skip()
+            while self.peek() == "\\hline":
+                self.i += 1
+                line = True
+                self.skip()
+            cells = [wrap(self.row(None, ("&", "\\\\", *stops)))]
+            while self.peek() == "&":
+                self.i += 1
+                cells.append(wrap(self.row(None, ("&", "\\\\", *stops))))
+            if cells != ["<mrow></mrow>"]:
+                rows.append((line, cells))
+                line = False
+            if self.peek() != "\\\\":
+                return rows
+            self.i += 1
+
+    def environment(self):
+        name = self.raw()
+        columns, bars = "", []
+        if name in ("array", "aligned", "cases", "pmatrix", "bmatrix", "matrix", "gathered"):
+            if name == "array":
+                for c in self.raw():
+                    if c == "|":
+                        bars.append(len(columns))
+                    elif c in "lcr":
+                        columns += c
+                    elif not c.isspace():
+                        raise Unsupported("column " + c)
+        else:
+            raise Unsupported("\\begin{" + name + "}")
+        rows = self.table(("\\end",))
+        if self.next() != "\\end" or self.raw() != name:
+            raise Unsupported("\\end")
+        made = ""
+        for line, cells in rows:
+            made += "<mtr>"
+            for n, cell in enumerate(cells):
+                side = {"aligned": "rl"[n % 2], "cases": "l", "array": columns[n:n + 1] or "c"}.get(name, "c")
+                marks = "cell-" + side + (" bar" if n in bars else "") + (" line" if line else "")
+                made += f'<mtd class="{marks}">{cell}</mtd>'
+            made += "</mtr>"
+        made = f'<mtable class="{name}">{made}</mtable>'
+        left, right = {"cases": ("{", ""), "pmatrix": ("(", ")"), "bmatrix": ("[", "]")}.get(name, ("", ""))
+        if left:
+            made = f'<mrow><mo stretchy="true">{left}</mo>{made}' + (f'<mo stretchy="true">{right}</mo>' if right else "") + "</mrow>"
+        return made
 
     def group(self):
         """The argument of a command or script: a braced row or one atom."""
@@ -124,6 +197,21 @@ class Parser:
                 raise Unsupported("markup inside a name")
             out += token.replace("\\", "") if token != "\\-" else ""
         return out
+
+    def raw_letter(self):
+        """One letter, Latin or Greek, in bold."""
+        braced = self.peek() == "{"
+        token = self.next() if not braced else (self.next(), self.skip(), self.next())[2]
+        letter = LETTERS.get((token or "")[1:], token or "")
+        if braced:
+            self.skip()
+            if self.next() != "}":
+                raise Unsupported("\\boldsymbol")
+        plain = unicodedata.name(letter, "") if len(letter) == 1 else ""
+        found = re.fullmatch(r"(?:GREEK|LATIN) (CAPITAL|SMALL) LETTER (\w+)", plain)
+        if not found:
+            raise Unsupported("\\boldsymbol")
+        return unicodedata.lookup(f"MATHEMATICAL BOLD {found[1]} {found[2]}")
 
     def scripts(self):
         base = self.atom()
@@ -169,9 +257,15 @@ class Parser:
             return "<mrow></mrow>" if self.back() else ""
         if token in "&#%$~":
             raise Unsupported(token)
+        if token.isalpha() and self.roman:
+            while (self.peek() or "").isalpha():
+                token += self.next()
+            return f'<mi mathvariant="normal">{html.escape(token)}</mi>'
         if token.isalpha():
             return f"<mi>{html.escape(token)}</mi>"
-        if token in "()[]|":
+        if token == "|":
+            return '<mo stretchy="false" lspace="0" rspace="0">|</mo>'
+        if token in "()[]":
             return f'<mo stretchy="false">{token}</mo>'
         return "<mo>" + html.escape({"-": "−", "*": "∗"}.get(token, token)) + "</mo>"
 
@@ -194,6 +288,29 @@ class Parser:
             return '<mo stretchy="false">∥</mo>'
         if name in ("_", "%", "&", "#", "$"):
             return "<mo>" + html.escape(name) + "</mo>"
+        if name == "rm":
+            self.roman = True
+            self.skip()
+            return self.atom() if self.peek() not in (None, "}") else "<mrow></mrow>"
+        if name == "begin":
+            return self.environment()
+        if name == "boxed":
+            return f'<mrow class="boxed">{self.group()}</mrow>'
+        if name == "not":
+            made = self.atom()
+            sign = re.fullmatch(r"<mo>(.)</mo>", html.unescape(made))
+            joined = unicodedata.normalize("NFC", sign[1] + "\u0338") if sign else ""
+            if len(joined) != 1:
+                raise Unsupported("\\not")
+            return f"<mo>{joined}</mo>"
+        if name in ("mathrel", "mathord", "mathbin", "mathop"):
+            return self.group()
+        if name == "xrightarrow":
+            return f'<mover><mo stretchy="true">→</mo><mrow>{SIDE}{self.group()}{SIDE}</mrow></mover>'
+        if name == "boldsymbol":
+            self.skip()
+            inner = self.raw_letter()
+            return f"<mi>{inner}</mi>"
         if name in IGNORED:
             self.skip()
             if self.peek() == ".":
@@ -226,14 +343,59 @@ def wrap(items):
     return items[0] if len(items) == 1 else "<mrow>" + "".join(items) + "</mrow>"
 
 
+def visible(made):
+    return len(html.unescape(re.sub(r"<[^>]*>", "", made)))
+
+
+def pieces(items):
+    """The elements of a long inline formula in parts that may stand on different lines. Nothing inside brackets is cut."""
+    out, part, depth = [], [], 0
+    words = []
+    for item in items:  # words in a formula are set one by one
+        text = re.fullmatch(r"<mtext>(.*)</mtext>", item)
+        words += [f"<mtext>{w}</mtext>" for w in re.findall("[^\u00a0]*\u00a0|[^\u00a0]+", text[1])] if text else [item]
+    for item in words:
+        part.append(item)
+        if item.endswith("\u00a0</mtext>"):
+            out.append(part)
+            part = []
+            continue
+        sign = re.fullmatch(r"<mo[^>]*>(.*)</mo>", item)
+        sign = html.unescape(sign[1]) if sign else ""
+        mark = re.match(r"(?:<msub>|<msup>|<msubsup>)?<mo[^>]*>([^<]*)</mo>", item)  # a bracket may carry an index
+        mark = mark[1] if mark else ""
+        depth += (mark in ("(", "[", "{", "⟨")) - (mark in (")", "]", "}", "⟩"))
+        if sign in RELATIONS and depth <= 0 and visible("".join(part)) > 3:
+            out.append(part)
+            part = []
+    if out and (not part or visible("".join(part)) < 2):
+        out[-1] += part
+    elif part:
+        out.append(part)
+    return out
+
+
 def mathml(tex, display=False):
     source = tex.strip()
-    lines = [line for line in re.split(r"\\\\", source) if line.strip()]
-    rows = ["".join(Parser(line).row()) for line in lines]
+    tags = re.findall(r"\\tag\{([^{}]*)\}", source)
+    if len(tags) > 1 or tags and not display:
+        raise Unsupported("\\tag")
+    parser = Parser(re.sub(r"\\tag\{[^{}]*\}", "", source).strip())
+    note = f'<annotation encoding="application/x-tex">{html.escape(source, quote=False)}</annotation>'
+    if not display and "\\\\" not in parser.tokens:
+        items = parser.row()
+        if not items:
+            raise Unsupported("empty")
+        parts = pieces(items) if visible("".join(items)) > LONG else [items]
+        return "".join(f'<math display="inline"><semantics><mrow>{"".join(p)}</mrow>{note if n == 0 else ""}</semantics></math>'
+                       for n, p in enumerate(parts))
+    rows = parser.table(())
+    if parser.peek() is not None or any(len(cells) > 1 for _, cells in rows):
+        raise Unsupported("&")
+    rows = [cells[0] for _, cells in rows]
     if not rows:
         raise Unsupported("empty")
     body = f"<mrow>{rows[0]}</mrow>" if len(rows) == 1 else (
         "<mtable>" + "".join(f"<mtr><mtd><mrow>{r}</mrow></mtd></mtr>" for r in rows) + "</mtable>")
-    kind = "block" if display else "inline"
-    return (f'<math display="{kind}"><semantics>{body}<annotation encoding="application/x-tex">'
-            f"{html.escape(source, quote=False)}</annotation></semantics></math>")
+    made = f'<math display="{"block" if display else "inline"}"><semantics>{body}{note}</semantics></math>'
+    return made + (f'<span class="tag">({html.escape(tags[0])})</span>' if tags else "")
