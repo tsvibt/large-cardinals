@@ -103,6 +103,10 @@ Each row applies to both Exact and Cover unless it says otherwise. Here n is the
 - **Older pages give older bounds.** [Return maps](../results/supercompact/exact-and-cover/Return-maps.md) and [ordinary ranks](../results/supercompact/exact-and-cover/Rank-Exact-Cover.md) list the supercompact and strongly compact bounds. They are sufficient, but far from needed. [Strength](../results/supercompact/exact-and-cover/Strength.md) is the newer page.
 - No retraction was found.
 
+## Review notes
+
+- **2027-01-01, the lower bound Con(T), shared with [Crossed Matchings](xm.md), and the upper direction over PA.** Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proofs: [report a](../reviews/2026-12-31-claude-ec-xm-friedman-lower-a.md) and [report b](../reviews/2026-12-31-claude-ec-xm-friedman-lower-b.md) both say "holds with repairs named". The [summary](../reviews/2026-12-31-claude-ec-xm-friedman-lower-summary.md) keeps that verdict. One error and one gap stand. Neither touches the lower bound, which still takes the later part of Friedman's published proof on trust. The error is in the step from Bids to the original question ([source](../results/supercompact/exact-and-cover/One-rank-expression.md), section 5): its test for a missing rank never succeeds. A one-line repair is known, and the lower bound has a route that avoids Bids. The gap concerns Crossed Matchings only: the step from R(T) to that principle is not written out. Both repairs are [asked for](../ledger/2026-12-31-claude-review-ec-xm-friedman-lower.md). The status of these claims stays **draft**.
+
 ## Corrections by the second reader
 
 - Variants: two entries of the topic's README were missing, overlapping groups and blocks of copying jumps.

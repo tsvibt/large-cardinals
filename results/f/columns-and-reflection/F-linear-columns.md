@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-columns-and-reflection, commit 8a0b2425228a, path jobs/2026-12-27-f-columns-and-reflection/F-linear-columns.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 2 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-columns-and-reflection, commit 8a0b2425228a, path jobs/2026-12-27-f-columns-and-reflection/F-linear-columns.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for sections 1 to 3 (the implications (1)), which are checked by a second reader (Claude, claude-opus-5-6, two reports) as parts of the argument in F-C-separation.md. Sections 4 and 5 stay draft. Changes at import: 2 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-f-one-column-separation-summary.md](../../../reviews/2026-12-31-claude-f-one-column-separation-summary.md), for sections 1 to 3 only.
 
 # Reusing the auxiliary rows in full-domain triples
 

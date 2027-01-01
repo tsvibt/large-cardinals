@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rw-three-colors, commit 640fcc1b1ecb, path jobs/2026-12-27-rw-three-colors/WOODINS.md in the project's private working repository. Written 2026-12-28 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 2 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rw-three-colors, commit 640fcc1b1ecb, path jobs/2026-12-27-rw-three-colors/WOODINS.md in the project's private working repository. Written 2026-12-28 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The claim in section 4 ("A direct compactness argument") that ZFC with infinitely many Woodin cardinals proves Three Questions, by way of projective determinacy, is checked by a second reader (Claude, claude-opus-5-6), assuming the published Martin–Steel theorem. Changes at import: 2 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-three-questions-upper-woodin-summary.md](../../../reviews/2026-12-31-claude-three-questions-upper-woodin-summary.md), for that claim only.
 
 # How Three Questions comes from Woodin cardinals
 

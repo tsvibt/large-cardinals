@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-columns-and-reflection, commit 8a0b2425228a, path jobs/2026-12-27-f-columns-and-reflection/F-C-separation.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 3 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-columns-and-reflection, commit 8a0b2425228a, path jobs/2026-12-27-f-columns-and-reflection/F-C-separation.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: checked by a second reader (Claude, claude-opus-5-6, two reports), assuming the coding templates in F-lower-bound-audit.md (“L3 continued”), which is a draft. It also uses sections 1 to 6 of F-internal-C.md, sections 1 to 3 of F-linear-columns.md and the table laws in section 1 of F-two-copies-Mahlo.md, which were read as parts of this argument. The separation assumes that PA + C is consistent. Changes at import: 3 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-f-one-column-separation-summary.md](../../../reviews/2026-12-31-claude-f-one-column-separation-summary.md).
 
 # A direct separation of F from the one-column principle
 

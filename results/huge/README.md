@@ -14,11 +14,11 @@ The outcome column restates what the notes claim. It is not a new check of the p
 
 | folder | question | outcome | status | source branch |
 |---|---|---|---|---|
-| [overlapping-triples](overlapping-triples/) | Does P need a huge cardinal? | No, if the last construction is right: Peano arithmetic proves P. The least number of ordinary levels for k marks satisfies w(2) = 2 and w(k+1) = 1 + 2^(w(k)-1). | draft; the last construction and the formula for w(k) are checked by a second reader | `cardinals/huge-elementary`, `cardinals/huge-lower` |
+| [overlapping-triples](overlapping-triples/) | Does P need a huge cardinal? | No, if the last construction is right: Peano arithmetic proves P. The least number of ordinary levels for k marks satisfies w(2) = 2 and w(k+1) = 1 + 2^(w(k)-1). | draft; the last construction, the formula for w(k) and two refutations are checked by a second reader | `cardinals/huge-elementary`, `cardinals/huge-lower` |
 
 ## Inside overlapping-triples
 
-The folder keeps fifteen job folders side by side, because their scripts refer to each other by folder name. All are draft, except the two main claims of huge-elementary-8.
+The folder keeps fifteen job folders side by side, because their scripts refer to each other by folder name. All are draft, except the two main claims of huge-elementary-8 and the claims of huge-elementary-6 and huge-elementary-7 marked below.
 
 | folder | what it does |
 |---|---|
@@ -28,8 +28,8 @@ The folder keeps fifteen job folders side by side, because their scripts refer t
 | [huge-elementary-3](overlapping-triples/2026-12-26-huge-elementary-3/README.md) | partial ways to add a crossing to a given table |
 | [huge-elementary-4](overlapping-triples/2026-12-26-huge-elementary-4/README.md) | the smallest four-mark table is unique |
 | [huge-elementary-5](overlapping-triples/2026-12-26-huge-elementary-5/README.md) | doubling a table while adding a long crossing |
-| [huge-elementary-6](overlapping-triples/2026-12-26-huge-elementary-6/README.md) | counterexamples to the chain comparison proposed in huge-lower-5 |
-| [huge-elementary-7](overlapping-triples/2026-12-26-huge-elementary-7/README.md) | six marks at the minimum of 65,537 levels; counterexample to the revised bound proposed in huge-lower-6 |
+| [huge-elementary-6](overlapping-triples/2026-12-26-huge-elementary-6/README.md) | counterexamples to the chain comparison proposed in huge-lower-5; checked by a second reader, assuming parts of earlier notes that are drafts ([report](../../reviews/2026-12-31-claude-p-chain-comparisons-refuted-summary.md)) |
+| [huge-elementary-7](overlapping-triples/2026-12-26-huge-elementary-7/README.md) | six marks at the minimum of 65,537 levels; counterexample to the revised bound proposed in huge-lower-6; both checked in the same way (same report) |
 | [huge-elementary-8](overlapping-triples/2026-12-26-huge-elementary-8/README.md) | **the general construction**, for every number of marks |
 | [huge-lower](overlapping-triples/2026-12-26-huge-lower/README.md) | many labels must share one row pattern |
 | [huge-lower-2](overlapping-triples/2026-12-26-huge-lower-2/README.md) | whole rows can be recovered from a single pattern; some pairs need long tests |

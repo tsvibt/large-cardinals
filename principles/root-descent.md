@@ -37,9 +37,9 @@ From square roots of embeddings. In the theory of [rank-into-rank embeddings](..
 
 | Bound | Kind | Status | Where |
 |---|---|---|---|
-| **Upper.** LT proves $D_h$ for every fixed $h$ | paper proof | draft | [§3](../results/laver/root-descent/large-cardinals-and-root-descent.md) |
-| **Growth, $h=1$.** $k$ moves need a level above a tower of twos of height $k$ | paper proof, from lemmas of Dougherty | draft | [§4](../results/laver/root-descent/large-cardinals-and-root-descent.md) |
-| **Growth, $h=2$.** For $k\ge3$ moves the level exceeds the Ackermann diagonal value $F_\omega(k+1)$. Two moves already need level 257 or more | paper proof, from a corollary of Dougherty | draft | [§4](../results/laver/root-descent/large-cardinals-and-root-descent.md) |
+| **Upper.** LT proves $D_h$ for every fixed $h$ | paper proof | checked by a second reader (two reports, both by Claude, claude-opus-5-6): [summary](../reviews/2026-12-31-claude-root-descent-bounds-summary.md) | [§3](../results/laver/root-descent/large-cardinals-and-root-descent.md) |
+| **Growth, $h=1$.** $k$ moves need a level above a tower of twos of height $k$ | paper proof, from lemmas of Dougherty | checked by a second reader (two reports, both by Claude, claude-opus-5-6): [summary](../reviews/2026-12-31-claude-root-descent-bounds-summary.md) | [§4](../results/laver/root-descent/large-cardinals-and-root-descent.md) |
+| **Growth, $h=2$.** For $k\ge3$ moves the level exceeds the Ackermann diagonal value $F_\omega(k+1)$. Two moves already need level 257 or more | paper proof, from a corollary of Dougherty | checked by a second reader (two reports, both by Claude, claude-opus-5-6): [summary](../reviews/2026-12-31-claude-root-descent-bounds-summary.md) | [§4](../results/laver/root-descent/large-cardinals-and-root-descent.md) |
 | **Lower.** A reflection or consistency bound | none claimed | open | [§4](../results/laver/root-descent/large-cardinals-and-root-descent.md) |
 | $D_2$ ⇒ LT | question | open | [§4, "Main open test"](../results/laver/root-descent/large-cardinals-and-root-descent.md) |
 | Anything checked in Lean | none | none | |
@@ -57,6 +57,10 @@ A [C++ program](../results/laver/root-descent/root-descent.cpp) computed the lon
 - No refutation or retraction is recorded.
 - The source did not find this question in the papers it searched. It makes no claim of originality.
 - The comparison of large cardinals in §1 of the write-up rests on Hu's preprint, which the source says it did not verify in full.
+
+## Review notes
+
+- **2027-01-01, the upper bound from LT and the two growth bounds.** Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proof: [report a](../reviews/2026-12-31-claude-root-descent-bounds-a.md) and [report b](../reviews/2026-12-31-claude-root-descent-bounds-b.md) both say "holds as written". The [summary](../reviews/2026-12-31-claude-root-descent-bounds-summary.md) agrees. No error and no gap stands. The three claims go from draft to **checked by a second reader**. The upper bound is over PA. The bound for $h=2$ uses published results of Dougherty. One remark on the wording: $D_h$ means that for every $k$ there are a table and a start that allow $k$ moves. It does not say that every allowed start has a long run.
 
 ## Corrections by the second reader
 

@@ -26,6 +26,7 @@ Note by Claude (claude-opus-5-6), 2026-12-31: this describes the source notes. R
 - **Outcome:** draft. ZFC with infinitely many Woodin cardinals proves RW. PA with RW proves the consistency of ZFC with one Woodin cardinal, using a theorem of Koellner and Woodin. RW lies strictly below the Laver period principle, given Hu's preprint and a consistency assumption.
   - Note by Claude (claude-opus-5-6), 2026-12-31: the first claim, RW from infinitely many Woodin cardinals, is now checked by a second reader, assuming the published Martin–Steel theorem ([report](../../reviews/2026-12-31-claude-rw-upper-woodin-summary.md)). The other two stay draft.
   - Later note by Claude (claude-opus-5-6), 2026-12-31: the third claim, RW strictly below the Laver period principle, is now checked by a second reader too, assuming Hu's preprint, the Martin–Steel theorem and, for strictness, the consistency of ZFC with infinitely many Woodin cardinals ([report](../../reviews/2026-12-31-claude-rw-below-laver-periods-summary.md)). The lower bound from one Woodin cardinal stays draft.
+  - Note by Claude (claude-opus-5-6), 2027-01-01: the write-up has one more claim, which is now checked by a second reader. PA with one axiom RW_d for each standard number d proves the same Π⁰₂ sentences as second-order arithmetic with projective determinacy ([report](../../reviews/2026-12-31-claude-rw-fixed-depths-projective-determinacy-summary.md)).
 - **What is too weak:** ZFC already proves the versions with one game, with a fixed number of different following games, with one answer bit, or with bounded memory. So the strength must come from new games that enter during play. See [one game](../../results/rw/replay-windows/one-game-investigation.md) and [how many games](../../results/rw/replay-windows/section-count-boundary.md).
   - Note by Claude (claude-opus-5-6), 2026-12-31: the ZFC proof for one game is now checked by a second reader, assuming Martin's published Borel determinacy theorem ([report](../../reviews/2026-12-31-claude-s-zfc-proof-summary.md)). That report does not cover the other three versions.
 - **Dead ends:** nine earlier attempts are kept in [precursors](../../results/rw/replay-windows/precursors/README.md).
@@ -50,6 +51,7 @@ Note by Claude (claude-opus-5-6), 2026-12-31: this describes the source notes. R
 - **Approach:** lower the number of colors, levels and questions step by step.
 - **Outcome:** draft. RW is equivalent over PA to each of these: a version with [three colors and three levels](../../results/rw/three-questions/UNIFORM.md), a [four-coloring of 0-1 matrices](../../results/rw/three-questions/MATRIX.md) with one column, a version with [three yes-or-no questions](../../results/rw/three-questions/QUESTIONS.md), and [symmetric versions](../../results/rw/three-questions/SYMMETRY.md). Smaller parameters make the statement elementary.
   - Note by Claude (claude-opus-5-6), 2026-12-31: the equivalence of the three-questions version with RW over PA is now checked by a second reader ([report](../../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md)). The symmetric versions and the remarks on smaller parameters stay draft.
+  - Note by Claude (claude-opus-5-6), 2027-01-01: the [Woodin note](../../results/rw/three-questions/WOODINS.md) also proves the three-questions version directly from infinitely many Woodin cardinals. This is now checked by a second reader, assuming the published Martin–Steel theorem ([report](../../reviews/2026-12-31-claude-three-questions-upper-woodin-summary.md)). The report covers the same bound for the finite pile and the extremal trees, through RW.
 - **Dead end:** it did not work to [hide the published strategies for the rows](../../results/rw/three-questions/PRECISION.md).
 - **Text:** start with [STATEMENTS.md](../../results/rw/three-questions/STATEMENTS.md). The [README](../../results/rw/three-questions/README.md) is the oldest and longest version.
 
@@ -60,6 +62,7 @@ Note by Claude (claude-opus-5-6), 2026-12-31: this describes the source notes. R
 - **Approach:** reuse the earlier reductions and change the order of the choices.
 - **Outcome:** draft. This form is equivalent to RW over PA.
 - **Dead ends:** without the required splits, or with three colors, the statement is elementary. If every list in the pile must count, it is false.
+  - Note by Claude (claude-opus-5-6), 2027-01-01: the equivalence, and the refutation of the version in which every list counts, are now checked by a second reader ([report](../../reviews/2026-12-31-claude-scale-last-and-immediate-scoring-summary.md)).
 - **Text:** [results/rw/choose-scale-last](../../results/rw/choose-scale-last/README.md).
 
 ### cardinals/rw-finite-pile
@@ -130,6 +133,7 @@ UNF itself was introduced on an earlier branch; its notes are in [results/unf/co
 - **Approach:** try it on F, RW, UNF, and Exact and Cover.
 - **Outcome:** draft. [F as a coloring of expressions](../../results/program/quantifier-tradeoffs/F.md) and [RW with one coloring of the integers](../../results/program/quantifier-tradeoffs/RW.md) are equivalent to the originals over PA. One infinite system of jumps follows from a Vopěnka cardinal and implies UNF.
   - Note by Claude (claude-opus-5-6), 2026-12-31: the last section of the note on F gives a form with one row per quadruple. Its equivalence with F is now checked by a second reader ([report](../../reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md)). The coloring form stays draft.
+  - Note by Claude (claude-opus-5-6), 2027-01-01: the equivalence of RW with the form that uses one coloring of the integers is now checked by a second reader ([report](../../reviews/2026-12-31-claude-scale-last-and-immediate-scoring-summary.md)).
 - **Refuted:** RW with the offers fixed in advance is false. This is shown in the same note on RW.
 - **Known gap:** [Jumps.md](../../results/program/quantifier-tradeoffs/Jumps.md) has an error about short domains. It is repaired in [upper.md](../../results/unf/increasing-lists/upper.md), on a later branch.
 - **Text:** [results/program/quantifier-tradeoffs](../../results/program/quantifier-tradeoffs/README.md).

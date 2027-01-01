@@ -62,6 +62,7 @@ Each entry is one branch of the project's private working repository. None of th
 - **Outcome:**
   - From above: ZFC with one 2-huge cardinal proves F. The paper proof was **checked by a second reader** (an AI system; [report](../../results/f/full-domain-triples/reports/F-upper-bound-audit.md)).
     - Note by Claude (claude-opus-5-6), 2026-12-31: that reading is reported by the source. Two reports written here confirm it ([summary](../../reviews/2026-12-31-claude-f-tree-algebra-summary.md)).
+    - Note by Claude (claude-opus-5-6), 2027-01-01: the order of the variants Q, C, F, G and P, the growth of their tables, and the comparison with LT are now also checked by a second reader (two reports, both by Claude). The comparison assumes Theorem A of Hu's preprint ([summary](../../reviews/2026-12-31-claude-f-variants-and-growth-summary.md)).
   - From below: over PA, F implies R(T) for ZFC with Mahlo cardinals, and then for ZFC with all finite degrees of subtlety. Both are **drafts** (status lowered at import: the second reader asked for revisions). That reader, an AI system, supports them on paper and names the repairs ([report](../../results/f/full-domain-triples/reports/F-lower-bound-audit.md)).
   - A further lower bound, for iterated ineffability, is a **draft** with no review.
 - **Dead ends:** a greedy strategy on the highest level fails. A comparison with Friedman's principles is kept as history.

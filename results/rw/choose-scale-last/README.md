@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rw-choose-scale-last, commit aedc9a664cf5, path jobs/2026-12-30-rw-choose-scale-last/README.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 2 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rw-choose-scale-last, commit aedc9a664cf5, path jobs/2026-12-30-rw-choose-scale-last/README.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for two claims, which are checked by a second reader (two reports, both by Claude, claude-opus-5-6). First: PA proves that this pile game is equivalent to RW. Second, in "Where simplification stops": the version that scores every full tuple entering the pile is refuted. Changes at import: 2 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-scale-last-and-immediate-scoring-summary.md](../../../reviews/2026-12-31-claude-scale-last-and-immediate-scoring-summary.md), for those two claims only.
 
 # Replay Windows with the scale chosen last
 

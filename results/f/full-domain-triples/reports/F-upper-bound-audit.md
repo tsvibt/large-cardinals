@@ -1,6 +1,8 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/full-domain-triples-program, commit 4407ff324c48, path jobs/2026-12-26-full-domain-triples/reports/F-upper-bound-audit.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for two claims. The tree algebra (U1, with the size bounds in U2), and the statement that ZFC with one 2-huge cardinal proves Q and hence F (U2 to U4), are checked by a second reader (two reports, both by Claude, claude-opus-5-6). Changes at import: 6 links remapped; one link label restated. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/full-domain-triples-program, commit 4407ff324c48, path jobs/2026-12-26-full-domain-triples/reports/F-upper-bound-audit.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for three claims. The tree algebra (U1, with the size bounds in U2), and the statement that ZFC with one 2-huge cardinal proves Q and hence F (U2 to U4), are checked by a second reader (two reports, both by Claude, claude-opus-5-6). The comparison with LT (section "LT comparison and limits": LT implies F over PA, and PA does not prove the converse if ZFC with one 2-huge cardinal is consistent) is checked by a second reader (two reports, both by Claude, claude-opus-5-6), assuming Theorem A of Hu's preprint, which is not checked here. Changes at import: 6 links remapped; one link label restated. Not peer reviewed.
 >
-> Report: [reviews/2026-12-31-claude-f-tree-algebra-summary.md](../../../../reviews/2026-12-31-claude-f-tree-algebra-summary.md), for those two claims only.
+> Report: [reviews/2026-12-31-claude-f-tree-algebra-summary.md](../../../../reviews/2026-12-31-claude-f-tree-algebra-summary.md), for the first two claims only.
+>
+> Report: [reviews/2026-12-31-claude-f-variants-and-growth-summary.md](../../../../reviews/2026-12-31-claude-f-variants-and-growth-summary.md), for the comparison with LT only.
 
 # Upper referee report on full-domain triples
 

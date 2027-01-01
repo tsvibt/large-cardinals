@@ -58,7 +58,7 @@ No Lean theorem covers this version.
 | bound | kind | status | where |
 |---|---|---|---|
 | Equivalent to RW over PA | paper proof | checked by a second reader (Claude, claude-opus-5-6): [summary of two reports](../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md) | [sections 3 and 4](../results/rw/conflicting-trees/README.md#3-from-rw-to-the-stronger-extremal-theorem) |
-| ZFC with infinitely many Woodin cardinals proves it | paper proof, through RW | draft | [RW overview](../results/rw/replay-windows/README.md#claims-to-check) |
+| ZFC with infinitely many Woodin cardinals proves it | paper proof, through the equivalence with RW in the row above | checked by a second reader (Claude, claude-opus-5-6), assuming the published Martin–Steel theorem: [summary of two reports](../reviews/2026-12-31-claude-three-questions-upper-woodin-summary.md) | [original draft of RW, section 2](../results/rw/replay-windows/replay-windows.md) |
 | PA with this statement proves Con(ZFC with one Woodin cardinal) | paper proof, through RW and a theorem of Koellner and Woodin | draft. [The review of this bound for RW](rw.md#review-notes) names a gap | [RW overview](../results/rw/replay-windows/README.md#claims-to-check), [the conditional Lean result for RW itself](../lean/replay-windows/ONE-WOODIN.md) |
 | The size of a largest family is $\binom{m^2}{m}^k$ | paper proof | draft | [section 1](../results/rw/conflicting-trees/README.md#1-the-sharp-count) |
 

@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-hod-and-hugeness, commit fb206e07d838, path jobs/2026-12-27-f-hod-and-hugeness/README.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 6 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-hod-and-hugeness, commit fb206e07d838, path jobs/2026-12-27-f-hod-and-hugeness/README.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for two claims. Display (1), that T_\* with the HOD Hypothesis proves that there is a transitive set model of ZFC with a proper class of superhuge cardinals, and the implication in PA from R(T_\*) to the disjunction (§4, the display before (7)), are checked by a second reader (two reports, both by Claude, claude-opus-5-6). Displays (2) and (7), which start from F, stay draft: they rest on the draft lower bound for T_\*. §§5 and 6 stay draft. Changes at import: 6 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-f-hod-hugeness-dichotomy-summary.md](../../../reviews/2026-12-31-claude-f-hod-hugeness-dichotomy-summary.md), for those two claims only.
 
 # How close is F to reflection for a huge cardinal?
 

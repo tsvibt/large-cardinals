@@ -60,7 +60,7 @@ These results belong to other authors. The status words describe what this proje
 |---|---|---|
 | [Delayed deletion](dd.md): keep the period-doubling positions as masks and drop the table | LT ⇒ DD is checked by a second reader ([report](../reviews/2026-12-31-claude-dd-laver-upper-pa-lower-summary.md)). The reverse is open | [dd.md](dd.md) |
 | [Simultaneous filtering](laver-filtering.md): do the doubling records of rows filter each other exactly? | open | [laver-filtering.md](laver-filtering.md) |
-| [Square-root descent](root-descent.md): step down to smaller tables through square roots | upper bound from LT is a draft. The reverse is open | [root-descent.md](root-descent.md) |
+| [Square-root descent](root-descent.md): step down to smaller tables through square roots | the upper bound from LT is checked by a second reader ([report](../reviews/2026-12-31-claude-root-descent-bounds-summary.md)). The reverse is open | [root-descent.md](root-descent.md) |
 | [Periods of rows one and two (L2)](l2.md) | open | [l2.md](l2.md) |
 | **Period mass (LF).** Is the limiting share of rows with a finite period equal to one? | open. A question of Biane | [Biane, §8](https://www.mat.univie.ac.at/~slc/wpapers/s80biane.pdf#page=19) |
 | **Arbitrary sizes (ND).** First-row periods for tables of every size $N\ge2$ | see the next section | [Aguilera and Iannella, §5](https://arxiv.org/pdf/2610.06106#page=10) |

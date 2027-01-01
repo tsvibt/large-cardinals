@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/laver-tables-and-wholeness, commit efca023a223b, path jobs/2026-12-25-laver-tables-and-wholeness/reading/large-cardinals-and-root-descent.md in the project's private working repository. Written 2026-12-25 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 1 link remapped, 1 link to unpublished material reduced to text, one cross-reference in the introduction cut. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/laver-tables-and-wholeness, commit efca023a223b, path jobs/2026-12-25-laver-tables-and-wholeness/reading/large-cardinals-and-root-descent.md in the project's private working repository. Written 2026-12-25 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for three claims, which are checked by a second reader (two reports, both by Claude, claude-opus-5-6). First, in section 3: LT proves D_h for every fixed h (over PA). Second, in section 4: the growth bound for h = 1. Third, in section 4: the growth bound for h = 2, which uses published results of Dougherty. Changes at import: 1 link remapped, 1 link to unpublished material reduced to text, one cross-reference in the introduction cut. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-root-descent-bounds-summary.md](../../../reviews/2026-12-31-claude-root-descent-bounds-summary.md), for those three claims only.
 
 # Extenders, structural reflection and finite square-root descent
 

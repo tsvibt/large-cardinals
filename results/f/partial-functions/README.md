@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-partial-functions, commit f073087088bd, path jobs/2026-12-27-f-partial-functions/README.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: checked by a second reader (the reader was an AI agent). Changes at import: 6 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-partial-functions, commit f073087088bd, path jobs/2026-12-27-f-partial-functions/README.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: checked by a second reader, reported by the source (the reader was an AI agent). Confirmed here for the Theorem in "The equivalence" (formula (5), over PA): checked by a second reader (two reports, both by Claude, claude-opus-5-6). Changes at import: 6 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-pf-equivalence-alone-summary.md](../../../reviews/2026-12-31-claude-pf-equivalence-alone-summary.md), for that theorem.
 
 # F via partial functions on a finite ordinal
 

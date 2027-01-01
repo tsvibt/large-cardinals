@@ -68,6 +68,7 @@ A **lower bound** for F says that F implies reflection (or consistency) for a st
 - **Question:** can the lower bound for F be raised? How strong is the one-column principle C, a weaker statement taken from the proof?
 - **Approach:** maps that preserve truth in higher ranks of the final model of ZFC.
 - **Outcome:** draft, conditional. The top of the chain is reflection for the theory T\_\*. There is also an answer for the union left open before. For C: F with 5n+3 marks implies C with n, over PA. F implies reflection for PA + C, so PA + C does not prove F unless it is inconsistent.
+  - Note by Claude (claude-opus-5-6), 2027-01-01: the results about C in this item are now checked by a second reader, assuming the coding templates in the [lower referee report](../../results/f/full-domain-triples/reports/F-lower-bound-audit.md), which is a draft ([report](../../reviews/2026-12-31-claude-f-one-column-separation-summary.md)). The bounds by set theories stay draft.
 - **Corrected:** the first note on C proposed to prove C from a certain scheme of axioms. That was the wrong implication. Under the lower bounds and consistency, the scheme does *not* prove C. What stays open is whether reflection for the scheme implies C. The correction is in [C-endpoint-upper.md](../../results/f/columns-and-reflection/C-endpoint-upper.md).
 - **Dead ends:** two routes did not reach their goal and are marked open: [auxiliary comparison](../../results/f/columns-and-reflection/F-auxiliary-comparison.md), where a closure property was not obtained, and [shared columns](../../results/f/columns-and-reflection/F-shared-columns.md), where a crossing was obtained only at height one. [F-full-rank.md](../../results/f/columns-and-reflection/F-full-rank.md) goes around both.
 - **Text:** [README](../../results/f/columns-and-reflection/README.md), then [the strongest lower bound](../../results/f/columns-and-reflection/F-truth-above-the-image.md).
@@ -98,6 +99,7 @@ A **lower bound** for F says that F implies reflection (or consistency) for a st
 - **Question:** can F be stated with a list of partial functions on a finite set of numbers?
 - **Approach:** replace the table by such a list with one composition law.
 - **Outcome:** checked by a second reader. The statement is equivalent to F over PA, with a loss of one mark. Three AI agents reviewed it. Two of them read the full draft and passed the theorem. Small cases were also tested by program.
+  - Note by Claude (claude-opus-5-6), 2027-01-01: two further readers confirm the theorem ([report](../../reviews/2026-12-31-claude-pf-equivalence-alone-summary.md)).
 - **Dead ends:** none recorded.
 - **Text:** [proof](../../results/f/partial-functions/README.md) and [review](../../results/f/partial-functions/REVIEW.md).
 
@@ -141,6 +143,7 @@ These three branches are stacked: each contains the one before it. They ask what
 - **Question:** how close is F to reflection for a huge cardinal?
 - **Approach:** combine the theory T\_\* with the HOD Hypothesis, a conjecture of Woodin. It says that the inner model HOD is close to the full universe.
 - **Outcome:** draft, conditional. F gives one of two things: reflection for ZFC with a proper class of superhuge cardinals, or reflection for T\_\* together with the failure of the HOD Hypothesis.
+  - Note by Claude (claude-opus-5-6), 2027-01-01: the step from reflection for T\_\* to these two cases is checked by a second reader ([report](../../reviews/2026-12-31-claude-f-hod-hugeness-dichotomy-summary.md)). The result from F stays a draft, because the bound for T\_\* is a draft.
 - **Open:** the second case was not ruled out. A certain partition of a stationary set would be enough for a huge cardinal, and it was not found.
 - **Text:** [README](../../results/f/hod-and-hugeness/README.md).
 

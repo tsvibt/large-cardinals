@@ -42,7 +42,7 @@ It restricts an earlier principle, [RW](rw.md): only the first start may be play
 
 The sources call the best possible upper bound a separate question. It is **open**. The atlas plots no lower bound.
 
-The audit has a draft lower bound for the **scheme** with one axiom for each fixed $d$. Let $L$ be the audit's theory of numbers and sets in which comprehension for all formulas, and determinacy of the games they define, hold without arbitrary set parameters. Then every "for all, there exists" statement of arithmetic that $L$ proves also follows from PA with this scheme ([audit, sections 6.2 and 6.3](../results/rw/replay-windows/replay-windows-audit.md#63-several-fixed-games-can-be-combined-without-asking-new-questions)). The source draws no consistency statement for ZFC from it.
+The audit has a lower bound for the **scheme** with one axiom for each fixed $d$. Let $L$ be the audit's theory of numbers and sets in which comprehension for all formulas, and determinacy of the games they define, hold without arbitrary set parameters. Then every "for all, there exists" statement of arithmetic that $L$ proves also follows from PA with this scheme ([audit, sections 6.2 and 6.3](../results/rw/replay-windows/replay-windows-audit.md#63-several-fixed-games-can-be-combined-without-asking-new-questions)). This is a paper proof, checked by a second reader (Claude, claude-opus-5-6): [summary of two reports](../reviews/2026-12-31-claude-rw-fixed-depths-projective-determinacy-summary.md). The source draws no consistency statement for ZFC from it.
 
 ## Variants
 

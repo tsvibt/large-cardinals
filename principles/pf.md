@@ -57,14 +57,16 @@ Kind of origin: **a reformulation of an earlier principle.** PF comes from F. Ea
 
 | bound | kind | status | source |
 |---|---|---|---|
-| PF is equivalent to F over PA | paper proof | checked by a second reader, as the source records | [proof](../results/f/partial-functions/README.md), [review](../results/f/partial-functions/REVIEW.md) |
+| PF is equivalent to F over PA | paper proof | checked by a second reader (two reports, both by Claude, claude-opus-5-6): [summary](../reviews/2026-12-31-claude-pf-equivalence-alone-summary.md). Before that, as reported by the source, by AI agents | [proof](../results/f/partial-functions/README.md), [review](../results/f/partial-functions/REVIEW.md) |
 | ZFC + one almost 2-huge cardinal proves PF | paper proof, through F | draft for PF. For F itself the bound is checked by a second reader ([summary](../reviews/2026-12-31-claude-f-upper-almost-2-huge-summary.md)) | [upper argument for F](../results/f/exact-structural-reflection/F-almost-2-huge-upper.md) |
 | PA + PF proves R(ZFC + an almost huge cardinal) | paper proof, through F | draft, with the dependencies of F | [almost huge](../results/f/exact-structural-reflection/F-almost-huge.md) |
 | Lean | none | none for the equivalence | |
 
 **Who the second readers were.** The review names three AI subagents. Two of them read the full draft and passed it. The source does not say which models they were. They did not check the bounds for F.
 
-**Later readings here.** Two reports by Claude (claude-opus-5-6) also read the equivalence of F and PF, together with that of F and [FC](fc.md). They found nothing against the part on PF. Their common verdict, "holds with repairs named", is due to FC, so the [summary](../reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md) does not count them as a confirmation. The status above stays as reported by the source.
+**Later readings here.** Two reports by Claude (claude-opus-5-6) read the equivalence of F and PF on its own. Both say "holds as written", with two minor points of wording ([summary](../reviews/2026-12-31-claude-pf-equivalence-alone-summary.md)). They confirm the status here. They do not cover the bounds.
+
+Two earlier reports by Claude (claude-opus-5-6) also read the equivalence of F and PF, together with that of F and [FC](fc.md). They found nothing against the part on PF. Their common verdict, "holds with repairs named", is due to FC, so the [summary](../reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md) does not count them as a confirmation.
 
 **Other bounds.** The table gives the two bounds that the atlas plots. The equivalence carries over every other bound of F as well. They are on the [page for F](f.md#status-and-bounds), with their status.
 

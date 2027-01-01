@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/huge-elementary, commit 9f28ae89a5b2, path jobs/2026-12-26-huge-elementary-6/README.md in the project's private working repository. Written 2026-12-26 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 4 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/huge-elementary, commit 9f28ae89a5b2, path jobs/2026-12-26-huge-elementary-6/README.md in the project's private working repository. Written 2026-12-26 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The tables of the opening section with their chain lengths, which refute the comparison of huge-lower-5 (§§1 to 4 and the first paragraph of §5), are checked by a second reader (two reports, both by Claude, claude-opus-5-6), assuming the parts used of three earlier notes, which are drafts: [the action rules](../2026-12-26-huge-lower/README.md), [composition of labels](../2026-12-26-huge-elementary-4/README.md) and [doubling](../2026-12-26-huge-elementary-5/README.md). The other remarks in §5 stay draft. Changes at import: 4 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-p-chain-comparisons-refuted-summary.md](../../../../reviews/2026-12-31-claude-p-chain-comparisons-refuted-summary.md), for that claim only.
 
 # Sharp loss of chain length with arbitrarily many earlier crossings
 

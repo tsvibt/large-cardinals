@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/huge-elementary, commit 9f28ae89a5b2, path jobs/2026-12-26-huge-elementary-7/generators.md in the project's private working repository. Written 2026-12-26 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 1 link remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/huge-elementary, commit 9f28ae89a5b2, path jobs/2026-12-26-huge-elementary-7/generators.md in the project's private working repository. Written 2026-12-26 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for §§1 to 6. These are checked by a second reader (two reports, both by Claude, claude-opus-5-6), assuming the parts used of three earlier notes, which are drafts: [the action rules](../2026-12-26-huge-lower/README.md), [composition of labels](../2026-12-26-huge-elementary-4/README.md) and [doubling](../2026-12-26-huge-elementary-5/README.md). §§7 and 8 stay draft. Changes at import: 1 link remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-p-chain-comparisons-refuted-summary.md](../../../../reviews/2026-12-31-claude-p-chain-comparisons-refuted-summary.md), for §§1 to 6 only.
 
 # Why the finite checks suffice
 

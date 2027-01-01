@@ -33,7 +33,8 @@ The same source adds that $N$ is fixed before the coloring, and that $t$ must be
 ## An equivalent description
 
 - **Checked by a second reader** ([report](../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md)): over PA, this statement is equivalent to RW ([Equivalence over PA](../results/rw/finite-pile/README.md#equivalence-over-pa)). The proof passes through the matrix game called $V_4$ in [One column](../results/rw/three-questions/MATRIX.md), and uses the earlier reductions to RW without rechecking them.
-- **Draft:** an [earlier form on all natural numbers](../results/rw/choose-scale-last/README.md) uses computable colorings. It gives two other ways to say the condition on the chosen sets. One reads the binary digits of the members of $S$ from the lowest up: at each digit, either both choices must occur or only one, and these two demands alternate, ending with one. The other is a tiling condition by sums.
+- **Checked by a second reader** ([report](../reviews/2026-12-31-claude-scale-last-and-immediate-scoring-summary.md)): over PA, an [earlier form on all natural numbers](../results/rw/choose-scale-last/README.md), for computable colorings, is equivalent to RW too.
+- **Draft:** the note on that earlier form gives two other ways to say the condition on the chosen sets. One reads the binary digits of the members of $S$ from the lowest up: at each digit, either both choices must occur or only one, and these two demands alternate, ending with one. The other is a tiling condition by sums.
 
 ## Where it came from
 
@@ -52,7 +53,7 @@ No Lean theorem covers this version.
 | bound | kind | status | where |
 |---|---|---|---|
 | Equivalent to RW over PA | paper proof | checked by a second reader (Claude, claude-opus-5-6): [summary of two reports](../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md) | [finite pile](../results/rw/finite-pile/README.md#equivalence-over-pa) |
-| ZFC with infinitely many Woodin cardinals proves it | paper proof, through RW | draft | [RW overview](../results/rw/replay-windows/README.md#claims-to-check) |
+| ZFC with infinitely many Woodin cardinals proves it | paper proof, through the equivalence with RW in the row above | checked by a second reader (Claude, claude-opus-5-6), assuming the published Martin–Steel theorem: [summary of two reports](../reviews/2026-12-31-claude-three-questions-upper-woodin-summary.md) | [original draft of RW, section 2](../results/rw/replay-windows/replay-windows.md) |
 | PA with this statement proves Con(ZFC with one Woodin cardinal) | paper proof, through RW and a theorem of Koellner and Woodin | draft. [The review of this bound for RW](rw.md#review-notes) names a gap | [RW overview](../results/rw/replay-windows/README.md#claims-to-check), [the conditional Lean result for RW itself](../lean/replay-windows/ONE-WOODIN.md) |
 
 The source says that it uses no new large cardinal assumption and gives no new calibration.
@@ -70,7 +71,7 @@ The [scale-last note](../results/rw/choose-scale-last/README.md#where-simplifica
 
 - Without the demand that both choices occur where a split is required, the statement is elementary.
 - With at most three colors it is elementary.
-- If every full tuple that enters the pile is scored at once, the statement is **refuted** (argument on paper, draft).
+- If every full tuple that enters the pile is scored at once, the statement is **refuted** (argument on paper, checked by a second reader: [report](../reviews/2026-12-31-claude-scale-last-and-immediate-scoring-summary.md)).
 
 No refutation or retraction of the finite pile itself is recorded in the sources.
 

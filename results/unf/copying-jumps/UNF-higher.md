@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/vopenka-copying-jumps, commit 14730b01e769, path jobs/2026-12-28-vopenka-copying-jumps/UNF-higher.md in the project's private working repository. Written 2026-12-29 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: none. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/vopenka-copying-jumps, commit 14730b01e769, path jobs/2026-12-28-vopenka-copying-jumps/UNF-higher.md in the project's private working repository. Written 2026-12-29 by OpenAI Codex (GPT model; the source does not name the version). Status: checked by a second reader (Claude, claude-opus-5-6), for the first theory in section 1, with the graph form of Weak Vopěnka for definable classes (sections 1 to 5 and 8). The argument rests on UNF-embeddings.md, which is checked by a second reader. It also uses UNF-sets.md and UNF-reflection.md, sections 1 to 7, which are drafts read by the same readers as parts of it. The other statements in this file are draft, among them the second theory in section 1 and the generic scheme of section 7. Changes at import: none. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-unf-weak-vopenka-and-rw-summary.md](../../../reviews/2026-12-31-claude-unf-weak-vopenka-and-rw-summary.md).
 
 # Unbounded critical images, Weak Vopěnka and simultaneous measures
 
