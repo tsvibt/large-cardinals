@@ -19,7 +19,7 @@ takes: none
 
 ## Done by 2027-01-01
 
-- Cardinal names beside the map at every width, one key, a strip with the selected entry on narrow screens, larger touch areas, search by name first, a news column that starts closed below 2200 px.
+- The names of the cardinals stay next to the map on all screens, one key, a strip with the selected entry on narrow screens, larger touch areas, search by name first, a news column that starts closed below 2200 px.
 - The selected entry stays in view. The marks of the key are beside its button again.
 - A tab "List" with the 24 principles of the project. Its count, and the six lines "same range as", are stated in `site/checks/atlas.mjs`.
 - Three rows of the hierarchy moved, as `reviews/2026-12-31-claude-definitions-check-4.md` asks. The notes on the bounds repeat the verdicts of `reviews/INDEX.md`. Both files are on `main`, not yet on this branch.
@@ -27,7 +27,7 @@ takes: none
 
 ## Left
 
-- Next in this round: notes that open as links, then plain words for evidence and status, then a last look at seven widths.
+- Next in this round: notes that open as links, then simpler wording of how each bound is supported, then a final check on all screen sizes.
 - The news item on the readers' verdicts is long. Shorten it when the news is reworded.
 - A new review on `main` can change a verdict: compare the notes in `site/data/catalog.js` with `reviews/INDEX.md` before the merge.
 - Only the bars of the map are narrower than 24 px for a finger. Their labels are larger and open the same entry.
