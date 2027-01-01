@@ -1,0 +1,71 @@
+# FC: Expression Colors
+
+Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry FC and the note `results/program/quantifier-tradeoffs/F.md`. Not peer reviewed.
+
+The mathematics was written by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen.
+
+In short: FC restates [F](f.md) without a multiplication table. It colors formal expressions with finitely many ordered colors. One palette has to work for expressions of every depth.
+
+## Finite statement
+
+Quoted from [F as a coloring of expressions](../results/program/quantifier-tradeoffs/F.md#the-question):
+
+> Use expressions with one binary operation, subject only to
+> $$
+> e x=x,\qquad x e=e,\qquad x(yz)=(xy)(xz).
+> $$
+>
+> Can one color these expressions with finitely many ordered colors, with arbitrarily many **marked** colors below the last, so that
+>
+> * Prefixing a last-colored expression by anything leaves it last-colored.
+> * $x(x(xy))$ has the last color exactly when the color of $x$ is at most the color of $y$,
+> * for each four marked colors $a<b<c<d$ there is a letter $q$ such that $q,qq,q(qq)$ have colors $a,b,c$, and prefixing by $q$ sends every color below $c$ below $d$?
+>
+> Use one letter per quadruple besides $e$. Equal expressions must get the same color. The last clause quantifies over expressions, without assuming that the color of a product is determined by the two input colors.
+>
+> **Arithmetic reading.** For every $k$ there is a palette and a list of $k$ marks such that for every $n$ the first $n$ constraints are colorable. Enumerate all displayed instances and all single equational rewrites in all contexts, exhausting the terms. At each stage the colors of the finitely many mentioned terms are bounded choices. This gives a $\Pi^0_3$ presentation. The prefix does not assert the existence of a computable infinite coloring. The proof below ultimately supplies one.
+
+## Definitions
+
+- An **expression** is built from letters and the constant e with one binary operation, written by juxtaposition. Two expressions are equal if the three displayed laws turn one into the other.
+- A **palette** is the finite ordered list of colors. A **marked** color is one of the chosen colors.
+- **Π⁰₃** is the form "for every number there is a number such that for every number a mechanical test succeeds".
+- [**PA**](../definitions/peano-arithmetic.md) is Peano arithmetic, the usual first-order theory of the natural numbers. [**ZF**](../definitions/zf-and-zfc.md) is Zermelo-Fraenkel set theory, and **ZFC** is ZF with the Axiom of Choice.
+- **R(T)**, uniform arithmetic Σ⁰₁ reflection for T, is one arithmetic sentence. It says that every Σ⁰₁ sentence proved by T is true. A Σ⁰₁ sentence says that some number passes a mechanical test. R(T) implies Con(T). Some sources write 1-Con(T) for it.
+- An **elementary embedding** j preserves the truth of every first-order formula. Its **critical point** κ is the first ordinal it moves. Write κ₁ = j(κ) and κ₂ = j(j(κ)).
+- κ is [**huge**](../definitions/huge.md) if it is the critical point of some j from the universe V into a transitive class M that contains every κ₁-long sequence of its elements. It is [**2-huge**](../definitions/n-huge.md) if this holds with κ₂ in place of κ₁, and [**almost huge**](../definitions/almost-huge.md) or [**almost 2-huge**](../definitions/almost-2-huge.md) if it holds only for all lengths strictly below κ₁ or κ₂. See [Karagila, Large cardinals, §7](https://karagila.org/files/LC-2025.pdf#page=44).
+
+## Equivalent description
+
+FC is itself an equivalent description of [F](f.md), over PA (draft, [same note](../results/program/quantifier-tradeoffs/F.md#why-a-coloring-gives-a-table)). One direction evaluates expressions in a table. The other builds a finite table from a coloring of all expressions. It uses ACA₀, a theory of sets of numbers that proves the same arithmetic sentences as PA.
+
+A later note gives a [form with just one global color rule](../results/f/words-and-cuts/Terms.md#1-just-one-global-color-rule) and no constant e (draft).
+
+## Origin
+
+Kind of origin: **a reformulation of an earlier principle.** FC comes from F, in a search for simpler statements that allow more quantifiers. See [what extra quantifiers buy](../results/program/quantifier-tradeoffs/README.md).
+
+## Status and bounds
+
+FC has no bounds of its own. It inherits those of F through the equivalence.
+
+| bound | kind | status | source |
+|---|---|---|---|
+| FC is equivalent to F over PA | paper proof | draft | [F.md](../results/program/quantifier-tradeoffs/F.md) |
+| ZFC + one almost 2-huge cardinal proves FC | paper proof, through F | draft | [upper argument for F](../results/f/exact-structural-reflection/F-almost-2-huge-upper.md) |
+| PA + FC proves R(ZFC + an almost huge cardinal) | paper proof, through F | draft, with the dependencies of F | [almost huge](../results/f/exact-structural-reflection/F-almost-huge.md) |
+| Lean | none | none for the equivalence. The Lean results on F do not cover FC. | |
+
+FC itself is **open**, like F. Whether one huge cardinal suffices is open as well.
+
+## Variants
+
+- [PF](pf.md), a form with partial functions.
+- The [one-row form](../results/program/quantifier-tradeoffs/F.md#a-shorter-finite-formulation) of F keeps the finite table and a Π⁰₂ statement. The same note recommends it for introducing F.
+- [Words and cuts](../results/f/words-and-cuts/README.md), a form with lists of words.
+
+## Known problems, refutations, retractions
+
+- FC needs one more quantifier than F. The gain is that no finite table is mentioned.
+- The source says that its argument is a paper argument about provability, not a formalization.
+- No refutation or retraction was found.

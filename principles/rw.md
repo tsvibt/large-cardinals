@@ -1,0 +1,112 @@
+# Replay Windows (RW)
+
+Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry, the imported write-ups and the Lean files linked below. Not peer reviewed.
+
+One player must predict which outputs will keep flashing. The opponent may reopen earlier plays, every output becomes a new starting point, and all outputs are inspected on one common schedule.
+
+## The finite statement
+
+Quoted from [the Replay Windows overview](../results/rw/replay-windows/README.md#the-finite-question), written by OpenAI Codex (GPT model, version not named).
+
+> Fix $k\ge1$, $N>k$ and $d\ge0$. All words have $N$ bits numbered from 1. A board is any function
+>
+> $$
+>  F(s,x,y,z_1,\ldots,z_d)\in\{0,1\}^N
+> $$
+>
+> of $d+3$ words. Equal input prefixes on all tracks through time $t$ must give equal output prefixes through $t$. The board is public and fixed throughout the contest.
+>
+> A play from a start $s$ has two parts. A and B write $x,y$ in the order $x_1,y_1,\ldots,x_N,y_N$. They then alternate writing the $d$ words $z_1,\ldots,z_d$, **one whole word per move**, starting again with A. All earlier moves are visible. Only $F$ has the prefix restriction.
+>
+> The contest is between Keeper and Challenger. Whenever a start is created, Keeper publicly chooses A or B and a strategy for that side's bit moves. The choices are permanent for that occurrence. Equal words may have different occurrences. Begin with the sole start $0^N$, make its designation, and put $t_0=k$.
+>
+> In round $j=1,\ldots,k$ do the following.
+>
+> 1. **Play or resume.** Challenger picks any start and any bit play compatible with its strategy. Keeper plays the designated side on the whole-word moves, Challenger the other. Alternatively Challenger can resume any earlier play just before any whole-word move, retaining the same occurrence, roles, bit play and preceding words. Finish that play. All earlier prefixes stay available, including those reached on replays.
+> 2. **Record.** Append the output of $F$ as a row. Mark it live if the start's side was A and quiet if B. Make the output a new start and designate it independently.
+> 3. **Inspect.** Keeper chooses $t_{j-1}<t_j\le N$. In $(t_{j-1},t_j]$ every row born **before** round $j$ must contain a 1 if live and no 1 if quiet.
+>
+> Keeper wins by completing the rounds. There is no obligation to repeat a word choice that lies after the point of resumption. A newborn row skips exactly its birth inspection. The seed is never scored.
+>
+> Write $R(d,k,N)$ when Keeper can win on **every** such board, with a strategy allowed to depend on the board. The target sets $d=k$.
+>
+> $$
+>  \boxed{RW\equiv\forall k\ge1\ \exists N>k\ R(k,k,N).}
+> $$
+>
+> Finite backward induction makes the test primitive recursive. The separate fixed-depth sentence $RW_d$ uses $R(d,k,N)$. Padding unused tail moves and taking fewer rounds gives $RW\leftrightarrow\forall d\,RW_d$ over the naturals. The proposed PA comparison for numerical encodings is a separate claim. A *scheme* with one axiom for each standard numeral $d$ is a different theory.
+
+## Words used
+
+- **Word, prefix.** A word is a list of $N$ bits. Its prefix through $t$ is its first $t$ bits.
+- **Board.** The public function $F$. Its output bit at position $t$ may depend only on the first $t$ bits of each input. The notes also call such a function causal.
+- **Keeper and Challenger** are the two players of the contest. **A and B** are the two sides inside a single play. Keeper picks one of them for each start.
+- **Occurrence.** One appearance of a word as a start. Equal words can appear several times, each with its own choices.
+- **Live and quiet.** A live row must contain a 1 in each window where it is inspected. A quiet row must contain none.
+- **Window.** The positions after the old cut, up to and including the new cut.
+- **$RW_d$** is the same question with the number of whole-word moves fixed at $d$. RW itself uses $d=k$.
+- **PA** is Peano arithmetic. **ZFC** is the usual axiom system of set theory. **Con(T)** says that no contradiction can be derived from $T$.
+- **Woodin cardinal.** A cardinal $\delta$ such that for every $A\subseteq V_\delta$ some $\kappa<\delta$ is strong for $A$ at every height below $\delta$. This means: for each $\lambda$ with $\kappa<\lambda<\delta$ there is an elementary embedding $j$ of the universe $V$ into a transitive class $M$ that first moves $\kappa$, has $j(\kappa)>\lambda$ and $V_\lambda\subseteq M$, and satisfies $j(A)\cap V_\lambda=A\cap V_\lambda$. An elementary embedding is a map that preserves every first-order statement. $V_\lambda$ is the collection of sets of rank below $\lambda$.
+- **Projective determinacy.** In an infinite game where two players alternate bits, one of them has a winning strategy whenever the winning set is projective. Projective sets are built from Borel sets by finitely many complements and projections.
+
+## An equivalent description
+
+The registration game Q removes the starts. Quoted from [the same overview](../results/rw/replay-windows/README.md#an-equivalent-way-to-state-the-problem):
+
+> Remove $s$ and the seed. At the start of **each** round Challenger registers an arbitrary causal table $P(x,y,z_1,\ldots,z_d)$ after seeing the history. Keeper immediately designates it as above. Play on any registration, including the new one, or resume a saved play. Score the resulting row as before and stop using it as an input. Call the fixed-depth and diagonal questions $Q_d$ and $Q$.
+
+- **Lean-checked over the ordinary natural numbers:** RW holds exactly when Q holds. The theorem is `Replay.replay_equiv` in [Simulation.lean](../lean/replay-windows/Replay/Simulation.lean). The version for each fixed $d$ is `Replay.fixed_equiv` in the same file.
+- **Draft:** the same equivalence as a derivation inside PA ([audit, section 2](../results/rw/replay-windows/replay-windows-audit.md#2-a-finite-test-of-what-the-feedback-rule-buys)).
+- **Draft:** three rewritten forms, each argued to be equivalent over PA, have pages of their own: [Extremal trees](et.md), [Finite pile](fp.md) and [Three Questions](3q.md).
+
+## Where it came from
+
+The source notion is the Woodin cardinal. The route was indirect.
+
+1. Two earlier finite games modelled on Woodin cardinals turned out to be provable in ZFC: [Linked replies](../results/woodin/linked-replies/README.md) and [Multiple reaches](../results/woodin/multiple-reaches/README.md).
+2. Nine further attempts are kept in the [precursor archive](../results/rw/replay-windows/precursors/README.md). Among them are the [Boolean matrix copies](bm.md) and a diagonal tree game.
+3. The tree game failed to turn success on single plays into correctness on all plays. The repair was to let the opponent go back to a position that was really reached, and to use one inspection schedule for all rows.
+
+The archive says that this was a change of question. It claims no reduction between the tree game and RW in either direction.
+
+The link to Woodin cardinals runs through games. Let the words be infinite. Then the two players alternately choose whole infinite sequences, and the condition on the first, bit-by-bit part of a play becomes projective. Infinitely many Woodin cardinals give projective determinacy. The write-up says plainly that this uses a consequence of Woodin cardinals and is not a finite version of their definition ([assessment, section 1](../results/rw/replay-windows/research-status.md#1-what-accounts-for-the-proposed-strength)).
+
+## Status and bounds
+
+Whether RW holds is **open** in the sense that it is proved only from large cardinal hypotheses. "Lean-checked" below repeats what the imported sources report. The builds were not rerun for this page.
+
+| bound | kind | status | where |
+|---|---|---|---|
+| ZFC with infinitely many Woodin cardinals proves RW | paper proof | draft | [overview](../results/rw/replay-windows/README.md#claims-to-check), [original draft, section 2](../results/rw/replay-windows/replay-windows.md) |
+| If Mathlib's universe of sets has infinitely many Woodin cardinals, then RW holds for the ordinary natural numbers | Lean | Lean-checked | `ReplaySteel.RW_of_infinitely_many_Woodins` in [ReplaySteel.lean](../lean/replay-windows/steel/ReplaySteel.lean) |
+| Projective determinacy implies RW | Lean | Lean-checked | `Replay.RW_of_PD` in [Upper.lean](../lean/replay-windows/Replay/Upper.lean) |
+| In any model of ZFC with a Woodin sequence, RW holds for that model's own natural numbers and boards | Lean | Lean-checked | `ReplaySteel.Internal.Finite.diagonal` in [Boards.lean](../lean/replay-windows/steel/ReplaySteel/Boards.lean) |
+| A formal derivation of the arithmetic sentence RW from ZFC with infinitely many Woodin cardinals, checked in Lean | Lean, not finished (a paper proof is in the first row) | open | two missing steps are listed in the [Steel guide](../lean/replay-windows/steel/README.md#what-remains-for-target-u) |
+| PA with RW proves Con(ZFC with one Woodin cardinal), using a theorem of Koellner and Woodin | paper proof | draft | [overview](../results/rw/replay-windows/README.md#claims-to-check), [original draft, section 3](../results/rw/replay-windows/replay-windows.md) |
+| The same lower bound, **if** a coded form of the Koellner–Woodin theorem is given as a hypothesis (`KW`) | Lean | Lean-checked, conditional on `KW` | `Replay.Refutation.Hilbert.W.lower` in [WLower.lean](../lean/replay-windows/Replay/WLower.lean), guide [ONE-WOODIN](../lean/replay-windows/ONE-WOODIN.md) |
+| RW implies that a two-sorted arithmetic with determinacy is consistent, and that the "for all, there exists" statements of arithmetic it proves are true | Lean | Lean-checked | `Replay.replay_consistent`, `Replay.replay_reflection` in [Reflection.lean](../lean/replay-windows/Replay/Reflection.lean) |
+| PA derives each such statement from one closed sentence coding RW | Lean | Lean-checked | `Replay.Host.PA.feedback_transfer` in [RelayLower.lean](../lean/replay-windows/Replay/RelayLower.lean) |
+| The Laver period principle LT implies RW over PA. The converse is not provable in PA if ZFC with infinitely many Woodin cardinals is consistent | paper proof, using a preprint of Hu | draft | [audit, section 5](../results/rw/replay-windows/replay-windows-audit.md#5-strength-and-its-limitations) |
+
+The lower bound speaks about consistency. It does not say that a Woodin cardinal exists. Lean also does not prove that its form of the Woodin sentence, stated with embeddings of rank segments, agrees with the usual one. That comparison is a sketch on paper.
+
+## Variants
+
+- [Three Questions](3q.md): three yes-or-no questions about a binary matrix replace the output rows.
+- [Finite pile](fp.md): the scale is chosen after play.
+- [Extremal trees](et.md): no game, only largest families of conflicting trees.
+- [One public game](s.md): one strategy for the whole contest and no new starts. Provable in ZFC on paper.
+- [One coloring of the integers](../results/program/quantifier-tradeoffs/RW.md): a computable coloring is given before the size is chosen.
+- [Common squares](../results/rw/common-squares/notes/2026-12-31-squares.md): later drafts on binary squares.
+- [Leftmost Paths](lp-plus.md) is the related line for measurable cardinals.
+
+Small changes of rule can remove the strength. The [table of controls](../results/rw/replay-windows/research-status.md#2-what-the-controls-show) gives drafts of ZFC proofs when there are no bit moves, when $d=0$, when only the first start may be played, or when the number of different later games is bounded in advance.
+
+## Known problems and corrections
+
+- **The opponent may bring in any game.** By the equivalence with Q, one board can simulate arbitrary new tables. The notes treat this as the main objection, because it comes close to encoding logic ([assessment, section 3](../results/rw/replay-windows/research-status.md#3-is-this-a-disguised-model-construction)).
+- **Sources that disagree on direction.** The [audit](../results/rw/replay-windows/replay-windows-audit.md#6-a-cleaner-question-left-by-the-audit) proposed turning to a single public game. That game was later [proved in ZFC](../results/rw/replay-windows/one-game-investigation.md), and the overview returned to RW.
+- **Sources that disagree on LT.** The audit and the assessment argue on paper that RW is strictly weaker than LT, under the assumptions in the table. They say this replaces a caution in the first draft. The newer [Steel guide](../lean/replay-windows/steel/README.md) still lists strictness below LT as open. The lower claim stands here: nothing in Lean settles it, and the paper argument is a draft.
+- **Simulation cost.** The audit counts twelve rounds for each simulated round. The Lean proof uses $8k+2$ rounds in all.
+- **Out of date.** The [proof guide for Lean](../results/rw/replay-windows/lean-handoff.md) was written before the Lean work and describes its targets as unproved.
+- No refutation or retraction of RW is recorded in the sources.

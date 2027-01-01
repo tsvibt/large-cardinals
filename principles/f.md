@@ -1,0 +1,138 @@
+# F: Full-Domain Triples
+
+Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry F, the write-ups under `results/f/` and the Lean package `lean/cardinals/`. Not peer reviewed.
+
+The mathematics was written by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen.
+
+In short: F asks for finite multiplication tables with arbitrarily many marked levels. Every three marks must be visited in turn by one row of the table. That row must also stay under control at all the unmarked levels in between.
+
+## Finite statement
+
+Quoted from [the full-domain triples program](../results/f/full-domain-triples/README.md#the-finite-question):
+
+> For **every** $k$, seek a finite set with an element $e$ and a binary operation satisfying
+>
+> $$
+> e*x=x,\qquad x*e=e,\qquad x*(y*z)=(x*y)*(x*z)
+> $$
+>
+> such that, with $L_x(y)=x*y$, the relation $x\le y\iff L_x^3(y)=e$ is a total preorder. Its equivalence classes are *levels*. Write $\delta(x)$ for the level of $x$ and $\infty=\delta(e)$. In the same table mark $k$ distinct levels below $\infty$ and require both rules.
+>
+> 1. For each increasing triple of marks $a<b<c$, some $x$ satisfies
+>    $\delta(x)=a,\ \delta(x*x)=b,\ \delta(x*(x*x))=c$. Write $x:a\to b\to c$.
+> 2. For each increasing quadruple of marks $a<b<c<d$, some $x:a\to b\to c$ also satisfies
+>    $\delta(x*y)<d$ **for every label** $y$ with $\delta(y)<c$.
+>
+> The witness may depend on the quadruple. The triple rule covers triples ending at the last mark too. This is **F**. The same question with only rule 1 is **P**. All finite data can be checked by a primitive recursive predicate, so F has the form $\forall k\,\exists w\,\mathrm{Check}_F(k,w)$.
+
+P has [its own page](p.md).
+
+**Example from the same source.** Take the classical Laver table on the residues 0 to 31, with 0 as the identity e, and delete the label 1. The level of a label is the exponent of 2 dividing it. Mark levels 0, 1, 2, 4. The four triples are witnessed by rows 17, 13, 3, 2, and row 17 passes the second rule.
+
+## Definitions
+
+- A **row** of a table is the function L_x(y) = x∗y. **Left distributive** means x∗(y∗z) = (x∗y)∗(x∗z), so each row respects the multiplication.
+- A **total preorder** is a ranking that allows ties. Its **levels** are the classes of tied elements. The level of e is the top, written ∞. Each row acts on levels.
+- [**PA**](../definitions/peano-arithmetic.md) is Peano arithmetic, the usual first-order theory of the natural numbers. [**ZF**](../definitions/zf-and-zfc.md) is Zermelo-Fraenkel set theory, and **ZFC** is ZF with the Axiom of Choice.
+- **R(T)**, uniform arithmetic Σ⁰₁ reflection for T, is one arithmetic sentence. It says that every Σ⁰₁ sentence proved by T is true. A Σ⁰₁ sentence says that some number passes a mechanical test. R(T) implies Con(T). Some sources write 1-Con(T) for it.
+- **Π⁰₂** is the form "for every number there is a number passing a mechanical test".
+- An **elementary embedding** j preserves the truth of every first-order formula. Its **critical point** κ is the first ordinal it moves. Write κ₁ = j(κ) and κ₂ = j(j(κ)).
+- κ is [**huge**](../definitions/huge.md) if it is the critical point of some j from the universe V into a transitive class M that contains every κ₁-long sequence of its elements. It is [**2-huge**](../definitions/n-huge.md) if this holds with κ₂ in place of κ₁, and [**almost huge**](../definitions/almost-huge.md) or [**almost 2-huge**](../definitions/almost-2-huge.md) if it holds only for all lengths strictly below κ₁ or κ₂. See [Karagila, Large cardinals, §7](https://karagila.org/files/LC-2025.pdf#page=44).
+- [**LT**](lt.md) is the Laver period principle: the periods of the first row of the classical Laver tables are unbounded.
+
+## Equivalent descriptions
+
+All of these are equivalent to F over PA, by paper arguments.
+
+| form | what it says | status | write-up |
+|---|---|---|---|
+| one row per quadruple | For marked a < b < c < d some row q has a < q(a) ≤ b, q(b) ≤ c and q(c−1) < d, where c−1 is the preceding level. | draft | [F.md, last section](../results/program/quantifier-tradeoffs/F.md#a-shorter-finite-formulation) |
+| [FC: expression colors](fc.md) | Color all expressions by one finite palette. | draft | [F.md](../results/program/quantifier-tradeoffs/F.md) |
+| [PF: partial functions](pf.md) | A finite list of partial functions on {0,…,N−1}. | checked by a second reader (AI agents, see [the review](../results/f/partial-functions/REVIEW.md)) | [partial functions](../results/f/partial-functions/README.md) |
+| words | A finite list of words, some of which have many distinct lengths. | draft | [words and cuts](../results/f/words-and-cuts/README.md) |
+| square roots | A random sample from a finite left-distributive algebra succeeds with probability close to one. | checked by a second reader (AI agents, see [the review](../results/f/probabilistic-square-roots/REVIEW.md)) | [probabilistic square roots](../results/f/probabilistic-square-roots/README.md) |
+| categories | A finite category in which four chosen objects occur both as coequalizers and, in the opposite order, as coimages of powers of one map. | draft | [symmetric coequalizers](../results/f/symmetric-coequalizers/README.md) |
+
+Passing between forms may cost a mark or more. The write-ups give the exact numbers.
+
+## Origin
+
+Kind of origin: **a variant of an earlier principle, which came from a large cardinal.**
+
+- The earlier principle is [P](p.md). It follows the critical point of a huge embedding through two images and records only the levels visited.
+- P turned out to have a direct finite construction in which a row may stop acting just after the middle mark. F was obtained by adding rule 2, so that the same row must act on the whole interval. See [four ways to strengthen the triple principle](../results/f/full-domain-triples/drafts/huge-P-variants.md).
+- The model for the rule is a 2-huge embedding. Its critical point runs through a → b → c → d. Cutting that trajectory at d leaves a row that stops at c and still acts below c. See [why this particular inequality](../results/f/full-domain-triples/README.md#why-this-particular-inequality).
+
+## Status and bounds
+
+F itself is **open**: no proof of F in ZFC alone and no refutation is known here. The bounds below do not meet.
+
+### What suffices for F
+
+| bound | kind | status | source |
+|---|---|---|---|
+| ZFC + one 2-huge cardinal proves F, by way of [Q](q.md) | paper proof | draft, with an AI referee report that supports it | [upper referee report](../results/f/full-domain-triples/reports/F-upper-bound-audit.md) |
+| ZFC + H(2) proves F, where H(2) asserts one normal measure of 2-huge type | Lean | Lean-checked: `twoHuge_proves_F`, `zfc_H2_implies_F` | [TwoHuge.lean](../lean/cardinals/Cardinals/Triples/TwoHuge.lean) |
+| ZFC + one almost 2-huge cardinal proves F. A weaker rank-embedding hypothesis called [B](../definitions/rank-condition-b.md) also suffices. | paper proof | draft, with an AI referee report that supports it | [upper argument](../results/f/exact-structural-reflection/F-almost-2-huge-upper.md), [review](../results/f/exact-structural-reflection/F-new-bounds-referee.md) |
+| A weaker rank-embedding hypothesis D suffices. So does R(S), for a theory S below D that asks for finite lists of inaccessible cardinals with enough elementary maps. | paper proof | draft | [shorter rank embeddings](../results/f/variable-prefixes/README.md) |
+| R(J) suffices, where J needs only one map per triple | paper proof | draft | [one map per triple](../results/f/variable-prefixes/single-maps.md) |
+| LT implies F over PA | paper proof | draft, using Theorem A of a [preprint by Hu](https://hexagonmath.org/pdf/2612.03816v1) | [literature review](../literature/f-hugeness/F-hugeness-literature-review.md), [F and hugeness explained](../results/f/f-and-hugeness-explained/README.md) |
+| One huge cardinal suffices for F | conjectured target | open | [what huge gives](../results/f/huge-one-extension/README.md), [rank and extensions](../results/f/rank-and-extensions/README.md) |
+
+### What F implies: Lean
+
+| result | status | file and theorem |
+|---|---|---|
+| The arithmetic sentence F means exactly the finite statement | Lean-checked | `F_iff` in [Standard.lean](../lean/cardinals/Cardinals/Triples/Standard.lean) |
+| PA proves: F implies that ZF is consistent | Lean-checked | `f_implies_con_zf` in [InnerConsistency.lean](../lean/cardinals/Cardinals/Triples/InnerConsistency.lean) |
+| PA proves: F implies R(ZF) | Lean-checked | `f_implies_zf_reflection` in [InnerLower.lean](../lean/cardinals/Cardinals/Triples/InnerLower.lean) |
+| F implies arithmetic Σ₁ soundness of ZFC, and of ZFC with arbitrarily large Mahlo cardinals. These two are proved in Lean's own logic, not inside PA. | Lean-checked | `zfc_reflection_of_triples`, `mahlo_reflection_of_triples` in [ConstructLower.lean](../lean/cardinals/Cardinals/Triples/ConstructLower.lean) |
+| PA proves: F implies reflection for ZFC with an unbounded diagonal Mahlo iteration. This is the strongest Lean result. | Lean-checked | `f_implies_diagonalReflection` in [ConstructEnumeration.lean](../lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean) |
+| PA proves: F implies the one-column principle C of the lower-bound proof | Lean-checked | `OneColumn.f_implies_c` in [OneColumn.lean](../lean/cardinals/Cardinals/Triples/OneColumn.lean) |
+
+"Lean-checked" repeats what the Lean write-ups report ([MAHLO.md](../lean/cardinals/MAHLO.md), [TRIPLES.md](../lean/cardinals/TRIPLES.md)). The build was not rerun for this page. A [Mahlo](../definitions/mahlo.md) cardinal is an inaccessible κ such that every closed unbounded subset of κ contains an inaccessible. See also [diagonal Mahlo](../definitions/diagonal-mahlo.md).
+
+### What F implies: paper
+
+In each row PA + F proves R(T) for the theory T named.
+
+| theory T | status | source |
+|---|---|---|
+| ZFC + unboundedly many cardinals that are each m-subtle for every positive m, and a strengthening | draft. An AI referee report supports it on paper and asks for revisions. | [lower referee report](../results/f/full-domain-triples/reports/F-lower-bound-audit.md) |
+| ZFC + [iterated ineffability](../definitions/iterated-ineffability.md), for each finite number of blocks | draft, awaiting review | [iterated ineffability](../results/f/full-domain-triples/drafts/F-iterated-ineffability.md) |
+| ZFC + an [extendible](../definitions/extendible.md) cardinal | draft, with a [review](../results/f/exact-structural-reflection/F-bounded-embedding-review.md) | [bounded embedding](../results/f/exact-structural-reflection/F-bounded-embedding.md) |
+| ZFC + an almost huge cardinal. A continuation adds an extendible cardinal above it. | draft, with a [review](../results/f/exact-structural-reflection/F-almost-huge-review.md) and a [joint review](../results/f/exact-structural-reflection/F-new-bounds-referee.md) | [almost huge](../results/f/exact-structural-reflection/F-almost-huge.md), [continuation](../results/f/exact-structural-reflection/F-almost-huge-with-extendibles.md) |
+| A rising sequence of theories of exact structural reflection, one fixed theory at a time | draft, with a [review](../results/f/exact-structural-reflection/F-ESR-referee.md) | [exact structural reflection](../results/f/exact-structural-reflection/README.md) |
+| [T⁺](../definitions/t-plus.md), which gives a proper class of [super almost huge](../definitions/super-almost-huge.md) cardinals | draft | [full rank](../results/f/columns-and-reflection/F-full-rank.md) |
+| T_\*, the strongest proposed bound of this line. It concerns rank embeddings that preserve truth in higher ranks. | draft, informally reviewed | [truth above the image](../results/f/columns-and-reflection/F-truth-above-the-image.md) |
+| ZFC + a proper class of extendible cardinals + a transitive set model of a choiceless theory with determinacy | draft, resting on an outside manuscript not verified by the source | [canonical model](../results/f/canonical-model/README.md) |
+| ZFC + one huge cardinal | open | [HOD and hugeness](../results/f/hod-and-hugeness/README.md) |
+
+All of these paper bounds rest on an earlier finite interpretation, forcing arguments and a translation of proofs into PA. The reviews say that they did not recheck those parts from end to end.
+
+**Size of witnesses.** No primitive recursive function bounds the size of the tables, so primitive recursive arithmetic does not prove F (draft, [§5 of the variants note](../results/f/full-domain-triples/drafts/huge-P-variants.md)). [Proof lengths](../results/f/proof-lengths/README.md) treats single instances of F (draft).
+
+## Variants
+
+- [P](p.md), without rule 2. It has a finite construction.
+- [Q](q.md), with four marks in a row. Q implies F.
+- C (continue a row) and G (one extra input), both in [the variants note](../results/f/full-domain-triples/drafts/huge-P-variants.md). For the unbounded statements, Q ⇒ C ⇒ F ⇒ G ⇒ P (draft). No arrow is known to be strict except where P is concerned: P has a primitive recursive construction and the others do not. This C is not the one-column principle C in the Lean table.
+- S, with two single tests instead of the whole interval: [two tests](../results/f/two-tests/README.md) (draft).
+
+## Known problems, refutations, retractions
+
+- **The elementary solution of P does not carry over.** The two five-mark tables tested fail F on every choice of five marks ([variants note, §2](../results/f/full-domain-triples/drafts/huge-P-variants.md)).
+- **Refuted:** the hope that a bound on the number of generators bounds the number of levels in the related square algebras ([square counterexample](../results/f/square-counterexample/README.md), itself a draft). F is not refuted by this.
+- **Corrected:** §5 of [thresholds](../results/f/square-counterexample/thresholds.md) is empty for long lists. A note at its top says so, and [return-descent](../results/f/square-counterexample/return-descent.md) gives a replacement. A test in [compatible rows](../results/f/compatible-rows/README.md) was also corrected.
+- **Corrected:** the first one-column note suggested proving C in a certain scheme. Under the proposed bounds and consistency that fails. See "Correction" in [columns and reflection](../results/f/columns-and-reflection/README.md).
+- **Converse of a lower bound fails, conditionally:** the theory extracted from F through the canonical model does not prove F ([converse](../results/f/canonical-model-converse/README.md), draft).
+
+**Where the sources disagree**
+
+- The [atlas data](../site/data/catalog.js) says that the single PA proof for the diagonal Mahlo theory still needs a lemma called EnumerationClosure. The later Lean write-up [MAHLO.md](../lean/cardinals/MAHLO.md) reports that lemma proved (`enumerationClosure`). The Lean file contains it.
+- The program page of 27 December says that nothing was checked in Lean. That is out of date, and a note there says so.
+- The atlas places the paper lower bound at "almost huge". Later drafts propose more, as listed above.
+- The name T_\* is used for different theories in different notes. The lower referee report uses a similar sign for a theory about subtle cardinals.
+- [TRIPLES.md](../lean/cardinals/TRIPLES.md) leaves open whether ZFC alone proves F. The program page says that the lower bound rules this out if ZFC is consistent. The theorem `f_implies_con_zf` came later than the passage in TRIPLES.md and supports the program page.
+
+No earlier statement of F was found in [the literature review](../literature/f-hugeness/F-hugeness-literature-review.md). Priority is open.
