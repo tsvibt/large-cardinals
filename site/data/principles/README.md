@@ -40,7 +40,7 @@ For some principles the sources that were read do not fix a full statement. A de
 
 ## Statements with known errors
 
-Some statements from the literature are false as printed, or true for a trivial reason. The record then gives the printed statement and explains the error under `problems`. Some of these errors were found by AI readers and are not mentioned in the cited work. The newest is the one under US. That argument was found while the record was written, and the other pages of this repository do not contain it yet.
+Some statements from the literature are false as printed, or true for a trivial reason. The record then gives the printed statement and explains the error under `problems`. The field `kind` of a problem says which it is, and the panel makes its heading from it: a counterexample to the printed text, a text that is true for a trivial reason or has an elementary proof, or printed claims that cannot both hold. Some of these errors were found by AI readers and are not mentioned in the cited work. The newest is the one under US. That argument was found while the record was written, and the other pages of this repository do not contain it yet.
 
 ## Fields for the record keepers
 

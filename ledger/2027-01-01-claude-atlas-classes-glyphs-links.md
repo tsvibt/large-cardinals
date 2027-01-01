@@ -19,6 +19,7 @@ takes: none
 - Each principle has one glyph, the same in every view: a blue diamond for this project, a yellow disc for the literature, two small grey pieces for a model fragment (BM and ZM). The filling shows the best support for any one bound. The key explains it.
 - `site/config.json` decides about every link to this repository on GitHub. It is off, and the site then has no such link and no mark beside the title. Every run of the checks builds and tests both states.
 - The foot of each note and reading page says who wrote the text, when it was copied and what was changed.
+- After a fresh reading of the built site: the list writes "draft" at each bound on paper that is not fully checked. A printed text that is true for a trivial reason, or has an elementary proof, no longer stands under the heading of a counterexample, and LC, EG, OT and U3 name there the equivalence that was announced. The records that use the name SRP describe it. IC and IM write out what both bounds assume. No formula of a statement has to be scrolled at the first width of the panel. Two paper titles in `literature/citation-index.md` have their formulas typeset. The checks test each of these.
 
 ## Learned
 

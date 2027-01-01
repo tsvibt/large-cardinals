@@ -47,7 +47,8 @@ WORDS = {
     "side": ("upper", "lower", "exact"),
     "verdict": ("holds as written", "holds with repairs named", "does not hold", "holds", "refuted"),
 }
-PROBLEMS = ("counterexample to the printed text", "gap in the cited proof", "refuted", "retracted", "corrected")
+PROBLEMS = ("counterexample to the printed text", "true for a trivial reason", "elementary proof of the printed text",
+            "printed claims that cannot both hold", "gap in the cited proof", "refuted", "retracted", "corrected")
 
 
 class Tree(HTMLParser):

@@ -511,6 +511,16 @@ for (const way of ["down", "up"]) {
         for (const end of [r.top, r.bottom]) check(!end || words.includes(rows.find((x) => x.id === end).name), where + ": " + p.id + " " + end);
         check(!r.conditional || words.includes("(conditional)"), where + ": conditional " + p.id);
       }
+      // A bound on paper says "draft" exactly where a main bound of the record at that end is one.
+      shown(p).forEach((r, i) => {
+        if (r.kind === "goal") return;
+        const line = a.all().filter((n) => n.matches(".listRange"))[i];
+        for (const [side, at] of [["upper", r.top], ["lower", r.bottom]]) {
+          const said = line.all().find((n) => n.matches(side === "upper" ? ".listUpper" : ".listLower")).all().some((n) => n.matches(".listDraft"));
+          const draft = ready(p).bounds.some((b) => b.main && b.checked === "draft" && b.at === at && [side, "exact"].includes(b.side));
+          check(said === (r.kind === "paper" && !!at && draft), where + ": the mark of a draft, " + p.id + " " + side);
+        }
+      });
     }
   }
 }
@@ -1031,6 +1041,12 @@ for (const p of principles) {
   }
   // The map and the panel say the same: each end of a bar is a bound of that kind in the record.
   const { bounds, questions } = ready(p);
+  // No heading calls a statement refuted that its text calls true, and no bound leans on words of another one.
+  for (const x of ready(p).problems) {
+    check(x.kind !== "counterexample to the printed text" || !/trivial reason|elementary proof|cannot both hold/.test(ends(x.text)), p.id + ": a problem under the wrong heading");
+  }
+  check(!bounds.some((b) => b.assumes && /^The same\b/.test(ends(b.assumes))), p.id + ": an assumption that names another bound");
+  check(!/\bSRP\b/.test(shape(bodyOf())) || shape(bodyOf()).includes("SRP, the stationary Ramsey scheme, is ZFC with"), p.id + ": SRP is not described");
   const told = [...questions.map((q) => ["goal", "exact", q.at, true]),
     ...bounds.map((b) => [b.status !== "proved" ? "goal" : b.how === "Lean-checked" ? "lean" : "paper", b.side, b.at, b.main])];
   // And the other way: a main bound or a Lean bound at a landmark is an end of a bar of that kind.

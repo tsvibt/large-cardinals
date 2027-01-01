@@ -34,8 +34,8 @@
  "bounds": [],
  "problems": [
   {
-   "text": "The printed statement holds for a trivial reason: take $S$ empty. The empty set is stable, and both products with $S^2$ are empty. So the announced equivalence does not fit this statement. The version of 20 April 2018 asks for a nonempty set, and it also uses other marks and another comparison, so the two claims have to be kept apart.",
-   "kind": "counterexample to the printed text",
+   "text": "The printed statement holds for a trivial reason: take $S$ empty. The empty set is stable, and both products with $S^2$ are empty. Harvey Friedman announced that the statement is equivalent, over $\\mathsf{EFA}$, to the consistency of the [stationary Ramsey scheme](definitions/stationary-ramsey-scheme.md). That equivalence does not fit the printed statement. The version of 20 April 2018 asks for a nonempty set, and it also uses other marks and another comparison, so the two claims have to be kept apart.",
+   "kind": "true for a trivial reason",
    "sources": [
     "literature/finitary-search.md#two-samples-in-a-finite-approximation",
     "fuis",

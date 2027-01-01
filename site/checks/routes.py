@@ -4,6 +4,7 @@ Follows verify.py of the first version (OpenAI Codex, GPT model). Rewritten for 
 Claude (claude-opus-5-6), 31 December 2026.
 """
 import hashlib
+import html
 import http.client
 import json
 import posixpath
@@ -95,6 +96,11 @@ def run(port, build, public, ready=True):
     check({f"review/{slug}.html" for slug in site["pages"]} | notes == set(pages), "reading pages and notes")
     raw = {name: body.count('<code class="tex">') for name, body in pages.items()}
     check(sum(raw.values()) <= 30, f"{sum(raw.values())} formulas shown as TeX source, more than 30")
+    # Outside code, and outside the TeX that a formula carries along, no dollar sign and no TeX command is left.
+    for name, body in pages.items():
+        words = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<(annotation|script|code|pre)\b.*?</\1>", "", body, flags=re.S)))
+        left = re.search(r".{0,40}(?:\$|\\[A-Za-z]+).{0,40}", words)
+        check(not left, f"{name}: TeX source in the text: {left and left[0]}")
     # A sign between two brackets, as in (a*b)*(a*c), keeps its space. Only a sign that stands for itself has none.
     for name, body in served.items():
         if name.startswith(("review/", "note/")):

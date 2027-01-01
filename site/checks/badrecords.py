@@ -39,6 +39,7 @@ def cases(good):
     yield change("a draft called Lean-checked", "does not fit", lambda r: r["bounds"][draft].update(checked="Lean-checked"))
     yield change("a row that is not on the map", "no row", lambda r: r["bounds"][0].update(at="nosuchrow"))
     yield change("an unknown status", "allowed words", lambda r: r["bounds"][0].update(status="certain"))
+    yield change("an unknown kind of problem", "problems[0].kind", lambda r: r["problems"][0].update(kind="odd"))
     yield change("a button out of order", "order", lambda r: r["buttons"].reverse())
     yield change("a button without a line under Related", "no line", lambda r: r.update(related=[x for x in r["related"] if x["code"] != "Q"]))
     yield change("a path of a computer", "private", lambda r: r.update(history_md="From /" + "Users/name/file."))

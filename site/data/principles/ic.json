@@ -98,7 +98,7 @@
    "status": "proved",
    "side": "exact",
    "main": true,
-   "claim": "IC is equivalent to the consistency of SRP.",
+   "claim": "IC is equivalent to the consistency of SRP. Here SRP, the [stationary Ramsey scheme](definitions/stationary-ramsey-scheme.md), is ZFC with one axiom for each standard $k\\ge1$, saying that there is an infinite cardinal $\\lambda$ such that every coloring of the $k$-element subsets of $\\lambda$ with two colors is constant on the $k$-element subsets of some stationary subset of $\\lambda$.",
    "base_theory": "PRA",
    "how": "proved in the literature",
    "checked": "claimed in a manuscript",
@@ -118,7 +118,7 @@
    "base_theory": "ZFC",
    "how": "proved in the literature",
    "checked": "claimed in a manuscript",
-   "assumes": "The same two chapters.",
+   "assumes": "The manuscript takes the equivalence of the consistency of SRP (the stationary Ramsey scheme, described below) with the infinite choice statement and with its restricted form from two separate chapters on derivations and reversals.",
    "at": null,
    "sources": [
     "fic24"

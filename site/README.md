@@ -91,7 +91,7 @@ The mark is `app/github.svg`: `mark-github-16.svg` from GitHub's icon set Octico
 
 ## Ticks on the map
 
-A tick stands at an end of a bar whose bound is checked, by a second AI reader or in Lean. In `data/catalog.js` a range says so with `checked: "upper"` or `checked: "both"`. An end that rests on an unproved hypothesis (`conditional`) is hollow and has no tick. The checks compare each tick with the record: every main bound of that kind at that end has to be checked. Change both in the same commit.
+A tick stands at an end of a bar whose bound is checked, by a second AI reader or in Lean. In `data/catalog.js` a range says so with `checked: "upper"` or `checked: "both"`. An end that rests on an unproved hypothesis (`conditional`) is hollow and has no tick. The checks compare each tick with the record: every main bound of that kind at that end has to be checked. Change both in the same commit. The list writes “draft” at each bound on paper without a tick.
 
 ## The glyph of a principle
 
@@ -116,7 +116,7 @@ Put the file in the repository, then set its row in `data/source-map.json`:
 
 Add `"entry": "RW"` to name the entry that the note belongs to. The build makes a typeset page `note/<id>.html`, with the status under the title. The foot says who wrote the text, when it was copied and what was changed, without the branch and the path of the original, and gives a longer status in full. Links between notes lead to these pages. In `data/site.json` its address is `page`. Every mention of the source in the atlas leads there. The build reads the text from that file, so there is no second copy to keep in step. The file must open with its provenance paragraph (`> **Provenance.** ...`), in the form of the other files; the build stops at any other form. If that paragraph names another branch, commit or path than `data/sources.json`, the foot says that the entry was written from another version. While `public_path` is `null`, the atlas names the source with "(not yet published)" and the build contains no text for it. Use these status words: draft, Lean-checked, checked by a second reader, open, refuted, retracted.
 
-A reading page is made from its Markdown file under `literature/`. Without that file its links are hidden. Links to other files of this repository follow the switch described above. A formula that `texmath.py` cannot read is shown as TeX, and the build prints a note. The checks allow at most 30 of them in all pages.
+A reading page is made from its Markdown file under `literature/`. Without that file its links are hidden. Links to other files of this repository follow the switch described above. A formula that `texmath.py` cannot read is shown as TeX, and the build prints a note. The checks allow at most 30 of them in all pages, and no other TeX in the text.
 
 ## The checks
 
@@ -127,7 +127,7 @@ A reading page is made from its Markdown file under `literature/`. Without that 
 - `badrecords.py`: the build refuses records that break a rule.
 - `atlas.mjs`: the built scripts with a stand-in for the browser page. It tests the data, every entry, grouping, filters, dialogs, news and panels.
 - `laver.py`: two finite tests on small Laver tables.
-- `browser.mjs`: Chrome visits every view and entry and reports errors, policy violations and outside requests. It also looks for formulas that are cut off and pages wider than the window, at 1440 and 414 pixels. Then it opens every view as a first visit on screens from 360 to 3440 pixels wide, with touch below 1024, and looks for missing cardinal names, overlaps and small touch targets. It tests the panel of six principles at every width, and with the panel dragged to its largest and smallest. At 360 and 1440 pixels it tests all of them. It opens sources from the panel, the news and Origins and goes back, and it looks at the mark and the links to GitHub in both builds at every width. These tests only report, unless the table `enforced` in the file names them: then a miss makes the run fail. The result is `BROWSER.md` in the build folder, with a summary at the end of `SECURITY.md`. Skip it with `--no-browser`.
+- `browser.mjs`: Chrome visits every view and entry and reports errors, policy violations and outside requests. It also looks for formulas that are cut off and pages wider than the window, at 1440 and 414 pixels. Then it opens every view as a first visit on screens from 360 to 3440 pixels wide, with touch below 1024, and looks for missing cardinal names, overlaps and small touch targets. It tests the panel of six principles at every width, and with the panel dragged to its largest and smallest. At 360, 1280 and 1440 pixels it tests all of them, at 1280 also beside the open news, and no formula may need a scroll there. It opens sources from the panel, the news and Origins and goes back, and it looks at the mark and the links to GitHub in both builds at every width. These tests only report, unless the table `enforced` in the file names them: then a miss makes the run fail. The result is `BROWSER.md` in the build folder, with a summary at the end of `SECURITY.md`. Skip it with `--no-browser`.
 
 Run `tools/check.py` as well before a push.
 

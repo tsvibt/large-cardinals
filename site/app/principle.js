@@ -133,7 +133,7 @@ function definition(record) {
     if (record.note.length) part.append(texts("quiet", ...build(record.note)));
     part.append(...sourceLine(record.from));
   }
-  if (record.problems.some((x) => x.kind === "counterexample to the printed text")) {
+  if (record.problems.some((x) => asPrinted[x.kind])) {
     const line = texts("quiet", "The text as printed has a known problem; see ");
     line.append(button("Strength bounds", () => show(top.problems), "textLink"));
     part.append(line);
@@ -233,8 +233,8 @@ function strength(record) {
     ...group("open", "Open", [...bounds.filter((b) => b.status === "open"), ...record.questions]),
   );
   const missing = ["upper", "lower"].filter((side) => !proved.some((b) => [side, "exact"].includes(b.side)));
-  // Of a statement that fails as printed there is nothing to say here. "Known problems" says it.
-  const broken = missing.length === 2 && record.problems.some((x) => x.kind === "counterexample to the printed text");
+  // Of a statement that fails or is trivial as printed there is nothing to say here. "Known problems" says it.
+  const broken = missing.length === 2 && record.problems.some((x) => asPrinted[x.kind]);
   if (missing.length && !broken) part.append(texts("quiet", missing.map((side) => "No " + side + " bound is known here.").join(" ")));
   if (record.problems.length) {
     const box = div("boundGroup");
@@ -251,8 +251,14 @@ function strength(record) {
   if (bounds.some((b) => b.how === "Lean-checked")) part.append(texts("quiet leanState", lean.text));
   return part;
 }
-// The problems that are not about the statement as printed.
-const problemNames = { refuted: "A related claim, refuted", "gap in the cited proof": "Gap in a proof", corrected: "Correction" };
+// Headings of the known problems: first those of a text as it is printed, then the others.
+const asPrinted = {
+  "counterexample to the printed text": "Counterexample to the printed text",
+  "true for a trivial reason": "The printed text is trivially true",
+  "elementary proof of the printed text": "The printed text has an elementary proof",
+  "printed claims that cannot both hold": "The printed claims cannot both hold",
+};
+const problemNames = { ...asPrinted, refuted: "A related claim, refuted", "gap in the cited proof": "Gap in a proof", corrected: "Correction" };
 const known = {
   "Lean-checked": "checked in Lean", "paper argument": "paper argument", "announced in the literature": "announced",
   "proved in the literature": "from the literature",

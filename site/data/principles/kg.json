@@ -100,7 +100,7 @@
    "status": "proved",
    "side": "exact",
    "main": true,
-   "claim": "KG is equivalent to the consistency of SRP.",
+   "claim": "KG is equivalent to the consistency of SRP. Here SRP, the [stationary Ramsey scheme](definitions/stationary-ramsey-scheme.md), is ZFC with one axiom for each standard $k\\ge1$, saying that there is an infinite cardinal $\\lambda$ such that every coloring of the $k$-element subsets of $\\lambda$ with two colors is constant on the $k$-element subsets of some stationary subset of $\\lambda$.",
    "base_theory": "EFA",
    "how": "announced in the literature",
    "checked": "announced",

@@ -34,6 +34,7 @@
 .listGoal { grid-column: 2/-1; }
 .listLower.none, .listTwin { color: var(--faint); }
 .listTwin { padding-left: 90px; font-size: 12px; }
+.listDraft { white-space: nowrap; color: var(--secondary); }
 /* Read aloud with each bound, and drawn on cards only. */
 .listLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @container workspace (max-width:775px) {

@@ -58,7 +58,7 @@
   },
   {
    "code": "IC",
-   "relation": "a later finite statement by the same author; its announced target is the consistency of SRP",
+   "relation": "a later finite statement by the same author; its announced target is the consistency of the [stationary Ramsey scheme](definitions/stationary-ramsey-scheme.md)",
    "over": "",
    "how": "announced in the literature",
    "sources": [

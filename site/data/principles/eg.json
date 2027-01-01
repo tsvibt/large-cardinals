@@ -61,8 +61,8 @@
  "bounds": [],
  "problems": [
   {
-   "text": "The printed statement holds for a trivial reason: take every $A_i$ empty. The only tuple formed from $0$ alone is constant, and its first coordinate is not strictly larger than the others, so the rule for greedy towers asks nothing. Both sides of condition 2 are empty, and all inclusions hold. So the announced equivalence does not fit this statement. This concerns the posting of 27 December 2009 alone; a posting three days later replaces it.",
-   "kind": "counterexample to the printed text",
+   "text": "The printed statement holds for a trivial reason: take every $A_i$ empty. The only tuple formed from $0$ alone is constant, and its first coordinate is not strictly larger than the others, so the rule for greedy towers asks nothing. Both sides of condition 2 are empty, and all inclusions hold. Harvey Friedman announced that the statement is equivalent, over $\\mathsf{EFA}$, to the consistency of ZFC with a separate axiom “there is an $n$-huge cardinal” for each standard positive integer $n$. That equivalence does not fit the printed statement. This concerns the posting of 27 December 2009 alone; a posting three days later replaces it.",
+   "kind": "true for a trivial reason",
    "sources": [
     "literature/finitary-search.md#other-quick-checks",
     "greedy",

@@ -80,8 +80,8 @@
  "bounds": [],
  "problems": [
   {
-   "text": "The printed statement holds for a trivial reason. For every graph take $n=2$, $x[1]$ the zero tuple and $x[2]$ the tuple with all coordinates $1$. Property 2 asks nothing, because $2m\\le1$ has no solution $m\\ge1$. The set $\\{x[2]\\}$ is a clique. The thread starts at $1$ and finds no smaller tuple up to position $2$, so it ends there, and it is open because $2^1\\le2$. So the announced equivalence does not fit this statement. The posting has two further forms, one of them aimed at the scheme of all finite degrees of hugeness, and sequences of length two satisfy them as well.",
-   "kind": "counterexample to the printed text",
+   "text": "The printed statement holds for a trivial reason. For every graph take $n=2$, $x[1]$ the zero tuple and $x[2]$ the tuple with all coordinates $1$. Property 2 asks nothing, because $2m\\le1$ has no solution $m\\ge1$. The set $\\{x[2]\\}$ is a clique. The thread starts at $1$ and finds no smaller tuple up to position $2$, so it ends there, and it is open because $2^1\\le2$. Harvey Friedman announced that the statement is equivalent, over $\\mathsf{EFA}$, to the 1-consistency of the [stationary Ramsey scheme](definitions/stationary-ramsey-scheme.md). 1-consistency of a theory says that every $\\Sigma^0_1$ sentence provable in it is true. That equivalence does not fit the printed statement. The posting has two further forms, one of them aimed at the scheme of all finite degrees of hugeness, and sequences of length two satisfy them as well.",
+   "kind": "true for a trivial reason",
    "sources": [
     "literature/finitary-literature.md#two-printed-statements-that-should-not-supply-an-arrow",
     "fThread",

@@ -41,7 +41,7 @@
  "problems": [
   {
    "text": "The two conjectures cannot both hold for the actual periods. What PA proves about numbers is true, so the first one would make $\\tau(N)$ tend to infinity. But if $\\tau(N)$ tends to infinity, then each value is taken only finitely often, while the second conjecture asks for infinitely many $N$ for each value $a\\ge2$. The statement here is the printed one.",
-   "kind": "counterexample to the printed text",
+   "kind": "printed claims that cannot both hold",
    "sources": [
     "literature/finitary-search.md#a-finite-variant-for-arbitrary-table-sizes",
     "principles/lt.md#known-problems"

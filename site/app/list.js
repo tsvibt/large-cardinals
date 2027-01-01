@@ -2,7 +2,7 @@
 // Written by Claude (claude-opus-5-6), 1 January 2027.
 import { $, chart, div, el, hash, ids, labels, prefs, select, state, title } from "./core.js";
 import { evidenceButtons } from "./bar.js";
-import { consequence } from "./layout.js";
+import { consequence, ticked } from "./layout.js";
 import { principles, rows } from "../data/catalog.js";
 import { glyph } from "./art.js";
 import { classTag } from "./record.js";
@@ -39,10 +39,11 @@ function sorted(by) {
 }
 
 // On cards each bound has its label. In the table the heads of the columns say it, and list.css hides the label.
-function cell(cls, label, text, side) {
+function cell(cls, label, text, side, draft) {
   const box = el("span", cls);
   box.append(el("span", "listLabel", label), el("span", "", text));
   if (side) box.append(el("small", "", " off scale"));
+  if (draft) box.append(el("small", "listDraft", " draft"));
   return box;
 }
 function range(p, r) {
@@ -53,14 +54,16 @@ function range(p, r) {
     line.append(cell("listGoal", "Question ", r.upper));
     return line;
   }
+  // An end without a tick on the map rests on a draft. The checks compare this with the records.
+  const draft = (end) => r.kind === "paper" && !ticked(r, end);
   const lower = r.bottom
     ? (implied[consequence(p, r)] ?? "") + title(r.bottom) + (r.conditional ? " (conditional)" : "")
     : r.lower
     ? "not on this scale"
     : "none recorded";
   line.append(
-    cell("listUpper", "Upper bound ", title(r.top), ids[r.top].side),
-    cell("listLower" + (r.bottom ? "" : " none"), "Lower bound ", lower, ids[r.bottom]?.side),
+    cell("listUpper", "Upper bound ", title(r.top), ids[r.top].side, draft("upper")),
+    cell("listLower" + (r.bottom ? "" : " none"), "Lower bound ", lower, ids[r.bottom]?.side, !!r.bottom && draft("lower")),
   );
   return line;
 }
@@ -87,7 +90,7 @@ export function projectList() {
   const more = el("a", "", "Principles from the literature");
   more.href = "#literature";
   const line = el("p", "listMore"), count = el("span");
-  line.append(count, more);
+  line.append(count, more, el("span", "", ". “Draft” marks a written argument that is not fully checked, or that rests on other drafts."));
   const head = div("listHead"), body = div("listBody");
   head.setAttribute("aria-hidden", "true");
   const ends = el("span", "listRange");

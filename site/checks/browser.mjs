@@ -243,7 +243,7 @@ const tests = {
   key: "map: the key is closed at first, its last line can be reached when it is open, one that goes on below fades out, nothing in it is cut off, and Escape closes it and gives the focus back",
   newsKeeps: "from 1031 px up: the selected entry stays in view when the news column opens and closes",
   links36: "touch screens: links to notes, small pills, the buttons of the relatives and the links to landmarks are at least 36 px high",
-  panel: "panel of a principle, at its first, largest and smallest width: one left edge, one block under the other, headings in order, and no formula cut off or wider than its place",
+  panel: "panel of a principle, at its first, largest and smallest width: one left edge, one block under the other, headings in order, and no formula cut off or wider than its place. At its first width, and at 1280 px beside the open news, no formula has to be scrolled",
   parts: "an older address that names the bounds, the statement or the history shows that part; up to 1030 px the page stays at the map",
   barBound: "from 1031 px up: pressing a bar marks its bound in the panel and brings it into view; below, the page stays at the map",
   repository: "the link to the repository on GitHub follows the switch. On: the mark beside the title has its name and its place to press, covers nothing and keeps the header as it was, and the panels, the guide, the key and the notes link to it. Off: nothing of this, and no gap",
@@ -536,7 +536,7 @@ async function sightTest(screen, view, visit, address) {
 // The panel of a principle: short and long ones, one with a wide formula, from the literature, one without a statement, and two whose text marks what differs.
 const panelEntries = ["F", "FC", "FR", "LT", "RW", "CD", "P", "ETW"];
 const panelLook = looking + `
-  const panelMiss = (id) => {
+  const panelMiss = (id, whole) => {
     const miss = [], panel = document.querySelector("#detail"), one = (s) => panel.querySelector(s), box = (e) => e.getBoundingClientRect(), name = (e) => e.className || e.tagName;
     if (one(".principleBody")?.hasAttribute("aria-busy") !== false) return [id + ": not loaded"];
     const blocks = [...one(".principleHead").children, ...one(".principleBody").children], inner = [...panel.querySelectorAll(".principlePart > *, .boundGroup > *, .principleFolds > *")];
@@ -554,6 +554,7 @@ const panelLook = looking + `
       if (frame && ["auto", "scroll"].includes(getComputedStyle(frame).overflowX)) {
         if (frame.scrollHeight > frame.clientHeight + 1) miss.push("a formula is cut off below");
         if (box(frame).right > inside(panel) + 1) miss.push("the frame of a formula is too wide");
+        if (whole && frame.scrollWidth > frame.clientWidth + 1) miss.push("a formula has to be scrolled by " + (frame.scrollWidth - frame.clientWidth) + " px: " + m.textContent.slice(0, 20));
       } else if (box(m).right > inside(one(".principle")) + 1) miss.push("a formula is too wide: " + m.textContent.slice(0, 20));
     }
     if (panel.scrollWidth > panel.clientWidth + 1) miss.push("the panel scrolls sideways");
@@ -565,14 +566,19 @@ const panelLook = looking + `
     for (let i = 0; i < 40; i++) { await wait(100); if (document.querySelector("#detail .code")?.textContent === id && !document.querySelector("#detail [aria-busy]")) break; }
   };`;
 async function panelTest(screen, view, visit) {
-  // Every principle on a narrow and on a wide screen, a few of them on the others.
-  const list = ![360, 1440].includes(screen.width) || screen.zoom ? JSON.stringify(panelEntries) : `(await import(${JSON.stringify(base + "data/catalog.js")})).principles.map((p) => p.id)`;
-  const wide = screen.width / (screen.zoom ?? 100) * 100 > 1030, every = `for (const id of ${list}) { await entry(id); miss.push(...panelMiss(id)); }`;
+  // Every principle on a narrow screen and on two wide ones, a few of them on the others.
+  const list = ![360, 1280, 1440].includes(screen.width) || screen.zoom ? JSON.stringify(panelEntries) : `(await import(${JSON.stringify(base + "data/catalog.js")})).principles.map((p) => p.id)`;
+  const wide = screen.width / (screen.zoom ?? 100) * 100 > 1030, every = `for (const id of ${list}) { await entry(id); miss.push(...panelMiss(id, whole)); }`;
   await visit("", view);
-  let miss = await evaluate(panelLook + `const miss = []; ${every} return miss;`);
+  let miss = await evaluate(panelLook + `const miss = [], whole = true; ${every} return miss;`);
+  if (screen.width === 1280) {
+    const press = `document.querySelector("#toggleNews").click(); await wait(200);`;
+    const more = await evaluate(panelLook + `const miss = [], whole = true; ${press} if (document.querySelector("#news").hidden) return ["the news is closed"]; ${every} ${press} return miss;`);
+    miss.push(...more.map((text) => "beside the news, " + text));
+  }
   if (wide) {
     for (const [key, size] of [["ArrowLeft", "largest"], ["ArrowRight", "smallest"]]) {
-      const more = await evaluate(panelLook + `const miss = [], handle = [...document.querySelectorAll("main > .splitter")].find((e) => !e.hidden && e.nextElementSibling?.id === "detail");
+      const more = await evaluate(panelLook + `const miss = [], whole = false, handle = [...document.querySelectorAll("main > .splitter")].find((e) => !e.hidden && e.nextElementSibling?.id === "detail");
         if (!handle) return ["no divider"];
         handle.focus();
         for (let i = 0; i < 90; i++) handle.dispatchEvent(new KeyboardEvent("keydown", { key: "${key}", bubbles: true }));

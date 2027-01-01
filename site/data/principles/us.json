@@ -77,7 +77,7 @@
  "problems": [
   {
    "text": "The printed definition of order equivalence compares $x$ and $y$ only through $x_i<y_j$, so it does not separate $x_i=y_j$ from $x_i>y_j$. Since the graphs are symmetric, it follows that adjacency depends only on the numbers of elements of the two sets, and that two sets with the same number of elements are never adjacent. So the printed statement has an elementary proof. Go through the sizes $0,1,\\ldots,k$ and select a size if it is not adjacent to a smaller selected size. List all subsets of $\\{0,\\ldots,n\\}$ of selected sizes, at most $(8kn)!$ of them, and repeat entries or stop early to reach length $r$. A set of an unselected size is adjacent to one of its own subsets, of a smaller selected size, and the upper shift does not change sizes. So the announced equivalence of US with the consistency of SRP over EFA does not fit this statement, if SRP is consistent. The statement given here follows the printed definition.",
-   "kind": "counterexample to the printed text",
+   "kind": "elementary proof of the printed text",
    "sources": [
     "fReduce"
    ]
@@ -85,7 +85,7 @@
  ],
  "open_questions": [
   {
-   "text": "If order equivalence of pairs compares $x$ and $y$ by all three relations $x_i<y_j$, $x_i=y_j$ and $x_i>y_j$, is US equivalent to the consistency of SRP over EFA?",
+   "text": "If order equivalence of pairs compares $x$ and $y$ by all three relations $x_i<y_j$, $x_i=y_j$ and $x_i>y_j$, is US equivalent to the consistency of SRP over EFA? Here SRP, the [stationary Ramsey scheme](definitions/stationary-ramsey-scheme.md), is ZFC with one axiom for each standard $k\\ge1$, saying that there is an infinite cardinal $\\lambda$ such that every coloring of the $k$-element subsets of $\\lambda$ with two colors is constant on the $k$-element subsets of some stationary subset of $\\lambda$.",
    "at": "srp",
    "sources": [
     "fReduce"

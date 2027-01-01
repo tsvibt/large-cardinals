@@ -1,4 +1,4 @@
-> **Provenance.** Imported 2026-12-31. Source: local working notes of the Codex sessions, file notes/2026-12-30-citation-index.md. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 1 link remapped, a local file reference cut, the author field of one record (W7225166273) replaced by the plain author name that the records after it give. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: local working notes of the Codex sessions, file notes/2026-12-30-citation-index.md. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 1 link remapped, a local file reference cut, the author field of one record (W7225166273) replaced by the plain author name that the records after it give, and the formulas in two titles of papers written as formulas instead of escaped TeX. Not peer reviewed.
 
 # Finite principles, forward citation screen
 
@@ -15,7 +15,7 @@ Citing records for [Finite Functions and the Necessary Use of Large Cardinals](h
 83 returned, 83 first listed here.
 
 - 2004 · Michael Potter · [Set Theory and its Philosophy: A Critical Introduction](https://openalex.org/W2489589291)
-- 2026 · Wen Fang · [Self-Referential \$K\$-SAT and the Finite Analogue of Gödel's Incompleteness Theorem](https://openalex.org/W7167258345)
+- 2026 · Wen Fang · [Self-Referential $K$-SAT and the Finite Analogue of Gödel's Incompleteness Theorem](https://openalex.org/W7167258345)
 - 2000 · Solomon Feferman · [Does Mathematics Need New Axioms?](https://openalex.org/W3096960498)
 - 2022 · Juliette Cara Kennedy · [Gödel's Incompleteness Theorems](https://openalex.org/W4226071225)
 - 2006 · Kai Hauser · [Gödel's Program Revisited Part I: The Turn to Phenomenology](https://openalex.org/W1990801639)
@@ -163,7 +163,7 @@ Citing records for [Large-Scale Regularities of Lattice Embeddings of Posets](ht
 - 2003 · Harvey M. Friedman · [Three-quantifier sentences](https://openalex.org/W1991868822)
 - 2011 · Akihiro Kanamori · [Kunen and set theory](https://openalex.org/W2085888454)
 - 2003 · Harvey M. Friedman · [PRIMITIVE INDEPENDENCE RESULTS](https://openalex.org/W2026878550)
-- 2020 · Tapani Hyttinen · [On \$\\Sigma \_1^1\$-completeness of quasi-orders on \$\\kappa ^\\kappa \$](https://openalex.org/W2993098053)
+- 2020 · Tapani Hyttinen · [On $\Sigma _1^1$-completeness of quasi-orders on $\kappa ^\kappa $](https://openalex.org/W2993098053)
 - 2017 · Jean A. Larson · [In memoriam: James Earl Baumgartner (1943–2011)](https://openalex.org/W2612242763)
 
 ## Emulation, subset sum and related work

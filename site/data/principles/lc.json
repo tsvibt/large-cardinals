@@ -61,8 +61,8 @@
  "bounds": [],
  "problems": [
   {
-   "text": "The printed statement holds for a trivial reason: take every $A_i$ empty. Since $k\\ge3$, no tuple with distinct coordinates can be formed from $0$ alone, so the third condition on pairs asks nothing. There are no coordinates at which a lower section is tested, and the upper shift of the empty set is empty. So the announced equivalence does not fit this statement. The same holds for the two companion forms in the posting, Proposition 6.7 (with a bound on numerators and denominators) and Proposition 6.10 (for integers).",
-   "kind": "counterexample to the printed text",
+   "text": "The printed statement holds for a trivial reason: take every $A_i$ empty. Since $k\\ge3$, no tuple with distinct coordinates can be formed from $0$ alone, so the third condition on pairs asks nothing. There are no coordinates at which a lower section is tested, and the upper shift of the empty set is empty. Harvey Friedman announced that the statement is equivalent, over $\\mathsf{WKL}_0$, to the consistency of ZFC with a separate axiom “there is a $k$-huge cardinal” for each standard positive integer $k$. That equivalence does not fit the printed statement. The same holds for the two companion forms in the posting, Proposition 6.7 (with a bound on numerators and denominators) and Proposition 6.10 (for integers).",
+   "kind": "true for a trivial reason",
    "sources": [
     "literature/finitary-search.md#other-quick-checks",
     "chains"
