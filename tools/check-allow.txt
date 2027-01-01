@@ -1,0 +1,4 @@
+# Waivers for tools/check.py, for true false alarms only. One per line, with tabs:
+# rule<TAB>path<TAB>exact excerpt as check.py prints it<TAB>reason
+# private-term and private-phrase can never be waived.
+local-path	tools/preview.py	HOST = "127.0.0.1" # this computer only	the preview server binds to the loopback address on purpose; no private address
