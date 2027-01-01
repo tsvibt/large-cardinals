@@ -20,6 +20,7 @@
     padding: 6px 10px 6px 12px;
     background: #1b262c;
     border-block: 1px solid var(--line);
+    cursor: pointer;
   }
   #stripText {
     flex: 1;
@@ -52,9 +53,15 @@
     min-height: 36px;
     padding: 0 11px;
     font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
     color: var(--accent);
-    border: 1px solid #87e7cd55;
+    background: #87e7cd1c;
+    border: 1px solid #87e7cd99;
     border-radius: 7px;
+  }
+  #strip:active {
+    background: #26353d;
   }
 }
 @container atlas (max-width:600px) {

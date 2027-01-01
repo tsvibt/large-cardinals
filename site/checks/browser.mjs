@@ -143,6 +143,27 @@ expect(!visited.empty.length, "empty views " + visited.empty.slice(0, 5));
 expect(visited.said === 72 && !visited.told.length, "one-sentence descriptions on the page: " + visited.told.slice(0, 8));
 expect(!visited.closed.length, "links to a repository that is not public: " + visited.closed.slice(0, 8));
 
+// The address of every principle in capital and in small letters selects it. Three landmarks have such a code in small
+// letters as their own id, and keep their address.
+where = "letter case";
+const cases = await evaluate(`
+  const { rows, principles } = await import(${JSON.stringify(base + "data/catalog.js")}), landmarks = new Map(rows.map((r) => [r.id, r])), wrong = [], kept = [];
+  const spellings = principles.flatMap((p) => [...new Set([p.id, p.id.toUpperCase(), p.id.toLowerCase(), p.id.replace("+", "%2B")])].map((text) => [p, text]));
+  for (const [p, text] of spellings) {
+    location.hash = "#map/" + text;
+    await new Promise((done) => setTimeout(done, 110));
+    const landmark = landmarks.get(text), code = document.querySelector("#detail .nameLine .code")?.textContent;
+    if (landmark) kept.push(text);
+    if (landmark ? code || document.querySelector("#detail h2").textContent !== landmark.name : code !== p.id) wrong.push(text + " shows " + code);
+  }
+  return { principles: principles.length, spellings: spellings.length, kept: kept.sort().join(), wrong };`);
+expect(cases.principles === 72 && cases.spellings > 140 && cases.kept === "ds,s,sh" && !cases.wrong.length, "addresses in capital and small letters: " + JSON.stringify(cases));
+for (const [address, code] of [["#map/fc", "FC"], ["#map/FC", "FC"], ["#map/lp+", "LP+"], ["#map/3q", "3Q"], ["#list/fc", "FC"]]) {
+  await open(address);
+  const shown = await evaluate(`return document.querySelector("#detail .nameLine .code")?.textContent`);
+  expect(shown === code, "first visit shows " + shown);
+}
+
 // The things a visitor presses.
 where = "dialogs and controls";
 await open("#map/F/bounds/down/plg/-/dra/all");
@@ -238,7 +259,8 @@ const tests = {
   mapTop: "map, first load: one line under the header, one row of controls from 1031 px up and two from 768, and nothing below the map. At 1440 the map starts within 130 px",
   overlap: "map, first load and scrolled right: no two cardinal names overlap",
   mapTouch: "touch screens, map: every row, fold button and entry label is at least 36 px wide and high",
-  strip: "up to 1030 px: pressing an entry, a box, a row or a bar names it in the strip over the map, the map and the page stay, and the focus is kept; Details leads to the panel and back. Wider: no strip",
+  strip: "up to 1030 px: pressing an entry, a box, a row or a bar names it in the strip over the map, the map and the page stay, and the focus is kept; its button leads to the panel and back. Wider: no strip",
+  oneTap: "phones, a first visit to the address of a principle: the strip names it and is on screen, and one tap on its text or on its button brings the heading Definition and the text under it into view",
   inSight: "map: an entry or a cardinal that is off the screen, chosen by its address or by a press, comes into view beside the name column and below the strip, and the strip names it",
   key: "map: the key is closed at first, its last line can be reached when it is open, one that goes on below fades out, nothing in it is cut off, and Escape closes it and gives the focus back",
   newsKeeps: "from 1031 px up: the selected entry stays in view when the news column opens and closes",
@@ -254,7 +276,7 @@ const tests = {
 };
 // A miss is a line in the report. It makes the run fail only on the screens named here.
 // Whoever repairs a test adds its screens, or "all". touch36 stays advice.
-const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"], columns: ["all"], news: ["all"], mapTouch: ["all"], strip: ["all"],
+const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"], columns: ["all"], news: ["all"], mapTouch: ["all"], strip: ["all"], oneTap: ["all"],
   inSight: ["all"], key: ["all"], mapTop: ["all"], newsKeeps: ["all"], newsRemembered: ["all"], newsAddress: ["all"], links36: ["all"],
   panel: ["all"], parts: ["all"], barBound: ["all"], repository: ["all"], classes: ["all"], differences: ["all"] };
 const screens = [
@@ -403,7 +425,7 @@ async function stripTest(screen) {
   await evaluate(`location.hash = "#map/F/bounds/down/plg/-/dra/all"; await new Promise((done) => setTimeout(done, 200));`);
   await tap("#stripDetails");
   const panel = await now();
-  if (panel.focus !== "detail" || (Math.abs(panel.panel) > 2 && !panel.end)) miss.push(`Details: focus on ${panel.focus}, panel at ${panel.panel}`);
+  if (panel.focus !== "detail" || (Math.abs(panel.panel) > 2 && !panel.end)) miss.push(`the button of the strip: focus on ${panel.focus}, panel at ${panel.panel}`);
   await picture(`w${screen.name}-strip-details`);
   const linked = await enter("#detail .boundAt");
   if (linked.id === "F" || linked.focus !== "detail" || (Math.abs(linked.panel) > 2 && !linked.end)) miss.push(`link in the panel: focus on ${linked.focus}, panel at ${linked.panel}`);
@@ -411,6 +433,41 @@ async function stripTest(screen) {
   const back = await now();
   if (!back.shown || back.focus !== "stripDetails") miss.push("the way back does not show the strip");
   return miss;
+}
+// From a first visit to the definition with one tap, at the left end of the strip and on its button.
+async function oneTapTest(visit) {
+  const miss = [];
+  for (const code of ["FC", "fc", "LP+", "3Q", "GW", "RW", "IM"]) {
+    for (const part of ["#stripText strong", "#stripDetails"]) {
+      await visit("#map/" + code, "one tap");
+      const spot = await evaluate(looking + `for (let i = 0; i < 30 && document.querySelector("#detail [aria-busy]"); i++) await wait(100);
+        const strip = document.querySelector("#strip"), r = document.querySelector(${JSON.stringify(part)}).getBoundingClientRect(), x = r.left + Math.min(20, r.width / 2), y = r.top + Math.min(9, r.height / 2);
+        return at(strip, x, y) && document.querySelector("#strip strong").textContent.startsWith(${JSON.stringify(code.toUpperCase())} + " ") ? { x, y } : null;`);
+      if (!spot) {
+        miss.push(code + ": the strip is not on screen or names another entry");
+        continue;
+      }
+      await send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [spot] });
+      await send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await sleep(250);
+      const there = await evaluate(looking + `const h = document.querySelector("#detail .definitionPart h3"), text = document.querySelector("#detail .definitionPart .statementText").getBoundingClientRect();
+        return { heading: h.textContent, seen: seen(h, h.getBoundingClientRect()), text: Math.round(text.top), high: innerHeight };`);
+      if (there.heading !== "Definition" || !there.seen || there.text > there.high - 100) miss.push(code + ", " + part + ": " + JSON.stringify(there));
+    }
+    if (code === "FC") await picture("w" + (await evaluate("return innerWidth")) + "-one-tap");
+  }
+  return miss;
+}
+// With a mouse in a narrow window: a drag over the words of the strip selects them and the page stays.
+async function dragTest() {
+  await open("#map/FC");
+  const from = await evaluate(`const r = document.querySelector("#stripText strong").getBoundingClientRect(); return { x: r.left + 2, y: r.top + 8, page: scrollY };`);
+  const to = { x: from.x + 60, y: from.y }, mouse = (type, { x, y }, buttons) => send("Input.dispatchMouseEvent", { type, x, y, button: "left", buttons, clickCount: 1 });
+  await mouse("mousePressed", from, 1);
+  await mouse("mouseMoved", to, 1);
+  await mouse("mouseReleased", to, 0);
+  await sleep(200);
+  return await evaluate(`return { text: String(getSelection()), moved: scrollY - ${from.page} };`);
 }
 // The selected entry in view, and the key. Each part starts from a first visit.
 async function sightTest(screen, view, visit, address) {
@@ -828,6 +885,23 @@ for (const screen of screens) {
       await width("reading page " + slug);
     }
   }
+}
+// A narrow window with a mouse, and phones of the common widths with a usual height.
+await send("Emulation.setTouchEmulationEnabled", { enabled: false });
+await send("Emulation.setDeviceMetricsOverride", { width: 800, height: 900, deviceScaleFactor: 1, mobile: false });
+const dragged = await dragTest();
+where = "drag over the strip";
+expect(dragged.text.length > 2 && dragged.moved === 0, "a drag over the strip does not select its text: " + JSON.stringify(dragged));
+await send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 5 });
+for (const width of [360, 390, 414]) {
+  await send("Emulation.setDeviceMetricsOverride", { width, height: 780, deviceScaleFactor: 1, mobile: true });
+  const miss = await oneTapTest(async (address, name) => {
+    await open(address);
+    where = `${name} at ${width}`;
+  });
+  await open("#map/FC");
+  await picture(`w${width}-first-visit`);
+  result({ name: String(width) }, "strength", "oneTap", !miss.length, miss.join("; "));
 }
 socket.close();
 console.log(JSON.stringify({ problems, loads, addresses: visited.count, requests: [...new Set([...requests].map((r) => r.replace(main, "").replace(second, "")))].sort(), keys: keys.sort(), pictures, tests, results }));

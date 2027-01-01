@@ -1,4 +1,5 @@
 // The strip over the chart on narrow screens: the name and the bounds of the selected entry, and the way to its panel.
+// A press anywhere on the strip does what its button does.
 // From 1031 px up the panel is beside the chart, and strip.css hides the strip.
 // Written by Claude (claude-opus-5-6), 1 January 2027.
 import { $, badge, detail, el, ids, literatureTag, state, title } from "./core.js";
@@ -47,7 +48,14 @@ export function strip() {
   text.replaceChildren(...parts.flatMap((part) => [part, " "]));
 }
 
-$("#stripDetails").onclick = () => {
-  detail.scrollIntoView({ block: "start" });
+// To the top of the panel, which has the name and the way back, with the definition under them. Where they would fill more
+// than half of a low screen, to the definition itself.
+$("#strip").onclick = (event) => {
+  const marked = getSelection();
+  // The end of a drag that selected some of the text is not a press.
+  if (!event.target.closest("button") && !marked.isCollapsed && $("#strip").contains(marked.anchorNode)) return;
+  const body = detail.querySelector(".principleBody, .facts");
+  const low = body && body.getBoundingClientRect().top - detail.getBoundingClientRect().top > innerHeight / 2;
+  (low ? body : detail).scrollIntoView({ block: "start" });
   detail.focus({ preventScroll: true });
 };

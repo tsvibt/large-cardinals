@@ -251,6 +251,39 @@ for (const id of entries) {
     check(principles.some((p) => p.id === id) ? bodyOf().children.length >= 2 : $("#detail").children.length >= 2, id);
   }
 }
+// The address of a principle in small letters, except where a landmark has those letters as its own id.
+for (const p of principles) {
+  for (const text of [p.id, p.id.toLowerCase(), p.id.replace("+", "%2B")]) {
+    load("#map/" + text);
+    const landmark = rows.find((r) => r.id === text);
+    check(document.title.startsWith((landmark ?? p).name + " · "), "#map/" + text + " shows " + document.title);
+  }
+}
+// A press on the strip or its button leads to the panel, or to the definition where that lies low. Selecting text does not.
+{
+  load("#map/FC");
+  const strip = $("#strip"), panel = $("#detail"), body = panel.querySelector(".principleBody"), went = [];
+  const kept = Object.getOwnPropertyDescriptor(globalThis, "innerHeight");
+  const press = (onButton, selected, high, top) => {
+    went.length = 0;
+    Object.defineProperty(globalThis, "innerHeight", { value: high, configurable: true, writable: true });
+    globalThis.getSelection = () => ({ isCollapsed: !selected, anchorNode: strip });
+    body.getBoundingClientRect = () => ({ top });
+    strip.onclick({ target: { closest: () => onButton ? {} : null } });
+    return went.join();
+  };
+  strip.contains = (e) => e === strip;
+  panel.scrollIntoView = () => went.push("panel");
+  body.scrollIntoView = () => went.push("definition");
+  panel.focus = () => went.push("focus");
+  check(press(false, false, 780, 200) === "panel,focus" && press(true, true, 780, 200) === "panel,focus", "a press on the strip");
+  check(press(false, false, 360, 200) === "definition,focus", "a press on the strip on a low screen");
+  check(press(false, true, 780, 200) === "", "selecting the text of the strip moves the page");
+  for (const e of [panel, body]) for (const name of ["scrollIntoView", "focus", "getBoundingClientRect"]) delete e[name];
+  delete globalThis.getSelection;
+  if (kept) Object.defineProperty(globalThis, "innerHeight", kept);
+  else delete globalThis.innerHeight;
+}
 load("#map/F/bounds/down/plg");
 $("#literature").onclick();
 events.hashchange();
