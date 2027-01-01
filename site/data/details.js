@@ -1,6 +1,7 @@
 // Provenance: ported 2026-12-31 into the public repository from the project's local atlas, file app.js and layout.js.
 // Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
 // Changes at the port: these texts and lists were moved out of the code.
+// Updated 2027-01-01 by Claude (claude-opus-5-6): the later column drafts of F have been read.
 // Optional extras for single entries, by id. An entry needs none of them.
 
 // The consequence named at the lower pin of a project bar: Con consistency, R₁ Σ₁ soundness, R₂ Π₂ reflection.
@@ -50,7 +51,7 @@ export const notes = {
     {
       needs: "paper",
       title: "Beyond these landmarks",
-      text: "The latest column drafts propose reflection for stronger rank-map theories. These proposals rely on the earlier interpretation and proof translation. The independent review above covered earlier versions.",
+      text: "The latest column drafts propose reflection for stronger rank-map theories. These proposals rely on the earlier interpretation and proof translation. Two AI readers (Claude) read the bounds for T⁺ and for reflection of truth above the first image in separate jobs; verdict: holds as written, assuming the earlier steps. They stay drafts.",
       refs: ["columns", "gap", "f", "lower"],
     },
   ],

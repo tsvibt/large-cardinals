@@ -2,6 +2,8 @@
 // Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
 // Changes at the port: reading-page addresses made relative, one source that is not published removed, two process words replaced.
 // Corrected 2026-12-31 by Claude (claude-opus-5-6): the Lean bound of F and the base theory of the lower bound of GW.
+// Updated 2027-01-01 by Claude (claude-opus-5-6): verdicts of two AI readers in the notes on the bounds, from reviews/INDEX.md.
+// Such a reading is not peer review. review: true was added only where the verdict on both plotted ends is "holds as written".
 import { literature, literatureOrigins, literatureReferences } from "./literature.js";
 import { expand, reading } from "./hierarchy.js";
 // Every row is a landmark. Logical arrows are recorded separately.
@@ -212,7 +214,7 @@ const fPaper = paper(
   "Provability & Σ₁ soundness",
   "ZFC + almost 2-huge proves F. A weaker sufficient rank-map hypothesis B lies between huge and almost 2-huge in the draft’s reflection comparison.",
   "PA + F gives Σ₁ reflection for ZFC with an almost huge cardinal. The reviewed draft adds an extendible above the tower target.",
-  "Independent paper review supports the new steps. It assumes earlier interpretation and PA translation arguments. Reviewer type unspecified.",
+  "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the upper bound, for the almost huge lower bound and for the added extendible. The lower bounds assume the earlier interpretation and PA translation. The first part of that interpretation was read too; verdict: holds with repairs named. So the lower bounds stay drafts. An earlier AI referee report also supports the new steps.",
   ["joint", "almost", "intro"],
   { review: true },
 );
@@ -222,7 +224,7 @@ const fLean = lean(
   "Formal upper & Σ₁ soundness",
   "ZFC + H(2) proves the arithmetic sentence F via Q. The cut Q → F is checked in IΣ₁.",
   "PA proves that F implies arithmetic Σ₁ reflection for ZFC with unbounded diagonal Mahlo iteration. This is one theorem of PA about all coded proofs from that theory (f_implies_diagonalReflection in ConstructEnumeration.lean). The lemma it needed, EnumerationClosure, is proved in the same file.",
-  "Lean-checked, as the sources report; not yet rebuilt in this repository's continuous integration. The sources report a full build with Lean 4.37.1, an axiom audit of 16,579 declarations and a kernel replay of 82 focused modules. The packaged check script did not run to its end. Its remaining steps were run directly.",
+  "Lean-checked, as the sources report; not yet rebuilt in this repository's continuous integration. The sources report a full build with Lean 4.37.1, an axiom audit of 16,579 declarations and a kernel replay of 82 focused modules. The packaged check script did not run to its end. Its remaining steps were run directly. Two AI readers (Claude) compared the Lean statements with the prose in separate jobs; verdict: holds with repairs named. The repairs concern the prose, not a Lean theorem. They ran no build.",
   ["two", "mahloNote", "internal", "high"],
   { review: true },
 );
@@ -232,7 +234,7 @@ const wPaper = paper(
   "Provability & consistency",
   "ZFC + infinitely many Woodins proves diagonal RW in the paper argument via determinacy and compactness.",
   "PA + RW implies Con(ZFC + one Woodin) in the proposed reduction. It uses the Koellner–Woodin input.",
-  "Project audit revisits the game and comparisons. The lower transfer still relies on the stated external theorem.",
+  "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the upper bound, assuming the Martin–Steel theorem. For the lower bound the verdict is: holds with repairs named. The Koellner–Woodin theorem is used in a coded form that the text does not write down. The lower bound stays a draft.",
   ["rw", "one"],
   { conditional: true },
 );
@@ -243,7 +245,8 @@ function rwTransfer(detail, refs) {
     "Paper equivalence with RW",
     "The infinitely-many-Woodins upper bound transfers via the finite offer game and diagonal RW.",
     "The proposed one-Woodin consistency lower bound transfers with the same external input.",
-    detail + " These transfers have no new Lean check.",
+    detail +
+      " Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the equivalence with RW and for the upper bound. The lower bound is that of RW; verdict: holds with repairs named. These transfers have no Lean check.",
     [...refs, "rw", "one"],
     { conditional: true },
   );
@@ -256,7 +259,7 @@ function subtleBounds(detail, refs) {
     detail +
       " The quantified axiom U proves the full principle. Σ₁ soundness of the recursive scheme T also suffices.",
     "Over ZFC the plain-score reduction gives Con(T). The draft enters Friedman’s proof at Lemma 5.3.",
-    "The downstream consistency argument has not been independently verified here. Reversal to soundness and Cover ⇒ Exact remain open.",
+    "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the upper bound from subtle and ineffable cardinals. For the lower bound the verdict is: holds with repairs named. The repairs concern a side route through Bids and the step from Σ₁ soundness to Crossed Matchings, not the lower bound. The last step, from Lemma 5.3 to Con(T), is taken from Friedman’s published proof. Reversal to soundness and Cover ⇒ Exact remain open.",
     ["strength", ...refs],
   );
 }
@@ -278,7 +281,7 @@ function team(id, version, row, distinction) {
         (id === "SH" ? "normal fine" : "fine") +
         " measure axiom for each standard finite beth degree. Witnesses may vary.",
       "The plain part still gives consistency of the finite-subtlety scheme over ZFC.",
-      "Shared implies Private. Hiding successful tokens lowers both upper bounds to finite subtlety. The finite-subtlety upper bound remains open with full feedback.",
+      "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the upper bound, for Shared ⇒ Private over PA and for the step to Friedman’s Lemma 5.3. The last step, to consistency, was not part of the reading. Hiding successful tokens lowers both upper bounds to finite subtlety. The finite-subtlety upper bound remains open with full feedback.",
       [
         "weaker",
         "price",
@@ -327,7 +330,7 @@ export const principles = [
       "PA equivalence with F",
       "Evaluation in a finite F table gives the coloring. The displayed prefix is Π⁰₃. A single palette must work for every finite list of constraints.",
       "The draft recovers a table by comparing translations on colors. The proposed Σ₁ reflection lower bound is inherited from F.",
-      "Paper proof using arithmetic conservativity of ACA₀. The alternative one-row inequality keeps a Π⁰₂ statement.",
+      "Read by two AI readers (Claude) in separate jobs; verdict: holds with repairs named. The step from FC back to F does not yet show that the proof can be carried out in PA. The bounds are those of F. The alternative one-row inequality keeps a Π⁰₂ statement.",
       ["expressions", "quant", "joint"],
     )],
   ),
@@ -344,7 +347,7 @@ export const principles = [
       "Σ¹₁ strengthening over ZFC",
       "The draft uses one Vopěnka cardinal and the finite UNF filter argument. The system is coded by an existential set quantifier.",
       "The proposed finite extraction gives UNF in ZFC. The plotted Π⁰₂ reflection consequence uses UNF’s separate draft lower argument.",
-      "The converse from finite UNF remains open. No PA equivalence is asserted for the countable system.",
+      "Read by two AI readers (Claude) in separate jobs; verdict: holds with repairs named. One sentence of the upper argument is false as written, and a later note proves that step correctly. The bound for UNF itself has the verdict: holds as written. The converse from finite UNF remains open. No PA equivalence is asserted for the countable system.",
       ["jumpSystem", "unf", "squares", "quant"],
       { conditional: true },
     )],
@@ -362,8 +365,9 @@ export const principles = [
       "Sufficient ceiling",
       "A Vopěnka cardinal supplies the draft’s finite hierarchy of supercompactness measures inside its rank. The finite statements for Blocks and the stronger Cuts variant transfer out.",
       "",
-      "One supercompact alone remains open. The proposed reuse of the UNF lower argument for Cuts has no established lower theorem.",
+      "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, assuming a published theorem of Hamkins. One supercompact alone remains open. The proposed reuse of the UNF lower argument for Cuts has no established lower theorem.",
       ["blocks"],
+      { review: true },
     )],
   ),
   principle(
@@ -403,7 +407,7 @@ export const principles = [
       "Regressive ω-Erdős upper",
       "An inaccessible with the club-regressive ω-Erdős property suffices for both versions. Cover uses internal covers of ranges. Exact uses a board of names and joint forcing decisions.",
       "The reduction to the original return maps transfers Con(T) over ZFC, with T the finite-subtlety scheme.",
-      "Paper drafts. The newer bounds supersede the original high upper estimate. The lower argument uses the downstream Friedman proof.",
+      "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the upper bound and for the reduction to the original return maps. The last step, to Con(T), uses Friedman’s published proof and stays a draft. The newer bounds supersede the original high upper estimate.",
       ["weaker", "srcExact", "srcCover", "common", "strength"],
     )],
   ),
@@ -432,8 +436,9 @@ export const principles = [
       "Fixed grid count",
       "Two measurables with a Ramsey above them suffice for L₂⁺. In general the draft uses d measurables with a Ramsey above for L_d⁺.",
       "L₂⁺ yields uniform Σ₁ reflection for ZFC with one measurable. In general PA proves L_{d+1}⁺ → R(T_d) → L_d for each fixed d.",
-      "The lower argument uses the modified one-board game. It does not establish the same lower bound for the literal restriction of the original grid game.",
+      "The lower argument uses the modified one-board game. It does not establish the same lower bound for the literal restriction of the original grid game. Read by two AI readers (Claude) in separate jobs; verdict: holds as written, assuming published theorems of Martin.",
       ["leftmost"],
+      { review: true },
     )],
   ),
 
@@ -451,8 +456,9 @@ export const principles = [
         "Σ₁ soundness",
         "LT suffices by recording period doublings. The upper pin means R(Tᴴ) via LT.",
         "The draft proposes PA + DD ⊢ R(Tₚ). Tₚ asks for arbitrarily large regular cardinals with stationary homogeneous sets at each fixed finite arity ≥ 2.",
-        "Archive checked for provenance only. Preservation of records and proof uniformity await review.",
+        "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for LT ⇒ DD and for the lower bound. The lower bound assumes the parts taken from Hu’s preprint, which were not checked here, so it stays a draft. The upper pin also uses that preprint.",
         ["guide"],
+        { review: true },
       ),
       goal(
         "hn",
@@ -479,7 +485,7 @@ export const principles = [
         "Via the cut to F",
         "ZFC + 2-huge proves Q.",
         "Q implies F, so the proposed almost huge reflection bound for F would transfer over PA.",
-        "Upper proof and cut reviewed. Lower end inherited with all F dependencies.",
+        "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the upper bound. The lower end is inherited with all F dependencies and stays a draft. An earlier AI referee report also covers the upper proof and the cut.",
         ["upper", "joint"],
         { review: true },
       ),
@@ -489,7 +495,7 @@ export const principles = [
         "Formal upper bound",
         "twoHuge_proves_Q gives all sizes. q_implies_f_isigma1 proves the finite reduction to F.",
         "",
-        "Axiom audit and kernel replay reported. No separate composed lower theorem plotted.",
+        "Axiom audit and kernel replay reported. Two AI readers (Claude) compared the statement of the cut with the prose in separate jobs; verdict: holds as written. They ran no build. No separate composed lower theorem plotted.",
         ["two"],
         { review: true },
       ),
@@ -531,7 +537,7 @@ export const principles = [
         "Equivalence over PA",
         "F implies PF. The almost 2-huge upper draft transfers.",
         "PF implies F. The proposed Σ₁ soundness lower bound transfers.",
-        "Three AI subagents reviewed the equivalence, two on the full draft. Model diversity unspecified. This review does not certify the F bounds.",
+        "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the equivalence. Three AI subagents had reviewed it before, two on the full draft. Neither review covers the bounds of F.",
         ["pfcheck", "pf", "joint"],
         { review: true },
       ),
@@ -551,7 +557,7 @@ export const principles = [
         "Provability & consistency",
         "Two Vopěnka cardinals suffice for GW₂.",
         "Over ZFC, the proposed reversal yields consistency of ZFC + one Vopěnka cardinal. A version over PA is only a plan. No soundness claim.",
-        "Draft only. The reverse construction and proof coding need review.",
+        "Read by two AI readers (Claude) in separate jobs; verdict: holds with repairs named. One gap in section 5 touches only the lower bound and has a short repair. Both bounds stay drafts.",
         ["gw", "jumps"],
       ),
     ],
@@ -570,8 +576,9 @@ export const principles = [
         "Provability & Π₂ reflection",
         "One Vopěnka cardinal suffices for the finite jump systems.",
         "The two-collapse draft proposes uniform Π⁰₂ reflection for ZFC with proper classes of strong and Woodin cardinals. The draft also gives reflection for infinitely many Woodins.",
-        "Unreviewed draft. Depends on the small-embedding interpretation and the forcing and thread arguments. The supercompact alternative is unresolved.",
+        "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for both bounds and for the small embeddings they use. The upper bound assumes a published theorem of Hamkins. The lower bound assumes one of Jensen, Schimmerling, Schindler and Steel. The supercompact alternative is unresolved.",
         ["unf", "squares", "jumps"],
+        { review: true },
       ),
     ],
   ),
@@ -590,7 +597,7 @@ export const principles = [
         "External upper · conditional lower",
         "Infinitely many Woodins in Mathlib’s ZFM imply RW for standard naturals. The internal arithmetic upper derivation still has gaps.",
         "W.lower needs a coded-model input. Given it, PA proves R* → Conᵦ(W₁ˢᵉᵍ) for the direct game encoding and rank-segment Woodin sentence.",
-        "Kernel replay and axiom reports recorded. The Koellner–Woodin input and comparison to class embeddings remain outside Lean.",
+        "Kernel replay and axiom reports recorded. Two AI readers (Claude) compared the Lean statements with the prose in separate jobs; verdict: holds with repairs named. The repairs concern wording, not a Lean statement. They ran no build. The Koellner–Woodin input and comparison to class embeddings remain outside Lean.",
         ["steel", "one", "rwlean"],
         { review: true, conditional: true },
       ),
@@ -610,7 +617,7 @@ export const principles = [
         "Finite reductions to RW",
         "The paper equivalence transfers the infinitely-many-Woodins upper bound.",
         "The one-Woodin consistency claim transfers subject to RW’s external input.",
-        "Paper reductions only. The RW Lean results do not check this change of rules.",
+        "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the equivalence with RW and for the upper bound. The lower bound is that of RW; verdict: holds with repairs named. The RW Lean results do not check this change of rules.",
         ["questions", "rw", "one"],
         { conditional: true },
       ),
@@ -649,8 +656,9 @@ export const principles = [
         "Provability",
         "ZFC suffices, including for diagonal depth. The proof restricts potential obstructions to a countable collection of reals.",
         "",
-        "Research proof for review.",
+        "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, assuming Martin’s published theorem on Borel determinacy.",
         ["single"],
+        { review: true },
       ),
     ],
   ),
@@ -668,8 +676,9 @@ export const principles = [
         "Finite construction",
         "Primitive recursive construction by finite induction. The PA line indicates the method, without a checked PA derivation. Widths begin 2, 3, 5, 17, 65537 for two to six marks.",
         "",
-        "Two arguments cross-checked within the draft. Reviewer identity unspecified.",
+        "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the construction and for these widths. The PA derivation is only outlined.",
         ["bare", "variants"],
+        { review: true },
       ),
     ],
   ),
@@ -684,7 +693,7 @@ export const principles = [
       "usub", "tsub", "Proposed reduction · finite subtlety",
       "Code each vertex by its decreasing listing. On adding a vertex, the first old pointer to change must move earlier. Lexicographic Proposition B and finite Ramsey then give a common label.",
       "The proposal recovers Annals Lemma 5.2, then uses the remainder of §5 to infer consistency of the finite subtlety scheme over ZFC. The table still sees the entire forest.",
-      "Draft only. D.15 suggests the height bound. The scalar test and the repair to D.22 are local arguments. The transfer through the rest of §5 has not been independently checked.",
+      "D.15 suggests the height bound. The scalar test and the repair to D.22 are local arguments. The transfer through the rest of §5 has not been independently checked. Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the upper bound and for the step to Lemma 5.2.",
       ["reviewStars", "reviewRepair", "treeHeight", "ffBD", "ffRec", "ffLo"],
       { conditional: true },
     )],

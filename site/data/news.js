@@ -1,8 +1,17 @@
 // Provenance: ported 2026-12-31 into the public repository from the project's local atlas, file news.js.
 // Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
 // Updated 2026-12-31 by Claude (claude-opus-5-6): three items added, two items on F marked as settled.
+// Updated 2027-01-01 by Claude (claude-opus-5-6): one item on the reviews of 62 claims, from reviews/INDEX.md.
 // Dates of project notes or milestones. Source keys open the pinned note. A full commit id has no note to open.
 export const findings = [
+  [
+    "2027-01-01",
+    "Paper",
+    "Two AI readers went through 62 claims",
+    "Each claim was read by two AI readers (Claude) in separate jobs. For 52 claims the combined verdict is “holds as written”, often assuming a published theorem, a preprint or an earlier draft. For 10 it is “holds with repairs named”. No claim was found wrong, and no false step was found in the central proofs. The ten are: the upper bounds of Deletion and JI, the note on the lower bound of EC and XM, FC ⇒ F, the bounds of GW, the one-Woodin lower bound of RW, two early steps in the lower bounds of F, a counterexample about DD, and the words around the Lean theorems on F and on RW. The errors found are a false sentence for JI, which a later note avoids, a side route for EC, and a wrong number beside the DD proof. This is not peer review, and both readers are models of one vendor.",
+    "591d394fb60d4bbdac96b11286042b4f83e39482",
+    ["RW", "F", "FC", "JI", "EC", "XM", "GW", "DD"],
+  ],
   [
     "2026-12-31",
     "Lean",

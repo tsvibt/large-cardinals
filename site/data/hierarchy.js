@@ -2,6 +2,7 @@
 // Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
 // Changes at the port: the link to the diagram file became a source entry.
 // Corrected 2026-12-31 by Claude (claude-opus-5-6): the Lean result of F named at the landmark Diagonal Mahlo.
+// Corrected 2027-01-01 by Claude (claude-opus-5-6): the order of the rows pcram, tp and pcwc, and the source of W(ρ), after reviews/2026-12-31-claude-definitions-check-4.md.
 import { archive } from "./archive.js";
 // Family order is a reading order. Only the labelled edges assert consequences.
 export const reading = {
@@ -320,7 +321,7 @@ export function expand(base) {
     "W(ρ) · ZF",
     "UNF",
     "For each η < ρ < γ and a ∈ Vγ there is γ₀ < ρ, a₀ ∈ Vγ₀ and an elementary i ∶ V(γ₀+1) → V(γ+1) with η < crit(i), i(crit(i)) = ρ and i(a₀) = a. Here ρ is an uncountable cardinal.",
-    "The UNF two-collapse argument starts from four such weakly supercompact cardinals without Choice. This is a project-specific hypothesis.",
+    "The UNF two-collapse argument starts from four such weakly supercompact cardinals without Choice. The notion is that of Bagaria, Koellner and Woodin. The project adds the lower bound η on the critical point, which by a short draft argument costs nothing.",
     ["squares", "jumps"],
     [],
     true,
@@ -538,7 +539,6 @@ export function expand(base) {
   );
   add("m", ["real", "two-valued measure"]);
   group("ram");
-  many("pcram", "Ramseys", ["ram", "Ramsey"], ["archive", "ramsey"]);
   const km =
     "A κ-model is a transitive set of size κ containing κ, satisfying ZFC without Power Set (with Collection) and closed under sequences of length < κ. ";
   const preserve =
@@ -562,6 +562,7 @@ export function expand(base) {
     ["ramsey"],
     [["ram", "Ramsey consequence"]],
   );
+  many("pcram", "Ramseys", ["ram", "Ramsey"], ["archive", "ramsey"]);
   put(
     "ram",
     "Ramsey",
@@ -649,6 +650,15 @@ export function expand(base) {
   const lists =
     "For fixed positive n, assign each increasing n-tuple a a subset of min(a). A set is homogeneous if the assignments on all its n-tuples agree below the smaller minimum. ";
   put(
+    "usub",
+    "All subtle degrees",
+    "single axiom",
+    "ZFC plus one sentence requiring an n-subtle cardinal for every positive integer n, using a uniform definition.",
+    "U quantifies over the model’s own integers. The Rank proof uses (n+1)-subtlety for the order-n board. The witness may depend on n. U also proves the consistency of Tₚ, because an (n+1)-subtle cardinal has n-ineffable cardinals unbounded below it.",
+    ["strength", "rankBoard", "finite"],
+    [["tsub", "instantiate each numeral"]],
+  );
+  put(
     "tp",
     "Stationary partitions Tₚ",
     "DD",
@@ -656,15 +666,6 @@ export function expand(base) {
     "The stationary requirement is stronger than merely asking for size κ. At arity two it recovers ineffability. The DD draft proposes reflection for the whole scheme.",
     ["guide"],
     [["pcine", "arity two"]],
-  );
-  put(
-    "usub",
-    "All subtle degrees",
-    "single axiom",
-    "ZFC plus one sentence requiring an n-subtle cardinal for every positive integer n, using a uniform definition.",
-    "U quantifies over the model’s own integers. The Rank proof uses (n+1)-subtlety for the order-n board. The witness may depend on n.",
-    ["strength", "rankBoard"],
-    [["tsub", "instantiate each numeral"]],
   );
   put(
     "tsub",
@@ -764,7 +765,6 @@ export function expand(base) {
     [["i", "by definition"]],
     true,
   );
-  many("pcwc", "weakly compacts", ["wc", "weakly compact"], ["wcNote", "sep"]);
   put(
     "shr",
     "Strongly unfoldable",
@@ -807,6 +807,7 @@ export function expand(base) {
     ["sep", "shrewd"],
     [["wc", "Π¹₁ fragment"]],
   );
+  many("pcwc", "weakly compacts", ["wc", "weakly compact"], ["wcNote", "sep"]);
   put(
     "wc",
     "Weakly compact",
