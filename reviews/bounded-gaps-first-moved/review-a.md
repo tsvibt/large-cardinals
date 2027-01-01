@@ -3,7 +3,7 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [results/unf/one-infinite-family/bounded-gaps-first-moved.md](../../results/unf/one-infinite-family/bounded-gaps-first-moved.md), a file not yet committed when read (SHA-256 beginning 286d23c90c08, in a folder at commit b03643d36859). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate job that wrote no part of the note and had not seen another report on it
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that wrote no part of the note and had not seen another report on it
 other vendor: no. Writer and reader are the same model, so they can share blind spots
 claim: Over RCA₀: (Prop. 1) if B ⊆ A − m then ID_A implies ID_B. (Prop. 2) For proper n-periodic sets the question of equal strength comes down to E_n: ID_{nℕ} implies ID_{ℕ∖nℕ}. E_2 holds, and E_12 would make the multiples of 2, 3 and 4 equivalent. (Lemma 1) A closed set that contains its answers can be collapsed to ℕ. (Theorem 1) ID_A is equivalent to a family in which kℕ is closed and contains answers to the requests (ka,kb) and (kb,kb). (Corollary of Lemma 1) If A is periodic and ID_A fails, every family has a fault of one of two kinds beyond every bound. Whether the multiples of 2, 3 and 4 are equivalent stays open.
 verdict: holds as written

@@ -15,7 +15,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 ## Wanted
 
-1. **A reading of [the note](../results/unf/one-infinite-family/bounded-gaps-first-moved.md) by a Codex job.** The writer and both readers are the same Claude model. Read first the row law in the proof of Theorem 1, (1)⇒(2), then Lemma 1, then the corollary in section 4. Done when a report lies in `reviews/`.
+1. **A reading of [the note](../results/unf/one-infinite-family/bounded-gaps-first-moved.md) by Codex.** The writer and both readers are the same Claude model. Read first the row law in the proof of Theorem 1, (1)⇒(2), then Lemma 1, then the corollary in section 4. Done when a report lies in `reviews/`.
 2. **Period 3.** Suppose one family answers all requests (a,b) with a a multiple of 3, and all (b,b). Is there one family that does this for all a that are 0 or 1 modulo 3? Each of the three residue classes alone has the same strength.
 3. **From 4 to 2.** Do the multiples of 4 give the multiples of 2?
 
@@ -33,4 +33,4 @@ There are [two reports](../reviews/bounded-gaps-first-moved/summary.md), both "h
 
 **Checks.** `check_bounded_gaps.py` runs in about 2 seconds, with no failure. Each reader also wrote a separate program, with no failure. These are tests of examples.
 
-**Left for whoever merges.** Rebuild the review index with `python3 tools/reviews_index.py`. The [topic page](../results/unf/README.md) does not name the note yet. The site was not changed.
+**Left for whoever merges.** The review index is rebuilt on this branch. After a merge with other reviews, rebuild it with `python3 tools/reviews_index.py` and correct the counts on the front page. The [topic page](../results/unf/README.md) does not name the note yet. The site was not changed.

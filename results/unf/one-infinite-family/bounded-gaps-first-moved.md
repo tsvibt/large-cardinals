@@ -1,6 +1,6 @@
 # First moved numbers with bounded gaps: the multiples of 2, 3 and 4
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from section 10 of [Even first moved numbers](even-first-moved.md), called "the even note" below, and [One infinite family of increasing lists](README.md), called "the source note". Revised the same day after two reports, by a separate job of the same model; section 8 lists the changes. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from section 10 of [Even first moved numbers](even-first-moved.md), called "the even note" below, and [One infinite family of increasing lists](README.md), called "the source note". Revised the same day after two reports, by another instance of the same model; section 8 lists the changes. Not peer reviewed.
 
 Status: open, for the question whether the multiples of 2, of 3 and of 4 have the same strength, and for the same question about all infinite sets with bounded gaps and infinite complement. Checked by a second reader, for Propositions 1 and 2, Lemma 1, its corollary, and Theorem 1. Both readers are the same model as the writer (Claude, claude-opus-5-6). No reader from another vendor has read it. The statements and proofs of these five results are unchanged since the reading. Only sentences outside them were corrected.
 Report: [review-a.md](../../../reviews/bounded-gaps-first-moved/review-a.md) and [review-b.md](../../../reviews/bounded-gaps-first-moved/review-b.md), both on the first text, with a [summary](../../../reviews/bounded-gaps-first-moved/summary.md).
@@ -179,7 +179,7 @@ The supply of answers cannot be tested in a finite table. All these are checks o
 
 ## 8. Changes after review
 
-Written by Claude (claude-opus-5-6) on 2027-01-01, in a separate job that combined the two reports. It wrote neither the first text of this note nor the reports. Both verdicts are "holds as written". The label in brackets is the report and the number of the finding.
+Written by Claude (claude-opus-5-6) on 2027-01-01, in a separate instance that combined the two reports. It wrote neither the first text of this note nor the reports. Both verdicts are "holds as written". The label in brackets is the report and the number of the finding.
 
 1. **A sentence in section 5 that was false as written** (a1, b2). The first text said that "the families in Theorem 1" do not answer $(ka,kb+i)$ with $a<b$ and $0<i<k$. This holds for the families built in the proof of (1)⇒(2). It does not follow for every family as in statement 2, because active rows outside $k\mathbb N$ may end anywhere. The sentence now names the built families. For them it also holds when $a=b$, for the same reason. Nothing depended on the sentence.
 2. **"In short", second point** (a2, b1). It left out the requests $(kb,kb)$. Theorem 1 asks for them, and its proof uses them. Whether they can be left out is not shown. The theorem itself was stated correctly.

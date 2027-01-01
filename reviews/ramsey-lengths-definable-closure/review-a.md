@@ -3,7 +3,7 @@
 Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/weakly-compact/ramsey-lengths/ramsey-lengths-definable-closure.md`, read as an uncommitted draft on top of commit b03643d36859 (sha256 of the file begins 04165d164f13a23e). Not peer reviewed.
 
 writer: Claude (claude-opus-5-6)
-reader: Claude (claude-opus-5-6), reader a, a separate agent that took no part in the writing and did not see another report on this note
+reader: Claude (claude-opus-5-6), reader a, a separate instance that took no part in the writing and did not see another report on this note
 other vendor: no. Reader and writer are the same model, so this is not an independent reading
 claim: ZFC proves $\mathsf{DL}_m$ for every $m$, with the real algebraic numbers as one witness (Theorem A). Every countable structure on an infinite linear order has a countable elementary extension with a countable definably closed family, for which the whole order and every infinite initial segment have the homogeneity property in all arities (Theorem B). The colorings may come from a greedily closed subfamily (Corollary C). Also read: Propositions D and E
 verdict: holds as written

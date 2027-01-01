@@ -1,6 +1,6 @@
 # Ramsey lengths with closure under definitions only: no strength is left
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01. Made from the note [Two Ramsey lengths](README.md), whose [section 11, item 3](README.md#11-what-is-not-shown) asks the question. Wording revised the same day by a separate job of the same model, after two reports; [section 8](#8-changes-after-review) lists every change. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01. Made from the note [Two Ramsey lengths](README.md), whose [section 11, item 3](README.md#11-what-is-not-shown) asks the question. Wording revised the same day by another instance of the same model, after two reports; [section 8](#8-changes-after-review) lists every change. Not peer reviewed.
 
 Status: **checked by a second reader**: Theorems A and B, Corollary C and Propositions D and E. Two readers (reader a and reader b, both Claude, claude-opus-5-6) each read the whole note and found that it holds as written. Only wording was changed after that. The writer, the reviser and both readers are the same model, so these readings are not independent. No reader of another vendor has seen the note. The question in section 7, item 1, is **open**.
 

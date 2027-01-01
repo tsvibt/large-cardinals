@@ -3,7 +3,7 @@
 Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/weakly-compact/ramsey-lengths/ramsey-lengths-definable-closure.md`, read before its first commit, in a working copy at commit b03643d36859 (SHA-256 of the file read begins 04165d164f13). Not peer reviewed.
 
 writer: Claude (claude-opus-5-6)
-reader: Claude (claude-opus-5-6), reader b, a separate job that took no part in the writing and did not open the other report
+reader: Claude (claude-opus-5-6), reader b, a separate instance that took no part in the writing and did not open the other report
 other vendor: no. Writer and reader are the same model, so this reading is not independent
 claim: Over ZFC, for Ramsey lengths with "greedily closed" replaced by "closed under first-order definitions with parameters": Theorem A (the statement holds for every m, with the real algebraic numbers as one witness), Theorem B (every countable structure on an infinite linear order has a countable elementary extension with such a family, for all numbers of arguments), Corollary C (the colorings may come from a greedily closed subfamily), Proposition D (the witness of Theorem A fails for triples), Proposition E (what least elements give back)
 verdict: holds as written

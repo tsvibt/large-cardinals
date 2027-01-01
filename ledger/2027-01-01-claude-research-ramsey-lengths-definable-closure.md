@@ -15,7 +15,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 ## Wanted
 
-1. **A reading of [the note](../results/weakly-compact/ramsey-lengths/ramsey-lengths-definable-closure.md) by a Codex job.** The writer and both readers are the same Claude model. Read first the chain in section 3 with (3.1), then steps 1 and 3 in section 2, then the passage to one graph in section 4. Done when a report lies in `reviews/`.
+1. **A reading of [the note](../results/weakly-compact/ramsey-lengths/ramsey-lengths-definable-closure.md) by Codex.** The writer and both readers are the same Claude model. Read first the chain in section 3 with (3.1), then steps 1 and 3 in section 2, then the passage to one graph in section 4. Done when a report lies in `reviews/`.
 2. **Least elements.** Is there a countable linear order with a countable family that is closed under definitions, in which every nonempty set of the family has a least point, and for which the whole order and one proper initial segment are Ramsey lengths? Does ZFC prove that there is? An upper bound is known from the greedy version. No lower bound is known.
 
 ## Learned
@@ -31,4 +31,4 @@ There are [two reports](../reviews/ramsey-lengths-definable-closure/summary.md),
 
 **Checks.** The note has no script. Each reader tested examples with small programs that are not kept. Nothing failed.
 
-**Left for whoever merges.** Rebuild the review index with `python3 tools/reviews_index.py`. The site was not changed.
+**Left for whoever merges.** The review index is rebuilt on this branch. After a merge with other reviews, rebuild it with `python3 tools/reviews_index.py` and correct the counts on the front page. The site was not changed.

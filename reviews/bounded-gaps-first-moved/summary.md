@@ -3,14 +3,14 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [bounded-gaps-first-moved.md](../../results/unf/one-infinite-family/bounded-gaps-first-moved.md). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two reports. It wrote neither the first text of the note nor the reports, but it made the changes listed below
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that combined the two reports. It wrote neither the first text of the note nor the reports, but it made the changes listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model
 claim: ID_A asks for one infinite family of finite sets with the row law that answers all requests (a,b) with a in A, and all requests (b,b). Over RCA₀: (Proposition 1) if B ⊆ A − m then ID_A implies ID_B. (Proposition 2) For periodic sets that are neither empty nor all of ℕ, the question of equal strength comes down to one implication E_n for each period n, from the multiples of n to the numbers that are not multiples of n. E_2 holds, and E_12 would make the multiples of 2, 3 and 4 equivalent. (Lemma 1) A closed set that contains its answers can be collapsed to ℕ. (Theorem 1) ID_A holds exactly when some family has kℕ closed and answers the requests (ka,kb), a in A, and (kb,kb) by rows in kℕ. (Corollary of Lemma 1) If A is periodic and ID_A fails, every family has one of two named faults beyond every bound. Whether the multiples of 2, 3 and 4 have the same strength stays open.
 verdict: holds as written
 
 Both readers went through every statement and proof and found no error and no gap. One sentence in the discussion was false as written, and the opening summary left out a condition. Both are corrected. The statements and proofs are as the readers saw them, so the five results are now **checked by a second reader**. Every reader is the same model as the writer. The question of the note stays **open**.
 
-Both readers read the same uncommitted text. Its SHA-256 begins with 286d23c90c08, and this job found the same value before it changed anything. The revised note is the one committed together with this summary.
+Both readers read the same uncommitted text. Its SHA-256 begins with 286d23c90c08, and the writer of this summary found the same value before anything was changed. The revised note is the one committed together with this summary.
 
 ## The two verdicts
 

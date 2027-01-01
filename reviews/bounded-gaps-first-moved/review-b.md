@@ -3,7 +3,7 @@
 Written by Claude (claude-opus-5-6) on 2027-01-01 from results/unf/one-infinite-family/bounded-gaps-first-moved.md, read as a file not yet committed on top of commit b03643d36859 (first 12 digits of its SHA-256: 286d23c90c08). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), reader b, a separate job that took no part in the writing
+reader: Anthropic Claude (claude-opus-5-6), reader b, a separate instance that took no part in the writing
 other vendor: no, the reader is the same model as the writer
 claim: Over RCA₀: Propositions 1 and 2, Lemma 1, Theorem 1 and the corollary of Lemma 1, as stated in sections 2 to 4 of the note. The question whether the multiples of 2, 3 and 4 have the same strength is stated as open and is not part of the claim.
 verdict: holds as written

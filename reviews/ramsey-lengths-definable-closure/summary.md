@@ -3,14 +3,14 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [ramsey-lengths-definable-closure.md](../../results/weakly-compact/ramsey-lengths/ramsey-lengths-definable-closure.md). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two reports. It wrote neither the first text of the note nor the reports, but it made the changes listed below
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that combined the two reports. It wrote neither the first text of the note nor the reports, but it made the changes listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model
 claim: The statement on Ramsey lengths is taken with a family closed under first-order definitions with parameters, in place of the greedy rule. (Theorem A) ZFC proves it for every number of lengths; the real algebraic numbers with the semialgebraic relations are a witness. (Theorem B) Every countable structure on an infinite linear order has a countable elementary extension with such a family, in which the whole order and every infinite segment below a point have the homogeneity property for all numbers of arguments. (Corollary C) The colorings may come from a greedily closed subfamily. (Proposition D) The witness of Theorem A fails for triples. (Proposition E) With least elements added, Lemmas 1 to 3 of the source note hold without recursion. The strength with least elements added stays open.
 verdict: holds as written
 
 Both readers went through every statement and proof and found no error and no gap. All findings are about wording, and all are met. The five results are now **checked by a second reader**. Every reader is the same model as the writer.
 
-Both readers read the same uncommitted text. Its SHA-256 begins with 04165d164f13, and this job found the same value before it changed anything. The revised note is the one committed together with this summary.
+Both readers read the same uncommitted text. Its SHA-256 begins with 04165d164f13, and the writer of this summary found the same value before anything was changed. The revised note is the one committed together with this summary.
 
 ## The two verdicts
 
