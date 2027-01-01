@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/virtual-woodin-partial-swaps, commit ac280d448445, path jobs/2026-12-31-virtual-woodin-partial-swaps/words.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: none. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/virtual-woodin-partial-swaps, commit ac280d448445, path jobs/2026-12-31-virtual-woodin-partial-swaps/words.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim, which is checked by a second reader (Claude, claude-opus-5-6), assuming published results of Dimopoulos, Gitman and Nielsen: ZFC proves that W is equivalent to Con(T_fin), and so to the original diagonal Partial Swaps (Proposed calibration). Changes at import: none. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-moving-words-virtually-woodin-summary.md](../../../reviews/2026-12-31-claude-moving-words-virtually-woodin-summary.md), for that claim only.
 
 # Moving words · a Π⁰₁ principle
 

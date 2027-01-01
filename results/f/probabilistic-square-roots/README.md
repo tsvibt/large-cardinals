@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-probabilistic-square-roots, commit bb49ab2de817, path jobs/2026-12-27-f-probabilistic-square-roots/README.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: checked by a second reader (the reader was an AI agent). Changes at import: 7 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-probabilistic-square-roots, commit bb49ab2de817, path jobs/2026-12-27-f-probabilistic-square-roots/README.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: checked by a second reader, reported by the source (the reader was an AI agent). Confirmed here for the Theorem in "The equivalence" (formula (2), over PA): checked by a second reader (two reports, both by Claude, claude-opus-5-6). Changes at import: 7 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md](../../../reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md), for that theorem.
 
 # F as a probability question about square roots
 

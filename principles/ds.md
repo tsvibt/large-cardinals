@@ -4,7 +4,7 @@ Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry DS and th
 
 **In one sentence.** Insert finite sets one after another, each becoming a center or pointing to an earlier center by a rule that looks at all smaller configurations. Can we always arrange that one large grid of sets gets a single common label?
 
-Everything below is a **draft** by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen. Nothing is Lean-checked.
+Everything below is by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen. It is a **draft**, except for the two claims marked "checked by a second reader" in the table. Nothing is Lean-checked.
 
 ## Statement
 
@@ -40,8 +40,8 @@ It varies an earlier principle from the literature. Harvey Friedman's [tree manu
 
 | Bound | Kind | Status | Where |
 |---|---|---|---|
-| **Upper.** $T^+$ proves DS. Each vertex is coded by its decreasing listing. Friedman's finite Proposition B (lexicographic form) and the finite Ramsey theorem then give the common label | paper proof | draft | [Upper bound in one step](../literature/finite-stars.md) |
-| **Lower.** ZFC + DS proves Con($T$) | paper proof, conditional. The note carries the argument to Lemma 5.2 of the Annals paper and relies on the rest of Friedman's Part 5 | draft. The source calls it a "proposed reduction until separately reviewed" | [Lower bound](../literature/finite-stars.md) |
+| **Upper.** $T^+$ proves DS. Each vertex is coded by its decreasing listing. Friedman's finite Proposition B (lexicographic form) and the finite Ramsey theorem then give the common label | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming Friedman's published Theorem 4.18: [summary of two reports](../reviews/2026-12-31-claude-ds-subtle-bounds-summary.md) | [Upper bound in one step](../literature/finite-stars.md) |
+| **Lower.** ZFC + DS proves Con($T$) | paper proof, conditional. The note carries the argument to Lemma 5.2 of the Annals paper and relies on the rest of Friedman's Part 5 | draft. The step from DS to the statement of Lemma 5.2 is checked by a second reader ([summary](../reviews/2026-12-31-claude-ds-subtle-bounds-summary.md)). The source calls it a "proposed reduction until separately reviewed" | [Lower bound](../literature/finite-stars.md) |
 | Equivalence with consistency, or a reflection theorem | not claimed | open | [What would follow](../literature/finite-stars.md) |
 | Anything checked in Lean | none | none | |
 
@@ -52,6 +52,10 @@ It varies an earlier principle from the literature. Harvey Friedman's [tree manu
 
 ## Known problems
 
-- **A gap in the parent's proof.** In Friedman's Lemma D.22 the selected value need not decrease when the configuration is extended. The note gives a small example in which it rises from 1 to 2. It proposes a repair that uses the least value and one spare coordinate ([Getting all order types](../literature/finite-stars.md)). The repair is a draft and has not been checked by a second reader. The atlas therefore shows the lower bounds of both GT and DS as conditional.
+- **A gap in the parent's proof.** In Friedman's Lemma D.22 the selected value need not decrease when the configuration is extended. The note gives a small example in which it rises from 1 to 2. It proposes a repair that uses the least value and one spare coordinate ([Getting all order types](../literature/finite-stars.md)). The repair is checked by a second reader ([summary](../reviews/2026-12-31-claude-ds-subtle-bounds-summary.md)). The rest of Friedman's Part 5 is not, so the lower bound stays a draft. The atlas shows the lower bounds of both GT and DS as conditional.
 - **The last part is not checked.** The author of the note searched the rest of Friedman's Part 5 for other uses of the replaced hypothesis and found none. The note adds that such a search cannot rule out an implicit use.
 - No refutation or retraction of DS is recorded.
+
+## Review notes
+
+- **2026-12-31, the upper bound and the proposed lower bound.** Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proofs: [report a](../reviews/2026-12-31-claude-ds-subtle-bounds-a.md) and [report b](../reviews/2026-12-31-claude-ds-subtle-bounds-b.md) both say "holds as written". The [summary](../reviews/2026-12-31-claude-ds-subtle-bounds-summary.md) agrees. No error and no gap stands. Two claims go from draft to **checked by a second reader**: the upper bound, assuming Friedman's published Theorem 4.18, and the step from DS to the statement of his Lemma 5.2. The bound Con($T$) stays draft, because nobody here checked all of Friedman's argument after that lemma.

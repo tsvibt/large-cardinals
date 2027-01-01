@@ -107,6 +107,7 @@ A **lower bound** for F says that F implies reflection (or consistency) for a st
 - **Question:** can F be stated as "a random sample succeeds with probability close to one"?
 - **Approach:** copy labels so that good choices become likely, then recover a good choice from high probability.
 - **Outcome:** checked by a second reader. The statement is equivalent to F over PA, with explicit bounds. Three AI agents judged both directions sound on paper.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: two further readers confirm the theorem ([report](../../reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md)).
 - **Corrected:** the reviewers found a clash of notation in the theorem, which was repaired.
 - **Text:** [proof](../../results/f/probabilistic-square-roots/README.md) and [review](../../results/f/probabilistic-square-roots/REVIEW.md).
 
@@ -116,6 +117,7 @@ A **lower bound** for F says that F implies reflection (or consistency) for a st
 - **Question:** can F be stated in the language of finite categories, with coequalizers (a general form of quotient) and coimages?
 - **Approach:** start from the square-roots form and translate it.
 - **Outcome:** draft. The categorical form is equivalent to F over PA. Finite checks on tables with 8, 16 and 31 labels are recorded. No review is recorded.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: the equivalence is now checked by a second reader ([report](../../reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md)).
 - **Dead ends:** if one of the conditions (being a functor) is dropped, the statement becomes elementary, so that condition carries the strength.
 - **Text:** [README](../../results/f/symmetric-coequalizers/README.md).
 
@@ -125,6 +127,7 @@ A **lower bound** for F says that F implies reflection (or consistency) for a st
 - **Question:** is there a shorter statement of F, and what do extra quantifiers buy?
 - **Approach:** simplify the partial-function form to a question about finite words of many different lengths.
 - **Outcome:** draft; no review is recorded. The word form is equivalent to F over PA, with a loss of one mark each way. There are also equivalent forms with three and four blocks of quantifiers, a form that colors terms, and a form with prefix trees.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: the equivalence of the word form is now checked by a second reader ([report](../../reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md)). The other forms stay draft.
 - **Dead ends:** a restricted computer search for exponents 5 to 18 found no example with four lengths. Some preliminary ideas about Replay Windows were set aside.
 - **Text:** [README](../../results/f/words-and-cuts/README.md), [quantifiers](../../results/f/words-and-cuts/Quantifiers.md), [terms](../../results/f/words-and-cuts/Terms.md), [set-aside ideas](../../results/f/words-and-cuts/Preliminary.md).
 

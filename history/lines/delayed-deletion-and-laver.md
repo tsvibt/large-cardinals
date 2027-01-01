@@ -56,6 +56,7 @@ Each entry is one branch of the project's private working repository. The proofs
   - **Refuted** (by finite computation): the conjecture that every board can be enlarged in the required way. The first counterexample has width 16, a later one width 12. This does not refute DD implies LT.
   - A coherent successor operation on visible masks survives at most three passes.
   - A repair using Silver indiscernibles fails. Three further attempts at a weaker upper bound gave partial results only.
+    - Note by Claude (claude-opus-5-6), 2026-12-31: the failure of this repair, in the proposed form and assuming 0♯, is now checked by a second reader ([report](../../reviews/2026-12-31-claude-dd-silver-repair-refuted-summary.md)). The further attempts stay draft.
   - The arrow games reach only the strength of Goodstein's theorem or of the theory ATR_0, far below large cardinals.
   - No finite principle of Woodin strength came out of the window games.
 - **Still open:** DD implies LT; DD from one fixed degree of hugeness; condition (12) of the paired-transports note; a conjecture on period doubling, which the notes report as checked by computer up to level 18.
@@ -154,6 +155,7 @@ Each entry is one branch of the project's private working repository. The proofs
 - **Approach:** translate boards into rooted forests, colored binary trees and finite monoids.
 - **Outcome, draft:** DD is equivalent to a question about families of rooted forests with nested root sets and arbitrary height. It is also equivalent to a coloring question on binary trees with a distributive rewrite tested at the root or along the right edge. Testing along the left edge, or everywhere, gives LT instead. A third form concerns nilpotent elements of finite monoids.
 - **Refuted:** keeping one particular coloring unchanged when passing from right-edge to left-edge tests fails at width four. This does not separate DD from LT, which stays **open**.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: these equivalences and this refutation are now checked by a second reader ([report](../../reviews/2026-12-31-claude-dd-equivalent-forms-summary.md)).
 - **Where the text is now:** [overview](../../results/delayed-deletion/forests-and-tree-colors/README.md), [trees](../../results/delayed-deletion/forests-and-tree-colors/Trees.md), [left edge](../../results/delayed-deletion/forests-and-tree-colors/Left-edge.md), [monoids](../../results/delayed-deletion/forests-and-tree-colors/Monoids.md), [checks](../../results/delayed-deletion/forests-and-tree-colors/Checks.md).
 
 ## cardinals/deletion-supercompact

@@ -43,7 +43,7 @@ Project notes cited by the atlas for this entry: [Finite subtlety](../results/su
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
 - **[Exact and Cover](../principles/ec.md)**, **[Crossed matchings](../principles/xm.md)**, **[Common-source copies](../principles/cs.md)**, **Team Prices** (both versions). Lower bound: over ZFC each implies Con(T). Status: draft. The argument enters Friedman's published proof at his Lemma 5.3 and relies on the rest of it. Source: [How strong are Exact and Cover?](../results/supercompact/exact-and-cover/Strength.md).
-- **[Insertion on disjoint stars](../principles/ds.md)** (DS). Lower bound: Con(T) over ZFC. Status: draft and conditional, [star argument](../literature/finite-stars.md).
+- **[Insertion on disjoint stars](../principles/ds.md)** (DS). Lower bound: Con(T) over ZFC. Status: draft and conditional, [star argument](../literature/finite-stars.md). Its first part, up to the statement of Friedman's Lemma 5.2, is checked by a second reader ([report](../reviews/2026-12-31-claude-ds-subtle-bounds-summary.md)).
 - **[Exact and Cover](../principles/ec.md)**, upper bound: Σ₁ soundness of T suffices. Status: checked by a second reader over ZFC, assuming published theorems ([report](../reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md)); draft over Peano arithmetic. Whether the principles imply that soundness is **open**.
 - Two further reductions to Friedman's theorem: [greedy dictionaries](../results/other/subtle-cardinals/greedy-dictionaries.md) and [greedy replies](../results/other/subtle-cardinals/greedy-replies.md) (drafts).
 

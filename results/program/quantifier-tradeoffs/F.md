@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/quantifiers-and-simple-matrices, commit 027c76eb8746, path jobs/2026-12-30-quantifier-tradeoffs/F.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 1 link remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/quantifiers-and-simple-matrices, commit 027c76eb8746, path jobs/2026-12-30-quantifier-tradeoffs/F.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The equivalence over PA of F with its form that asks for one row per marked quadruple (section "A shorter finite formulation") is checked by a second reader (two reports, both by Claude, claude-opus-5-6). Changes at import: 1 link remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md](../../../reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md), for that claim only.
 
 # F as a coloring of expressions
 

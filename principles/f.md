@@ -46,12 +46,12 @@ All of these are equivalent to F over PA, by paper arguments.
 
 | form | what it says | status | write-up |
 |---|---|---|---|
-| one row per quadruple | For marked a < b < c < d some row q has a < q(a) ≤ b, q(b) ≤ c and q(c−1) < d, where c−1 is the preceding level. | draft | [F.md, last section](../results/program/quantifier-tradeoffs/F.md#a-shorter-finite-formulation) |
+| one row per quadruple | For marked a < b < c < d some row q has a < q(a) ≤ b, q(b) ≤ c and q(c−1) < d, where c−1 is the preceding level. | checked by a second reader (two reports, both by Claude, claude-opus-5-6): [summary](../reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md) | [F.md, last section](../results/program/quantifier-tradeoffs/F.md#a-shorter-finite-formulation) |
 | [FC: expression colors](fc.md) | Color all expressions by one finite palette. | draft | [F.md](../results/program/quantifier-tradeoffs/F.md) |
 | [PF: partial functions](pf.md) | A finite list of partial functions on {0,…,N−1}. | checked by a second reader (AI agents, see [the review](../results/f/partial-functions/REVIEW.md)) | [partial functions](../results/f/partial-functions/README.md) |
-| words | A finite list of words, some of which have many distinct lengths. | draft | [words and cuts](../results/f/words-and-cuts/README.md) |
-| square roots | A random sample from a finite left-distributive algebra succeeds with probability close to one. | checked by a second reader (AI agents, see [the review](../results/f/probabilistic-square-roots/REVIEW.md)) | [probabilistic square roots](../results/f/probabilistic-square-roots/README.md) |
-| categories | A finite category in which four chosen objects occur both as coequalizers and, in the opposite order, as coimages of powers of one map. | draft | [symmetric coequalizers](../results/f/symmetric-coequalizers/README.md) |
+| words | A finite list of words, some of which have many distinct lengths. | checked by a second reader (two reports, both by Claude, claude-opus-5-6): [summary](../reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md) | [words and cuts](../results/f/words-and-cuts/README.md) |
+| square roots | A random sample from a finite left-distributive algebra succeeds with probability close to one. | checked by a second reader (two reports, both by Claude, claude-opus-5-6): [summary](../reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md). Before that, as reported by the source, by AI agents ([review](../results/f/probabilistic-square-roots/REVIEW.md)) | [probabilistic square roots](../results/f/probabilistic-square-roots/README.md) |
+| categories | A finite category in which four chosen objects occur both as coequalizers and, in the opposite order, as coimages of powers of one map. | checked by a second reader (two reports, both by Claude, claude-opus-5-6): [summary](../reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md). This is for the form in the write-up, which also asks for a functor on endomorphisms. Without it the statement is elementary. | [symmetric coequalizers](../results/f/symmetric-coequalizers/README.md) |
 
 Passing between forms may cost a mark or more. The write-ups give the exact numbers.
 

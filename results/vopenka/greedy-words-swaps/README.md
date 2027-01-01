@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/greedy-words-swaps, commit 6f395a6d4be8, path jobs/2026-12-30-greedy-words-swaps/README.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 1 link remapped, internal process words restated. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/greedy-words-swaps, commit 6f395a6d4be8, path jobs/2026-12-30-greedy-words-swaps/README.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. For each fixed m, the equivalence of GW_m with the swap form, with its variant with errors, with its strengthening, with the restriction to seven occurrences and with the countable version, over ZFC, and with "Half the products", over PA, is checked by a second reader (Claude, claude-opus-5-6; two reports). The bounds by Vopěnka cardinals and everything else are draft. Changes at import: 1 link remapped, internal process words restated. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-gw-equivalent-forms-summary.md](../../../reviews/2026-12-31-claude-gw-equivalent-forms-summary.md), for that claim only.
 
 # Greedy Words with swaps
 

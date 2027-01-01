@@ -22,6 +22,7 @@ On the last two days some work was written up as separate notes, next to the web
 - **Date:** 30 December 2026.
 - **Question:** can a short insertion rule on disjoint stars be taken out of Friedman's tree manuscript of March 1998, with its strength kept?
 - **Outcome: draft.** The upper bound follows from a published proposition of Friedman. The lower bound is a proposed reduction, in the range of k-subtle cardinals for every fixed k. The note found a counterexample to one step of a lemma in the manuscript and proposes a repair, which needs separate review.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: the upper bound, assuming a published theorem of Friedman, and the lower-bound argument up to his Lemma 5.2, repair included, are now checked by a second reader ([report](../../reviews/2026-12-31-claude-ds-subtle-bounds-summary.md)). The bound Con(T) stays draft.
 - **Where the text is now:** [finite stars](../../literature/finite-stars.md).
 
 ## Which cardinal gives which
@@ -36,6 +37,7 @@ On the last two days some work was written up as separate notes, next to the web
 - **Date:** 30 December 2026.
 - **Question:** in [Greedy Words with swaps](rw-unf.md#cardinalsgreedy-words-swaps), how few tests can each position take part in?
 - **Outcome: draft.** Four per position are enough, down from seven, over ZFC.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: this is now checked by a second reader ([report](../../reviews/2026-12-31-claude-gw-equivalent-forms-summary.md)).
 - **Limit:** two and three are **open**. The direct copying method is blocked at two.
 - **Where the text is now:** [four occurrences](../../results/vopenka/four-occurrences/notes/2026-12-30-swaps.md).
 

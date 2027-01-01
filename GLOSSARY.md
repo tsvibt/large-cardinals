@@ -20,7 +20,7 @@ All are statements about finite objects, except JI. Unless the last column says 
 | [D](principles/deletion.md) | Deletion | Indices are deleted from a finite table round by round. Some must survive a given number of rounds. | not DD and not D₂; implies UNF (draft) |
 | [D₂](principles/root-descent.md) | Square-root descent | A statement about squares and periods in the Laver tables. | no consistency bound known |
 | [DD](principles/dd.md) | Delayed deletion | Strings of bits, called masks, delete items from a list. | follows from LT (checked by a second reader); the converse is open |
-| [DS](principles/ds.md) | Insertion on disjoint stars | An insertion rule on finite sets of numbers, drawn from work of Harvey Friedman. | draft |
+| [DS](principles/ds.md) | Insertion on disjoint stars | An insertion rule on finite sets of numbers, drawn from work of Harvey Friedman. | upper bound checked by a second reader, assuming a published theorem; lower bound draft |
 | [EC](principles/ec.md) | Rank Exact and Cover | A finite board must contain a copy of itself that preserves certain colorings. | needs less than it was aimed at (draft) |
 | [ET](principles/et.md) | Extremal trees, also Conflicting Trees | A form of RW without a game, about largest families of conflicting trees. | equivalent to RW (draft) |
 | [F](principles/f.md) | Full-Domain Triples | Finite multiplication tables with many marked levels. One row must visit any three marks in turn and stay under control in between. | the most studied principle here; has Lean proofs |

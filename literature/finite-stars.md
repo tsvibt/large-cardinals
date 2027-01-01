@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: local working notes of the Codex sessions, file notes/2026-12-30-finite-stars.md. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 1 link remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: local working notes of the Codex sessions, file notes/2026-12-30-finite-stars.md. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for two claims, which are checked by a second reader (Claude, claude-opus-5-6): the upper bound, assuming Friedman's published Theorem 4.18; and the step from the star principle to the statement of his Lemma 5.2. The further step to Con(T) stays draft. Changes at import: 1 link remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-ds-subtle-bounds-summary.md](../reviews/2026-12-31-claude-ds-subtle-bounds-summary.md), for those two claims only.
 
 # A finite insertion rule on disjoint stars
 

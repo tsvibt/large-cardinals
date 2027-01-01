@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/laver-tables-and-wholeness, commit efca023a223b, path jobs/2026-12-25-laver-tables-and-wholeness/reading/DD-factor-gaps.md in the project's private working repository. Written 2026-12-25 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: none. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/laver-tables-and-wholeness, commit efca023a223b, path jobs/2026-12-25-laver-tables-and-wholeness/reading/DD-factor-gaps.md in the project's private working repository. Written 2026-12-25 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The theorem of section 4, with its argument in sections 1 to 4, is checked by a second reader (Claude, claude-opus-5-6; two reports), assuming 0♯ and the standard theory of Silver indiscernibles. Sections 5 and 6 are draft. Changes at import: none. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-dd-silver-repair-refuted-summary.md](../../../reviews/2026-12-31-claude-dd-silver-repair-refuted-summary.md), for that claim only.
 
 # Delayed deletion, gaps in powers and the cost of Silver parameters
 

@@ -45,7 +45,7 @@ The principle PF says that this is possible for every number n of marked indices
 
 ## Equivalent description
 
-PF is itself an equivalent description of [F](f.md). PA proves, uniformly in k, that F(k) implies PF(k), and that PF(k+1) implies F(k). See [the equivalence](../results/f/partial-functions/README.md#the-equivalence). A later note simplifies PF to a question about [lengths of words](../results/f/words-and-cuts/README.md) (draft).
+PF is itself an equivalent description of [F](f.md). PA proves, uniformly in k, that F(k) implies PF(k), and that PF(k+1) implies F(k). See [the equivalence](../results/f/partial-functions/README.md#the-equivalence). A later note simplifies PF to a question about [lengths of words](../results/f/words-and-cuts/README.md). Its equivalence with F is checked by a second reader (two reports, both by Claude, claude-opus-5-6, [summary](../reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md)).
 
 ## Origin
 

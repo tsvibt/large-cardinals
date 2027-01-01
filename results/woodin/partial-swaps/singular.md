@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/virtual-woodin-partial-swaps, commit ac280d448445, path jobs/2026-12-31-virtual-woodin-partial-swaps/singular.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 8 links remapped, description of the internal file check restated. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/virtual-woodin-partial-swaps, commit ac280d448445, path jobs/2026-12-31-virtual-woodin-partial-swaps/singular.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for two claims, which are checked by a second reader (Claude, claude-opus-5-6): ZFC with an infinite increasing sequence of measurable cardinals proves $A_3$ (section 2); PA proves that $A_4$ is equivalent to $R(T_*)$ (sections 2 to 6). The first claim and the step from $R(T_*)$ to $A_4$ assume a published theorem of Martin. The step from $A_4$ to $R(T_*)$ uses sections 3 to 7 of Grid-measurable-reflection.md, which is a draft and was read as part of this argument. Changes at import: 8 links remapped, description of the internal file check restated. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-arrows-fourth-mark-summary.md](../../../reviews/2026-12-31-claude-arrows-fourth-mark-summary.md), for those two claims only.
 
 # The fourth mark and a singular limit of measurables
 

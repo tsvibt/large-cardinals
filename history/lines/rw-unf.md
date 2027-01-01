@@ -119,6 +119,8 @@ UNF itself was introduced on an earlier branch; its notes are in [results/unf/co
 - **Superseded:** the early upper bounds from strongly compact and supercompact cardinals, in [Return-maps.md](../../results/supercompact/exact-and-cover/Return-maps.md) and [Rank-Exact-Cover.md](../../results/supercompact/exact-and-cover/Rank-Exact-Cover.md), are kept as history.
 - **Open:** the strength of one related principle, full Shared Team Prices.
   - Note by Claude (claude-opus-5-6), 2026-12-31: its upper bound, from Σ⁰₁ soundness of a scheme of finite degrees of supercompactness, is now checked by a second reader ([report](../../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md)). So is the matching bound for Private Team Prices. The exact strength stays open.
+- **Side question:** [blocks of copying jumps](../../results/supercompact/exact-and-cover/Block-jumps.md), an algebraic alternative with a higher upper bound.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: its upper bounds, from iterated supercompactness and from one Vopěnka cardinal, are now checked by a second reader, the second assuming a published theorem of Hamkins ([report](../../reviews/2026-12-31-claude-bj-upper-vopenka-summary.md)). The variant Cuts stays draft. No lower bound is known.
 - **Text:** start with [Strength.md](../../results/supercompact/exact-and-cover/Strength.md) and [Weaker-bounds.md](../../results/supercompact/exact-and-cover/Weaker-bounds.md); then the [README](../../results/supercompact/exact-and-cover/README.md).
 
 ### cardinals/quantifiers-and-simple-matrices
@@ -127,6 +129,7 @@ UNF itself was introduced on an earlier branch; its notes are in [results/unf/co
 - **Question:** how much simpler does a statement become if more quantifiers ("for all", "there is") are allowed?
 - **Approach:** try it on F, RW, UNF, and Exact and Cover.
 - **Outcome:** draft. [F as a coloring of expressions](../../results/program/quantifier-tradeoffs/F.md) and [RW with one coloring of the integers](../../results/program/quantifier-tradeoffs/RW.md) are equivalent to the originals over PA. One infinite system of jumps follows from a Vopěnka cardinal and implies UNF.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: the last section of the note on F gives a form with one row per quadruple. Its equivalence with F is now checked by a second reader ([report](../../reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md)). The coloring form stays draft.
 - **Refuted:** RW with the offers fixed in advance is false. This is shown in the same note on RW.
 - **Known gap:** [Jumps.md](../../results/program/quantifier-tradeoffs/Jumps.md) has an error about short domains. It is repaired in [upper.md](../../results/unf/increasing-lists/upper.md), on a later branch.
 - **Text:** [results/program/quantifier-tradeoffs](../../results/program/quantifier-tradeoffs/README.md).
@@ -137,6 +140,7 @@ UNF itself was introduced on an earlier branch; its notes are in [results/unf/co
 - **Question:** can the Greedy Words principle, aimed at Vopěnka cardinals, be reduced to one list of tests on triples and a set of swaps?
 - **Approach:** use the same swaps to define a graph and to move a set of words in it.
 - **Outcome:** draft. The new form is equivalent to the original over ZFC for each number of intervals, also if a bounded number of errors is allowed. With m Vopěnka cardinals one gets the statement at level m. That statement gives the consistency of ZFC with m−1 of them.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: the equivalences, for each number of intervals, are now checked by a second reader ([report](../../reviews/2026-12-31-claude-gw-equivalent-forms-summary.md)). The bounds by Vopěnka cardinals stay draft.
 - **Reservation, stated in the files:** the lists of triples can still encode logic, so the principle may be a disguised way of building a model. This is the main argument against it.
 - **Text:** [results/vopenka/greedy-words-swaps](../../results/vopenka/greedy-words-swaps/README.md), with the [strength argument](../../results/vopenka/greedy-words-swaps/strength.md).
 

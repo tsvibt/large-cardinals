@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rank-exact-cover, commit 7c345ed10832, path jobs/2026-12-30-rank-exact-cover/Block-jumps.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 4 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rank-exact-cover, commit 7c345ed10832, path jobs/2026-12-30-rank-exact-cover/Block-jumps.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for two upper bounds for Blocks in section 2, which are checked by a second reader (Claude, claude-opus-5-6): ZFC with "for every n some cardinal satisfies H_n" proves Blocks; and ZFC with one Vopěnka cardinal proves Blocks, assuming a published theorem of Hamkins. Everything about Cuts stays draft. Changes at import: 4 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-bj-upper-vopenka-summary.md](../../../reviews/2026-12-31-claude-bj-upper-vopenka-summary.md), for those two bounds only.
 
 # Copying jumps in blocks
 

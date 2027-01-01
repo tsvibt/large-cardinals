@@ -6,7 +6,7 @@ A cardinal is a **Vopěnka cardinal** if, among any sequence of structures of on
 
 **Greedy Words** is a finite principle with a parameter m, the number of intervals of an ordered alphabet. A set of words is chosen greedily, and it must be kept by certain swaps of letters. The original statement is in [unf/copying-jumps](../unf/copying-jumps/Vopenka-greedy-words.md).
 
-**Where it stands.** Claimed: m Vopěnka cardinals suffice for level m, and level m gives the consistency of ZFC with m-1 of them. The notes themselves warn that the patterns in the statement may hide a construction of a model of set theory. All are drafts. Nothing is Lean-checked. The related principle UNF is under [unf](../unf/README.md).
+**Where it stands.** Claimed: m Vopěnka cardinals suffice for level m, and level m gives the consistency of ZFC with m-1 of them. The notes themselves warn that the patterns in the statement may hide a construction of a model of set theory. These bounds are drafts. The equivalence of the different forms, for each number of intervals, is checked by a second reader ([report](../../reviews/2026-12-31-claude-gw-equivalent-forms-summary.md)). Nothing is Lean-checked. The related principle UNF is under [unf](../unf/README.md).
 
 ## The folders
 
@@ -14,7 +14,7 @@ The outcome column restates what the notes claim. It is not a new check of the p
 
 | folder | question | outcome | status | source branch |
 |---|---|---|---|---|
-| [greedy-words-swaps](greedy-words-swaps/README.md) | Can Greedy Words be reduced to one list of triple tests and swaps? | Yes, equivalent over ZFC for each number of intervals, also when a fixed number of errors is allowed, and with at most seven triples per position. | draft | `cardinals/greedy-words-swaps` |
-| [four-occurrences](four-occurrences/notes/2026-12-30-swaps.md) | Can seven triples per position be lowered? | Yes, to four, with every triple meeting both words. | draft | local working notes |
+| [greedy-words-swaps](greedy-words-swaps/README.md) | Can Greedy Words be reduced to one list of triple tests and swaps? | Yes, equivalent over ZFC for each number of intervals, also when a fixed number of errors is allowed, and with at most seven triples per position. | draft; the equivalences for each number of intervals are checked by a second reader (Claude; [report](../../reviews/2026-12-31-claude-gw-equivalent-forms-summary.md)) | `cardinals/greedy-words-swaps` |
+| [four-occurrences](four-occurrences/notes/2026-12-30-swaps.md) | Can seven triples per position be lowered? | Yes, to four, with every triple meeting both words. | checked by a second reader (Claude; same report). The remarks on two and three are draft | local working notes |
 
 "Local working notes" are notes of the Codex sessions that were on no branch.

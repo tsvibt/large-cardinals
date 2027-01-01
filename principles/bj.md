@@ -51,8 +51,8 @@ Kind of origin: **a variant of an earlier principle, for comparison.** BJ uses t
 
 | bound | kind | status | source |
 |---|---|---|---|
-| ZFC + "for every n there is a κ with H_n(κ)" suffices | paper proof | draft | [source, §2](../results/supercompact/exact-and-cover/Block-jumps.md#2-a-sufficient-hypothesis-stated-in-terms-of-supercompactness-measures) |
-| One Vopěnka cardinal suffices | paper proof, through the row above | draft | [source, end of §2](../results/supercompact/exact-and-cover/Block-jumps.md#2-a-sufficient-hypothesis-stated-in-terms-of-supercompactness-measures) |
+| ZFC + "for every n there is a κ with H_n(κ)" suffices | paper proof | checked by a second reader (Claude, claude-opus-5-6): [summary of two reports](../reviews/2026-12-31-claude-bj-upper-vopenka-summary.md) | [source, §2](../results/supercompact/exact-and-cover/Block-jumps.md#2-a-sufficient-hypothesis-stated-in-terms-of-supercompactness-measures) |
+| One Vopěnka cardinal suffices | paper proof, through the row above | checked by a second reader (Claude, claude-opus-5-6), assuming a published theorem of Hamkins: same summary | [source, end of §2](../results/supercompact/exact-and-cover/Block-jumps.md#2-a-sufficient-hypothesis-stated-in-terms-of-supercompactness-measures) |
 | One supercompact cardinal suffices | not claimed | open | [source, decision in §3](../results/supercompact/exact-and-cover/Block-jumps.md#3-cuts-and-the-link-to-the-lower-bound-project) |
 | Any lower bound | none | open. A route through the lower-bound proof for UNF is proposed for the variant Cuts, and not carried out. | [source, §3](../results/supercompact/exact-and-cover/Block-jumps.md#3-cuts-and-the-link-to-the-lower-bound-project) |
 | Lean | none | none | |
@@ -67,5 +67,5 @@ Kind of origin: **a variant of an earlier principle, for comparison.** BJ uses t
 
 - **The strength is unknown from below.** [Strength, §7](../results/supercompact/exact-and-cover/Strength.md#other-comparisons) warns against giving BJ the lower bound of the Exact and Cover family.
 - **The upper bound is higher than hoped.** A supercompact embedding puts its own critical image on the wrong side of the domain. The source names this as the main obstacle.
-- The source asks for a review of its paper argument. None is recorded.
+- The source asks for a review of its paper argument. Two readers of one vendor have now read the upper bounds for BJ and found no error and no gap ([summary of two reports](../reviews/2026-12-31-claude-bj-upper-vopenka-summary.md)). Nobody here has read the part on Cuts.
 - No refutation or retraction was found.

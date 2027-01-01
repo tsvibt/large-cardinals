@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/greedy-words-swaps, commit 6f395a6d4be8, path jobs/2026-12-30-greedy-words-swaps/swaps.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: none. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/greedy-words-swaps, commit 6f395a6d4be8, path jobs/2026-12-30-greedy-words-swaps/swaps.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The chain of implications at the start, proved in sections 1 to 4, is checked by a second reader (Claude, claude-opus-5-6; two reports): over ZFC and for each fixed m, the swap form, its strengthened form and its form with errors are each equivalent to the countable form, and so to GW_m. Everything else, sections 5 and 6 included, is draft. Changes at import: none. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-gw-equivalent-forms-summary.md](../../../reviews/2026-12-31-claude-gw-equivalent-forms-summary.md), for that claim only.
 
 # Proof for the matching formulation
 

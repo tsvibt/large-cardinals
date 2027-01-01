@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-words-and-cuts, commit a210d2dc52dc, path jobs/2026-12-30-f-words-and-cuts/README.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 4 links remapped; opening sentence restated; remark on how the checker was run cut; one heading renamed. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-words-and-cuts, commit a210d2dc52dc, path jobs/2026-12-30-f-words-and-cuts/README.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The equivalence of the question on words with F over PA, with a loss of one mark each way (sections 1 to 4 of the proof), is checked by a second reader (two reports, both by Claude, claude-opus-5-6). It uses sections 1.1 to 1.3 of ../partial-functions/README.md, which both readers also read and found correct. Changes at import: 4 links remapped; opening sentence restated; remark on how the checker was run cut; one heading renamed. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md](../../../reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md), for that claim only.
 
 # F as a question about lengths of words
 
