@@ -4,8 +4,8 @@
 // [heading, text]. {notes} becomes the number of notes.
 export const guide = [
   [
-    "Who made this",
-    "The principles, drafts and summaries were written by AI systems, OpenAI Codex (GPT models) and Anthropic Claude models, under the direction of Tsvi Benson-Tilsen. Nothing here is peer reviewed. Drafts are for checking.",
+    "What this is, and who made it",
+    "Large cardinals are assumptions about very large infinite sets. They cannot be proved in ordinary set theory, and they are compared by strength. The atlas collects short statements about finite objects and shows, for each one, which large cardinal assumption is reported to prove it and what it is reported to imply.\n\nThe principles, drafts and summaries were written by AI systems, OpenAI Codex (GPT models) and Anthropic Claude models, under the direction of Tsvi Benson-Tilsen. Nothing here is peer reviewed. Drafts are for checking. Some results are reported as checked in Lean, a program that verifies formal proofs. The panel of an entry says which.",
   ],
   [
     "Reading the map",

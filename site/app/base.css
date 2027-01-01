@@ -22,7 +22,13 @@
 }
 
 /* Layout breakpoints use the available width at this page's zoom level. */
-body { container: atlas / inline-size; }
+body {
+  container: atlas / inline-size;
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh / var(--zf, 1));
+}
+body > * { flex: none; }
 * {
   box-sizing: border-box;
   scrollbar-color: #39424d transparent;
@@ -110,8 +116,31 @@ header {
   gap: 12px;
 }
 h1 {
-  font: normal 25px/1 var(--serif);
+  font: normal 25px/1.1 var(--serif);
   letter-spacing: -.65px;
+}
+/* What this is and who wrote it, above the map. */
+#intro {
+  padding: 9px var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: #101418;
+}
+#intro p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--secondary);
+  white-space: normal;
+}
+/* The area to press is larger than the word, and does not push the lines apart. */
+#intro button {
+  display: inline-block;
+  padding: 9px 6px;
+  margin: -9px -2px;
+  color: var(--paper);
+}
+#intro button:hover {
+  color: white;
 }
 nav {
   height: 100%;
@@ -176,7 +205,8 @@ main {
   display: grid;
   grid-template-columns: minmax(0,1fr) var(--grip) clamp(340px,calc(27vw / var(--zf, 1)),470px);
   padding: 17px var(--gutter);
-  height: calc(100dvh / var(--zf, 1) - 68px);
+  /* What the header and the opening words leave. */
+  flex: 1 0 0;
   min-height: 480px;
 }
 .splitter {
@@ -417,7 +447,7 @@ pre {
 @container atlas (max-width:1030px) {
   main {
     display: block;
-    height: auto;
+    flex: none;
     min-height: 0;
     padding: 12px;
   }
@@ -465,6 +495,10 @@ pre {
   }
   .brand {
     gap: 7px;
+  }
+  .brand {
+    flex: 1;
+    min-width: 0;
   }
   h1 {
     font-size: 22px;
@@ -551,6 +585,21 @@ aside {
   h1 { font-size:20px; }
   header {gap:4px;}
   .brand {gap:5px;}
+}
+/* On phones the title takes two lines beside the buttons, and the opening words at most five. The guide has the rest. */
+@container atlas (max-width:600px) {
+  h1 { font-size:19px; }
+  #intro p { font-size:12px; }
+  #intro { padding-block:7px; }
+  .roomy { display:none; }
+}
+/* A phone with a large page zoom: the title has a line of its own. */
+@container atlas (max-width:300px) {
+  .brand { flex:1 0 100%; }
+}
+/* On a wide screen the opening words fit on one line. */
+@container atlas (min-width:1800px) {
+  #intro p { font-size:12.5px; }
 }
 @container atlas (max-width:440px) {
   nav {gap:5px;}

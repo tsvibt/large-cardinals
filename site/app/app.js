@@ -15,6 +15,7 @@ function render() {
   const old = follow();
   const x = chart.scrollLeft, y = chart.scrollTop;
   $("main").classList.toggle("mapping", state.view === "map");
+  $("#intro").hidden = state.view !== "map";
   toolbar();
   chart.replaceChildren();
   $("#legend").replaceChildren();
@@ -63,6 +64,21 @@ function render() {
     ) chart.scrollTop += (rect.top - box.top - box.height / 3) / pageScale();
   }
 }
+
+// The opening words. Closed, one line stays. The choice is remembered.
+function showIntro(open) {
+  $("#introText").hidden = !open;
+  $("#introShort").hidden = open;
+  $("#introToggle").textContent = open ? "Close" : "About this atlas";
+  $("#introToggle").setAttribute("aria-expanded", String(open));
+}
+$("#introToggle").onclick = () => {
+  const open = $("#introText").hidden;
+  showIntro(open);
+  prefs.setItem("intro", open ? "open" : "closed");
+};
+$("#more").onclick = $("#help").onclick;
+showIntro(prefs.getItem("intro") !== "closed");
 
 showNews(
   (prefs.getItem("news") || (stacked() ? "closed" : "open")) === "open",
