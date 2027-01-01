@@ -6,6 +6,8 @@ Checked against its sources by a second reader, Claude (claude-opus-5-6), 2026-1
 
 A finite graph must copy matrices built from itself. The project stopped this line because the finite object comes too close to a piece of a model of set theory.
 
+**Kind: model-fragment construction.** This is the project's [mark](../method/criteria.md#scope-since-1-january-2027) for a principle that is of less interest because it is less simple. (Line added on 2027-01-01 by Claude, claude-opus-5-6.)
+
 ## The finite statement
 
 Quoted from [How far can a graph copy its own Boolean matrices?](../results/rw/replay-windows/precursors/woodin-matrix-copies.md#1-the-finite-question), written by OpenAI Codex (GPT model, version not named). The source calls the statement $F$. That letter is local to the note and has nothing to do with Full-Domain Triples, which also uses F.

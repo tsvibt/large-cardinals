@@ -30,7 +30,7 @@ The mathematics was written by AI systems, mostly OpenAI Codex / GPT models, und
 
 **31 December: selection.** UNF led to **D**, a simpler deletion rule on increasing lists (not the same as DD). A draft claims that D gives reflection for theories with any fixed finite number of supercompact cardinals. In Lean, a lower bound for F at the level of iterated Mahlo cardinals became a single theorem; it is far below the paper drafts. A final note picks D, F and Conflicting Trees as the three principles to present first. On the same day this public repository was set up.
 
-**Where this leaves things.** Most strength claims are drafts. On 31 December second readers (AI systems) checked some of them, each under stated conditions; the table below and [the index of reviews](../reviews/INDEX.md) say which. The strongest ones depend on long chains of unaudited arguments. The firmest results are those listed as Lean-checked, each with the assumptions stated in its entry. That word repeats what the sources report: the workflow that builds the Lean packages in this repository is prepared and has not run yet.
+**Where this leaves things.** Most strength claims are drafts. On 31 December second readers (AI systems) checked some of them, each under stated conditions; the table below and [the index of reviews](../reviews/INDEX.md) say which. The strongest ones depend on long chains of unaudited arguments. The firmest results are those listed as Lean-checked, each with the assumptions stated in its entry. That word first repeated what the sources report. On 1 January 2027 the workflow in this repository built all three Lean packages with success ([details](../lean/CI.md#the-first-run)).
 
 ## Timeline of all 82 branches
 

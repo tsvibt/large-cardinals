@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's written guidance of 24 to 30 December 2026, a guide to simplification and a list of questions by cardinal written by AI systems, and a checked list of the project lead's directions, with examples from the project's notes up to 31 December. The sources are in the private working repository. Not peer reviewed.
 
+Revised on 2027-01-01 by Anthropic Claude (model claude-opus-5-6): on that day Tsvi Benson-Tilsen widened the scope of the search. Rules 45 to 47 are new, and rule 7 was changed. Before that day infinite principles were outside the search, and statements that build pieces of models were recorded but not looked for.
+
 These are heuristics, not a procedure. They go with the [criteria](criteria.md), which say what a good find looks like and explain the principles named here. Bounds and equivalences given as examples are **drafts** unless the text says otherwise.
 
 Each rule is marked. **D** is direction set by Tsvi Benson-Tilsen. **G** is guidance that an AI system wrote from his direction and the project adopted. **S** is an AI system's own working suggestion, not his rule.
@@ -20,7 +22,7 @@ Each rule is marked. **D** is direction set by Tsvi Benson-Tilsen. **G** is guid
    - Nothing there: the region is free, and it is worth collecting more than one candidate.
    - A simple finite principle with no lower bound: the missing lower bound is the task.
    - A simple finite principle with its strength established: the region is taken, so choose a different one.
-7. **Search early and widely.** (D) Look in the literature and in the project's own records. Search by operation, by other wordings and by strength. Infinite principles are outside this search. Friedman's papers are the obvious first stop but not the only one; Shelah's are another. One quick pass is not enough to rely on.
+7. **Search early and widely.** (D) Look in the literature and in the project's own records. Search by operation, by other wordings and by strength. Infinite principles are outside this search, except statements about one countable object (rule 45). Friedman's papers are the obvious first stop but not the only one; Shelah's are another. One quick pass is not enough to rely on.
 8. **Know what a failed search means.** (G) It leaves priority open.
 
 ## C. Getting from a cardinal to a finite statement
@@ -94,3 +96,11 @@ The moves are direction (D). The advice on using them is guidance (G).
 42. **Hand over cleanly.** (G) Leave the statement, an example, the nearest prior work, the first open step, and a decision: continue, simplify or redirect. Keep negative results. Since 28 December "redirect" applies to the search for candidates, not to proof work.
 43. **Carry on with Lean alongside the search.** (D) Formalize the main principles while looking for new ones.
 44. **Record who checked a result.** (D) It may be the AI system that wrote it, another AI system, or outside people with their own tools. That an independent check is worth more is an AI system's reading of this direction. (S)
+
+## G. The wider scope, since 1 January 2027
+
+The conditions are in [criteria.md](criteria.md#scope-since-1-january-2027), which also explains the class names. These rules say what they mean for the search.
+
+45. **Look at higher classes too.** (D; the advice is S.) Besides Π⁰₁ and Π⁰₂, a statement may be Π⁰₃, Π⁰₄ or Σ¹₁ if it is a particularly good one. Good reasons are a strength that nothing else in the collection reaches, or a statement that is simpler once its quantifiers are left aside. When a clean finite form needs stages, rounds or a list of sizes, try the version with one more quantifier, or with one infinite object, before adding machinery. Then ask whether the two are equivalent, and over which base theory.
+46. **Keep a model fragment, and mark it.** (D) A statement that builds finite pieces of a countable model may be kept in the collection. It must carry a visible mark of its own that says it is less interesting because it is less simple. Rule 14 still holds for statements meant to be simple.
+47. **Record class and kind with every principle.** (S) Give the class as written, any lower class that is proved with its base theory and source, and the kind: combinatorial statement or model-fragment construction. Add a line to [complexity-and-kind.md](complexity-and-kind.md).

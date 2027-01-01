@@ -16,10 +16,10 @@ There are 31 pages: 29 on principles of this project, and 2 on questions from th
 - **Con(T)** says that the theory T proves no contradiction. **R(T)** says more: whenever T proves that a mechanical search succeeds, it does succeed.
 - **PA** is Peano arithmetic. **ZFC** is the usual set theory.
 - **T** is ZFC with the [finite subtlety scheme](../definitions/finite-subtlety-scheme.md): for each standard number d, an axiom that there is a d-subtle cardinal. These cardinals lie far below measurable ones.
-- **Status** is the status of the bounds in the row, in the words defined in [AGENTS.md](../AGENTS.md#status-words). "Draft" means an argument on paper by an AI system, not independently checked. "Checked by a second reader" means by an AI system; [the index of reviews](../reviews/INDEX.md) lists the reviews made here. "Lean-checked" here means: reported by the source, and **not yet rebuilt in this repository's continuous integration**, whose workflow is prepared and has not run.
+- **Status** is the status of the bounds in the row, in the words defined in [AGENTS.md](../AGENTS.md#status-words). "Draft" means an argument on paper by an AI system, not independently checked. "Checked by a second reader" means by an AI system; [the index of reviews](../reviews/INDEX.md) lists the reviews made here. "Lean-checked" here means: reported by the source, in a package that **was rebuilt with success in this repository's continuous integration on 1 January 2027** ([what that shows](../lean/CI.md#the-first-run)).
 - The principles themselves are open unless the row says otherwise: no proof from ZFC alone and no refutation is known here.
 
-The pages give the sources, the exact base theories and the weaker bounds.
+The pages give the sources, the exact base theories and the weaker bounds. How many quantifiers each statement has, and which ones build pieces of a model, is listed in [complexity and kind](../method/complexity-and-kind.md).
 
 ## Project principles
 
