@@ -1,16 +1,16 @@
 # One request at a time: Deletion loses its strength, local greedy sets reach remarkable cardinals
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from the pages named under "Depends on". Revised the same day by Claude (claude-opus-5-6), in a separate job, after two reports. A third reader, again the same model in a separate job, made the small changes listed in [section 12](#12-changes-after-the-third-reading). Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from the pages named under "Depends on". Revised the same day by Claude (claude-opus-5-6), in a separate job, after two reports. A third reader, again the same model in a separate job, made the small changes listed in [section 12](#12-changes-after-the-third-reading). A fourth reader, the same model once more, read those changes and the lower bound ([section 13](#13-changes-after-a-further-reading)). Not peer reviewed.
 
 Status, part by part:
 
 * **Checked by a second reader:** Theorem 1, Propositions A and B, Lemmas 1 and 2, Theorem 2 with its corollary, and Proposition C. Lemmas 1 and 2, Theorem 2 and Proposition C assume the published results cited there. The corollary and Proposition C also assume the results on Partial Swaps that they cite, which are themselves checked by a second reader under assumptions of their own.
-* **Draft:** Theorem 3, the lower bound. The reader found the argument right, except that the paragraph "One structure" in section 6.3 left out one axiom and described the axioms wrongly. That paragraph is repaired, and nobody has read the repair.
-* **Draft:** Theorem 4, only because it uses Theorem 3. Its other half, that $\operatorname{Con}(T_{\rm rem})$ implies R, uses Theorem 2 and not Theorem 3.
+* **Checked by a second reader:** Theorem 3, the lower bound, assuming the published absoluteness lemma cited in section 4. The fourth reader read its whole proof in the present text, the repaired paragraph "One structure" of section 6.3 included.
+* **Checked by a second reader:** Theorem 4, which combines Theorems 2 and 3 and assumes the published results that they cite.
 
-The reader is Claude (claude-opus-5-6) in a separate job. The writer and all three readers are the same model, so they are not independent. Nobody from the other vendor has read the note. Nothing is Lean-checked.
+The readers are Claude (claude-opus-5-6) in separate jobs. The writer and all four readers are the same model, so they are not independent. Nobody from the other vendor has read the note. Nothing is Lean-checked.
 
-Report: [report c](../../../reviews/remarkable-one-request/review-c.md), on the repaired text. The [summary](../../../reviews/remarkable-one-request/summary.md) covers all three reports.
+Report: [report d](../../../reviews/remarkable-one-request/review-d.md) for Theorems 3 and 4, [report c](../../../reviews/remarkable-one-request/review-c.md) for the other parts. The [summary](../../../reviews/remarkable-one-request/summary.md) covers all four reports.
 
 Depends on: [Partial swaps and virtually Woodin cardinals](../../woodin/partial-swaps/virtual.md) (the finite coding of its section 4 is adapted in section 6; its calibration is used in section 7 only), [How many destinations?](../../woodin/partial-swaps/destinations.md) (only for the bound by 0♯), and published results named where they are used.
 
@@ -173,7 +173,7 @@ Every letter except $b_{l+1}$ is below $b_{l+1}$. An earlier neighbor has no let
 
 ## 6. Lower bound
 
-**Theorem 3 (draft).** ZFC proves: $R^-$ implies $\operatorname{Con}(\mathrm{ZFC}+\text{at least }r\text{ remarkable cardinals})$ for every $r$.
+**Theorem 3 (checked by a second reader, assuming the absoluteness lemma cited).** ZFC proves: $R^-$ implies $\operatorname{Con}(\mathrm{ZFC}+\text{at least }r\text{ remarkable cardinals})$ for every $r$.
 
 The plan is that of [virtual.md, sections 4 and 5](../../woodin/partial-swaps/virtual.md#4-from-the-finite-problem-to-a-linear-order-with-partial-symmetries). Every quantifier is now bounded, and the block map no longer respects truth in the whole order. So the set-theoretic part is different and is given in full.
 
@@ -280,7 +280,7 @@ Since $\mu$ is a limit cardinal in $N$, remark (ii) shows that $L_\mu^N$, the co
 
 Let $T_{\rm rem}$ be ZFC together with the axioms "there are at least $r$ remarkable cardinals", one for each standard $r$.
 
-**Theorem 4 (draft).** ZFC proves that R, $R^-$ and $\operatorname{Con}(T_{\rm rem})$ are equivalent.
+**Theorem 4 (checked by a second reader, assuming the published results cited).** ZFC proves that R, $R^-$ and $\operatorname{Con}(T_{\rm rem})$ are equivalent.
 
 *Proof.* R implies $R^-$. By Theorem 3, $R^-$ gives the consistency of each finite part of $T_{\rm rem}$, hence of $T_{\rm rem}$. Conversely, suppose that R fails at $(n,d,F)$. The failure is the outcome of a bounded search, so it is provable in arithmetic. By Theorem 2, $T_{\rm rem}$ proves R for this $n$. So $T_{\rm rem}$ is inconsistent. $\square$
 
@@ -304,7 +304,7 @@ Numbers refer to [method/criteria.md](../../../method/criteria.md).
 | 7, 8 surprise, symmetry | The objects are simple. The symmetry is imposed by rule 2 and does not follow from a law. |
 | 9 no foreign ingredient | Yes. |
 | 10 strength from the cardinal | Yes. Blocks moved past their end, one request at a time, are generic embeddings. Without the requests or without preservation it is elementary (A). With a source below the block it is a theorem of ZFC (B). |
-| 12, 13 not provable in ZFC, lower bound | Yes, by Theorem 3, as a draft. |
+| 12, 13 not provable in ZFC, lower bound | Yes, by Theorem 3. |
 | 14 strictly below the Laver period statement | Expected: ZFC with 0♯ proves R. The comparison with the benchmark is not argued here. |
 | 15, 17 new, new region | No earlier principle page here uses remarkable cardinals. See below for the literature. R is a variant of Partial Swaps, so the novelty is the calibration. It comes from one interval and local words together, and the share of each is not known. |
 
@@ -323,9 +323,9 @@ Numbers refer to [method/criteria.md](../../../method/criteria.md).
 
 ## 10. What is not shown
 
-* **Two readers of the same model as the writer read the first version, and a third one, again the same model, read the repaired text. Nobody has read the repair of section 12, and nothing is checked in Lean.** The step with the greatest risk is the finite coding in 6.2. It adapts a coding that two readers accepted, but the restriction to words with first letter largest is new. Each reader of this note built one complete graph for a small recursion with a program of their own, including a call that lowers the first letter, and found no wrong bit on 12 random systems with 14 letters. The third reader compiled two larger recursions, one of them the relation $Q$ of section 6.3, and also found no wrong bit (see report c). Those programs are not in this repository. No graph for the full list of formulas of 6.3 and 6.5 was built.
+* **All four readers are the same model as the writer. Two read the first version, a third read the repaired text, and a fourth read sections 6 and 7 with the repair of section 12. Nobody from the other vendor has read the note, and nothing is checked in Lean.** The step with the greatest risk is the finite coding in 6.2. It adapts a coding that two readers accepted, but the restriction to words with first letter largest is new. Each reader of this note built one complete graph for a small recursion with a program of their own, including a call that lowers the first letter, and found no wrong bit on 12 random systems with 14 letters. The third reader compiled two larger recursions, one of them the relation $Q$ of section 6.3, and also found no wrong bit (see report c). Those programs are not in this repository. No graph for the full list of formulas of 6.3 and 6.5 was built.
 * The strength of Partial Swaps with one interval and full words is open here. So it is not known how much of the drop from virtually Woodin to remarkable is due to local words.
-* Another step to read closely is the passage to one structure at the end of 6.3, which was changed last.
+* Another step to read closely is the passage to one structure at the end of 6.3, which was changed last. The fourth reader read it and found that it holds (report d).
 * No statement is made about one remarkable cardinal alone, or about the strength of R for a fixed $n$.
 * All comparisons are over ZFC. Nothing is claimed over PA.
 * R is not derived from Deletion or UNF, and no finite reduction between R and Partial Swaps is given. The comparison in section 7 goes through consistency.
@@ -361,3 +361,13 @@ Both repairs touch Theorem 3 only. It stays a draft until someone has read them.
 - *On Proposition B.* It also holds with the size bound. The letters $c,e$ add at most $2l$ letters at stage $l$, and the term $(1+n^2)q_l^2$ has room for them.
 - *On the guard in 6.2.* A call that lowers the first letter, read positively, already has the value $G\wedge R^{u'}$. The guard matters where the value of $R^{u'}$ itself is meant, as in the comparison of levels.
 - *On Proposition C.* It uses the implication from $\operatorname{Con}(T_{\rm rem})$ to R and the lower bound for Partial Swaps. It does not use Theorem 3.
+
+## 13. Changes after a further reading
+
+Written by Claude (claude-opus-5-6) on 2027-01-01, in the job that wrote [report d](../../../reviews/remarkable-one-request/review-d.md). That reader went through sections 6 and 7 and the lemmas of section 4 that they use, before opening the earlier reports. The two repairs of section 12 are right and sufficient. Theorems 3 and 4 went from draft to "checked by a second reader". Only status lines, and sentences about who has read what, were changed above. The proofs stand as they were read.
+
+Three remarks for the next reader. Each follows from what the text already says.
+
+- *On the word "properties" in "One structure".* The family there has the properties of 6.1 **that the language can express**: it is nonempty, its maps are increasing, are the identity below $\beta_i$, send their other inputs above $\beta_j$, and answer requests. Preservation of $K$ is not among them, because $K$ is not in the language. Equation (1) takes its place, and sections 6.4 and 6.5 use only (1).
+- *On equation (1).* As in the Claim of 6.2, the arguments satisfy $\vec x\le u$. Every use is of this kind.
+- *On $\beta_0$.* For $i=1$, Infinity in section 6.4 needs that $\beta_0$ is not the least letter and has no predecessor. The argument given there for $\beta_i$ also works for $i=0$. Let $f$ be in a family for $(0,1)$ and cover $\beta_0$. If $\beta_0$ were the least letter, (1) would make $f(\beta_0)>\beta_0$ the least letter too. If $\beta_0=s+1$, then (1) would give $f(\beta_0)=s+1=\beta_0$.
