@@ -11,7 +11,7 @@ Written by Claude (claude-opus-5-6) on 2026-12-31 from the files in this folder,
 
 **Where it stands.**
 
-- Upper bound: ZFC with one 2-huge cardinal proves F. Later drafts lower this hypothesis.
+- Upper bound: ZFC with one 2-huge cardinal proves F. Later notes lower this hypothesis. One almost 2-huge cardinal, or the weaker hypothesis B, suffices: this is checked by a second reader (Claude), assuming the tree construction in the [upper referee report](../../results/f/full-domain-triples/reports/F-upper-bound-audit.md), which is a draft ([report](../../reviews/2026-12-31-claude-f-upper-almost-2-huge-summary.md)). The hypotheses below B are drafts.
 - Lower bound: F gives R(T) for theories T that grow stronger from note to note. Every bound past the first ones rests on the same earlier interpretation of set theory in F.
 - **Open:** does one huge cardinal prove F? Does F give R(ZFC with one huge cardinal)? Most folders below work on one of these two questions.
 - LT, the claim that first-row periods of Laver tables grow without bound, implies F (draft).
@@ -52,7 +52,7 @@ Note on status. The [upper report](full-domain-triples/reports/F-upper-bound-aud
 
 | folder | question | outcome | status | source branch |
 |---|---|---|---|---|
-| [exact-structural-reflection](exact-structural-reflection/README.md) | How much stronger can both bounds be made? | Lower: reflection for ZFC with an extendible, then an almost huge cardinal, then a rising sequence of structural reflection axioms. Upper: an almost 2-huge cardinal, and a weaker hypothesis. | draft | `cardinals/f-exact-structural-reflection` |
+| [exact-structural-reflection](exact-structural-reflection/README.md) | How much stronger can both bounds be made? | Lower: reflection for ZFC with an extendible, then an almost huge cardinal, then a rising sequence of structural reflection axioms. Upper: an almost 2-huge cardinal, and a weaker hypothesis. | draft; the upper bound is checked by a second reader | `cardinals/f-exact-structural-reflection` |
 | [columns-and-reflection](columns-and-reflection/README.md) | Can the lower bound go further, and how strong is the one-column principle C used in its proof? | A higher lower bound from maps that also preserve truth in taller parts of the universe. F implies C and gives reflection for Peano arithmetic plus C. An earlier suggestion for proving C is corrected. | draft (two partial notes: open) | `cardinals/f-columns-and-reflection` |
 | [hod-and-hugeness](hod-and-hugeness/README.md) | How close is F to reflection for a huge cardinal? | F gives one of two things: reflection for ZFC with a proper class of superhuge cardinals, or reflection for a theory in which the HOD Hypothesis (a statement on definable sets) fails. | draft | `cardinals/f-hod-and-hugeness` |
 | [canonical-model](canonical-model/README.md) | Can the HOD Hypothesis be avoided by using a canonical inner model? | F gives reflection for ZFC with many extendible cardinals and a model without full choice. One way to recover choice is shown impossible. Parts rest on an outside manuscript the note did not verify. | draft | `cardinals/f-goldberg-n` |

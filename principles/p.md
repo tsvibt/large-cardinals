@@ -4,7 +4,7 @@ Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry P and the
 
 The mathematics was written by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen. The sources also call P "overlapping triples" or "the triple principle".
 
-In short: P asks for finite multiplication tables in which arbitrarily many marked levels can be visited three at a time. It was proposed as a principle for huge cardinals. A draft then gave an elementary construction, so P is no longer a candidate for large cardinal strength. It remains useful as a comparison for [F](f.md).
+In short: P asks for finite multiplication tables in which arbitrarily many marked levels can be visited three at a time. It was proposed as a principle for huge cardinals. A later note then gave an elementary construction, so P is no longer a candidate for large cardinal strength. It remains useful as a comparison for [F](f.md).
 
 ## Finite statement
 
@@ -53,12 +53,13 @@ Kind of origin: **a large cardinal.** P was extracted from a huge embedding j. I
 | bound | kind | status | source |
 |---|---|---|---|
 | ZFC + one huge cardinal proves P | paper proof | draft, replaced by the next row | [first note, §2](../results/huge/overlapping-triples/2026-12-26-fixed-huge-candidates/README.md#2-why-one-huge-cardinal-is-a-natural-source) |
-| P holds, with a primitive recursive construction. The source says that the proof can be carried out in primitive recursive arithmetic, in particular in PA. | paper proof | draft, checked by the source only against its own earlier argument | [the construction](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md), [endpoints](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/endpoints.md), [lift](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/lift.md) |
-| Exact smallest number w(k) of levels below the top for k marks: w(2) = 2 and w(k+1) = 1 + 2^(w(k)−1). The values start 2, 3, 5, 17, 65537. | paper proof | draft | [the construction, §4](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md#4-why-this-width-is-minimal) |
+| P holds, by finite induction with a primitive recursive construction. | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming the parts it uses of four earlier notes, which are drafts: [summary of two reports](../reviews/2026-12-31-claude-p-elementary-construction-summary.md) | [the construction](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md), [endpoints](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/endpoints.md), [lift](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/lift.md) |
+| The proof can be carried out in primitive recursive arithmetic, in particular in PA. | outline of a formalization | draft | [the construction, §6](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md#6-strength-and-bounds-on-the-computation) |
+| Exact smallest number w(k) of levels below the top for k marks: w(2) = 2 and w(k+1) = 1 + 2^(w(k)−1). The values start 2, 3, 5, 17, 65537. | paper proof | checked by a second reader (Claude, claude-opus-5-6), with the same assumption: [same summary](../reviews/2026-12-31-claude-p-elementary-construction-summary.md) | [the construction, §4](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md#4-why-this-width-is-minimal) |
 | Large cardinal lower bound | none | none claimed by any source | [lower-bound notes](../results/huge/overlapping-triples/2026-12-26-huge-lower/README.md) |
 | Lean | none | none | |
 
-As a consequence, if PA is consistent then P does not imply Con(PA) over PA (same source). Nothing follows about F or the Laver period principle.
+As a consequence, if PA is consistent then P does not imply Con(PA) over PA (draft, same §6). Nothing follows about F or the Laver period principle.
 
 ## Variants
 
@@ -72,4 +73,4 @@ As a consequence, if PA is consistent then P does not imply Con(PA) over PA (sam
 - **P is not evidence for huge cardinals.** The elementary construction, if right, removes the need for them.
 - **Refuted:** a comparison of chain lengths proposed in [one lower-bound note](../results/huge/overlapping-triples/2026-12-26-huge-lower-5/README.md). The counterexamples are in [a later note](../results/huge/overlapping-triples/2026-12-26-huge-elementary-6/README.md) (draft).
 - **Refuted:** the revised squared-logarithm bound of [the next lower-bound note](../results/huge/overlapping-triples/2026-12-26-huge-lower-6/README.md). The counterexample has [six marks](../results/huge/overlapping-triples/2026-12-26-huge-elementary-7/README.md) (draft).
-- One lower-bound note left open whether w(k) outgrows every primitive recursive function. The formula for w(k) above answers this in the negative, if that draft is right. This last remark is made by the writer of this page; the older note does not record it.
+- One lower-bound note left open whether w(k) outgrows every primitive recursive function. The formula for w(k) above answers this in the negative, if that argument is right. This last remark is made by the writer of this page; the older note does not record it.

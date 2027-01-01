@@ -24,17 +24,17 @@ The pages give the sources, the exact base theories and the weaker bounds.
 
 | code | name | tied to | best bounds in one line | status | page |
 |---|---|---|---|---|---|
-| F | Full-Domain Triples | [huge](../definitions/huge.md) and [2-huge](../definitions/n-huge.md) | Above: one [almost 2-huge](../definitions/almost-2-huge.md) cardinal, or a weaker rank hypothesis. Below: R(ZFC + an [almost huge](../definitions/almost-huge.md) cardinal), and more. In Lean, above: one measure of 2-huge type; below: R(ZFC + a [diagonal Mahlo](../definitions/diagonal-mahlo.md) iteration). | draft; the two Lean bounds are Lean-checked | [f.md](f.md) |
+| F | Full-Domain Triples | [huge](../definitions/huge.md) and [2-huge](../definitions/n-huge.md) | Above: one [almost 2-huge](../definitions/almost-2-huge.md) cardinal, or a weaker rank hypothesis. Below: R(ZFC + an [almost huge](../definitions/almost-huge.md) cardinal), and more. In Lean, above: one measure of 2-huge type; below: R(ZFC + a [diagonal Mahlo](../definitions/diagonal-mahlo.md) iteration). | checked by a second reader: the upper bound on paper, assuming a tree construction that is a draft. draft: the lower bound on paper. The two Lean bounds are Lean-checked | [f.md](f.md) |
 | Q | Marked Quadruples | [2-huge](../definitions/n-huge.md) | Above: one 2-huge cardinal. Q implies F, so it has every lower bound of F. | the upper bound in Lean's form, and Q ⇒ F, are Lean-checked; the rest is draft | [q.md](q.md) |
 | PF | Partial Functions | the same as F | Equivalent to F over PA. | the equivalence is checked by a second reader (AI agents, reported by the source); the bounds are draft | [pf.md](pf.md) |
 | FC | Expression Colors | the same as F | Equivalent to F over PA. | draft | [fc.md](fc.md) |
-| P | Bare Triples | [huge](../definitions/huge.md) | Provable by elementary means, so it has no large cardinal strength. | draft | [p.md](p.md) |
+| P | Bare Triples | [huge](../definitions/huge.md) | Provable by elementary means, so it has no large cardinal strength. | checked by a second reader: the construction, assuming parts of earlier notes that are drafts. draft: that the proof can be carried out in Peano arithmetic | [p.md](p.md) |
 
 ### Replay Windows and its relatives (Woodin cardinals)
 
 | code | name | tied to | best bounds in one line | status | page |
 |---|---|---|---|---|---|
-| RW | Replay Windows | [Woodin](../definitions/woodin.md) | Above: [infinitely many Woodin cardinals](../definitions/infinitely-many-woodins.md). Below: Con(ZFC + one Woodin cardinal). | draft. Lean-checked: the upper bound for the ordinary numbers, and the lower bound **only with a theorem of Koellner and Woodin as an unproved hypothesis** | [rw.md](rw.md) |
+| RW | Replay Windows | [Woodin](../definitions/woodin.md) | Above: [infinitely many Woodin cardinals](../definitions/infinitely-many-woodins.md). Below: Con(ZFC + one Woodin cardinal). | checked by a second reader: the upper bound on paper. draft: the lower bound on paper. Lean-checked: the upper bound for the ordinary numbers, and the lower bound **only with a theorem of Koellner and Woodin as an unproved hypothesis** | [rw.md](rw.md) |
 | ET | Extremal trees, also Conflicting Trees | the same as RW | Equivalent to RW over PA. | draft | [et.md](et.md) |
 | 3Q | Three Questions | the same as RW | Equivalent to RW over PA. | draft | [3q.md](3q.md) |
 | FP | Finite pile | the same as RW | Equivalent to RW over PA. | draft | [fp.md](fp.md) |
@@ -45,7 +45,7 @@ The pages give the sources, the exact base theories and the weaker bounds.
 
 | code | name | tied to | best bounds in one line | status | page |
 |---|---|---|---|---|---|
-| UNF | Unique normal forms | [Vopěnka](../definitions/vopenka.md) | Above: one Vopěnka cardinal. Below: reflection for ZFC with [proper classes of strong and of Woodin cardinals](../definitions/strong-and-woodin-classes.md). | draft | [unf.md](unf.md) |
+| UNF | Unique normal forms | [Vopěnka](../definitions/vopenka.md) | Above: one Vopěnka cardinal. Below: reflection for ZFC with [proper classes of strong and of Woodin cardinals](../definitions/strong-and-woodin-classes.md). | checked by a second reader: the upper bound. draft: the lower bound | [unf.md](unf.md) |
 | JI | One infinite jump system (not a finite statement) | [Vopěnka](../definitions/vopenka.md) | Above: one Vopěnka cardinal. JI implies UNF. | draft | [ji.md](ji.md) |
 | BJ | Blocks of Copying Jumps | [supercompact](../definitions/supercompact.md) | Above: one Vopěnka cardinal, by way of a hypothesis on iterated supercompactness. Below: nothing known. | draft; lower bound open | [bj.md](bj.md) |
 | GW | Greedy Words, with m intervals | [Vopěnka](../definitions/vopenka.md) | Above: m Vopěnka cardinals. Below: Con(ZFC + m−1 Vopěnka cardinals). | draft | [gw.md](gw.md) |

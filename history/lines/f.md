@@ -25,7 +25,7 @@ A **lower bound** for F says that F implies reflection (or consistency) for a st
 
 | question | best answer on these branches | status |
 |---|---|---|
-| upper bound | ZFC with one almost 2-huge cardinal proves F; weaker hypotheses about maps between ranks also suffice | draft |
+| upper bound | ZFC with one almost 2-huge cardinal proves F; weaker hypotheses about maps between ranks also suffice | checked by a second reader for almost 2-huge and for the hypothesis B, assuming a tree construction that is a draft ([report](../../reviews/2026-12-31-claude-f-upper-almost-2-huge-summary.md)); draft for the weaker ones |
 | lower bound | F implies reflection for a theory called T\_\*, which includes ZFC with a proper class of extendible cardinals | draft, conditional on the earlier steps |
 | F from one huge cardinal | one longer row is missing | open |
 | reflection for one huge cardinal from F | reduced to questions about one measure and one list of tests | open |
@@ -56,6 +56,7 @@ A **lower bound** for F says that F implies reflection (or consistency) for a st
 - **Question:** how strong is F, from below and from above?
 - **Approach:** a rising series of lower bounds, and an upper bound from maps between ranks (initial pieces of the universe of sets).
 - **Outcome:** draft, conditional as said above. Lower bounds: reflection for ZFC with an extendible cardinal, then with an almost huge cardinal, then with an almost huge cardinal below an extendible one, and then for a strictly rising sequence of theories of "exact structural reflection". Upper bounds: one almost 2-huge cardinal proves F. So does a weaker hypothesis, called B there.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: the two upper bounds are now checked by a second reader, assuming the tree construction in the [upper referee report](../../results/f/full-domain-triples/reports/F-upper-bound-audit.md), which is a draft ([report](../../reviews/2026-12-31-claude-f-upper-almost-2-huge-summary.md)). The lower bounds stay draft.
 - **Review:** the folder holds review reports by AI agents. The parts read for this history report no fatal error in the new steps, given the earlier ones. The imported files are still marked draft.
 - **Limits and dead ends:** no result about one huge cardinal. The union of the rising sequence was left open here; the next branch proposes an answer.
 - **Text:** [README](../../results/f/exact-structural-reflection/README.md), [lower bound](../../results/f/exact-structural-reflection/F-exact-structural-reflection.md), [upper bound](../../results/f/exact-structural-reflection/F-almost-2-huge-upper.md).

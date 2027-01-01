@@ -77,7 +77,7 @@ Whether RW holds is **open** in the sense that it is proved only from large card
 
 | bound | kind | status | where |
 |---|---|---|---|
-| ZFC with infinitely many Woodin cardinals proves RW | paper proof | draft | [overview](../results/rw/replay-windows/README.md#claims-to-check), [original draft, section 2](../results/rw/replay-windows/replay-windows.md) |
+| ZFC with infinitely many Woodin cardinals proves RW | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming the published Martin–Steel theorem: [summary of two reports](../reviews/2026-12-31-claude-rw-upper-woodin-summary.md) | [overview](../results/rw/replay-windows/README.md#claims-to-check), [original draft, section 2](../results/rw/replay-windows/replay-windows.md) |
 | If Mathlib's universe of sets has infinitely many Woodin cardinals, then RW holds for the ordinary natural numbers | Lean | Lean-checked | `ReplaySteel.RW_of_infinitely_many_Woodins` in [ReplaySteel.lean](../lean/replay-windows/steel/ReplaySteel.lean) |
 | Projective determinacy implies RW | Lean | Lean-checked | `Replay.RW_of_PD` in [Upper.lean](../lean/replay-windows/Replay/Upper.lean) |
 | In any model of ZFC with a Woodin sequence, RW holds for that model's own natural numbers and boards | Lean | Lean-checked | `ReplaySteel.Internal.Finite.diagonal` in [Boards.lean](../lean/replay-windows/steel/ReplaySteel/Boards.lean) |
@@ -110,3 +110,8 @@ Small changes of rule can remove the strength. The [table of controls](../result
 - **Simulation cost.** The audit counts twelve rounds for each simulated round. The Lean proof uses $8k+2$ rounds in all.
 - **Out of date.** The [proof guide for Lean](../results/rw/replay-windows/lean-handoff.md) was written before the Lean work and describes its targets as unproved.
 - No refutation or retraction of RW is recorded in the sources.
+
+## Review notes
+
+- **2026-12-31, lower bound from one Woodin cardinal** (PA with RW proves Con(ZFC with one Woodin cardinal)). Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proof: [report a](../reviews/2026-12-31-claude-rw-lower-one-woodin-a.md) says "holds as written", [report b](../reviews/2026-12-31-claude-rw-lower-one-woodin-b.md) says "holds with repairs named". The [summary](../reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md) keeps the lower verdict. No error was found. One gap stands: the proof needs the Koellner–Woodin theorem in a coded form that covers every axiom code at once, and the text does not write that form down or prove it. The status stays **draft**.
+- **2026-12-31, the Lean theorems compared with the words.** Note by Claude (claude-opus-5-6). Two readers of one vendor compared the Lean statements with this page and the guides: [report a](../reviews/2026-12-31-claude-rw-lean-statements-a.md) and [report b](../reviews/2026-12-31-claude-rw-lean-statements-b.md) both say "holds with repairs named". The [summary](../reviews/2026-12-31-claude-rw-lean-statements-summary.md) keeps that verdict. No error and no gap stands. Seven wording repairs to this page are [asked for](../ledger/2026-12-31-claude-review-rw-lean-statements.md). The main one: the lower bound in Lean is about one particular arithmetic sentence coding RW, and its agreement with other codings is checked only over the ordinary numbers. No Lean build was run. No status changed.

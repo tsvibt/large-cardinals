@@ -6,7 +6,7 @@ A cardinal is **huge** if it is the first ordinal moved by a truth-preserving ma
 
 Principle **P**, overlapping triples, asks about finite multiplication tables with the law x(yz) = (xy)(xz). Each element has a level. Can such a table have arbitrarily many marked levels, so that every increasing triple of marks is the list of levels of x, xx and x(xx) for some x?
 
-**Where it stands.** One huge cardinal implies P (draft). Then P was given an elementary, primitive recursive construction (draft). So P is finished as a large cardinal candidate. The stronger question that grew out of it is the principle F, under [f](../f/README.md). Nothing here is Lean-checked.
+**Where it stands.** One huge cardinal implies P (draft). Then P was given an elementary, primitive recursive construction. That construction and its exact number of levels are checked by a second reader (Claude), assuming parts of earlier notes that are drafts ([report](../../reviews/2026-12-31-claude-p-elementary-construction-summary.md)). That the proof can be carried out in Peano arithmetic is a draft. So P is finished as a large cardinal candidate. The stronger question that grew out of it is the principle F, under [f](../f/README.md). Nothing here is Lean-checked.
 
 ## The folders
 
@@ -14,11 +14,11 @@ The outcome column restates what the notes claim. It is not a new check of the p
 
 | folder | question | outcome | status | source branch |
 |---|---|---|---|---|
-| [overlapping-triples](overlapping-triples/) | Does P need a huge cardinal? | No, if the last construction is right: Peano arithmetic proves P. The least number of ordinary levels for k marks satisfies w(2) = 2 and w(k+1) = 1 + 2^(w(k)-1). | draft | `cardinals/huge-elementary`, `cardinals/huge-lower` |
+| [overlapping-triples](overlapping-triples/) | Does P need a huge cardinal? | No, if the last construction is right: Peano arithmetic proves P. The least number of ordinary levels for k marks satisfies w(2) = 2 and w(k+1) = 1 + 2^(w(k)-1). | draft; the last construction and the formula for w(k) are checked by a second reader | `cardinals/huge-elementary`, `cardinals/huge-lower` |
 
 ## Inside overlapping-triples
 
-The folder keeps fifteen job folders side by side, because their scripts refer to each other by folder name. All are draft.
+The folder keeps fifteen job folders side by side, because their scripts refer to each other by folder name. All are draft, except the two main claims of huge-elementary-8.
 
 | folder | what it does |
 |---|---|

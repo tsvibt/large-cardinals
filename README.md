@@ -39,7 +39,7 @@ The drafts on paper claim much more than this. No second reader has recorded a c
 
 **What failed.** Most early candidates did. Some examples:
 
-- [Bare Triples](principles/p.md), first drawn from a huge cardinal, has an elementary construction (draft).
+- [Bare Triples](principles/p.md), first drawn from a huge cardinal, has an elementary construction (checked by a second reader, assuming parts of earlier notes that are drafts; [report](reviews/2026-12-31-claude-p-elementary-construction-summary.md)).
 - [One public game](principles/s.md), aimed at Woodin cardinals, is provable in ZFC (draft).
 - A question on [shortening colorings and matchings together](results/strong/monochromatic-matchings/README.md) is refuted (by a draft proof).
 - Several principles aimed at supercompact cardinals turned out to need far less (draft).

@@ -35,4 +35,4 @@ Project notes cited by the atlas for this entry: [Upper draft](../results/f/exac
 
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
-- **[Full-Domain Triples](../principles/f.md)** (F). Upper bound: ZFC + B proves F. Status: draft. Source: §7 of the [draft](../results/f/exact-structural-reflection/F-almost-2-huge-upper.md); covered by the [referee report](../results/f/exact-structural-reflection/F-new-bounds-referee.md).
+- **[Full-Domain Triples](../principles/f.md)** (F). Upper bound: ZFC + B proves F. Status: checked by a second reader ([summary of two reports](../reviews/2026-12-31-claude-f-upper-almost-2-huge-summary.md)), assuming the tree construction in the [upper referee report](../results/f/full-domain-triples/reports/F-upper-bound-audit.md), which is a draft. Source: §7.1 of the [argument](../results/f/exact-structural-reflection/F-almost-2-huge-upper.md); covered by the [referee report](../results/f/exact-structural-reflection/F-new-bounds-referee.md).

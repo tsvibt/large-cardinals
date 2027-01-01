@@ -41,7 +41,7 @@ Project notes cited by the atlas for this entry: [Research guide](../results/pro
 
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
-- **[Bare Triples](../principles/p.md)** (P). It has a primitive recursive construction by finite induction (draft, [construction](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md)). No derivation in PA has been checked.
+- **[Bare Triples](../principles/p.md)** (P). It has a primitive recursive construction by finite induction ([construction](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md)). Status: checked by a second reader, assuming parts of earlier notes that are drafts ([report](../reviews/2026-12-31-claude-p-elementary-construction-summary.md)). That the proof can be carried out in PA is a draft. No derivation in PA has been checked.
 - **Prefix agreement**. PA proves the finite statement (draft). See [weakly compact](weakly-compact.md).
 - The step from **[Marked Quadruples](../principles/q.md)** to **[Full-Domain Triples](../principles/f.md)** needs only IΣ₁: `q_implies_f_isigma1`, **Lean-checked** as the source reports ([Statements.lean](../lean/cardinals/Cardinals/Triples/Statements.lean)).
 

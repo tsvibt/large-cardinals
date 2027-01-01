@@ -30,4 +30,4 @@ Project notes cited by the atlas for this entry: [Two collapses](../results/unf/
 
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
-- **[Unique Normal Forms](../principles/unf.md)** (UNF). Lower bound in ZF: over Peano arithmetic, UNF implies uniform Π⁰₂ reflection for ZF with at least k such cardinals, for each standard k. Status: draft, [small embeddings](../results/unf/copying-jumps/UNF-embeddings.md). The bounds with Choice, such as [strong and Woodin classes](strong-and-woodin-classes.md), start from four of them.
+- **[Unique Normal Forms](../principles/unf.md)** (UNF). Lower bound in ZF: over Peano arithmetic, UNF implies uniform Π⁰₂ reflection for ZF with at least k such cardinals, for each standard k. Status: checked by a second reader ([summary of two reports](../reviews/2026-12-31-claude-unf-lower-small-embeddings-summary.md)). Source: [small embeddings](../results/unf/copying-jumps/UNF-embeddings.md). The bounds with Choice, such as [strong and Woodin classes](strong-and-woodin-classes.md), start from four of them.

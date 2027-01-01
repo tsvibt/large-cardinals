@@ -86,7 +86,7 @@ The import header of the main note gives the principle the status **open**. Noth
 
 | bound | kind | status | where |
 |---|---|---|---|
-| One Vopěnka cardinal suffices | paper proof | draft | [Normal forms, section 4](../results/unf/copying-jumps/Normal-forms.md#4-upper-bound-from-a-vopěnka-cardinal) |
+| One Vopěnka cardinal suffices | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming a published theorem of Hamkins: [summary of two reports](../reviews/2026-12-31-claude-unf-upper-vopenka-summary.md) | [Normal forms, section 4](../results/unf/copying-jumps/Normal-forms.md#4-upper-bound-from-a-vopěnka-cardinal) |
 | PA with UNF proves uniform $\Pi^0_2$ reflection for ZFC with a proper class of strong cardinals and a proper class of Woodin cardinals, and for ZFC with infinitely many Woodin cardinals | paper proof | draft | [two successive collapses](../results/unf/copying-jumps/UNF-squares.md#1-proposed-result) |
 | The same for ZFC with one Woodin cardinal | paper proof by core models | draft | [core model argument](../results/unf/copying-jumps/UNF-core.md) |
 | The same for a proper class of cardinals $\kappa$ of Mitchell order $(2^\kappa)^+$ | paper proof | draft | [extender argument](../results/unf/copying-jumps/UNF-extenders.md) |
@@ -95,7 +95,7 @@ The import header of the main note gives the principle the status **open**. Noth
 | A lower bound at a supercompact cardinal | conjectured, needs a covering hypothesis | open | [supercompact reduction](../results/unf/copying-jumps/UNF-supercompact.md) |
 | A lower bound that matches the Vopěnka cardinal | conjectured | open | [Normal forms, section 5](../results/unf/copying-jumps/Normal-forms.md#5-strength-audit) |
 
-"A proper class" means that such cardinals occur above every ordinal. The bounds above "essentially subtle" rest on one earlier step, the [small embeddings](../results/unf/copying-jumps/UNF-embeddings.md) read off from UNF. A mistake there would affect them all. The two-collapse argument does not use the core model argument.
+"A proper class" means that such cardinals occur above every ordinal. The bounds above "essentially subtle" rest on one earlier step, the [small embeddings](../results/unf/copying-jumps/UNF-embeddings.md) read off from UNF. A mistake there would affect them all. That step itself is checked by a second reader (Claude, claude-opus-5-6; [summary of two reports](../reviews/2026-12-31-claude-unf-lower-small-embeddings-summary.md)). The bounds built on it stay drafts. The two-collapse argument does not use the core model argument.
 
 ## Variants
 

@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/huge-elementary, commit 9f28ae89a5b2, path jobs/2026-12-26-huge-elementary-8/README.md in the project's private working repository. Written 2026-12-26 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 2 links remapped, working-process wording restated. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/huge-elementary, commit 9f28ae89a5b2, path jobs/2026-12-26-huge-elementary-8/README.md in the project's private working repository. Written 2026-12-26 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for two claims. The claim that P holds, by finite induction with a primitive recursive construction (§§1 to 3, with the two linked files), and the formula for w(k) (§4) are checked by a second reader (Claude, claude-opus-5-6), assuming the parts they use of four earlier notes, which are drafts: [the action laws][P], [composition of labels][comp], [doubling][double] and [the generator argument][gen]. Provability in primitive recursive arithmetic and in PA (§6) and the smaller tables (§5) stay draft. Changes at import: 2 links remapped, working-process wording restated. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-p-elementary-construction-summary.md](../../../../reviews/2026-12-31-claude-p-elementary-construction-summary.md), for those two claims only.
 
 # The huge-cardinal triple principle has a primitive recursive construction
 

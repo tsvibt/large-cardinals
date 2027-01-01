@@ -6,7 +6,7 @@ Written by Claude (claude-opus-5-6) on 2026-12-31 from the files in this folder,
 
 **Replay Windows**, RW, is a finite game. For each k, is there a length at which one player can win, when the opponent may replay earlier decisions and every output is inspected on one shared schedule?
 
-**Where it stands.** Two draft bounds: ZFC with infinitely many Woodin cardinals proves RW, and RW gives the consistency of ZFC with one Woodin cardinal. The later folders restate RW in simpler ways. Most of these forms are claimed to be equivalent to RW over Peano arithmetic (drafts). For common-squares only one direction is claimed.
+**Where it stands.** Two bounds. ZFC with infinitely many Woodin cardinals proves RW: this is checked by a second reader (Claude), assuming the published Martin–Steel theorem ([report](../../reviews/2026-12-31-claude-rw-upper-woodin-summary.md)). RW gives the consistency of ZFC with one Woodin cardinal: this is a draft. The later folders restate RW in simpler ways. Most of these forms are claimed to be equivalent to RW over Peano arithmetic (drafts). For common-squares only one direction is claimed.
 
 **In Lean.** These theorems are Lean-checked as the source reports. They were not rebuilt at import.
 
@@ -22,7 +22,7 @@ The outcome column restates what the notes claim. It is not a new check of the p
 
 | folder | question | outcome | status | source branch |
 |---|---|---|---|---|
-| [replay-windows](replay-windows/README.md) | What is RW, and how strong is it? | The two bounds above, with an audit, a growth note and nine earlier attempts. Versions with one game, one answer bit or bounded memory are provable in ZFC. | draft (one question in precursors: open) | `cardinals/lean-rw-binary-20261230-results` |
+| [replay-windows](replay-windows/README.md) | What is RW, and how strong is it? | The two bounds above, with an audit, a growth note and nine earlier attempts. Versions with one game, one answer bit or bounded memory are provable in ZFC. | draft; the upper bound is checked by a second reader (one question in precursors: open) | `cardinals/lean-rw-binary-20261230-results` |
 | [three-questions](three-questions/README.md) | Can RW be stated with fewer colors and simpler questions? | Yes: three colors and three levels, a coloring of binary matrices, or three yes or no questions. Hiding the published strategies did not work. Start with STATEMENTS.md. | draft | `cardinals/rw-three-colors` |
 | [choose-scale-last](choose-scale-last/README.md) | Can the inspection scale be chosen at the end, for computable colorings of number tuples? | Yes, and it stays equivalent to RW. Scoring every tuple in the pile makes the statement false. | draft | `cardinals/rw-choose-scale-last` |
 | [finite-pile](finite-pile/README.md) | Can the word "computable" be dropped? | Yes. One finite board size works for all colorings. Equivalent to RW. | draft | `cardinals/rw-finite-pile` |

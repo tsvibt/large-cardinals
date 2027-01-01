@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/lean-rw-binary-20261230-results, commit c8560b2b198d, path jobs/2026-12-27-replay-windows/replay-windows.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: working-process remarks restated or cut. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/lean-rw-binary-20261230-results, commit c8560b2b198d, path jobs/2026-12-27-replay-windows/replay-windows.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The claim in section 2 that ZFC with infinitely many Woodin cardinals proves RW is checked by a second reader (Claude, claude-opus-5-6), assuming the published Martin–Steel theorem. Changes at import: working-process remarks restated or cut. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-rw-upper-woodin-summary.md](../../../reviews/2026-12-31-claude-rw-upper-woodin-summary.md), for that claim only.
 
 # Replay windows
 

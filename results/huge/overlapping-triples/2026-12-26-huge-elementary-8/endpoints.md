@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/huge-elementary, commit 9f28ae89a5b2, path jobs/2026-12-26-huge-elementary-8/endpoints.md in the project's private working repository. Written 2026-12-26 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: none. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/huge-elementary, commit 9f28ae89a5b2, path jobs/2026-12-26-huge-elementary-8/endpoints.md in the project's private working repository. Written 2026-12-26 by OpenAI Codex (GPT model; the source does not name the version). Status: checked by a second reader (Claude, claude-opus-5-6), as part of the proof of P in [the construction](README.md), assuming the earlier notes named in its header, which are drafts. Changes at import: none. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-p-elementary-construction-summary.md](../../../../reviews/2026-12-31-claude-p-elementary-construction-summary.md).
 
 # What survives moving an endpoint
 

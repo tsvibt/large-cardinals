@@ -54,5 +54,5 @@ Project notes cited by the atlas for this entry: [Finite schemes](../results/lav
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
 - **[Full-Domain Triples](../principles/f.md)** (F) and **[Marked Quadruples](../principles/q.md)** (Q). Upper bound: ZFC with one 2-huge cardinal proves both. Status: **Lean-checked** for the measure form, as the source reports. Theorems `twoHuge_proves_Q` and `twoHuge_proves_F` in [TwoHuge.lean](../lean/cardinals/Cardinals/Triples/TwoHuge.lean); explained in [TRIPLES.md](../lean/cardinals/TRIPLES.md).
-- For F the paper bound is lower: [almost 2-huge](almost-2-huge.md) is enough (draft).
+- For F the paper bound is lower: [almost 2-huge](almost-2-huge.md) is enough. Status: checked by a second reader, assuming the tree construction in the [upper referee report](../results/f/full-domain-triples/reports/F-upper-bound-audit.md), which is a draft ([report](../reviews/2026-12-31-claude-f-upper-almost-2-huge-summary.md)).
 - Delayed deletion: with a two-huge embedding one construction gives three passes, and a fourth pass by that route is **open**. See [two-huge interpolation](../results/delayed-deletion/upper-bound-attempts/DD-interpolation.md).

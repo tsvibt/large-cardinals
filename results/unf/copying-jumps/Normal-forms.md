@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/vopenka-copying-jumps, commit 14730b01e769, path jobs/2026-12-28-vopenka-copying-jumps/Normal-forms.md in the project's private working repository. Written 2026-12-29 by OpenAI Codex (GPT model; the source does not name the version). Status: open. Changes at import: none. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/vopenka-copying-jumps, commit 14730b01e769, path jobs/2026-12-28-vopenka-copying-jumps/Normal-forms.md in the project's private working repository. Written 2026-12-29 by OpenAI Codex (GPT model; the source does not name the version). Status: open, except for one claim. The claim in section 4 that ZFC with one Vopěnka cardinal proves UNF is checked by a second reader (Claude, claude-opus-5-6), assuming a published theorem of Hamkins. Changes at import: none. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-unf-upper-vopenka-summary.md](../../../reviews/2026-12-31-claude-unf-upper-vopenka-summary.md), for that claim only.
 
 # Copying jumps with unique normal forms
 

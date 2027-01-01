@@ -22,6 +22,7 @@ This page covers three things: the finite game Replay Windows (RW) and its simpl
 - **Question:** is there a finite game whose solution needs Woodin cardinals?
 - **Approach:** turn infinite games with determinacy into finite games in which decisions can be replayed.
 - **Outcome:** draft. ZFC with infinitely many Woodin cardinals proves RW. PA with RW proves the consistency of ZFC with one Woodin cardinal, using a theorem of Koellner and Woodin. RW lies strictly below the Laver period principle, given Hu's preprint and a consistency assumption.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: the first claim, RW from infinitely many Woodin cardinals, is now checked by a second reader, assuming the published Martin–Steel theorem ([report](../../reviews/2026-12-31-claude-rw-upper-woodin-summary.md)). The other two stay draft.
 - **What is too weak:** ZFC already proves the versions with one game, with a fixed number of different following games, with one answer bit, or with bounded memory. So the strength must come from new games that enter during play. See [one game](../../results/rw/replay-windows/one-game-investigation.md) and [how many games](../../results/rw/replay-windows/section-count-boundary.md).
 - **Dead ends:** nine earlier attempts are kept in [precursors](../../results/rw/replay-windows/precursors/README.md).
   - Folding games were dropped as candidates: both versions turned out provable in a [weak theory](../../results/rw/replay-windows/precursors/folds-zfc.md).
