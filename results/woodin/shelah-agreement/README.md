@@ -1,9 +1,15 @@
 # Shelah agreement: a finite statement in which a function sets how far a copy agrees
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from the repository pages linked below and the two web sources in section 9. Revised the same day by a second job of the same model after two readings. Section 11 lists the changes. Nothing here is peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from the repository pages linked below and the two web sources in section 9. Revised the same day by a second job of the same model after two readings. Section 11 lists the changes. Section 12 has the remarks of a third reader. Nothing here is peer reviewed.
 
-Status: draft. This holds for Theorems 1, 2 and 3a in their present form, and Theorem 3b is only an outline. The Lemma of section 5 is checked by a second reader (two readers, both Claude).
-Report: [reviews/shelah-agreement/summary.md](../../../reviews/shelah-agreement/summary.md)
+Status, part by part:
+
+- Theorem 1, the thinning lemma with the bounded form, the Lemma of section 5, Theorem 2 and Theorem 3a: **checked by a second reader**.
+- Theorem 3b: **draft**, and only an outline. Every sentence that denies a proof of SA from Woodin cardinals rests on it.
+- Theorem 3a for SA without clause 2(b), and a lower bound at a Shelah cardinal: **open**.
+
+Report: [summary of three reports](../../../reviews/shelah-agreement/summary.md). Two readers read an earlier text and said "holds with repairs named". The third read the whole repaired text and says "holds as written" for every part except 3b ([report c](../../../reviews/shelah-agreement/review-c.md)). All readers are Claude (claude-opus-5-6), the same model as the writer. They do not count as independent.
+
 Depends on: the definitions of [Shelah](../../../definitions/shelah.md) and [Woodin](../../../definitions/woodin.md) cardinals. No other result of this repository is used.
 
 ## 1. Results in short
@@ -12,11 +18,11 @@ Depends on: the definitions of [Shelah](../../../definitions/shelah.md) and [Woo
 
 | claim | status |
 |---|---|
-| **Theorem 1.** ZFC with one Shelah cardinal proves SA. | draft, full proof in section 4 |
-| SA is equivalent to a form with an explicit bound on the table, so it is Π⁰₁. | draft, proof at the end of section 4 |
+| **Theorem 1.** ZFC with one Shelah cardinal proves SA. | checked by a second reader, proof in section 4 |
+| SA is equivalent to a form with an explicit bound on the table, so it is Π⁰₁. | checked by a second reader, proof at the end of section 4 |
 | **Lemma** of section 5: kept words record bounded formulas. | checked by a second reader |
-| **Theorem 2.** If k may be chosen after f, one Woodin cardinal is enough (statement WA). | draft, proof in section 6 |
-| **Theorem 3a.** ZFC proves: SA implies Con(ZFC + a proper class of measurable cardinals). | draft, proof in sections 7.1 to 7.5 |
+| **Theorem 2.** If k may be chosen after f, one Woodin cardinal is enough (statement WA). | checked by a second reader, proof in section 6 |
+| **Theorem 3a.** ZFC proves: SA implies Con(ZFC + a proper class of measurable cardinals). | checked by a second reader, proof in sections 7.1 to 7.5 |
 | **Theorem 3b.** ZFC proves: SA implies Con(ZFC + a proper class of Woodin limits of Woodin cardinals). | draft, **outline** in section 7.6 |
 | Theorem 3a for SA without clause 2(b). | open |
 | SA gives back the consistency of a Shelah cardinal. | open |
@@ -73,7 +79,7 @@ Fix a letter k. Call a letter **low** if it is ≺ k. Relative to a set X_n of l
 
 **Order of the quantifiers.** ∀(d, Π, n) ∃(table, k) ∀f ∃(a, t) ∀m ∃e. The letter k comes before f. The letter t comes before the larger and larger sets that e has to handle.
 
-**Example of one use of rule 3.** Take d = 2 and the pattern of section 2, so "kept" records the order of levels. Let the low letters be numbers, each its own level. Let fx = x+1, and let px = x for even x and px = 0 for odd x. Suppose X_m has the low letters 0, 1, 2, 3, and t is one level above k. Let u = ap be a letter of the level of t with ux = px for low x and uk = k. Then e fixes 0, 1, 2, 3 and can send k to 8, t to 9 = f(8), and u to a letter of level 9 that acts as p below 9. It could not send k to 2, because (k, 3) is not kept and (2, 3) is. It could not send k to 7 once the pattern list also tests the equation uk = k, because p7 = 0. So the rule asks for a k̄ that is large, that looks like k to every test, and for which f(k̄) looks like t. This illustrates rule 3 only. It is not a whole table for SA.
+**Example of one use of rule 3.** Take d = 2 and the pattern of section 2, so "kept" records the order of levels. Let the low letters include the numbers, with the number i on level i. Let fx = x+1, and let px = x for even x and px = 0 for odd x. Suppose X_m has the low letters 0, 1, 2, 3, and t is one level above k. Let u = ap be a letter of the level of t with ux = px for low x and uk = k. Then e fixes 0, 1, 2, 3 and can send k to 8, t to 9 = f(8), and u to a letter of level 9 that acts as p below 9. It could not send k to 2, because (k, 3) is not kept and (2, 3) is. It could not send k to 7 once the pattern list also tests the equation uk = k, because p7 = 0. So the rule asks for a k̄ that is large, that looks like k to every test, and for which f(k̄) looks like t. This illustrates rule 3 only. It is not a whole table for SA.
 
 **Size.** Put s₀ = d+1 and s_{i+1} = (d+12)s_i^{d+1}. The **bounded form** of SA also asks that the table have at most s_{n+1} letters. As boxed, SA says "for every number there is a finite object" (Π⁰₂). The bounded form says "for every number, a finite check succeeds" (Π⁰₁), because levels can be renumbered below the number of letters. The thinning lemma at the end of section 4 shows that the two forms are equivalent.
 
@@ -283,9 +289,9 @@ Every set of V_Ω has a structure code on some D_b, so the cardinals |D_y| are u
 
 ### 7.6 Woodin cardinals (outline)
 
-This part follows the usual proof that a Shelah cardinal is a Woodin limit of Woodin cardinals. It is not written in full. The readers found that step 2 of the first version did not give what it said, and that step 4 left out a point about codes. Both steps are reworded here. Nobody has read the new wording.
+This part follows the usual proof that a Shelah cardinal is a Woodin limit of Woodin cardinals. It is not written in full. The readers found that step 2 of the first version did not give what it said, and that step 4 left out a point about codes. Both steps are reworded here. A third reader followed the new wording and found one more missing point in step 2. It is repaired in the next paragraph (section 12).
 
-Use a tower with one more step: fx is a code of (x, r̄₀, r̄₁, …, r̄_g) with x ≺ r̄₀ ≺ r̄₁ ≺ … ≺ r̄_g, and at k we get k ≺ r₀ ≺ r₁ ≺ … ≺ r_g. The letter E sends p to Ep ≼ r₁ with (Ep)y = (ap)y for all y ≺ r₁, as before.
+Use a tower with one more step: fx is a code of (x, r̄₀, r̄₁, …, r̄_g) with x ≺ r̄₀ ≺ r̄₁ ≺ … ≺ r̄_g, and at k we get k ≺ r₀ ≺ r₁ ≺ … ≺ r_g. Demand also that some letter lies strictly between r̄₀ and r̄₁ in level. Then one lies strictly between r₀ and r₁. So there are codes of (k, r₀) below r₁, and codes of (e(k), r̄₀) below r̄₁. The letter E sends p to Ep ≼ r₁ with (Ep)y = (ap)y for all y ≺ r₁, as before.
 
 1. **Extender.** Say that Ext(κ′, E′, r′) holds if E′ sends each falling operator p at κ′ to a falling function on D_{r′} that agrees with p below κ′ and has the following reflection property. Let (p_i), i ∈ D_b, be a family coded by one operator, with b ≺ κ′. Let y ≺ r′, and let ψ be in a fixed finite list of formulas. If ψ holds in D_{r′} of the family (E′p_i), of κ′ and of y, then for some κ″ ≺ r″ ≺ κ′ and some x ≺ r″ it holds in D_{r″} of (p_i), κ″, x. At κ′ = k the letters E and r₁ from above have this property. The family is moved as one letter aQ, as in the proof for the measure, and then Transfer is used.
 2. **k is Woodin in the sense of N.** Let g be any operator. Let ĝ be as in 7.2. If w is a code of (y, r) with y ≺ r, then ĝw is gy if gy ≺ r, and r if not. Choose f so that also gx ≺ r̄₀ for every low x. So for every low x we have ĝw ≺ r̄₀ for all codes w ≺ fx of (x, r̄₀). By (S), (aĝ)w ≺ r₀ for all codes w ≺ t of (k, r₀). Now the following three statements hold at k, with roof t.
@@ -337,7 +343,7 @@ So with the function erased the principle falls back to a known kind. If 3b is r
 - No lower bound at the level of a Shelah cardinal. The model V_Ω lies below k, and k itself is not in it. The natural target is a theory about V_Ω and a few levels above it in which k is Shelah.
 - The lower bounds are argued in ZFC. Nothing is claimed over Peano arithmetic.
 - SA is not a good principle by the project's criteria.
-- Nobody has read the revised text again. The new parts are clause 2(b) with its uses, the thinning lemma, sections 7.3 to 7.5 in their present form, and section 7.6. No part is Lean-checked.
+- One reader has read the revised text, and that reader is the same model as the writer. Nobody from another vendor has read any of it. No part is Lean-checked.
 
 **Smallest open questions.**
 
@@ -360,3 +366,12 @@ Two readers reported on the first text, [report a](../../../reviews/shelah-agree
 9. **A hypothesis that was too strong** (a6, b4). Consistency of ZFC is enough for "ZFC does not prove SA".
 
 Report a also notes that the random products in the script may rise, which a table of section 2 forbids. This makes the test more general. The script is unchanged.
+
+## 12. Changes after the third reading
+
+Written on 2027-01-01 by the third reader (Claude, claude-opus-5-6), who wrote [report c](../../../reviews/shelah-agreement/review-c.md). The statements SA and WA and the proofs of Theorems 1, 2 and 3a were not changed.
+
+1. **Section 7.6, step 2 could be empty.** Its third statement speaks of the codes of (k, r₀) below r₁. Property (C) gives a code of (k, r₀) only at or below a letter that lies above r₀. If r₁ is on the next level, there may be no code below r₁, and the statement then says nothing. The tower now has a letter strictly between r₀ and r₁. There is room for it, since there is no highest low level. Theorem 3b stays an outline.
+2. **Section 6, a word in WA.** In "X₀ contains low letters of levels 0, …, d−1" no k is given yet. There "low" means ≺ δ. The proof of Theorem 2 gives this.
+3. **Section 7.4, the top point in "Collecting".** The text says why two representatives with the same members are equal. The new top point also differs from every representative w. Otherwise w would have the top of some X_j as a member, while w itself lies in that X_j. Then the points of X_j that have its top among their iterated members would form a nonempty coded set without a minimal element.
+4. **Section 3, the example.** The low letters include the numbers. They are not only numbers, since e(u) and e(t) are two letters of level 9.

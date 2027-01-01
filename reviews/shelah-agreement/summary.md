@@ -1,23 +1,26 @@
-# Summary of two reports: Shelah agreement, a finite statement in which a function sets how far a copy agrees
+# Summary of three reports: Shelah agreement, a finite statement in which a function sets how far a copy agrees
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [shelah-agreement/README.md](../../results/woodin/shelah-agreement/README.md). Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [shelah-agreement/README.md](../../results/woodin/shelah-agreement/README.md). Updated the same day by the writer of [report c](review-c.md), a third reader of the same model, who read the repaired text. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two reports. It wrote neither the first text of the note nor the reports, but it made the repairs listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model
 claim: (1) ZFC with one Shelah cardinal proves SA. (2) ZFC with one Woodin cardinal proves WA, where the critical letter is chosen after the function. (3a) ZFC proves that SA implies Con(ZFC + a proper class of measurable cardinals). (3b, outline only) The same with Woodin limits of Woodin cardinals
-verdict: holds with repairs named
+verdict: holds as written, except (3b), which is an outline and could not be checked
 
-**The statement SA was changed after the reports.** It has one more clause, 2(b), and a correction in rule 1. The verdicts below are about the first text. Nobody has read the revised text again.
+**Now.** Report c read the whole repaired text. It says "holds as written" for Theorem 1, the bounded form, the Lemma, Theorem 2 and Theorem 3a. Theorem 3b is an outline. Report c found one more missing point in its step 2 and repaired it. The sections from "Where the reports differ" to "What I checked again" are by the job that made the first repairs, and are left as it wrote them.
 
-Both readers read the same uncommitted text. Report a gives its SHA-256, which begins with 907b804cb464. This job found the same value before it changed anything.
+**The statement SA was changed after reports a and b.** It has one more clause, 2(b), and a correction in rule 1. The verdicts of a and b are about the first text. The verdict of c is about the present text.
 
-## The two verdicts
+Readers a and b read the same uncommitted text. Report a gives its SHA-256, which begins with 907b804cb464. This job found the same value before it changed anything.
+
+## The three verdicts
 
 | report | reader | verdict | Theorems 1 and 2 | Lemma of section 5 | Theorem 3a | Theorem 3b |
 |---|---|---|---|---|---|---|
 | a | Claude (claude-opus-5-6) | holds with repairs named | hold after one repair in rule 1 | holds as written | holds, with three short steps to write out | not checkable, an outline |
 | b | Claude (claude-opus-5-6) | holds with repairs named | hold after the same repair | holds as written | **gap**: choice in V_Ω is not proved | not checkable, an outline |
+| c, on the repaired text | Claude (claude-opus-5-6) | holds as written, except 3b | hold as written | holds as written | holds as written. The gap is closed | not checkable, an outline; step 2 repaired once more |
 
 The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
@@ -46,19 +49,19 @@ This is not a third full reading. I followed the construction in section 4 and t
 
 ## Not checked by anyone here
 
-- The revised text, by anyone but the job that wrote it.
+- The revised text, by a reader of another vendor.
 - The Woodin outline as a proof, and the exact list of formulas that the lower bound needs.
 - The literature search and priority.
 - Anything in Lean.
 
 ## Status
 
-- **Checked by a second reader:** the Lemma of section 5. Both readers went through it, neither wrote it, and both say that it holds as written. It was not changed.
-- **Draft:** Theorem 1, Theorem 2 and the thinning lemma. Both readers accepted the proofs of Theorems 1 and 2 with the repair in rule 1. Report b also checked that clause 2(b) costs nothing there. But the statement has changed in substance, and the [rules](../../AGENTS.md) send such a claim back to draft.
-- **Draft:** Theorem 3a. The repair is a new section of the proof and not a small one.
+Set by the third reader.
+
+- **Checked by a second reader:** Theorem 1, the thinning lemma with the bounded form, the Lemma of section 5, Theorem 2, and Theorem 3a. All readers are the same model as the writer.
 - **Draft, outline only:** Theorem 3b. The sentences of the note that deny a proof from Woodin cardinals rest on it.
 - **Open:** Theorem 3a without clause 2(b), and whether SA gives back the consistency of a Shelah cardinal.
 - A reading by the other vendor is wanted, and the [ledger entry](../../ledger/2027-01-01-claude-research-shelah-agreement.md) asks for it.
-- The [topic page](../../results/woodin/README.md), the [definition page](../../definitions/shelah.md) and the [list of candidates](../../results/program/wider-scope-candidates.md) have one line each on the result.
+- The [topic page](../../results/woodin/README.md) has the new status. The [definition page](../../definitions/shelah.md) and the [list of candidates](../../results/program/wider-scope-candidates.md) still say draft. They are left for a job that works on those pages.
 - [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
 - Nothing under `site/` was changed.

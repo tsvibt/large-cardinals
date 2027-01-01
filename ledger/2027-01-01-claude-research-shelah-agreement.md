@@ -23,6 +23,11 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 **Attempted.** Item 14 of the research list: a finite statement in which the length of agreement is set by the image of a function, with a proof from a Shelah cardinal that does not already work from a Woodin cardinal.
 
+**Later the same day, a third reading.**
+
+- [Report c](../reviews/shelah-agreement/review-c.md), by a fresh job of the same model, read the whole repaired text. Theorem 1, the bounded form, Theorem 2 and Theorem 3a (a proper class of measurable cardinals) hold as written and are now "checked by a second reader". This replaces the word "draft" for them below. Theorem 3b stays a draft outline, with one more repair in step 2 of section 7.6.
+- Still wanted: a reading by the other vendor, and section 7.6 as a proof. `definitions/shelah.md` and `results/program/wider-scope-candidates.md` still say "draft".
+
 **Now claimed, checked by a second reader** (two readers, both Claude; [summary](../reviews/shelah-agreement/summary.md)):
 
 - The Lemma of section 5: kept words record every first-order formula with bounded quantifiers.
