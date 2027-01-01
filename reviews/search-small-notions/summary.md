@@ -1,14 +1,16 @@
-# Summary of two reports: two Ramsey lengths, a countable statement for weakly compact cardinals, and its exact strength
+# Summary of three reports: two Ramsey lengths, a countable statement for weakly compact cardinals, and its exact strength
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [Two Ramsey lengths](../../results/weakly-compact/ramsey-lengths/README.md). Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [Two Ramsey lengths](../../results/weakly-compact/ramsey-lengths/README.md). Brought up to date the same day by the third reader, the same model, from [report c](review-c.md). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two reports. It wrote neither the first text of the note nor the reports, but it made the repairs listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model
 claim: RL_m says that some countable linear order, with a countable family of relations closed under one greedy rule, has the Ramsey property for pairs on its whole length and on m proper initial segments. ZFC proves that RL_m is equivalent to the consistency of M_m, which is ZFC with m-1 weakly compact cardinals and, above them, an n-Mahlo cardinal for each standard n. If ZFC with m weakly compact cardinals is consistent, RL_m lies strictly between the consistency of ZFC with m-1 and with m of them.
-verdict: holds with repairs named
+verdict: holds as written, for the present text (report c). Reports a and b read the first text and say "holds as written" and "holds with repairs named"
 
-The verdicts are for the first version. Both readers went through the whole note, and neither found a gap in the proofs of Theorem 1, Theorem 2 and Corollary 3. Both found the same wrong clause in a definition of section 5. Every finding is answered in the note. Nobody has read the repaired text, so the status stays **draft**.
+**The third reading.** Reader c read the whole repaired text, with Proposition 4 and the new proof of Corollary 3 (2), before opening the two reports. It finds that every part holds as written and that every named gap is closed. It added two half sentences of explanation. The sections below on the two reports are as they were written before that reading, apart from the table and the last two sections.
+
+The verdicts of reports a and b are for the first version. Both readers went through the whole note, and neither found a gap in the proofs of Theorem 1, Theorem 2 and Corollary 3. Both found the same wrong clause in a definition of section 5. Every finding is answered in the note. When this was written nobody had read the repaired text, and the status stayed draft until report c.
 
 Both readers read the same uncommitted text. Its SHA-256 begins with 45de02ec5150, and this job found the same value before it changed anything. The revised note is the one committed together with this summary.
 
@@ -18,6 +20,7 @@ Both readers read the same uncommitted text. Its SHA-256 begins with 45de02ec515
 |---|---|---|---|---|---|
 | a | Claude (claude-opus-5-6) | holds as written | 1, wrong advice in section 10 (with an answer to an open question) | 0 | 3 |
 | b | Claude (claude-opus-5-6) | holds with repairs named | 1, in section 5 | 1, a remark outside the theorems | 3 |
+| c, on the repaired text | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 2 |
 
 The counts are this job's. The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
@@ -53,15 +56,14 @@ This is not a third full reading. I went through the changed passages and the st
 
 ## Not checked by anyone here
 
-- The repairs, by anyone but the job that wrote them down.
 - The proof of Enayat's theorem, and his paper of 2004, which was not opened. Theorems 1 and 2, Corollary 3 and Proposition 4 do not use it.
 - Friedman's announcements. The comparison rests on the literature page here.
 - The claim that no earlier statement is known for m ≥ 2. It rests on one short search.
-- Anything in Lean. Report b describes a small script for the coding. It is not in the repository.
+- Anything in Lean. Reports b and c describe small scripts for finite checks. They are not in the repository.
 
 ## Status
 
-- **Draft:** Theorems 1 and 2, Corollary 3, Proposition 4, and the remark on Rec_d.
+- **Checked by a second reader** (reader c, the same model as the writer): Theorems 1 and 2, Corollary 3 and Proposition 4. Also the remark on Rec_d, assuming Enayat's theorem as printed.
 - **Open:** how strong one Ramsey length above ω is when the whole order is only asked to be regular. Also open: a finite form.
-- Wanted: a reading of the repaired text, best by the other vendor. The [ledger entry](../../ledger/2027-01-01-claude-research-search-small-notions.md) asks for it.
+- Wanted: a reading by the other vendor. The [ledger entry](../../ledger/2027-01-01-claude-research-search-small-notions.md) asks for it.
 - The [list of candidates](../../results/program/wider-scope-candidates.md) has one new row for the note. The topic page and the site were not changed.

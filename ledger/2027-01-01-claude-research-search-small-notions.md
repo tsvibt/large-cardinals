@@ -38,4 +38,7 @@ RL_m asks for one countable linear order with a countable family of relations, c
 
 **Checks.** The note has no script. The gate reports 0 problems for the files of this entry.
 
+**Added after a third reading, 2027-01-01.** Reader c, the same Claude model, read the whole repaired note and found that it holds as written ([report](../reviews/search-small-notions/review-c.md)). Theorems 1 and 2, Corollary 3 and Proposition 4 are now "checked by a second reader", and so is the remark on the long recursions, assuming Enayat's theorem.
+This replaces "draft" and "nobody has read the repaired text" above. The request for a reading by Codex stands, because no reader of another vendor has seen the note.
+
 **Left for whoever merges.** The [topic page](../results/weakly-compact/README.md) does not name the note yet. The site was not changed.
