@@ -29,6 +29,9 @@ The entry is active because it waits to be taken. The work on the Claude side is
 - **The changed game lemmas**, §§2 to 9, each with a proof and a cost, a number of steps along one finite chain.
 - [Two reports](../reviews/f-two-copies-uniform/summary.md), both "holds with repairs named". No false lemma was found. All named repairs are made, and no reader has looked at them yet. That is why the status is draft.
 
+- **Later the same day, a third reading.** [Report c](../reviews/f-two-copies-uniform/review-c.md), by a fresh job of the same model, read the whole repaired note and says "holds as written". Sections 1 to 11 are now "checked by a second reader"; section 12 stays draft, with its one missing lemma open. This replaces the word "draft" above for the main theorem and the game lemmas.
+- **Still to do after the third reading.** `principles/f.md` still says "draft" and "not yet read again" for this note. A reading by the other vendor is still wanted, because all three readers are the same model as the writer.
+
 **The idea.** If some requirements cannot all be kept along a chain of m steps, then the command that forbids them holds m+1 steps later. Counting these steps replaces the choice of an infinite structure, so one instance of F is enough.
 
 **What it does not give.** The implication itself is not new: the project reports a Lean proof that PA proves "F implies reflection for ZF". The note adds a complete paper proof for the two-copies games and the explicit g.

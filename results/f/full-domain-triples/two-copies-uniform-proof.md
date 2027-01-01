@@ -2,8 +2,8 @@
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from the sources listed next. Revised on the same day by another job of the same model, after two reports. Not peer reviewed.
 
-Status: draft. Two readers went through an earlier text and both say "holds with repairs named". The repairs are made here (§14), but no reader has looked at them yet.
-Report: [summary](../../../reviews/f-two-copies-uniform/summary.md), [report a](../../../reviews/f-two-copies-uniform/review-a.md), [report b](../../../reviews/f-two-copies-uniform/review-b.md)
+Status: checked by a second reader, for §§1 to 11 with Remark 8.7 (the main theorem, all lemmas, Corollaries 11.2 and 11.3). A third reader went through the whole present text and says "holds as written". The translation of proofs in 10.4 was checked as an argument by templates, not as a program. The claims of §12 for ZFC and for Mahlo cardinals stay draft, and the lemma named there for the finite subtleties is open. Two earlier readers said "holds with repairs named"; the repairs are those of §14. All readers are the same model as the writer, so they are not independent.
+Report: [summary](../../../reviews/f-two-copies-uniform/summary.md), [report a](../../../reviews/f-two-copies-uniform/review-a.md), [report b](../../../reviews/f-two-copies-uniform/review-b.md), [report c, on the present text](../../../reviews/f-two-copies-uniform/review-c.md)
 
 Depends on: the statement of [F](../../../principles/f.md). Two corollaries (§12) also depend on [the two-copies draft](drafts/F-two-copies-Mahlo.md) §7 and on [the audit](reports/F-lower-bound-audit.md), which are drafts. The main theorem does not.
 
