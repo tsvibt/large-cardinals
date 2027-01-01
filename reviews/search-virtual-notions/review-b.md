@@ -65,7 +65,7 @@ I tried to break each lemma and did not succeed. The findings below are small cl
 
 ## Findings
 
-None of these is a gap. They are optional. I was told not to edit the note, so its status line is unchanged.
+None of these is a gap. They are optional. I did not edit the note, so its status line is unchanged.
 
 1. Place: section 3, the remark after Lemma 1.
    Problem: it is used in Theorem 4, parts 1 and 3, and in the conclusion of Theorem 5, and it has no proof. Step 1 of Theorem 5 uses a slightly different fact: truth of Λ(i_0, δ) in L_(δ⁺), with δ⁺ computed in V, implies its truth.

@@ -33,4 +33,4 @@ There are [two reports](../reviews/search-virtual-notions/summary.md), both "hol
 
 **Checks.** `python3 check.py` runs in about 0.4 seconds with no failure. It tests one example, three damaged versions of it, and the two gadgets of the coding. It does not test the principle. The repository check reports no problem in these files.
 
-**Left for whoever merges.** The [topic page](../results/laver/README.md) and the page for [Partial Swaps](../principles/partial-swaps.md) do not name the note yet. The [review index](../reviews/INDEX.md) was not rebuilt: `tools/reviews_index.py` first needs a line for `search-virtual-notions`. No news item for the site was written.
+**Left for whoever merges.** The [topic page](../results/laver/README.md) and the page for [Partial Swaps](../principles/partial-swaps.md) do not name the note yet. No news item for the site was written.

@@ -35,4 +35,4 @@ There are [two reports](../reviews/largest-first-implies-r/summary.md), both "ho
 
 **Checks.** `python3 largest_first_implies_r_check.py` runs in about 12 seconds with no failure. It tests the coding on finite chains, and not the stages, the moves or the size bound. Each reader also wrote a separate program, with no failure. The repository check reports no problem in these files.
 
-**Left for whoever merges.** The [topic page](../results/supercompact/README.md) and the page for [Partial Swaps](../principles/partial-swaps.md) do not name the note yet. The [review index](../reviews/INDEX.md) was not rebuilt: `tools/reviews_index.py` first needs a line that assigns `largest-first-implies-r` to Partial Swaps. No news item for the site was written.
+**Left for whoever merges.** The [topic page](../results/supercompact/README.md) and the page for [Partial Swaps](../principles/partial-swaps.md) do not name the note yet. No news item for the site was written.

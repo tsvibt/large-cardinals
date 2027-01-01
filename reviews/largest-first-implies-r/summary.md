@@ -59,4 +59,4 @@ This is not a third full reading. I read the note once from start to end and com
 - **Checked by a second reader:** Lemmas 1 to 4 and Theorem A, for both orders of the words. Also the corollary, assuming Theorem 4 and Proposition 3 named above and the published results behind them. The writer and both readers are the same model. A reading by the other vendor is still wanted, and the [ledger entry](../../ledger/2027-01-01-claude-research-largest-first-implies-r.md) asks for it.
 - **Open:** a finite argument that turns witnesses of R into witnesses of P_1^max. Whether a similar reduction works for many intervals.
 - The readers left the status line alone. This job set it on the strength of their reports.
-- The topic page and the page for Partial Swaps do not yet name the result. The review index was not rebuilt, and the site was not changed.
+- The topic page and the page for Partial Swaps do not yet name the result. The site was not changed.

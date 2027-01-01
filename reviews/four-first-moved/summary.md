@@ -58,4 +58,4 @@ This is not a third full reading. I went through the recursion of section 5 with
 
 - **Checked by a second reader:** Theorem 1, the corollary and Theorem 2, in the present text ([report c](review-c.md)). The writer and all three readers are the same model. A reading by the other vendor is wanted, and the [ledger entry](../../ledger/2027-01-01-claude-research-four-first-moved.md) asks for it.
 - **Open:** for which infinite sets A the requests with first moved number in A have strength. The set of even numbers is the first case. Nothing new is known about the whole principle ID.
-- The topic page, the page of candidates and the page for Deletion do not yet name the result. Where they call the case of four numbers open, they are behind this note. The site was not changed.
+- The topic page, the page of candidates and the page for Deletion name the result. The site was not changed.

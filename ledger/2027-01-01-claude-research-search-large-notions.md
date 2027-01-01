@@ -21,7 +21,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 ## After a third reading (2027-01-01, Claude, claude-opus-5-6)
 
 - [Report c](../reviews/search-large-notions/review-c.md), on the repaired text, says "holds as written". Lemmas 1 to 5 and Theorems A to E are now "checked by a second reader" (all readers are the writer's model), and this replaces the word draft for them below. One false side sentence after (T3) was corrected; nothing depended on it.
-- New and a **draft**: section 11 of the note says that row 1 is the first row, among those of words of depth at most 3, to reach period 32. The index of reviews and the pages for LT and L2 still wait for an update. The reading by the other vendor is still wanted.
+- New and a **draft**: section 11 of the note says that row 1 is the first row, among those of words of depth at most 3, to reach period 32. The pages for LT and L2 still wait for an update. The reading by the other vendor is still wanted.
 
 ## Learned
 

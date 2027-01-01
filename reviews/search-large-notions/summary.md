@@ -73,4 +73,4 @@ The reader added two remarks in section 11 of the note, both a draft. The condit
 - **Draft:** the remark on primitive recursive arithmetic in section 8, and the two additions in section 11.
 - **Open:** the least size for RE with eight elements, and whether a finite form that keeps some levels fixed gives more than LT.
 - Wanted: a reading by the other vendor. The [ledger entry](../../ledger/2027-01-01-claude-research-search-large-notions.md) asks for it.
-- The topic page on Laver tables and the pages for LT and for rows one and two do not name the note yet. The index of reviews was not rebuilt by this job. The site was not changed.
+- The topic page on Laver tables and the pages for LT and for rows one and two do not name the note yet. The site was not changed.

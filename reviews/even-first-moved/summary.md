@@ -56,4 +56,4 @@ This is not a third full reading. I went through the proof of Theorem 1, Proposi
 
 - **Draft:** Theorem 1, its corollary, Propositions 1 to 4, and the corollary of Proposition 2. A reading of sections 4, 5 and 7 and of the added facts in section 2 would settle this. A reading by the other vendor is wanted, and the [ledger entry](../../ledger/2027-01-01-claude-research-even-first-moved.md) asks for it.
 - **Open:** the strength of ID_A for the even numbers, and for every other set with bounded gaps and infinite complement.
-- The topic page and the page for Deletion do not yet name the result. The review index was not rebuilt, and the site was not changed.
+- The topic page and the page for Deletion do not yet name the result. The site was not changed.

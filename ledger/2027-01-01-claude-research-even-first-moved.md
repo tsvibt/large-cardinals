@@ -33,4 +33,4 @@ There are [two reports](../reviews/even-first-moved/summary.md), both "holds wit
 
 **Checks.** `check_even_first_moved.py` runs in about 6 seconds, with no failure. Each reader also wrote separate programs, with no failure. These are tests of examples. The repository check reports no problem in these files.
 
-**Left for whoever merges.** The [topic page](../results/unf/README.md) and the page for [Deletion](../principles/deletion.md) do not name the note yet. The [review index](../reviews/INDEX.md) was not rebuilt: `tools/reviews_index.py` first needs a line that assigns `even-first-moved` to Deletion. No news item for the site was written.
+**Left for whoever merges.** The [topic page](../results/unf/README.md) and the page for [Deletion](../principles/deletion.md) do not name the note yet. No news item for the site was written.

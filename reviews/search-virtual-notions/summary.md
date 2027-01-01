@@ -64,4 +64,4 @@ This is not a third full reading. I read the note once from start to end, and we
 - **Draft:** Lemmas 1 to 3, Propositions 1 and 2, Theorems 1 to 5. A reading of the changed passages, with a look at how they are used, is what is missing.
 - **Open:** the strength of the form in which covered letters other than the first of the block may stay fixed. Also open: a principle that matches one virtually rank-into-rank cardinal exactly.
 - Wanted: a reading by the other vendor. The [ledger entry](../../ledger/2027-01-01-claude-research-search-virtual-notions.md) asks for it.
-- The [list of candidates](../../results/program/wider-scope-candidates.md) has one new row for the note. The topic page, the index of reviews and the site were not changed.
+- The [list of candidates](../../results/program/wider-scope-candidates.md) has one new row for the note. The topic page and the site were not changed.

@@ -41,6 +41,9 @@ EXTRA = {
     "four-first-moved": ["deletion"],
     "one-interval-full-words": ["partial-swaps"],
     "search-large-notions": ["lt", "l2"],
+    "even-first-moved": ["deletion"],
+    "largest-first-implies-r": ["partial-swaps"],
+    "search-virtual-notions": ["partial-swaps"],
 }
 
 
