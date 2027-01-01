@@ -97,6 +97,8 @@ OWNER, PUBLIC_REPO = "tsvibt", "large-cardinals"
 # in AGENTS.md, under "First five minutes".
 ACCEPTED_ADDRESS = re.compile(r"[^@\s]+@users\.noreply\.github\.com|agent@tandem\.invalid"
                               r"|codex@openai\.com", re.I)
+# Accepted for the committer field only: GitHub's own address on merges and edits made on github.com.
+GITHUB_COMMITTER = re.compile(r"noreply@github\.com", re.I)
 
 # ------------------------------------------------------------------ patterns
 
@@ -492,6 +494,8 @@ def check_history(root):
     for line in lines:
         commit, author, committer = line.split("\0")
         for field, address in (("author", author), ("committer", committer)):
+            if field == "committer" and GITHUB_COMMITTER.fullmatch(address):
+                continue  # merges and edits made on github.com are committed by GitHub itself
             if not ACCEPTED_ADDRESS.fullmatch(address):
                 # Never the whole address: this output may be copied into a public place.
                 domain = tidy(address.rpartition("@")[2]) if "@" in address else ""

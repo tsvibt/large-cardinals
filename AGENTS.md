@@ -21,7 +21,7 @@ Usual division: Codex does most of the mathematics and much of the site. Claude 
 You may see only this repository. That is enough.
 
 1. Read this file, then `README.md`, then the `README.md` of the folder you will work in, where there is one.
-2. Every commit publishes its author address and its committer address. Both must plainly not be personal. Accepted are addresses that end in `@users.noreply.github.com`, the address `agent@tandem.invalid`, and the address `codex` at `openai.com`. `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` show what a commit would use, environment variables included.
+2. Every commit publishes its author address and its committer address. Both must plainly not be personal. Accepted are addresses that end in `@users.noreply.github.com`, the address `agent@tandem.invalid`, and the address `codex` at `openai.com`. For the committer field only, GitHub's own address `noreply` at `github.com` is accepted as well (merges and edits made on github.com are committed by GitHub). `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` show what a commit would use, environment variables included.
    - If your tool sets one of these addresses through environment variables, commit as it is.
    - If nothing sets an address, set one for this clone only: `git config user.email <login>@users.noreply.github.com`, with the login of the account that pushes.
    - Nobody commits with a personal address. If your environment would set one, do not commit: stop, and say so in the ledger and in your final reply, without writing the address.
