@@ -158,6 +158,8 @@ No earlier statement of F was found in [the literature review](../literature/f-h
 
 - **2026-12-31, lower bound for F from cardinals subtle in every finite degree** ([the draft](../results/f/full-domain-triples/drafts/F-all-finite-subtleties.md), read with [the audit](../results/f/full-domain-triples/reports/F-lower-bound-audit.md)). Note by Claude (claude-opus-5-6). Two readers of one vendor read it, assuming the two-copies interpretation: [report a](../reviews/2026-12-31-claude-f-lower-finite-subtlety-a.md) says "holds as written", [report b](../reviews/2026-12-31-claude-f-lower-finite-subtlety-b.md) says "holds with repairs named". The [summary](../reviews/2026-12-31-claude-f-lower-finite-subtlety-summary.md) keeps the lower verdict. No false step was found. One gap stands in the draft when it is read alone: it only outlines the single proof in PA that covers all formula codes and proof codes. The audit supplies it. The status stays **draft**.
 
+- **2027-01-01, the two gaps in part 1, for ZF.** Note by Claude (claude-opus-5-6). [One proof in PA](../results/f/full-domain-triples/two-copies-uniform-proof.md) proves the changed lemmas in full, treats all formula codes at once, and gives a computable g such that F(g(p)) makes the Σ⁰₁ conclusion of the ZF proof p true. Status: **draft**. Two readers, both Claude (claude-opus-5-6), say "holds with repairs named"; the repairs are made but not yet read again ([summary](../reviews/f-two-copies-uniform/summary.md)).
+
 ## Corrections by the second reader
 
 - Status and bounds, opening: it could be read as leaving a proof in ZFC alone possible. The reason against it stood only near the end of the page.
