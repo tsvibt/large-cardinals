@@ -1,8 +1,10 @@
 // Open the built site in Chrome, visit every view and entry, and report every error, blocked load and outside request.
 // Started by run.py, which starts Chrome with a throwaway profile:
-//     deno run ... site/checks/browser.mjs URL DEBUGGING_ADDRESS SCREENSHOT_FOLDER
+//     deno run ... site/checks/browser.mjs URL DEBUGGING_ADDRESS SCREENSHOT_FOLDER URL_OF_THE_SECOND_BUILD
+// The second build has the other value of the switch for links to the repository on GitHub (switched.py).
 // Prints one JSON object. Built-in functions only. Written by Claude (claude-opus-5-6), 31 December 2026.
-const [base, debugging, shots] = Deno.args;
+const [main, debugging, shots, second] = Deno.args;
+let base = main;
 const problems = [], requests = new Set(), pictures = [];
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -121,6 +123,7 @@ const visited = await evaluate(`
   for (const p of catalog.principles) list.push(["origins", p.id, "history", "down/plg/-/dra"]);
   for (const scope of ["all", "project", "literature", "review"]) for (const way of ["up", "down"]) for (const open of ["-", "all"])
     for (const kinds of ["p", "l", "g", "pl", "plg"]) list.push(["map", "F", "bounds", [way, kinds, open, "dra", scope].join("/")]);
+  const { leanFiles } = await (await fetch(${JSON.stringify(base + "data/site.json")})).json(), closed = new Set();
   const empty = [], told = new Set(), flat = (text) => text.replace(/\\s+/g, " ");
   // The one-sentence description of an entry is nowhere on the page, also not in the text over a name. The first words
   // of a whole statement are no description, so a statement that begins with the sentence is taken out first.
@@ -133,10 +136,12 @@ const visited = await evaluate(`
     let text = flat([document.body.textContent, ...[...document.querySelectorAll("[data-hint]")].map((e) => e.dataset.hint)].join(" "));
     for (const s of whole) text = text.replaceAll(s, "");
     for (const [id, d] of said) if (text.includes(d)) told.add(id + " at " + parts.slice(0, 3).join("/"));
+    if (!leanFiles && document.querySelector("a[href^='https://github.com/tsvibt/']")) closed.add(parts.slice(0, 3).join("/"));
   }
-  return { count: list.length, empty, told: [...told], said: said.length };`);
+  return { count: list.length, empty, told: [...told], said: said.length, closed: [...closed] };`);
 expect(!visited.empty.length, "empty views " + visited.empty.slice(0, 5));
 expect(visited.said === 72 && !visited.told.length, "one-sentence descriptions on the page: " + visited.told.slice(0, 8));
+expect(!visited.closed.length, "links to a repository that is not public: " + visited.closed.slice(0, 8));
 
 // The things a visitor presses.
 where = "dialogs and controls";
@@ -154,6 +159,25 @@ await picture("source");
 await evaluate(`history.back()`);
 await sleep(800);
 expect(await press(`return location.hash.startsWith("#map/w/") && $("#detail h2").textContent === "Woodin" && !!$("#detail .sources")`), "back from a source note to the same entry");
+// The same from the panel of a principle, from the news and from Origins. The way back leads to the same entry.
+for (const [name, address, before, link] of [
+  ["panel", "#map/Q/-/down/plg/-/dra/all", `$("#detail [data-fold=sources]").open = true;`, "#detail [data-fold=sources] a[href^='note/']"],
+  ["news", "#map/LT/-/down/plg/-/dra/all", `if ($("#news").hidden) $("#toggleNews").click(); await wait(100);`, "#news .newsRead[href^='note/']"],
+  ["origins", "#origins/RW/-/down/plg/-/dra/all", "", "#chart a.note[href^='note/']"],
+]) {
+  await open(address);
+  const from = await press(`for (let i = 0; i < 30 && $("#detail [aria-busy]"); i++) await wait(100); ${before} const a = $(${JSON.stringify(link)}), h = $("#detail h2").textContent; a?.click(); return a && { hash: location.hash, h, to: a.href }`);
+  await sleep(800);
+  const there = await evaluate(`return { at: location.href, text: !!document.querySelector("article h1") && !!document.querySelector("article .status") && !!document.querySelector("#about-this-text") }`);
+  expect(from && there.at === from.to && there.text, `${name}: a source opens its typeset page: ${JSON.stringify([from, there])}`);
+  await evaluate(`history.back()`);
+  await sleep(1000);
+  const back = await evaluate(`return { hash: location.hash, h: document.querySelector("#detail h2")?.textContent }`);
+  expect(from && back.hash === from.hash && back.h === from.h, `${name}: back from a source to the same entry: ${JSON.stringify([from, back])}`);
+}
+await evaluate(`localStorage.removeItem("cardinals:newsTab")`);
+await open("#map/w/-/down/plg/-/dra/all");
+where = "dialogs and controls";
 expect(await press(`all(".edge")[0].dispatchEvent(new MouseEvent("click", { bubbles: true })); return $("#dialog").open && !!$("#content .proofStep")`), "arrow dialog");
 await picture("arrow");
 expect(await press(`$("#close").click(); all(".groupHead")[0].click(); return all("#content .groupEntry").length > 1`), "group dialog");
@@ -222,6 +246,7 @@ const tests = {
   panel: "panel of a principle, at its first, largest and smallest width: one left edge, one block under the other, headings in order, and no formula cut off or wider than its place",
   parts: "an older address that names the bounds, the statement or the history shows that part; up to 1030 px the page stays at the map",
   barBound: "from 1031 px up: pressing a bar marks its bound in the panel and brings it into view; below, the page stays at the map",
+  repository: "the link to the repository on GitHub follows the switch. On: the mark beside the title has its name and its place to press, covers nothing and keeps the header as it was, and the panels, the guide, the key and the notes link to it. Off: nothing of this, and no gap",
   touch24: "touch screens: nothing to press is under 24 px wide or high",
   touch36: "touch screens: nothing to press is under 36 px wide or high (advice only)",
 };
@@ -229,7 +254,7 @@ const tests = {
 // Whoever repairs a test adds its screens, or "all". touch36 stays advice.
 const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"], columns: ["all"], news: ["all"], mapTouch: ["all"], strip: ["all"],
   inSight: ["all"], key: ["all"], mapTop: ["all"], newsKeeps: ["all"], newsRemembered: ["all"], newsAddress: ["all"], links36: ["all"],
-  panel: ["all"], parts: ["all"], barBound: ["all"] };
+  panel: ["all"], parts: ["all"], barBound: ["all"], repository: ["all"] };
 const screens = [
   ...[360, 414, 768].map((width) => ({ name: String(width), width, touch: true })),
   ...[1024, 1280, 1440, 1920, 3440].map((width) => ({ name: String(width), width })),
@@ -594,13 +619,65 @@ async function panelTest(screen, view, visit) {
     return miss;`);
   result(screen, view, "barBound", !miss.length, miss.join("; "));
 }
-const origin = new URL(base).origin;
+// The links to the repository on GitHub, in the build that `base` names now. Returns what is wrong, and the height of the header.
+async function repositoryTest(screen, visit) {
+  const on = !!(await (await fetch(base + "data/site.json")).json()).leanFiles, miss = [], name = `w${screen.name}-repository-${on ? "on" : "off"}`;
+  await visit("#map/F/-/down/plg/-/dra/all", "repository");
+  const seen = await evaluate(looking + `const $ = (s) => document.querySelector(s), miss = [], mark = $("#repository"), box = (e) => e.getBoundingClientRect(), on = ${on};
+    const toIt = (part) => [...$(part).querySelectorAll("a[href^='https://github.com/tsvibt/']")], zoom = globalThis.pageZoom?.() ?? 1;
+    for (let i = 0; i < 30 && $("#detail [aria-busy]"); i++) await wait(100);
+    if (on !== !!mark) miss.push("the mark is " + (mark ? "there" : "missing"));
+    if (!on && ($(".brand").lastElementChild !== $("h1") || $(".brand").children.length !== 2)) miss.push("something is left beside the title");
+    if (on && mark) {
+      const r = box(mark), h = box($("h1")), size = Math.min(r.width, r.height) / zoom + .5, img = mark.querySelector("img");
+      if (mark.getAttribute("aria-label") !== "GitHub repository" || mark.rel !== "noopener noreferrer" || mark.getAttribute("href") !== "https://github.com/tsvibt/large-cardinals") miss.push("its name or address");
+      if (size < (matchMedia("(pointer: coarse)").matches ? 44 : 36)) miss.push("the place to press is " + Math.round(r.width) + " x " + Math.round(r.height));
+      if (!img.naturalWidth || Math.abs(img.getBoundingClientRect().width / zoom - 20) > .6) miss.push("the picture");
+      if (!label(mark) || r.left < 0 || r.right > document.documentElement.clientWidth) miss.push("it is not on screen");
+      if (Math.abs(r.left - h.right) > 24 * zoom || Math.abs((r.top + r.bottom) - (h.top + h.bottom)) > 6 * zoom) miss.push("it is not beside the title");
+      for (const e of all("header button, h1")) { const b = box(e); if (b.width && Math.min(r.right, b.right) - Math.max(r.left, b.left) > 1 && Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top) > 1) miss.push("it covers " + (e.id || e.tagName)); }
+      if (lines($("h1")).length > 1 || $("h1").scrollWidth > $("h1").clientWidth + 1) miss.push("the title is broken or cut off");
+      mark.focus();
+      if (document.activeElement !== mark) miss.push("not reached by the keyboard");
+      mark.blur();
+    }
+    for (const e of $("#detail").querySelectorAll("details")) e.open = true;
+    const hrefs = toIt("#detail").map((a) => a.href);
+    if (on ? !hrefs.some((h) => /\\.lean#L\\d+$/.test(h)) || !hrefs.some((h) => h.endsWith("/blob/main/principles/f.md")) : hrefs.length) miss.push("links in the panel: " + hrefs.length);
+    if (document.documentElement.scrollWidth > document.documentElement.clientWidth || $("#detail").scrollWidth > $("#detail").clientWidth + 1) miss.push("wider than the window");
+    $("#keyToggle").click();
+    await wait(100);
+    const inKey = toIt("#mapKey");
+    if (inKey.length !== +on || on && inKey[0].getBoundingClientRect().height < 1) miss.push("links in the key: " + inKey.length);
+    $("#keyToggle").click();
+    $("#help").click();
+    if (toIt("#content").length !== +on) miss.push("links in the guide: " + toIt("#content").length);
+    $("#close").click();
+    return { miss, header: Math.round(box($("header")).height / zoom) };`);
+  miss.push(...seen.miss);
+  await picture(name);
+  await evaluate(`document.querySelector("#detail [data-fold=files]").scrollIntoView({ block: "end" })`);
+  await picture(name + "-panel");
+  if (on) {
+    await evaluate(`document.querySelector("#keyToggle").click(); document.querySelector("#mapKey a").scrollIntoView({ block: "center" })`);
+    await picture(name + "-key");
+  }
+  const { sources } = await (await fetch(base + "data/site.json")).json();
+  await visit(sources.rw.page, "repository");
+  const note = await evaluate(`const d = document.documentElement; return { links: document.querySelectorAll("a[href^='https://github.com/tsvibt/']").length, foot: document.querySelector(".provenance").textContent, wide: d.scrollWidth - d.clientWidth }`);
+  if (on ? note.links < 1 || !note.foot.includes("This text on GitHub") : note.links || !note.foot.includes("In the repository: results/")) miss.push("links of a note: " + note.links);
+  if (note.wide > 0) miss.push("a note is wider than the window");
+  await evaluate(`document.querySelector("#about-this-text").scrollIntoView({ block: "end" })`);
+  await picture(name + "-note");
+  return { miss: miss.map((text) => (on ? "on: " : "off: ") + text), header: seen.header, on };
+}
 for (const screen of screens) {
   await send("Emulation.setDeviceMetricsOverride", { width: screen.width, height: 900, deviceScaleFactor: 1, mobile: !!screen.touch });
   await send("Emulation.setTouchEmulationEnabled", { enabled: !!screen.touch, maxTouchPoints: 5 });
+  const origin = () => new URL(base).origin;
   const visit = async (address, name) => {
     await send("Page.navigate", { url: "about:blank" });
-    await send("Storage.clearDataForOrigin", { origin, storageTypes: "local_storage" });
+    await send("Storage.clearDataForOrigin", { origin: origin(), storageTypes: "local_storage" });
     await open(address);
     if (screen.zoom) {
       await evaluate(`localStorage.setItem("cardinals:zoom:" + location.pathname.replace(/index\\.html$/, ""), "${screen.zoom}")`);
@@ -674,6 +751,17 @@ for (const screen of screens) {
       await picture(`w${screen.name}-${name.replace(" ", "-")}`);
     }
   }
+  const states = [];
+  for (const address of [main, second]) {
+    base = address;
+    states.push(await repositoryTest(screen, visit));
+  }
+  base = main;
+  const wrong = states.flatMap((s) => s.miss);
+  if (states[0].on === states[1].on) wrong.push("both builds have the same state of the switch");
+  if (states[0].header !== states[1].header) wrong.push(`the header is ${states[0].header} and ${states[1].header} px high`);
+  where = "repository at " + screen.name;
+  result(screen, "repository", "repository", !wrong.length, wrong.join("; "));
   if (![414, 1440].includes(screen.width)) {
     for (const slug of pages) {
       await visit(`review/${slug}.html`, "reading page " + slug);
@@ -682,4 +770,4 @@ for (const screen of screens) {
   }
 }
 socket.close();
-console.log(JSON.stringify({ problems, loads, addresses: visited.count, requests: [...requests].map((r) => r.replace(base, "")).sort(), keys: keys.sort(), pictures, tests, results }));
+console.log(JSON.stringify({ problems, loads, addresses: visited.count, requests: [...new Set([...requests].map((r) => r.replace(main, "").replace(second, "")))].sort(), keys: keys.sort(), pictures, tests, results }));

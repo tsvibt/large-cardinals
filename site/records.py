@@ -369,6 +369,9 @@ def made(record, tools, pages, stop):
         item = {"code": x["code"], "text": work.inline(where + ".relation", x["relation"]), "how": checked.get(x["code"]) or x["how"]}
         if x["over"]:
             item["over"] = theory(work, where + ".over", x["over"])
+        proofs = [s for s in x["sources"] if s.startswith("lean/") and s.endswith(".lean")]
+        if tools.github and item["how"] == "Lean-checked" and proofs:
+            item["lean"] = f"{tools.github}blob/main/{proofs[0]}"
         if x["code"] is None:
             page = work.link(where + ".page", x["page"])
             item["name"] = x["name"]

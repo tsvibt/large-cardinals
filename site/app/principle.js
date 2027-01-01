@@ -247,7 +247,8 @@ function relatives(record) {
     if (x.over) text.append(el("span", "", ", "), ...over(x.over));
     // What is only a comparison needs no argument.
     const how = x.how === "paper argument" && !x.over ? "" : known[x.how] ?? x.how;
-    if (how) text.append(el("small", "", " · " + how));
+    if (how && x.lean) text.append(el("small", "", " · "), point(el("a", "", how), x.lean));
+    else if (how) text.append(el("small", "", " · " + how));
     line.append(el("b", "code", p ? p.id : ""), name, text);
     part.append(line);
   }

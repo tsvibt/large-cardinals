@@ -40,6 +40,7 @@ Only the Python standard library is used, plus the `markdown` module for the rea
 | `data/news.js`, `data/guide.js` | the news column and the reading guide |
 | `data/sources.json` | one record for each source note: label, title, branch, commit, path |
 | `config.json` | the one switch for links to the repository on GitHub: `"repo_public"` is `true` or `false` |
+| `app/mark.svg`, `app/github.svg` | the sign of the atlas, and GitHub's own mark (its origin is given below) |
 | `data/source-map.json` | where the public copy of each source is, and its status |
 | `data/pages.json` | the reading pages and their Markdown files under `literature/` |
 | `records.py` | checks the records and typesets them. `build.py` calls it |
@@ -75,7 +76,16 @@ The build writes each record as `data/principles/<code>.json` in the form of nes
 
 ## Links to the repository on GitHub
 
-`site/config.json` says whether the repository is public. While `"repo_public"` is `false`, no file of a build has an address of the repository: the panels, the notes and the reading pages name its files without a link, and a page that does so says it at its foot. The build stops if such an address is left. With `true` the same places become links. Nothing else decides about them, and `checks/routes.py` looks for them in every build.
+`site/config.json` says whether the repository is public. Nothing else decides about the links.
+
+- `"repo_public": false`: no file of a build has an address of the repository. The panels, the notes and the reading pages name its files without a link, and a page that does so says it at its foot. There is no mark beside the title. The build stops if such an address is left.
+- `"repo_public": true`: the mark stands beside the title and leads to the repository. In the panel of a principle the name of each Lean theorem leads to its line, and "Data and files" leads to the page of the principle and to the Lean files. The guide and the key lead to the Lean packages as a whole. The names of files in notes and reading pages become links, and the foot of each page leads to its text.
+
+Set it to `true` only after the repository has been made public, which is the owner's decision. Links name the branch `main`, so push first and build from a commit that is in `origin/main`. `checks/switched.py` tests each link against that commit: the file, the folder, the line with the theorem, the section. It fails if the commit is not in `origin/main`. Every run of the checks also builds the site with the other value in a temporary folder and tests it, so the switch can be turned at any time.
+
+The address of the repository is the constant `GITHUB` in `build.py`. The scripts of the page get addresses from the data and never put one together.
+
+The mark is `app/github.svg`: `mark-github-16.svg` from GitHub's icon set Octicons, release v19.15.0 of `primer/octicons`, MIT license (copyright GitHub Inc.). Its shape is unchanged. The one addition is `fill="#edeff1"`, the text color of the header, because a picture cannot take the color of the page. A build has the file only while the switch is on.
 
 ## Ticks on the map
 
@@ -87,19 +97,20 @@ Put the file in the repository, then set its row in `data/source-map.json`:
 
     "rw": { "public_path": "principles/rw/note.md", "status": "draft" }
 
-Add `"entry": "RW"` to name the entry that the note belongs to. The build makes a typeset page `note/<id>.html`, with the status under the title and the provenance in plain words at the foot. Links between notes lead to these pages. In `data/site.json` its address is `page`. Every mention of the source in the atlas leads there. The build reads the text from that file, so there is no second copy to keep in step. The file must open with its provenance paragraph (`> **Provenance.** ...`), which is shown with the text. If that paragraph names another branch, commit or path than `data/sources.json`, the foot names both versions. While `public_path` is `null`, the atlas names the source with "(not yet published)" and the build contains no text for it. Use these status words: draft, Lean-checked, checked by a second reader, open, refuted, retracted.
+Add `"entry": "RW"` to name the entry that the note belongs to. The build makes a typeset page `note/<id>.html`, with the status under the title. The foot says who wrote the text, when it was copied and what was changed, without the branch and the path of the original, and gives a longer status in full. Links between notes lead to these pages. In `data/site.json` its address is `page`. Every mention of the source in the atlas leads there. The build reads the text from that file, so there is no second copy to keep in step. The file must open with its provenance paragraph (`> **Provenance.** ...`), in the form of the other files; the build stops at any other form. If that paragraph names another branch, commit or path than `data/sources.json`, the foot says that the entry was written from another version. While `public_path` is `null`, the atlas names the source with "(not yet published)" and the build contains no text for it. Use these status words: draft, Lean-checked, checked by a second reader, open, refuted, retracted.
 
 A reading page is made from its Markdown file under `literature/`. Without that file its links are hidden. Links to other files of this repository follow the switch described above. A formula that `texmath.py` cannot read is shown as TeX, and the build prints a note. The checks allow at most 30 of them in all pages.
 
 ## The checks
 
-`checks/run.py` starts the preview and runs five checks.
+`checks/run.py` starts the preview and runs these checks. The first and the third also run on the second build, which has the other value of the switch for GitHub.
 
 - `routes.py`: every file, byte for byte, with the exact headers and types. Paths outside the folder and other methods are refused. Sources, links and sections agree.
-- `badrecords.py`: the build refuses records that break a rule. With the switch for GitHub off there is no link to the repository, and with it on there are.
+- `switched.py`: the links to the repository on GitHub, as described above, and the second build.
+- `badrecords.py`: the build refuses records that break a rule.
 - `atlas.mjs`: the built scripts with a stand-in for the browser page. It tests the data, every entry, grouping, filters, dialogs, news and panels.
 - `laver.py`: two finite tests on small Laver tables.
-- `browser.mjs`: Chrome visits every view and entry and reports errors, policy violations and outside requests. It also looks for formulas that are cut off and pages wider than the window, at 1440 and 414 pixels. Then it opens every view as a first visit on screens from 360 to 3440 pixels wide, with touch below 1024, and looks for missing cardinal names, overlaps and small touch targets. It tests the panel of six principles at every width, and with the panel dragged to its largest and smallest. At 360 and 1440 pixels it tests all of them. These tests only report, unless the table `enforced` in the file names them: then a miss makes the run fail. The result is `BROWSER.md` in the build folder, with a summary at the end of `SECURITY.md`. Skip it with `--no-browser`.
+- `browser.mjs`: Chrome visits every view and entry and reports errors, policy violations and outside requests. It also looks for formulas that are cut off and pages wider than the window, at 1440 and 414 pixels. Then it opens every view as a first visit on screens from 360 to 3440 pixels wide, with touch below 1024, and looks for missing cardinal names, overlaps and small touch targets. It tests the panel of six principles at every width, and with the panel dragged to its largest and smallest. At 360 and 1440 pixels it tests all of them. It opens sources from the panel, the news and Origins and goes back, and it looks at the mark and the links to GitHub in both builds at every width. These tests only report, unless the table `enforced` in the file names them: then a miss makes the run fail. The result is `BROWSER.md` in the build folder, with a summary at the end of `SECURITY.md`. Skip it with `--no-browser`.
 
 Run `tools/check.py` as well before a push.
 

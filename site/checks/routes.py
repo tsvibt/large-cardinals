@@ -4,7 +4,6 @@ Follows verify.py of the first version (OpenAI Codex, GPT model). Rewritten for 
 Claude (claude-opus-5-6), 31 December 2026.
 """
 import hashlib
-import html
 import http.client
 import json
 import posixpath
@@ -12,6 +11,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import switched
 from preview import HOST, PREFIX
 
 SITE = Path(__file__).resolve().parents[1]
@@ -25,27 +25,9 @@ def check(value, message):
         raise AssertionError(message)
 
 
-REPOSITORY = "https://github.com/tsvibt/large-cardinals"
-
-
-def github(served):
-    """The links to the repository on GitHub: none while site/config.json says that it is not public. Otherwise each goes
-    to a file or folder of this repository."""
-    public = json.loads((SITE / "config.json").read_text())["repo_public"]
-    found = [(name, m) for name, body in served.items() if name.endswith((".html", ".json", ".js"))
-             for m in re.findall(re.escape(REPOSITORY) + r"[^\s\"'<>\\]*", body.decode())]
-    if not public:
-        check(not found, f"{len(found)} links to a repository that is not public, the first in {found[:1]}")
-        return "no link to the repository on GitHub, which is not public"
-    for name, address in found:
-        kind, path = (re.match(r"/(blob|tree)/main/([^#]+)", html.unescape(address.removeprefix(REPOSITORY))) or ["", "", ""])[1:3]
-        place = SITE.parent / path
-        check(address == REPOSITORY or path and (place.is_file() if kind == "blob" else place.is_dir()), f"{name}: {address}")
-    return f"{len(found)} links to the repository on GitHub, each to a file or folder that is there"
-
-
-def run(port, build):
-    """`build` is the folder with site/ and MANIFEST.sha256. Returns the lines of a short report."""
+def run(port, build, public, ready=True):
+    """`build` is the folder with site/ and MANIFEST.sha256, `public` the switch it was made with. `ready` is False for a
+    build that is only a test of the switch (switched.py). Returns the lines of a short report."""
     kinds = {}
 
     def get(path, expected=200, method="GET"):
@@ -99,10 +81,12 @@ def run(port, build):
             with_text += 1
             check(source.get("page") == f"note/{key}.html" and source["page"] in served, key + ": page")
             page = served[source["page"]].decode()
-            check(page.count('class="provenance"') == 1 and "**Provenance" not in page and page.count("not peer reviewed.") >= 1, key + ": status and provenance of the page")
+            check(page.count("not peer reviewed.") >= 1, key + ": status of the page")
             check(page.count('class="later"') == ("later" in source), key + ": later results")
     report.append(f"{len(where)} sources, {with_text} with a page")
-    report.append(github(served))
+    lean = json.loads((SITE / "data/sources.json").read_text())
+    check("internalize" in lean["mahloNote"]["branch"] and lean["internal"]["commit"] == lean["mahloNote"]["commit"], "sources of the Lean retry")
+    report.append(switched.links(served, public, ready))
 
     zoom = '<script src="../app/zoom.js"></script>'
     check(served["index.html"].index(b"zoom.js") < served["index.html"].index(b"app/app.js"), "zoom first")
@@ -113,6 +97,10 @@ def run(port, build):
     check(sum(raw.values()) <= 30, f"{sum(raw.values())} formulas shown as TeX source, more than 30")
     for name, body in pages.items():
         check(body.count(zoom) == 1 and "<script" not in body.replace(zoom, ""), name + ": scripts")
+        # Where the text comes from is said in plain words at the foot, without the branch and path of the original.
+        foot = body.partition('<div id="about-this-text">')[2]
+        check(body.count('class="provenance"') == 1 == body.count('class="status"') and "Provenance." not in body and "branch cardinals/" not in body, name + ": origin of the text")
+        check(foot and not re.search(r"\]\(|\]\[|\*\*", foot), name + ": Markdown left at the foot")
         for link in re.findall(r'href="([^"]+)"', body):
             parts = urlsplit(link)
             if parts.scheme == "https" or re.match(r"\.\./(?:$|#|app/)", link):

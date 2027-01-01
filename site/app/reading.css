@@ -37,10 +37,10 @@ summary { cursor: pointer; color: #9ac6ff; }
 article > h1:first-child { margin-top: .3em; }
 article > .status { margin: 0 0 1.5rem; color: #e9d8a0; }
 article > .later { margin: -1rem 0 1.5rem; }
-article > .provenance { margin: 3.5rem 0 0; padding-top: 1rem; border-top: 1px solid #303a44; font-size: .78em; line-height: 1.5; color: #9fb0ba; }
+#about-this-text { margin: 3.5rem 0 0; padding-top: 1rem; border-top: 1px solid #303a44; font-size: .78em; line-height: 1.5; color: #9fb0ba; max-width: 110ch; }
+#about-this-text p { margin: 0 0 .7em; }
 .center { text-align: center; }
 .right { text-align: right; }
-article > blockquote:first-child { margin: 0 0 1.5rem; padding-left: 1em; border-left: 3px solid #303a44; font-size: .85em; color: #b6c5cc; }
 @container reading (max-width: 760px) {
   table { display: block; }
   td,th { overflow-wrap: break-word; }

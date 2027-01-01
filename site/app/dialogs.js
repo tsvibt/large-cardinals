@@ -3,7 +3,7 @@
 // (claude-opus-5-6).
 import { guide as guideText, guideSources } from "../data/guide.js";
 import {
-  $, button, content, controls, describe, dialog, div, el, go, hint, link, literatureTag, noteLink, reference,
+  $, button, content, controls, describe, dialog, div, el, go, hint, leanFiles, link, literatureTag, noteLink, reference,
   sources, state, terms,
 } from "./core.js";
 import { principles, references, rows } from "../data/catalog.js";
@@ -63,6 +63,11 @@ function guide() {
       const strip = div("related");
       for (const shape of ["circle", "oct", "wave", "lump"]) strip.append(glyph(shape));
       content.append(strip);
+    }
+    if (leanFiles && text.includes("Lean is a program")) {
+      const line = div("sources");
+      line.append(link("All Lean files on GitHub", leanFiles));
+      content.append(line);
     }
   }
   content.append(refs(guideSources));

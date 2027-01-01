@@ -193,6 +193,7 @@
   min-height: 17px;
 }
 .keyPart .keySample { min-width: 30px; }
+.keyColors .pill { display: inline-flex; margin: 6px 0 10px; }
 .keyStatuses .keySample { min-width: 110px; justify-content: flex-start; }
 /* A small bar with its two labels. The pins and the stem are those of the map. */
 .barKey {

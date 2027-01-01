@@ -118,6 +118,19 @@ h1 {
   font: normal 24px/1.1 var(--serif);
   letter-spacing: -.6px;
 }
+/* The link to the repository. It is in the page only while config.json says that the repository is public. */
+#repository {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-left: -4px;
+  border-radius: 7px;
+  opacity: .8;
+}
+#repository:hover,
+#repository:focus-visible { opacity: 1; }
 /* One line under the header: what this is and who wrote it. news.js and lists.css put the News button here or beside it. */
 #intro {
   position: relative;
@@ -144,7 +157,7 @@ h1 {
 }
 @media (pointer:coarse) {
   #about { padding: 13px 8px; margin: -13px -4px; }
-  #find, #help, #close { min-width: 44px; min-height: 44px; }
+  #find, #help, #close, #repository { min-width: 44px; min-height: 44px; }
 }
 nav {
   height: 100%;

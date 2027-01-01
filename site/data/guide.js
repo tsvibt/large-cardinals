@@ -62,7 +62,7 @@ export const guide = [
   ],
   [
     "Evidence and coverage",
-    "A selection of the project's work as of 30 December 2026. It cites {notes} notes, first written in the project's private working repository. Each has a page on this site. The last lines of the page say where the text came from and what was changed. A note without a page is marked as not yet published. The atlas summarizes what the drafts and Lean notes report. It does not independently certify them. Reviewer identity and model diversity are shown only when recorded. No human-plus-AI review is inferred. External references open separately.",
+    "A selection of the project's work as of 30 December 2026. It cites {notes} notes. Each has a page on this site. The last lines of the page say who wrote the text, when it was copied and what was changed. A note without a page is marked as not yet published. The atlas summarizes what the drafts and Lean notes report. It does not independently certify them. Reviewer identity and model diversity are shown only when recorded. No human-plus-AI review is inferred. External references open separately.",
   ],
 ];
 export const guideSources = ["archive", "guide", "intro", "rw", "jumps"];

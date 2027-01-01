@@ -67,8 +67,17 @@ def repo_file(name):
     return path if path.is_file() and not path.is_symlink() and REPO in path.resolve().parents else None
 
 
-HEADER = re.compile(r"> \*\*Provenance\.\*\* Imported (\d{4}-\d\d-\d\d)\. Source: (.+?) in the project's private working repository\. "
-                    r"Written (\d{4}-\d\d-\d\d) by (.+?)\. Status: (.+?)\. Changes at import: (.+)\. Not peer reviewed\.\s*\Z", re.S)
+HEADER = re.compile(r"Provenance\. Imported (?P<copied>\d{4}-\d\d-\d\d)\. Source: .+?\. Written (?P<day>\d{4}-\d\d-\d\d) by (?P<writer>.+?)\. "
+                    r"Status: (?P<status>.+?)\. Changes at import: (?P<changes>.+?)\. Not peer reviewed\.\s*(?:Report: (?P<report>.+?)\s*)?\Z", re.S)
+
+
+def provenance(path, head):
+    """What the opening paragraph of a file says, in parts. The pages of the site show them in words of their own, without
+    the branch and the path in the other repository."""
+    said = HEADER.match(re.sub(r"^> ?|\*\*", "", head, flags=re.M))
+    if not said:
+        stop(f"{path}: the provenance paragraph is not in the form of the others")
+    return said
 
 
 def origin(path, text):
@@ -197,7 +206,7 @@ def same_section(a, b):
 
 
 def github(path, kind="blob"):
-    """The address of a file of this repository on GitHub, or None while the repository is not public."""
+    """The address of a file (or with kind="tree" a folder) of this repository on GitHub, or None while the repository is not public."""
     return f"{GITHUB}{kind}/main/{path}" if repo_public() else None
 
 
@@ -285,9 +294,11 @@ UNLINKED = "Some files that this text names are not pages of this site, and stan
 
 def render(slug, page, text, near, present):
     """One of the reading pages under review/."""
-    article, seen, unknown, unlinked = typeset(slug, page["source"], text, near)
-    if unlinked:
-        article = article.removesuffix("</article>") + f'<p class="provenance">{UNLINKED}</p></article>'
+    head, body = text.split("\n\n", 1)
+    article, seen, unknown, unlinked = typeset(slug, page["source"], body, near)
+    said = provenance(page["source"], head)
+    under, foot = standing(page["source"], said, body, near, "", bool(unlinked))
+    article = framed(slug, article, under, foot)
     title = re.search(r"^# (.+)$", text, re.M)
     scope = "review/review" if page["scope"] == "review" else "all/all"
     nav = "".join(f'\n<a href="{s}.html">{html.escape(t)}</a>' for s, t in
@@ -302,33 +313,56 @@ def long_date(day):
     return f"{int(number)} {calendar.month_name[int(month)]} {year}"
 
 
+def standing(path, said, text, near, version, unlinked):
+    """The line under the title of a page, and the lines at its foot: who wrote the text, its status, where the copy is.
+
+    The status of some texts is long and has links, so the foot has it in full and the line under the title leads there."""
+    day, status, report = long_date(said["day"]), " ".join(said["status"].split()), said["report"]
+    word = next((w for w in ("draft", "Lean-checked", "checked by a second reader", "open", "refuted", "retracted") if status.startswith(w)), None)
+    if not word:
+        stop(f"{path}: the status {status[:40]!r} does not begin with a status word")
+    parts = "except for" in status
+    plain = not parts and len(status) < 80 and "[" not in status
+    first = f"AI-written draft, {day}, not peer reviewed." if word == "draft" else f"AI-written, {day}, not peer reviewed. Status: {status if plain else word}."
+    under = f'<p class="status">{html.escape(first)}'
+    if not plain or report:
+        under += ' <a href="#about-this-text">' + ("Some claims have another status: see the end of the page" if parts else "More about the status at the end of the page") + "</a>."
+        # The links in the status are written like those of the text, some of them with an address from its list of links.
+        lists = re.findall(r"^\[[^\]]+\]: .*$", text, re.M)
+        words = f"Status: {status}." + (f" Report: {' '.join(report.split())}" if report else "")
+        made, *_ = typeset(path, path, "\n".join([words, "", *lists]), near)
+        full = made.removeprefix("<article>").removesuffix("</article>").strip().replace("<p>", '<p class="standing">')
+    else:
+        full = ""
+    small = f"Written by {said['writer']}. Copied into the project's repository on {long_date(said['copied'])}. Changes made to the copy: {' '.join(said['changes'].split())}.{version}"
+    if unlinked:
+        small += " " + UNLINKED
+    there = github(path)
+    place = f'<a href="{html.escape(there)}" rel="noopener noreferrer">This text on GitHub</a>' if there else f"In the repository: {html.escape(path)}"
+    return under + "</p>", f'<div id="about-this-text">{full}<p class="provenance">{html.escape(small)} {place}</p></div>'
+
+
+def framed(name, article, under, foot):
+    """An article with a line under its title and lines at its foot."""
+    article, count = re.subn(r"</h1>", lambda m: m[0] + under, article, count=1)
+    if not count:
+        stop(f"{name}: the text has no title")
+    return article.removesuffix("</article>") + foot + "</article>"
+
+
 def note(key, where, sources, text, near):
     """The page of one source note. Its status stands under the title, its provenance in plain words at the foot."""
     source = sources[key]
     head, text = text.split("\n\n", 1)
     article, seen, unknown, unlinked = typeset(key, where["public_path"], text, near)
-    said, status = HEADER.match(head), where["status"]
-    day = long_date(said[3]) if said else ""
-    if said and not said[5].startswith(status):
-        stop(f"source {key}: the status is {status!r} in source-map.json and {said[5]!r} in the file")
-    first = f"AI-written draft, {day}, not peer reviewed." if said and status == "draft" else (
-        f"AI-written, {day}, not peer reviewed. Status: {said[5]}." if said else f"AI-written, not peer reviewed. Status: {status}.")
-    small = (f"Written by {said[4]}. Copied on {long_date(said[1])} from the project's private working repository: {said[2]}. "
-             f"Changes made to the copy: {said[6]}." if said else re.sub(r"^> ?|\*\*", "", head, flags=re.M))
-    if "copy" in source:
-        small += f" The atlas entry was written from another version: branch cardinals/{source['branch']}, commit {source['commit'][:12]}, path {source['path']}."
-    under = f'<p class="status">{html.escape(first)}</p>'
+    said, status = provenance(where["public_path"], head), where["status"]
+    if not said["status"].startswith(status):
+        stop(f"source {key}: the status is {status!r} in source-map.json and {said['status']!r} in the file")
+    version = " The entry of the atlas was written from another version of this text." if "copy" in source else ""
+    under, foot = standing(where["public_path"], said, text, near, version, bool(unlinked))
     if source.get("later"):
         under += '<p class="later">Later results: ' + ", ".join(f'<a href="../{sources[k]["page"]}">{html.escape(sources[k]["title"])}</a>' for k in source["later"]) + "</p>"
-    there = github(where["public_path"])
-    if unlinked:
-        small += " " + UNLINKED
-    foot = (f'<p class="provenance">{html.escape(small)} ' + (f'<a href="{html.escape(there)}" rel="noopener noreferrer">This text on GitHub</a>' if there
-            else f'In the repository: {html.escape(where["public_path"])}') + "</p>")
-    article, count = re.subn(r"</h1>", lambda m: m[0] + under, article, count=1)
-    if not count:
-        stop(f"source {key}: the note has no title")
-    article = article.removesuffix("</article>") + foot + "</article>"
+    article = framed(f"source {key}", article, under, foot)
     entry = where.get("entry")
     at = "/" + entry if entry else ""
     nav = ('<nav><a class="home" href="../">Large cardinals</a>'
@@ -574,6 +608,19 @@ def security(stamp, files, facts, sources, pages):
     return "\n".join(lines)
 
 
+def front_page(text):
+    """app/index.html for the folder above, with the link to the repository beside the title, or without a trace of it."""
+    if repo_public():
+        if not (SITE / "app/github.svg").is_file():
+            stop("config.json says that the repository is public, and app/github.svg is missing")
+        text, count = re.subn('<a id="repository"', lambda m: f'{m[0]} href="{GITHUB.rstrip("/")}"', text)
+    else:
+        text, count = re.subn(r'[ ]*<a id="repository".*?</a>\n', "", text)
+    if count != 1:
+        stop("app/index.html: one line with the link to the repository is expected")
+    return re.sub(r'\b(href|src)="([a-z]+\.(?:js|css|svg))"', r'\1="app/\2"', text)
+
+
 def main():
     options = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     options.add_argument("--stamp", required=True)
@@ -588,19 +635,21 @@ def main():
 
     files = {}
     for path in sorted((SITE / "app").iterdir()) + sorted((SITE / "data").glob("*.js")):
-        if path.name.startswith(".") or path.name == "index.html":
+        if path.name.startswith(".") or path.name == "index.html" or path.name == "github.svg" and not repo_public():
             continue
         files[path.parent.name + "/" + path.name] = read(path).encode()
-    files["index.html"] = re.sub(r'\b(href|src)="([a-z]+\.(?:js|css|svg))"', r'\1="app/\2"', read(SITE / "app/index.html")).encode()
+    files["index.html"] = front_page(read(SITE / "app/index.html")).encode()
     sources, texts = load_sources()
     made, pages = all_pages(args.test_pages, sources, texts)
     for name, page in made.items():
         files[name] = page.encode()
     index, panels = load_records(sources, made)
     files |= {name: dump(panel).encode() for name, panel in panels.items()}
+    # The page needs the names and the addresses. Branch, commit and path of the original stay in data/sources.json.
+    shown = {key: {k: source[k] for k in ("label", "title", "later", "page") if k in source} for key, source in sources.items()}
     lean = records.build_state(SITE / "data/lean.json", read(REPO / "lean/README.md"), stop)
-    files["data/site.json"] = dump({"stamp": args.stamp, "sources": sources, "pages": pages, "news": news_slugs(), "terms": defined_terms(),
-                                    "records": index, "lean": lean}).encode()
+    files["data/site.json"] = dump({"stamp": args.stamp, "sources": shown, "pages": pages, "news": news_slugs(), "terms": defined_terms(),
+                                    "records": index, "lean": lean, "leanFiles": github("lean", "tree")}).encode()
     files["data/health.json"] = dump({"ok": True, "stamp": args.stamp, "files": len(files) + 1}).encode()
     files = dict(sorted(files.items()))
 

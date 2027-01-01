@@ -2,7 +2,7 @@
 // Written by OpenAI Codex (GPT model), 29-31 December 2026. Ported to a static site, and split by view, by Claude
 // (claude-opus-5-6).
 import {
-  $, arrowKinds, badge, button, controls, div, el, escapeCloses, explore, go, hint, ids, labels, literatureTag,
+  $, arrowKinds, badge, button, controls, div, el, escapeCloses, explore, go, hint, ids, labels, leanFiles, link, literatureTag,
   openReports, prefs, sourceScopes, state, toggleFamily, views,
 } from "./core.js";
 import { conclusions } from "./inference.js";
@@ -128,7 +128,7 @@ function mapKey() {
       keyItem(samplePin("paper mini"), "Small dot beside a name", "an end of a bar of the selected entry"),
     ),
     section("Colors", "keyColors", ...controls.map((kind) =>
-      keyItem(samplePin(kind), labels[kind], evidenceMeaning[kind]))),
+      keyItem(samplePin(kind), labels[kind], evidenceMeaning[kind])), ...(leanFiles ? [link("All Lean files on GitHub", leanFiles)] : [])),
     section("Marks", "keyMarks", statuses, signs),
     section(
       "Arrows",

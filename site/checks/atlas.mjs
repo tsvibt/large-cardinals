@@ -727,10 +727,6 @@ for (const [, kind, , , key, targets] of findings) {
   check(kind === "Literature" ? references[key]?.[1].startsWith("review/") : sources[key] || /^[a-f0-9]{40}$/.test(key), key);
   for (const id of targets || []) check(principles.some((p) => p.id === id), id);
 }
-check(
-  sources.mahloNote.branch.includes("internalize") && sources.internal.commit === sources.mahloNote.commit,
-  "Lean retry sources",
-);
 for (const id of ["EC", "CS", "SH", "PV", "XM"]) {
   check(principles.find((p) => p.id === id).ranges[0].bottom === "tsub", id + " lower theory");
 }
@@ -930,7 +926,7 @@ for (const row of rows) {
   }
   check(!list.some((n) => n.tag === "button"), row.id + ": a source that is a button");
 }
-check(Object.values(sources).filter((s) => !s.page).length === 1 && Object.values(sources).every((s) => !s.url && s.text === undefined), "one note without a page");
+check(Object.values(sources).filter((s) => !s.page).length === 1 && Object.values(sources).every((s) => Object.keys(s).every((k) => ["label", "title", "later", "page"].includes(k))), "one note without a page, and no branch or path of an original");
 load("#origins/F");
 for (const [, , , explanation, key] of origins) {
   if (sources[key]) check(query(".note").some((n) => n.textContent.startsWith(explanation) && isNote(key, n)), "origin: " + explanation);
@@ -943,6 +939,9 @@ for (const [i, n] of newsItems(".newsRead").entries()) {
 }
 $("#help").onclick();
 check($("#content").all().filter((n) => n.href?.startsWith("note/")).length === 4, "notes in the guide");
+// The links to the repository on GitHub follow the switch: in the guide and the key here, in the panels below.
+const { leanFiles } = await (await serve(base + "data/site.json")).json(), toGitHub = (n) => n.href?.startsWith("https://github.com/tsvibt/");
+check($("#content").all().filter(toGitHub).map((n) => n.href).join() === (leanFiles ?? ""), "the Lean packages in the guide");
 $("#close").onclick();
 check([...storage.keys()].every((k) => k.startsWith("cardinals:")), "storage keys");
 for (const [key, [label, url]] of Object.entries(references)) {
@@ -977,10 +976,20 @@ function panelTest(p, record, where) {
       where + ": link " + a.href);
   }
 }
+load("#map/F");
+check($("#mapKey").all().filter(toGitHub).map((n) => n.href).join() === (leanFiles ?? ""), "the Lean packages in the key");
 for (const p of principles) {
   load("#map/" + p.id);
   check(site.records[p.id]?.file && site.records[p.id].name === p.name, p.id + " has a record");
   panelTest(p, ready(p), p.id);
+  const proofs = ready(p).bounds.filter((b) => b.how === "Lean-checked"), there = panel().filter(toGitHub).map((n) => n.href);
+  if (!leanFiles) check(!there.length, p.id + ": a link to a repository that is not public");
+  else {
+    const page = ready(p).page?.path;
+    check(!page || there.includes("https://github.com/tsvibt/large-cardinals/blob/main/" + page), p.id + ": its page in the repository");
+    const lines = panel().filter((n) => n.matches(".leanLine")).flatMap((n) => n.children).filter(toGitHub);
+    check(lines.length === proofs.length && lines.every((n) => /\.lean#L\d+$/.test(n.href)), p.id + ": a link for each theorem");
+  }
   // The map and the panel say the same: each end of a bar is a bound of that kind in the record.
   const { bounds, questions } = ready(p);
   const told = [...questions.map((q) => ["goal", "exact", q.at]),

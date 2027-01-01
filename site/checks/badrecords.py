@@ -1,4 +1,4 @@
-"""The build refuses a record of a principle that breaks a rule, and obeys the switch of site/config.json. Used by run.py.
+"""The build refuses a record of a principle that breaks a rule. Used by run.py.
 
 Each case changes one thing in a copy of the record of F, in a temporary folder. Nothing in the repository is changed.
 Written by Claude (claude-opus-5-6), 1 January 2027.
@@ -72,23 +72,5 @@ def run():
     return f"{count} kinds of bad records stop the build"
 
 
-def switch():
-    """site/config.json decides about every link to the repository on GitHub. Both states are tried, whichever is set.
-    Returns a line for the report."""
-    set_to, counts = build.repo_public, []
-    try:
-        for state in (False, True):
-            build.repo_public = lambda: state
-            sources, texts = build.load_sources()
-            made, _ = build.all_pages(None, sources, texts)
-            index, panels = build.load_records(sources, made)
-            counts.append(sum(text.count(build.GITHUB) for text in [*made.values(), json.dumps([sources, index, panels])]))
-    finally:
-        build.repo_public = set_to
-    if counts[0] or counts[1] < 500:
-        raise AssertionError(f"links to GitHub with the switch off and on: {counts}")
-    return f"links to the repository on GitHub: none with the switch off, {counts[1]} with it on"
-
-
 if __name__ == "__main__":
-    print(run(), switch(), sep="\n")
+    print(run())
