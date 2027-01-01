@@ -4,7 +4,7 @@ Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the dir
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), reader a. A fresh run that took no part in the note and has not seen the report of reader b.
-other vendor: no. No reader of the other vendor was available in this job.
+other vendor: no. No reader of the other vendor has read the note.
 claim: PA proves, for all $d\ge0$, $k\ge1$, $N>k$ and each board, that Keeper wins under one of the rules $R^{+},R,R^{-},R^{c}$ if and only if Keeper wins under each of them. So PA proves $RW^{-}\leftrightarrow RW$ and $\forall d\,(RW^{-}_d\leftrightarrow RW_d)$ with the same $N$, and the same for the registration form Q. (Theorem 1, Corollary 2.)
 verdict: holds with repairs named
 

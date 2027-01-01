@@ -4,7 +4,7 @@ Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the dir
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), reader a. A fresh run that took no part in the note and has not seen the report of reader b.
-other vendor: no. No reader of the other vendor was available in this job.
+other vendor: no. No reader of the other vendor has read the note.
 claim: (1) ZFC proves that a Jónsson, a Rowbottom or an ω-Erdős cardinal implies Full Shift, and that one p-subtle cardinal implies Closed Shift with p steps; PA proves that Σ⁰₁ soundness of T implies Closed Shift. (2) PA proves that Marked Shift is equivalent to F₃, the statement of Lemma 5.3 in Friedman 1998, so Full Shift and Closed Shift imply it. (3) ZFC proves the version with omitted values and no agreement of scores (Theorem 4).
 verdict: holds with repairs named
 
@@ -53,7 +53,7 @@ Read: the note in full; its script; `definitions/` on Jónsson and Rowbottom (in
 
 **Script.** Read and rerun on a copy, unchanged: 9 seconds, and the same output as printed in section 8. In part 1 the eight patterns, the forced map and the least number of points are right. Part 2 implements the rule D′ as stated.
 
-**An independent search.** I wrote a separate brute-force program (not kept) for random rules with (k, t) = (1,1), (1,2), (2,1), two or three steps, and 6 to 8 points. In all 20413 cases where Closed Shift held, (★) held, and the sets D_i were nested, closed under scores and omitted e_{i−1}. In all 21305 cases where the marks were regressively regular, (★) held.
+**A separate search.** I wrote a separate brute-force program (not kept) for random rules with (k, t) = (1,1), (1,2), (2,1), two or three steps, and 6 to 8 points. In all 20413 cases where Closed Shift held, (★) held, and the sets D_i were nested, closed under scores and omitted e_{i−1}. In all 21305 cases where the marks were regressively regular, (★) held.
 
 ## Not checked
 

@@ -1,6 +1,6 @@
 # Report: Every witness of F can be changed into one where the continuation rule C fails on all its marks
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from [the note](../../results/f/full-domain-triples/F-without-C-in-place.md). The note was not yet committed. The text read has SHA-256 beginning `a710bf0a2d73`, in a working copy at commit d08aa46d5654. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from [the note](../../results/f/full-domain-triples/F-without-C-in-place.md). The note was not yet committed. The text read has SHA-256 beginning `a710bf0a2d73`, in a working copy at commit 0aad99505639. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), reader b, a separate job that took no part in the work

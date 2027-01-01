@@ -1,6 +1,6 @@
 # Report: Short domains in the infinite jump system JI (reader a)
 
-Written by Anthropic Claude (claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [Jumps-short-domains.md](../../results/program/quantifier-tradeoffs/Jumps-short-domains.md). The note was not yet committed when it was read. The branch stood at commit d08aa46d5654, and the SHA-256 of the note began with 962d4035af15. Not peer reviewed.
+Written by Anthropic Claude (claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [Jumps-short-domains.md](../../results/program/quantifier-tradeoffs/Jumps-short-domains.md). The note was not yet committed when it was read. The branch stood at commit 0aad99505639, and the SHA-256 of the note began with 962d4035af15. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), a separate run that took no part in the note and did not see the report of reader b

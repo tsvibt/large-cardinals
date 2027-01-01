@@ -1,6 +1,6 @@
 # Report: The first letter in the compiler for Greedy Words
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01 (finished at 02:57), from [the note](../../results/unf/copying-jumps/Greedy-words-first-letter.md) and [its script](../../results/unf/copying-jumps/first_letter_check.py), both not yet committed, in a working copy at commit 5e7b98c9faaf. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [the note](../../results/unf/copying-jumps/Greedy-words-first-letter.md) and [its script](../../results/unf/copying-jumps/first_letter_check.py), both not yet committed, in a working copy at commit 5e7b98c9faaf. Not peer reviewed.
 
 SHA-256 of the note as read: 03e338571db38b067c363b1ab5e3f6e8cf37af90ee04fb7565203c244888b605. Of the script: c177468d5c00078164a57ac3a0cfa8a96909a0716b68d8f5e6cc53e577ebe612.
 

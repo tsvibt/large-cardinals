@@ -1,6 +1,6 @@
 # Report: One infinite family of increasing lists, as a principle of its own
 
-Written by Claude (claude-opus-5-6), an AI system under the direction of Tsvi Benson-Tilsen, on 2027-01-01, 04:10, from [results/unf/one-infinite-family/README.md](../../results/unf/one-infinite-family/README.md). The note was not yet committed when it was read: the repository stood at commit 66647bc3f340, and the SHA-256 of the note begins d9329a888c2c. Not peer reviewed.
+Written by Claude (claude-opus-5-6), an AI system under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [results/unf/one-infinite-family/README.md](../../results/unf/one-infinite-family/README.md). The note was not yet committed when it was read: the repository stood at commit 66647bc3f340, and the SHA-256 of the note begins d9329a888c2c. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), reader b, a separate job that took no part in the note and did not see the other report

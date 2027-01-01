@@ -43,7 +43,7 @@ I found no case that is missing. In the transfer of strategies, Keeper's Rc stra
 
 **The script.** I read it and reran it: 22.5 seconds, no violation, the same counts as in the note (256, 256, 4096 and 9300 boards; 28 and 0 separations). The reduction to first bits, the fixed zeros up to position k+1 and the merging of equal plays are sound.
 
-**An independent check.** The note says its script does not test R+ or the bit part. I wrote a separate exact minimax (not kept in the repository). Its boards read the first bit of s, x, y and of each word, so that starts, bit strategies and resumption inside the bits matter. On 1125 random boards with k = 3, d = 0, 1, 2, 3 and N = 6, 7, the rules R+, R, R-, Rc always had the same winner. For d <= 1 the rule R0 agreed too. One board for (d,k,N) = (2,3,7) was won under R0 and lost under R. The board of Proposition 5 came out as claimed. These are small tests, not part of any proof.
+**A separate check.** The note says its script does not test R+ or the bit part. I wrote a separate exact minimax (not kept in the repository). Its boards read the first bit of s, x, y and of each word, so that starts, bit strategies and resumption inside the bits matter. On 1125 random boards with k = 3, d = 0, 1, 2, 3 and N = 6, 7, the rules R+, R, R-, Rc always had the same winner. For d <= 1 the rule R0 agreed too. One board for (d,k,N) = (2,3,7) was won under R0 and lost under R. The board of Proposition 5 came out as claimed. These are small tests, not part of any proof.
 
 ## Findings
 

@@ -4,7 +4,7 @@ Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), reader a, a fresh job that took no part in the note and has not seen the other reader's report
-other vendor: no, both are Claude; no reader from the other vendor was available to this job
+other vendor: no, both are Claude
 claim: (1) every finite table for P(4), so for F(4), has at least 28 elements with e counted, and 28 is attained; (2) the least size among subalgebras of A_3 to A_9 with F(4) is 28 in A_5 to A_9, with none in A_3 and A_4, and the 28-element ones have no proper image that keeps e alone; (3) every table for F(5) has at least 16(d-a)+2 >= 66 ordinary levels and at least 89 elements, with the stated equality case; (4) in a table for F(5) with fewer than 257 ordinary levels, every row D at level d with D(D(d)) ordinary has D(d) < X(c)
 verdict: holds as written
 

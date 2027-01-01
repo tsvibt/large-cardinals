@@ -1,6 +1,6 @@
 # Report: Missing ranks in Bids, and Crossed Matchings from soundness
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from `results/supercompact/exact-and-cover/Missing-ranks-and-matchings.md`, which was not yet committed (working copy on top of commit d08aa46d5654; SHA-256 of the file begins 24c8cbdfa3200a0b). Nothing here is peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from `results/supercompact/exact-and-cover/Missing-ranks-and-matchings.md`, which was not yet committed (working copy on top of commit 0aad99505639; SHA-256 of the file begins 24c8cbdfa3200a0b). Nothing here is peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), reader b. I did not write the note and did not see the other reader's report.
