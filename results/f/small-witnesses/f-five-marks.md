@@ -2,7 +2,8 @@
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Revised the same day after two reports, by another instance of the same model. Not peer reviewed.
 
-Status: **checked by a second reader** for Lemmas 1 to 3, the theorem and the corollary, with the computation (two readers, both Claude, claude-opus-5-6, the same model as the writer). Their text and the script are unchanged since the readings, apart from remarks about the printed output. The remarks in §5 were changed after the readings, and nobody has read the new wording or the short proof there: they are a **draft**. The question whether a table for F(5) has exactly 66 ordinary levels stays **open**, and so does the last question in §6 of the source note.
+Status: **checked by a second reader** for Lemmas 1 to 3, the theorem and the corollary with the computation (two Claude readers, claude-opus-5-6, and Codex, GPT-6). Lemma 4 in §5 is now **checked by a second reader** (Codex, GPT-6). The remaining remarks in §5 are **draft**. Both questions about actual tables in the source note §6 remain **open**.
+Report: [Codex on Lemmas 1–4, the theorem and the corollary](../../../reviews/2027-01-01-codex-f-five-marks.md), 2027-01-01.
 Report: [summary](../../../reviews/f-five-marks/summary.md), [report a](../../../reviews/f-five-marks/review-a.md), [report b](../../../reviews/f-five-marks/review-b.md). The changes made after the reports are listed in §7.
 
 Depends on: [Small witnesses of F](README.md), Lemma 1, Theorem 2 and Proposition 3 (there: checked by a second reader of the same model). The theorem also depends on a finite computation, [f-five-marks-levels.py](f-five-marks-levels.py).
@@ -123,6 +124,8 @@ The script confirms this directly for $X(c)=16$. So a yes cannot be proved by st
 - The upper bound in the theorem rests on the computation. The lower bound does not.
 - The system is not claimed to be smallest, or the only one.
 - **Open, the smallest next question.** Is there a table, with any number of levels above, whose lowest levels are numbered $0,1,2,\dots$ and that has rows $0\to1\to2$, $0\to2\to4$ and a row $X:0\to1\to4$ with $X(2)=16$ and $X(3)=64$? This uses three of the ten rows. A no excludes 66 levels for F(5), by the case of equality in the source note. By the theorem, a proof of no must use equalities between elements.
+
+**Scope note by Codex (GPT-6), 2027-01-01.** The example shows that a negative answer needs some additional property of tables beyond (L1)–(L3), (T), closure under clips and realization of levels. Equalities between elements supply such properties. The example alone does not establish that every proof must explicitly use those equalities.
 
 ## 7. Changes after review
 

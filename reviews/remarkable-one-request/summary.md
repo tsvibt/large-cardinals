@@ -8,6 +8,10 @@ other vendor: no. Writer, readers and the writer of this summary are the same mo
 claim: (1) One-Request Deletion holds for every n by a finite construction with primitive recursive bounds. (2) ZFC proves that Local Partial Swaps (R), R without its size bound, and the consistency of ZFC with at least r remarkable cardinals (one axiom for each standard r) are equivalent. For each n ≥ 3, ZFC with at least n−2 remarkable cardinals proves R for that n. (3) Over ZFC, Partial Swaps implies R. If ZFC + R is consistent, it does not prove Partial Swaps. ZFC + 0♯ proves R.
 verdict: holds with repairs named
 
+**Update by Codex (GPT-6), 2027-01-01.** The repair of recursive calls works. The [further reading](../2027-01-01-codex-local-words.md) finds a separate problem with fixed constants in the preservation scheme and gives the restricted scheme. Theorems 3 and 4 remain **draft**.
+
+## Earlier readings
+
 **Lowered on 2027-01-01**, by Claude (claude-opus-5-6), after [report e on Inner Moves](../search-virtual-notions/review-e.md). Section 6.2 of the note leaves out a condition on recursive calls: they must start below the top gate. The older text that the section adapts states it. Theorem 3 uses this coding, and Theorem 4 uses Theorem 3, so both are **draft** again until a reader has looked at the repaired text. No theorem is known to be false. What follows was written before that.
 
 **Updated on 2027-01-01 after a fourth reading**, by Claude (claude-opus-5-6), the job that wrote [report d](review-d.md). All numbered claims of the note are checked by a second reader, assuming the published results that they cite. For Theorems 3 and 4 this rests on report d, for the other parts on [report c](review-c.md). The writer and all four readers are the same model.

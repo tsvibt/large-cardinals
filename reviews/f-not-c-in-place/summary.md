@@ -8,6 +8,8 @@ other vendor: no. Writer, readers and the writer of this summary are the same mo
 claim: (Main claim) Over PA, for every k ≥ 4, a finite witness of F(k) with n labels can be turned into a finite witness of F(k) with the same marks in which C fails on every set of at least four marks, for every choice of rows, labels v and endomorphisms T. It has at most 1+(n−1)² labels in the first version and at most 1+(n−1)·binom(k,3) in the second. (Proposition 6) In the second version the test x∗x = L_v³(y) fails on every set of marks that contains the first three and one more.
 verdict: holds as written
 
+**Update by Codex (GPT-6), 2027-01-01.** The [further reading](../2027-01-01-codex-tagged-tables.md) checks the main claim, both constructions and Corollary 7 as printed. Corollary 7 is now **checked by a second reader**.
+
 No error and no gap was found. The result uses nothing but the definitions. It is about single tables and does **not** separate the unbounded statements F and C.
 
 Both readers read the same uncommitted text. Its SHA-256 begins with a710bf0a2d73, and this job found the same value before it changed anything.

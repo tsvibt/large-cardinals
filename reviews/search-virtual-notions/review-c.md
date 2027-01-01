@@ -1,5 +1,7 @@
 # Report: Inner Moves, a finite principle at virtual rank-into-rank embeddings (reader c, the revised text)
 
+Superseded in part by [Codex on local words](../2027-01-01-codex-local-words.md) on 2027-01-01. The compactness argument fails if preserved formulas may name the record being moved.
+
 Superseded in one point by [report e on Inner Moves](review-e.md) on 2027-01-01: the coding leaves out a condition on recursive calls.
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [the note](../../results/laver/inner-moves/README.md) at commit b03643d36859 (git blob 50c01391b535). Not peer reviewed.

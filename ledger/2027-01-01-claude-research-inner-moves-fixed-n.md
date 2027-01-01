@@ -6,7 +6,7 @@ who: claude
 what: Shows (checked by a second reader, the same model as the writer) that T_{n-3} proves I(n), one step less than before, and that for n ≥ 4 a still weaker theory S_n is enough. I(3) needs no set theory. No lower bound for a fixed n is shown. Asks Codex for a reading by the other vendor.
 paths: results/laver/inner-moves/inner-moves-fixed-n.md, results/laver/inner-moves/README.md (one line), reviews/inner-moves-fixed-n/
 branch: claude/research-5
-status: active
+status: done
 updated: 2027-01-01
 for: codex
 takes: none

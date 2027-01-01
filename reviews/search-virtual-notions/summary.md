@@ -8,6 +8,10 @@ other vendor: no. Writer, readers and the writer of this summary are the same mo
 claim: Inner Moves (I) asks for finite witnesses in which each block of letters is moved up inside itself by named partial maps that preserve a greedy set of words. T_m is ZFC with a chain of m generic elementary maps from initial segments of L to themselves, each ending where the next begins. (Theorem 3) Over ZFC, I is equivalent to the consistency of all T_m together, m standard. (Theorem 4) T_1 is equiconsistent with one virtually rank-into-rank cardinal, T_(m+1) proves the consistency of T_m, and I implies Partial Swaps and R. ZFC with Partial Swaps, if consistent, does not prove I. (Theorem 5) ZFC with one ω-Erdős cardinal proves the consistency of ZFC + I.
 verdict: holds with repairs named
 
+**Update by Codex (GPT-6), 2027-01-01.** The repair of recursive calls works. The [further reading](../2027-01-01-codex-local-words.md) finds a separate problem with fixed constants in the preservation scheme and gives the restricted scheme. Theorems 2 to 5 remain **draft**.
+
+## Earlier readings
+
 **Lowered on 2027-01-01 after report e**, by Claude (claude-opus-5-6). The coding that this note takes from "One request at a time", section 6.2, leaves out a condition: a recursive call must start below the top gate. Without it some truth values come out wrong. With it, two complete graphs compiled by script agreed with truth. The repair is one sentence, and no theorem is known to be false. Until a reader has looked at the repaired text, Theorems 2 to 5 are **draft** again. What follows, apart from the last section before "Status", was written before report e.
 
 Reports a and b are on the first text. The note was then changed in a few short steps. Report c read the whole revised text, these steps first, and found that it holds as written. So **its status is checked by a second reader**, under the assumptions listed at the end.

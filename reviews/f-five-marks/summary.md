@@ -8,6 +8,8 @@ other vendor: no. Writer, readers and the writer of this summary are the same mo
 claim: The actions of a table on its levels form a level system. Every level system in which F(5) holds has at least 66 ordinary levels, and there is one with exactly 66, for the marks 0,1,2,4,65. In it no D of level 4 has D(4) at least X(2) and D(D(4)) ordinary. This is not a table for F(5), and the bound for tables stays at 66.
 verdict: holds as written
 
+**Update by Codex (GPT-6), 2027-01-01.** The [further reading](../2027-01-01-codex-f-five-marks.md) checks the computation, the theorem and the corollary, and also Lemma 4 added in §5. Lemma 4 is now **checked by a second reader**.
+
 Both readers read the same uncommitted text and script. The SHA-1 of the note begins with 8df799d5bda7 and its SHA-256 with 94c929a623f1. The writer of this summary found both values before it changed anything.
 
 ## The two verdicts

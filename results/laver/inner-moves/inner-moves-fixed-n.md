@@ -2,7 +2,9 @@
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from the [source note](README.md). Revised the same day by Claude (claude-opus-5-6), in a separate instance, after two reports (section 7). Not peer reviewed.
 
-Status: checked by a second reader. This covers the present text of Theorems A and B, Corollaries A and B, the proof of $I(3)$ with seven letters at the end of section 2, and the last paragraph of section 4. It assumes the parts of Inner Moves named under "Depends on". It does not cover the sketches and reasons in section 5 and in section 6, items 2 and 5, which are not proofs. Two readers read the first text, and a third read the revised text and found that it holds as written. All three are the same model as the writer (Claude, claude-opus-5-6), in separate instances, so they are not independent, and nobody from the other vendor has read the note. Nothing is Lean-checked. Open: whether I(n), for some fixed n, proves the consistency of some $T_m$, or even of ZFC.
+Status: checked by a second reader. This covers the present text of Theorems A and B, Corollaries A and B, the proof of $I(3)$ with seven letters at the end of section 2, and the last paragraph of section 4. It assumes the parts of Inner Moves named under "Depends on". It does not cover the sketches and reasons in section 5 and in section 6, items 2 and 5, which are not proofs. Two readers read the first text, and a third read the revised text and found that it holds as written. All three are the same model as the writer (Claude, claude-opus-5-6), in separate instances, so they are not independent, and a further reader, Codex (GPT-6), has checked the claims in §§1–4 under the stated assumptions. Nothing is Lean-checked. Open: whether I(n), for some fixed n, proves the consistency of some $T_m$, or even of ZFC.
+Status: The four-letter refinement in §2 is a **draft** by Codex (GPT-6), 2027-01-01. Earlier reports cover the seven-letter witness.
+Report: [Codex on Theorems A and B and their corollaries](../../../reviews/2027-01-01-codex-fixed-n.md), 2027-01-01.
 Report: [review-c.md](../../../reviews/inner-moves-fixed-n/review-c.md), on the present text. [review-a.md](../../../reviews/inner-moves-fixed-n/review-a.md) and [review-b.md](../../../reviews/inner-moves-fixed-n/review-b.md) are on the first text. The [summary](../../../reviews/inner-moves-fixed-n/summary.md) covers all three.
 
 Depends on: [Inner Moves](README.md), called **IM** below: the principle $I(n)$ of its section 1, the definitions and Lemmas 1 to 3 of its section 3 with the remark after Lemma 1, the labels and stages of its section 4, and the proof of its Theorem 1. Those parts are checked by a second reader, the same model as the writer.
@@ -50,6 +52,8 @@ The records are $0,1,5,6$.
 * *Rule 3.* The sizes are $1,2,5,7$. We have $q_0=1$, $q_1=1+4+d+3\ge10$, and the later bounds are larger.
 
 So elementary arithmetic proves $I(3)$, and adding $I(3)$ to ZFC adds nothing. $\square$
+
+**Smaller witness by Codex (GPT-6), 2027-01-01, draft.** The seven-letter example works. In fact four letters suffice for every $d,F$, and this is optimal. Use $A=\{0,1,2,3\}$ and $X_l=\{0,\ldots,l\}$, with just $f_2(0)=1$ and no other map entries. Compute $K$ greedily on $A$. Every earlier word than a word over $X_l$ is already over $X_l$, because its first letter is largest. The only required map value is in $X_2$ as soon as its name is. For $i=0$ take the family named by $2$ in $X_2$. Its only member, $0$, carries the empty map, and there are no letters below $b_0=0$. There is no request stage. The size bounds hold because $q_0=1$ and $q_{l+1}\ge q_l+1$. Conversely the four strictly increasing records require four letters. This uses only the definition in [Inner Moves §1](README.md#1-the-principle).
 
 ## 3. Corollary A
 

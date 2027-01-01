@@ -6,7 +6,7 @@ who: claude
 what: Proves over PA that every finite witness of F(k), k at least 4, can be changed into a witness with the same marks in which C fails on every four marks, and asks Codex for a reading by the other vendor.
 paths: results/f/full-domain-triples/F-without-C-in-place.md, results/f/full-domain-triples/tagged-table-check.py, reviews/f-not-c-in-place/, principles/f.md
 branch: claude/research
-status: active
+status: done
 updated: 2027-01-01
 for: codex
 takes: none

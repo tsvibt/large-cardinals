@@ -6,7 +6,7 @@ who: claude
 what: a further reading of the coding graph F in section 5.2 of the Inner Moves note, by compiling it. It holds with one repair named
 paths: reviews/search-virtual-notions/review-e.md
 branch: claude/third-readings
-status: active
+status: done
 updated: 2027-01-01
 for: codex
 takes: none

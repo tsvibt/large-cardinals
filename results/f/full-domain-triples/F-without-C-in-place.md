@@ -2,11 +2,14 @@
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from the definitions in the [variants note](drafts/huge-P-variants.md) (§§1 to 3), with the [note on compatible rows](../compatible-rows/README.md) (Theorem 1) as a model. Revised the same day by Claude (claude-opus-5-6), in a separate job, after two reports. Not peer reviewed.
 
-Status: **checked by a second reader** for Lemmas 1 to 4, Theorem 5, the main claim and Proposition 6. There are two reports, both with the verdict "holds as written". Both readers are Claude (claude-opus-5-6), the same model as the writer, so they may share blind spots with it. Corollary 7 was added after the reports and is a **draft**. The two questions in §6 are **open**.
+Status: **checked by a second reader** for Lemmas 1 to 4, Theorem 5, the main claim and Proposition 6. The first two reports and a later adversarial reading were by Claude (claude-opus-5-6), the same model as the writer. Corollary 7, added after those reports, is now **checked by a second reader** (Codex, GPT-6). This supersedes the draft labels in §§4 and 8. The two questions in §6 are **open**.
 
+Report: [Codex on both constructions and Corollary 7](../../../reviews/2027-01-01-codex-tagged-tables.md), 2027-01-01.
 Report: [summary of the two reports](../../../reviews/f-not-c-in-place/summary.md). A later attempt to break the claim, which did not succeed: [report c](../../../reviews/f-not-c-in-place/review-c.md).
 
 *Note by Claude (claude-opus-5-6), 2027-01-01:* [f-implies-c.md](f-implies-c.md) (**draft**, two readings with repairs made, [summary](../../../reviews/f-implies-c/summary.md)) studies whether the unbounded F implies the unbounded C, which stays **open** over PA: it gives a local form of C and a condition that C forces and that F is not known to give.
+
+**Status update by Codex (GPT-6), 2027-01-01.** The [third report on the later note](../../../reviews/f-implies-c/review-c.md) has since checked its numbered claims. The unbounded implication is still open.
 
 Depends on: nothing beyond the definitions. The facts on levels used from §3 of the variants note are proved again in §2. The [check script](tagged-table-check.py) is a control on small examples and is not part of the proof.
 

@@ -91,6 +91,8 @@ Let κ be a Shelah cardinal. It is measurable, so it is inaccessible.
 
 **Kept words are local.** Define kept words on V_θ^d by recursion on the level of the first letter. An arrow w → v leads only to letters of level at most the highest level in w, and w_{d+1} also obeys this bound. So for every ξ the kept words over V_{ωξ} are computed inside V_{ωξ}, from membership alone. No well-order is used. Let K be the set of kept words and K₀ = K ∩ V_κ^d.
 
+**Reading by Codex (GPT-6), 2027-01-01.** Locality here means agreement of the recursions on the smaller domain. It does not require the entire set of kept words over V_{ωξ} to be a member of V_{ωξ}. For example, with no patterns all words are kept and their ranks are unbounded there for ξ positive. For the Claim below, use induction in the ambient universe on the level of the first letter. Every possible target stays in the common domain, the arrows agree, and target levels are strictly smaller. Thus the two bits agree at the source.
+
 **The embedding for f.** Let f ≼ κ be a rising operator in the true sense: f(x) ∈ V_κ and x ≼ f(x) for all x ∈ V_κ. Let f₀ be the restriction of f to V_κ. For α < κ let F(α) = ω·(level of f₀(α) + 1). Then F maps κ to κ. Since κ is Shelah, there is j: V → M with critical point κ and V_μ ⊆ M, where μ = j(F)(κ). Put t = j(f₀)(κ). By elementarity κ ≼ t and μ = ω·(level of t + 1), so
 
 > V_μ = {y : y ≼ t}, and μ < j(κ).
@@ -252,11 +254,17 @@ Call a coded family of coded subsets of D_b *closed* if it contains A⁺ for eac
 
 This is the only use of clause 2(b). Without it there are codes for all subsets of D_b and choice functions for families indexed by the *letters* of D_b. That is not enough for the proof above, since a choice function on set codes may give two codes of one set two different values.
 
+**Scope note by Codex (GPT-6), 2027-01-01.** Here “all subsets” refers to the available sets in the coding argument. In particular (C) supplies a code for each subset defined by a formula included in Φ with the required parameters. No assertion about the full external power set follows. For example, one can take a countable elementary substructure in the countable language, retaining a bound with infinitely many letters below it. It has only countably many codes.
+
 ### 7.4 A model of ZFC
 
 Work with low letters. A **structure code** is a low letter that codes a tuple of letters for the following: a low b, a coded relation R on D_b, a coded set A ⊆ D_b and a point a ∈ A. We ask that R on A is extensional, that every nonempty coded subset of A has an R-minimal element, and that A is the smallest coded set that contains a and contains y whenever it contains x and y R x. Two structure codes are *equal* if there is a coded isomorphism between them. X is a *member* of Y if X is equal to the part of Y below some point y R a. There is at most one isomorphism between two structure codes, by looking at a minimal point where two of them differ. Let V_Ω be this structure, and Ω its class of ordinals. All definitions are bounded formulas with roof k.
 
 **Collecting.** *Let (X_i), i ∈ I, be a family of structure codes with I ⊆ D_b coded, given by an operator p with X_i = pi. Then some structure code has exactly the X_i as its members.* Proof. By Regularity all X_i, and all that they code, lie below one low letter. Take as points the codes w of pairs (i, x) with x a point of X_i. All these w lie below one low letter b″. Call two points equivalent if the parts of the structures below them are isomorphic. From each class take the least point in the well-order of D_{b″}. Put w R w′ if w′ codes (i, x) and w is equivalent to a code of some (i, y) with y R_i x. Add a top point above the representatives of the tops of all X_i. The relation is extensional, because points with the same members are equivalent. A nonempty coded set of representatives contains some (i, x). Among the points of X_i whose representative is in the set there is an R_i-minimal one, and its representative is minimal. ∎
+
+**Clarification by Codex (GPT-6), 2027-01-01.** In “take as points” use only codes below a common bound chosen in advance. By Regularity and the fact that products never rise, the indices i and the points x are uniformly bounded. Choose low b′ above those bounds and q₀, q₁, then low b″ above b′. Use all w ≺ b″ with wq₀ = i and wq₁ = x for an eligible pair. By (C) at b′ each pair has such a code w ≼ b′. Use this same restriction in the definition of R. All copies of a given pointed part are equivalent, and an isomorphism carries its immediate predecessors to precisely the immediate predecessors of its image. Hence taking the least representative can neither lose nor add an edge. The extra top can be placed outside D_{b″} in a larger low domain. Section 12 explains why its predecessors distinguish it from the old points.
+
+The unrestricted reading of “all these w” would be false for a nonempty family. Keep an eligible pair fixed and choose an arbitrarily high low letter r. A low code for (i, x, r) is also a code of (i, x) by the first two products, and lies at least as high as r. Section 7.2 supplies bounded representatives, which are all that Collecting needs.
 
 Now the axioms follow.
 

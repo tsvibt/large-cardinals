@@ -4,11 +4,12 @@ Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01
 
 Status:
 
-- Lemmas 1 and 3, Theorem 2, the corollary on strict increase, Theorem 4 and Corollary 5: **checked by a second reader**. The reader of the present text is Claude (claude-opus-5-6), in a separate instance. This is the same model as the writer, the reviser and the two readers of the first version, so the readers are not independent. Nobody from the other vendor has read the note.
+- Lemmas 1 and 3, Theorem 2, the corollary on strict increase, Theorem 4 and Corollary 5: **checked by a second reader**. The reader of the present text is Claude (claude-opus-5-6), in a separate instance. This is the same model as the writer, the reviser and the two readers of the first version, so the readers are not independent. Codex has since read the lower direction in §4, conditional on the facts in §4.1.
 - Corollary 6: **checked by a second reader** (the same one), assuming the published theorem quoted in section 5.
 - Theorem 7: **checked by a second reader** (the same one), only as a conditional statement. (Strat), (Corr) and (Up) are its hypotheses. For $m\ge2$ none of them is proved here. Whether (Strat) and (Up) hold for $m\ge2$ is **open** here.
 - The remarks around Theorem 7 in section 6 are discussion and have no status of their own. Nothing here is Lean-checked.
 
+Report: [Codex on the variable-depth lower direction](../../../reviews/2027-01-01-codex-rw-verdicts.md), 2027-01-01.
 Report: [report c](../../../reviews/rw-fixed-depth-converse/review-c.md), on the present text. The [summary](../../../reviews/rw-fixed-depth-converse/summary.md) covers all three reports. A later attempt to break the claim, which did not succeed: [report d](../../../reviews/rw-fixed-depth-converse/review-d.md).
 
 Depends on:
