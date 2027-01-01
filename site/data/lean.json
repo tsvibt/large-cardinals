@@ -1,9 +1,9 @@
 {
- "text": "The notes that came with the Lean files report that all of them build. The Lean page of the repository does not yet record a build of its own.",
+ "text": "All three Lean packages were built with success on a clean machine on 1 January 2027. That run repeated the check by Lean's kernel only for the package that derives RW from infinitely many Woodin cardinals.",
  "date": "2027-01-01",
  "states": {
-  "cardinals": "reported to build by the sources; not yet built in this repository's continuous integration.",
-  "replay": "reported to build by the sources; not yet built in this repository's continuous integration.",
-  "replaySteel": "reported to build by the sources; not yet built in this repository's continuous integration."
+  "cardinals": "built in this repository's continuous integration on 2027-01-01; success. No kernel re-check in that run.",
+  "replay": "built in this repository's continuous integration on 2027-01-01; success. No kernel re-check in that run.",
+  "replaySteel": "built in this repository's continuous integration on 2027-01-01; success, with the kernel re-check that its script runs."
  }
 }
