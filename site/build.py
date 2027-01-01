@@ -16,7 +16,6 @@ import json
 import posixpath
 import re
 import shutil
-import subprocess
 import sys
 import unicodedata
 from html.parser import HTMLParser
@@ -116,17 +115,6 @@ def load_sources():
                 entry["page"] = f"note/{key}.html"
         public[key], files[key] = entry, record
     return public, files
-
-
-def activity():
-    """Commits of this public repository, newest first. Never any other repository."""
-    run = subprocess.run(["git", "-C", str(REPO), "log", "--no-merges", "--max-count=250", "--format=%H%x09%ct%x09%s"],
-                         capture_output=True, encoding="utf-8", errors="replace")
-    commits = []
-    for line in run.stdout.splitlines():
-        sha, epoch, subject = line.split("\t", 2)
-        commits.append({"sha": sha, "time": int(epoch), "title": subject[:500]})
-    return {"commits": commits}
 
 
 # ---- reading pages ---------------------------------------------------------------------------------------------------
@@ -469,7 +457,7 @@ def security(stamp, files, facts, sources, pages):
               "Loaded by the HTML pages (all relative, all present in the build):", ""] + [f"- {x}" for x in facts["loads"]]
     lines += ["", "Imported by the scripts:", ""] + [f"- {x}" for x in facts["imports"]]
     lines += ["", "Requested by the scripts, in full:", ""] + [f"- {x}" for x in facts["fetches"]]
-    lines += ["", '`data(name)` is `new URL("../data/" + name, import.meta.url)`, so the requests are `data/site.json`, `data/activity.json` and '
+    lines += ["", '`data(name)` is `new URL("../data/" + name, import.meta.url)`, so the requests are `data/site.json` and '
               f"`data/sources/<id>.json` for the {len(sources)} ids in `data/site.json`. The ids come from that file and from the code, never from the address bar.",
               "", "## Searches with no result", "",
               "Inline scripts, event handler attributes, `style` attributes, `<style>`, `<base>`, frames, forms, `http-equiv`, active content in SVG, `url(` or `@import` in style sheets."]
@@ -511,7 +499,6 @@ def main():
     for key, record in texts.items():
         files[f"data/sources/{key}.json"] = dump(record).encode()
     files["data/site.json"] = dump({"stamp": args.stamp, "sources": sources, "pages": pages}).encode()
-    files["data/activity.json"] = dump(activity()).encode()
     files["data/health.json"] = dump({"ok": True, "stamp": args.stamp, "files": len(files) + 1}).encode()
     files = dict(sorted(files.items()))
 

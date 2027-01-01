@@ -73,6 +73,9 @@ class Stub {
   append(...kids) {
     this.children.push(...kids);
   }
+  appendChild(kid) {
+    this.children.push(kid);
+  }
   prepend(...kids) {
     this.children.unshift(...kids);
   }
@@ -111,12 +114,20 @@ class Stub {
 const nodes = {};
 const $ = (q) => nodes[q] ??= new Stub(q);
 $("main").append($("#workspace"), $(".splitter"), $("#detail"), $("#newsSplitter"), $("#news"));
-const storage = new Map(), events = {};
+const storage = new Map(), events = {}, resized = [];
 Object.defineProperty(globalThis, "localStorage", {
   value: { getItem: (k) => storage.get(k), setItem: (k, v) => storage.set(k, v), removeItem: (k) => storage.delete(k) },
 });
+const body = Object.assign(new Stub("body"), { clientWidth: 1440 });
 Object.assign(globalThis, {
+  ResizeObserver: class {
+    constructor(fn) {
+      resized.push(fn);
+    }
+    observe() {}
+  },
   document: {
+    body,
     querySelector: $,
     createElement: (tag) => new Stub(tag),
     createElementNS: (_, tag) => new Stub(tag),
@@ -125,19 +136,7 @@ Object.assign(globalThis, {
 
   location: { hash: "#literature/GT/bounds/down/plg/-/dra/review/review" },
   matchMedia: () => ({ matches: false }),
-  fetch: (url) =>
-    String(url).endsWith("data/activity.json")
-      ? Promise.resolve({
-        ok: true,
-        json: () => ({
-          commits: Array.from({ length: 25 }, (_, i) => ({
-            sha: String(i).padStart(40, "0"),
-            time: 1798651547 + i,
-            title: "Draft",
-          })),
-        }),
-      })
-      : serve(base + String(url).slice(local.href.length)),
+  fetch: (url) => serve(base + String(url).slice(local.href.length)),
   addEventListener: (name, fn) => events[name] = fn,
 });
 await module("app/app.js");
@@ -666,9 +665,9 @@ for (const id of ["ET", "FP"]) {
 check(has("usub", "tsub", "exists") && !has("tsub", "usub", "exists"), "scheme direction");
 check(has("ds", "dp", "exists") && !has("dp", "ds", "exists"), "normality direction");
 const newsItems = (cls) => $("#newsList").all().filter((n) => n.matches(cls));
-check(newsItems(".finding").length === findings.length && newsItems(".update").length === 2, "news");
+check(newsItems(".finding").length === findings.length, "news");
 $("#newsFilters").children.find((n) => n.textContent === "Literature").onclick();
-check(newsItems(".finding.literature").length === 2 && !newsItems(".update").length, "literature news");
+check(newsItems(".finding.literature").length === 2, "literature news");
 for (const b of newsItems(".pill").filter((n) => n.textContent.endsWith(" report ›"))) {
   b.onclick();
   events.hashchange();
@@ -686,19 +685,30 @@ for (const b of $("#newsFilters").children.slice(1, 4)) {
   b.onclick();
   const count = findings.filter((f) => f[1] === b.textContent).length;
   check(
-    count > 0 && newsItems(".finding").length === count && !newsItems(".update").length,
+    count > 0 && newsItems(".finding").length === count,
     b.textContent,
   );
 }
-$("#newsFilters").children[4].onclick();
-check(newsItems(".update").length === 20, "commit list");
-newsItems(".moreNews")[0].onclick();
-check(newsItems(".update").length === 25, "more commits");
+check(!$("#newsFilters").children.some((n) => n.textContent === "Commits"), "no commit filter");
+// Closed at first, open from 2200 px, and never open at first where it would cover the page. A choice wins.
+const wide = (width) => {
+  document.body.clientWidth = width;
+  resized.forEach((fn) => fn());
+  return !$("#news").hidden;
+};
+check($("#news").hidden && wide(3440) && wide(2200) && !wide(2199) && !wide(360), "news follows the width");
 $("#toggleNews").onclick();
-check($("#news").hidden, "hide news");
+check(!$("#news").hidden && $("#workspace").inert && !storage.has("cardinals:news"), "news covers a narrow page");
+newsItems(".pill")[0].onclick();
+check($("#news").hidden && !$("#workspace").inert, "a choice in the news leads back to the page");
+wide(1440);
+$("#toggleNews").onclick();
+check(storage.get("cardinals:news") === "open" && wide(1100) && !wide(1030) && wide(1440), "an open column is remembered");
+$("#toggleNews").onclick();
+check(!wide(3440) && !wide(1440), "a closed column is remembered");
 $("#toggleNews").onclick();
 check(!$("#news").hidden, "show news");
-console.error("News sources, filters, pagination and visibility passed");
+console.error("News sources, filters, widths and visibility passed");
 
 // Simulate pointer capture at known panel widths, exercising the page's handlers.
 const leftGrip = $(".splitter"), rightGrip = $("#newsSplitter");

@@ -124,6 +124,23 @@
   border-bottom: 1px solid var(--line);
   padding: 14px 13px 10px;
 }
+.newsDate { color: var(--faint); }
+/* On phones the date goes below the word, so that the title keeps its two lines. */
+@container atlas (max-width:600px) {
+  #toggleNews { flex-direction: column; gap: 0; min-height: 36px; padding: 2px 7px; line-height: 1.2; }
+  .newsDate { font-size: 11px; }
+}
+.closeNews {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  font-size: 21px;
+  color: var(--secondary);
+  border-radius: 7px;
+}
+.closeNews:hover { background: #252e39; }
 .newsTop h2 { font: normal 23px var(--serif); margin-bottom: 9px; }
 #newsFilters { display: flex; flex-wrap: wrap; gap: 3px; }
 #newsFilters button {
@@ -132,23 +149,35 @@
   padding: 5px 6px;
   border-radius: 5px;
 }
-.newsStatus, .newsDay, .moreNews { padding: 10px 15px; font-size: 12px; }
-.newsStatus, .newsBranch { color: var(--faint); }
-.newsDay { background: var(--soft); color: var(--secondary); font-weight: 600; }
+.newsDay {
+  padding: 10px 15px;
+  font-size: 12px;
+  background: var(--soft);
+  color: var(--secondary);
+  font-weight: 600;
+}
 #newsList article { padding: 13px 15px; border-bottom: 1px solid var(--line); }
-#newsList .update { padding-top: 8px; }
-.newsMeta, .newsBranch { font: 11px/1.45 var(--mono); overflow-wrap: anywhere; }
+.newsMeta { font: 11px/1.45 var(--mono); overflow-wrap: anywhere; }
 .newsMeta { display: flex; justify-content: space-between; color: var(--faint); }
 .newsMeta span { color: var(--c,var(--goal)); text-transform: uppercase; letter-spacing: .08em; }
 .newsRead { font: 12px system-ui; color: var(--secondary); }
-.commitLink { display: block; margin: 5px 0; font-size: 13px; overflow-wrap: anywhere; }
-.newsRead:hover, .commitLink:hover, .moreNews:hover { text-decoration: underline; }
+.newsRead:hover { text-decoration: underline; }
 .finding h4 { font-size: 15px; line-height: 1.35; margin: 7px 0 5px; }
 .finding p { color: var(--secondary); font-size: 13px; line-height: 1.5; }
-.moreNews { color: var(--accent); }
-@container atlas (max-width:1030px) {
-  #news { max-height: calc(80dvh / var(--zf, 1)); }
+/* Up to 1030 px the news has a view of its own. news.js sets the class. */
+html:has(.newsOver) { overflow: hidden; }
+.newsOver #news {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overscroll-behavior: contain;
 }
+.newsOver #newsFilters button { min-width: 36px; min-height: 36px; padding-inline: 9px; }
+.newsOver :is(.newsRead, .related .pill) { min-height: 36px; display: inline-flex; align-items: center; }
+.newsOver .newsMeta { align-items: center; }
 
 /* Implication explorer */
 #layers .exploreTab { --c: var(--accent); }

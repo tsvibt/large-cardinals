@@ -9,7 +9,7 @@ import { originList } from "./origins.js";
 import { inspect } from "./selection.js";
 import { strip } from "./strip.js";
 import { libraryView } from "./library.js";
-import { showNews, startNews } from "./news.js";
+import { fitNews, startNews, uncover } from "./news.js";
 import { pageScale } from "./panels.js";
 
 // Whether the last press was on the map. Then the map already shows what was pressed, and need not move.
@@ -34,6 +34,7 @@ function keepFocus() {
 }
 
 function render() {
+  uncover();
   const old = follow();
   const refocus = keepFocus(), chartTop = chart.getBoundingClientRect().top;
   const pressed = onMap && stacked() && state.view === "map";
@@ -110,9 +111,7 @@ $("#introToggle").onclick = () => {
 $("#more").onclick = $("#help").onclick;
 showIntro(prefs.getItem("intro") !== "closed");
 
-showNews(
-  (prefs.getItem("news") || (stacked() ? "closed" : "open")) === "open",
-);
+fitNews();
 try {
   useSite(await (await fetch(data("site.json"))).json());
   render();
@@ -122,4 +121,4 @@ try {
   throw err;
 }
 
-await startNews();
+startNews();

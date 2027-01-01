@@ -146,7 +146,7 @@ await picture("group");
 expect(await press(`$("#close").click(); const n = all(".row").length; $("#fold").click(); await wait(50); const m = all(".row").length; $("#fold").click(); await wait(50); return m > n && all(".row").length === n`), "expand and collapse");
 expect(await press(`$("#flip").click(); await wait(50); return !!$(".plot.reversed")`), "order");
 expect(await press(`for (const b of all("#newsFilters button")) { b.click(); await wait(20); } all("#newsFilters button")[0].click(); return all("#newsList .finding").length > 10`), "news filters");
-expect(await press(`$("#toggleNews").click(); const hidden = $("#news").hidden; $("#toggleNews").click(); return hidden && !$("#news").hidden`), "news panel");
+expect(await press(`const first = $("#news").hidden; $("#toggleNews").click(); const open = !$("#news").hidden; $("#toggleNews").click(); return first && open && $("#news").hidden`), "news panel");
 expect(await press(`const g = $(".splitter"); g.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })); return !!$("main").style.gridTemplateColumns`), "panel divider");
 expect(await press(`const key = (k) => dispatchEvent(new KeyboardEvent("keydown", { key: k, metaKey: true })); key("="); await wait(50); const z = pageZoom(); return z === 1.1`), "page zoom");
 await picture("zoomed");
@@ -189,6 +189,8 @@ const tests = {
   selected: "map, first load: the whole label of the selected entry is on screen",
   names: "map, first load: at least one complete cardinal name is on screen",
   namesRight: "map, scrolled to the far right: a complete cardinal name and the label of an entry are on screen",
+  columns: "map, first load from 1440 px up: at least 9 entry columns are on screen",
+  news: "first load: the news column is open from 2200 px up, and closed below",
   overlap: "map, first load and scrolled right: no two cardinal names overlap",
   mapTouch: "touch screens, map: every row, fold button and entry label is at least 36 px wide and high",
   strip: "up to 1030 px: pressing an entry, a box, a row or a bar names it in the strip over the map, the map and the page stay, and the focus is kept; Details leads to the panel and back. Wider: no strip",
@@ -197,7 +199,7 @@ const tests = {
 };
 // A miss is a line in the report. It makes the run fail only on the screens named here.
 // Whoever repairs a test adds its screens, or "all". touch36 stays advice.
-const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"], mapTouch: ["all"], strip: ["all"] };
+const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"], columns: ["all"], news: ["all"], mapTouch: ["all"], strip: ["all"] };
 const screens = [
   ...[360, 414, 768].map((width) => ({ name: String(width), width, touch: true })),
   ...[1024, 1280, 1440, 1920, 3440].map((width) => ({ name: String(width), width })),
@@ -227,7 +229,8 @@ const looking = `
     cells.forEach((a, i) => cells.slice(i + 1).forEach((b) => {
       if (Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1 && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1) overlaps.push(a.name + " / " + b.name);
     }));
-    return { names: names.filter(complete).map((e) => e.textContent), rows: names.length, overlaps, labels: all(".head").filter(label).length, selected: all(".head.active").some(label) };
+    return { names: names.filter(complete).map((e) => e.textContent), rows: names.length, overlaps, labels: all(".head").filter(label).length, selected: all(".head.active").some(label),
+      columns: new Set(all(".head").filter(label).map((e) => Math.round(e.getBoundingClientRect().left))).size, news: !document.querySelector("#news").hidden };
   };`;
 // Things to press: controls, and whatever shows a hand. Links inside a sentence are left out, and parts of a control count as the control.
 const targets = (part) => `
@@ -358,6 +361,8 @@ for (const screen of screens) {
       const count = (s) => `${s.names.length} complete names of ${s.rows}`;
       result(screen, view, "selected", begin.selected, "the selected entry is hidden, cut off or covered");
       result(screen, view, "names", begin.names.length, count(begin));
+      if (screen.width >= 1440 && !screen.zoom) result(screen, view, "columns", begin.columns >= 9, begin.columns + " columns");
+      result(screen, view, "news", begin.news === (screen.width / (screen.zoom ?? 100) * 100 >= 2200), begin.news ? "open" : "closed");
       result(screen, view, "namesRight", right.names.length && right.labels, `${count(right)}, ${right.labels} entry labels, after ${right.moved} px`);
       const overlaps = [...new Set([...begin.overlaps, ...right.overlaps])];
       result(screen, view, "overlap", begin.rows && !overlaps.length, begin.rows ? `${overlaps.length} pairs: ${overlaps.slice(0, 4).join("; ")}` : "no names found");

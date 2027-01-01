@@ -8,7 +8,6 @@ import http.client
 import json
 import posixpath
 import re
-import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -89,11 +88,6 @@ def run(port, build):
             else:
                 check("page" not in source, key + ": a page without a text")
     report.append(f"{len(where)} sources, {with_text} with text")
-
-    log = subprocess.run(["git", "-C", str(SITE.parent), "log", "--format=%H"], capture_output=True, text=True).stdout.split()
-    commits = json.loads(served["data/activity.json"])["commits"]
-    check(len(commits) <= 250 and all(c["sha"] in log for c in commits), "the activity list holds only commits of this repository")
-    report.append(f"{len(commits)} commits in the activity list, all from this repository")
 
     zoom = '<script src="../app/zoom.js"></script>'
     check(served["index.html"].index(b"zoom.js") < served["index.html"].index(b"app/app.js"), "zoom first")

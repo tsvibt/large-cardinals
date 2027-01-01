@@ -8,7 +8,7 @@ The atlas was built by OpenAI Codex (GPT models) with a small local server. Clau
     python3 tools/preview.py ../deploy/builds/2026-12-31b
     python3 site/checks/run.py ../deploy/builds/2026-12-31b
 
-Run these from the root of the repository. The build writes `site/` (the files to upload), `MANIFEST.sha256` and `SECURITY.md` into `deploy/builds/<stamp>/` beside the repository. Use `--out` for another folder. The same inputs and stamp give the same bytes. The list of commits is an input.
+Run these from the root of the repository. The build writes `site/` (the files to upload), `MANIFEST.sha256` and `SECURITY.md` into `deploy/builds/<stamp>/` beside the repository. Use `--out` for another folder. The same inputs and stamp give the same bytes.
 
 The preview listens on this computer only and prints its address. It refuses what the web server refuses and sends the same file types and headers.
 
@@ -24,7 +24,7 @@ Only the Python standard library is used, plus the `markdown` module for the rea
 | `app/map.js`, `map.css` | the strength map, with its row and column sizes |
 | `app/selection.js`, `selection.css` | the panel for the selected entry |
 | `app/strip.js`, `strip.css` | the selected entry in short, over the chart on screens up to 1030 px wide |
-| `app/implications.js`, `origins.js`, `library.js`, `news.js`, `lists.css` | the other views and the news column |
+| `app/implications.js`, `origins.js`, `library.js`, `news.js`, `lists.css` | the other views and the news column, which is open at first from 2200 pixels and has a view of its own up to 1030 |
 | `app/dialogs.js` | source notes, reading guide, search, and the hover text |
 | `app/app.js` | starts the atlas and draws it again when the address changes |
 | `data/catalog.js` | landmarks (`rows`), principles, origins, and the table of references |

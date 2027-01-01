@@ -1,10 +1,7 @@
 // Provenance: ported 2026-12-31 into the public repository from the project's local atlas, file news.js.
 // Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
-// Changes at the port: the date of the last reviewed commit moved here from app.js.
 // Updated 2026-12-31 by Claude (claude-opus-5-6): three items added, two items on F marked as settled.
-// Commits of the public repository after this time (Unix seconds) are listed as not yet summarized.
-export const reviewedThrough = 1798651546;
-// Dates of project notes or milestones. Source keys open the pinned note. A full commit id is shown as text.
+// Dates of project notes or milestones. Source keys open the pinned note. A full commit id has no note to open.
 export const findings = [
   [
     "2026-12-31",
