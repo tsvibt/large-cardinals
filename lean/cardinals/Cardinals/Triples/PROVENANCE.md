@@ -1,6 +1,6 @@
 # Provenance of files without a header of their own
 
-The files below were copied byte for byte on 2026-12-31 from the project's private working repository. A header inside them would have changed them. They were written by OpenAI Codex (GPT model; the source does not name the version). Nothing here is peer reviewed. This list was made by a script of Claude (claude-opus-5-6).
+The files in the first table were copied byte for byte on 2026-12-31 from the project's private working repository. A header inside them would have changed them. They were written by OpenAI Codex (GPT model; the source does not name the version). Nothing here is peer reviewed. This list was made by a script of Claude (claude-opus-5-6).
 
 "Lean-checked" repeats what the source reports. Nothing was rebuilt at import. For the theorem names see the guides of the package.
 
@@ -981,3 +981,19 @@ Dates are those of the last source commit that touched the file. The blob id is 
 | WireWalk.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/WireWalk.lean | 515664e5f36c06ec33535c712d2de65d25020629 | 2026-12-29 | Lean-checked |
 | Words.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/Words.lean | c2c81e0666a98380676af3eb1c10e591d37400a5 | 2026-12-27 | Lean-checked |
 | ZFCInstances.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/ZFCInstances.lean | 6cf2a27ff544b55b12e1b1199859d019311dd249 | 2026-12-27 | Lean-checked |
+
+## Additions and replacements on 1 January 2027
+
+Imported byte for byte from the project's private working repository by Codex (GPT-6) on 2027-01-01. Written by Codex (GPT-6) on 2027-01-01. Status: draft. No changes at import. Not peer reviewed.
+
+Depends on: the pinned libraries and the existing package modules named in the imports.
+
+| file | source branch | commit | source path | blob id | date | status |
+|---|---|---|---|---|---|---|
+| ConstructSecond.lean | withheld | b259a59b2348 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/ConstructSecond.lean | f4662bfde3fa080392b9c04ec58bcca0872c0b39 | 2027-01-01 | draft |
+| SecondInner.lean | withheld | b259a59b2348 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/SecondInner.lean | c0a78fa9f08afd7cca9a1f03a31d484f2676a16d | 2027-01-01 | draft |
+| SecondInternal.lean | withheld | b259a59b2348 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/SecondInternal.lean | d3242fd00f3d3dcd8ff312d0ceea8c65f5a5cdda | 2027-01-01 | draft |
+| SecondReflection.lean | withheld | b259a59b2348 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/SecondReflection.lean | 4f857d78aa2a85f77f3642caee073dbdc34347cb | 2027-01-01 | draft |
+| SecondThrough.lean | withheld | b259a59b2348 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/SecondThrough.lean | c38a8d4c65b9f340deb99d04c0534f58c51faf36 | 2027-01-01 | draft |
+| SecondTower.lean | withheld | b259a59b2348 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/SecondTower.lean | 90194f2039071a5829bca51cf43676c92ffb7a1b | 2027-01-01 | draft |
+| SecondTransfer.lean | withheld | b259a59b2348 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/SecondTransfer.lean | be59d7c7b3d2e8107709d878b81409bcee2135fc | 2027-01-01 | draft |

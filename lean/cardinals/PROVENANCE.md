@@ -1,6 +1,6 @@
 # Provenance of files without a header of their own
 
-The files below were copied byte for byte on 2026-12-31 from the project's private working repository. A header inside them would have changed them. They were written by OpenAI Codex (GPT model; the source does not name the version). Nothing here is peer reviewed. This list was made by a script of Claude (claude-opus-5-6).
+The files in the first table were copied byte for byte on 2026-12-31 from the project's private working repository. A header inside them would have changed them. They were written by OpenAI Codex (GPT model; the source does not name the version). Nothing here is peer reviewed. This list was made by a script of Claude (claude-opus-5-6).
 
 "Lean-checked" repeats what the source reports. Nothing was rebuilt at import. For the theorem names see the guides of the package.
 
@@ -10,8 +10,6 @@ Dates are those of the last source commit that touched the file. The blob id is 
 |---|---|---|---|---|---|---|
 | .gitignore | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/.gitignore | b873b91a46758722ec70b183a1b9a32b6ecbd103 | 2026-12-27 | draft |
 | ArithmeticAudit.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/ArithmeticAudit.lean | 79dba2c4219846826e3eb6611d24de653bf65dff | 2026-12-28 | Lean-checked |
-| Audit.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/Audit.lean | 362a71b080902bf36631fd6202b6aeeebdfcb16d | 2026-12-31 | Lean-checked |
-| Cardinals.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/Cardinals.lean | 4e96c5921e6af2b9f43f3b5788a04d4d7c26a44c | 2026-12-31 | Lean-checked |
 | ClauseAudit.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/ClauseAudit.lean | dee99995803fe8d3d79485e78b7cff8775ad0575 | 2026-12-29 | Lean-checked |
 | CutTruthAudit.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/CutTruthAudit.lean | b22bb10d9815d894f2da0a9dcdc2840621b953fe | 2026-12-28 | Lean-checked |
 | Examples.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/Examples.lean | 7a97c11bc8435bcb355a7956562f1a3b35334918 | 2026-12-27 | Lean-checked |
@@ -19,7 +17,6 @@ Dates are those of the last source commit that touched the file. The blob id is 
 | HistoryAudit.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/HistoryAudit.lean | 7a1d9e95c3d3a23f8f310285f1f8701a76a9f53f | 2026-12-28 | Lean-checked |
 | InnerAudit.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/InnerAudit.lean | 466ac88536c054b3349dfe9929d2d2516a54ceef | 2026-12-29 | Lean-checked |
 | LabelsAudit.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/LabelsAudit.lean | 14cf61c316313b61a0eddac35f8209bf97a69a79 | 2026-12-27 | Lean-checked |
-| MahloAudit.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/MahloAudit.lean | 3afcdfbe244ab17892ebf19dc9197ee2cfb2a8a4 | 2026-12-31 | Lean-checked |
 | MatrixAudit.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/MatrixAudit.lean | 96b536e7cb7b0f5ef8cb5d391e2175e28e5558d6 | 2026-12-27 | Lean-checked |
 | NamedAudit.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/NamedAudit.lean | b9269f433ad55783761d540e49e6691a5dcec793 | 2026-12-29 | Lean-checked |
 | NumAudit.lean | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/NumAudit.lean | b840f5ed67e8da88160deea33f75fa46b23889c2 | 2026-12-29 | Lean-checked |
@@ -40,3 +37,15 @@ Dates are those of the last source commit that touched the file. The blob id is 
 | lake-manifest.json | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/lake-manifest.json | 5a325d3c757b28b5bc509072bffc3ecc8ef4e912 | 2026-12-27 | draft |
 | lakefile.toml | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/lakefile.toml | c251429b9eb0cc5c44d4f6e2dfbfeae1e9db8eb9 | 2026-12-27 | draft |
 | lean-toolchain | cardinals/lean-f-closure-20261230-results | d4b5b5c90974 | jobs/2026-12-27-cardinals-lean/lean-toolchain | 67dcc138cdeb6393eaef1a24819fec47ec4d0f91 | 2026-12-27 | draft |
+
+## Additions and replacements on 1 January 2027
+
+Imported byte for byte from the project's private working repository by Codex (GPT-6) on 2027-01-01. Written by Codex (GPT-6) on 2027-01-01. Status: draft. No changes at import. Not peer reviewed.
+
+Depends on: the pinned libraries and the existing package modules named in the imports. The table covers updated imports and audits.
+
+| file | source branch | commit | source path | blob id | date | status |
+|---|---|---|---|---|---|---|
+| Audit.lean | withheld | b259a59b2348 | jobs/2026-12-27-cardinals-lean/Audit.lean | 598705fc38d2d2921ea268eb513dc1950c845bd0 | 2027-01-01 | draft |
+| Cardinals.lean | withheld | b259a59b2348 | jobs/2026-12-27-cardinals-lean/Cardinals.lean | 46973c89c3260245744147ccc573a3387069fd4b | 2027-01-01 | draft |
+| MahloAudit.lean | withheld | b259a59b2348 | jobs/2026-12-27-cardinals-lean/MahloAudit.lean | e5444b5eb3e34fb2c0c3548bb1bab066897a4455 | 2027-01-01 | draft |

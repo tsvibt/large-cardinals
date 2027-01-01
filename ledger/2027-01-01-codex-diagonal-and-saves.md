@@ -14,3 +14,5 @@ takes: none
 ## Learned
 
 The source reports builds and partial or full kernel replay. Both additions start as draft here. The finite statements and dependency pins stay fixed.
+
+The source commit and blob ids identify the copies in the four PROVENANCE tables. The Lean files are byte-identical, including imports and audits. The seven added modules in the focused script are also imported by the package. Its old source inventory has no counterpart here. The file-name exception for FeedbackNumbers.lean preserves the module name for the numerical feedback rule in the game.

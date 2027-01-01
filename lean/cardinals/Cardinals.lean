@@ -711,5 +711,12 @@ public import Cardinals.Triples.ConstructPack
 public import Cardinals.Triples.ConstructDecode
 public import Cardinals.Triples.ConstructPackedTruth
 public import Cardinals.Triples.ConstructEnumeration
+public import Cardinals.Triples.SecondTower
+public import Cardinals.Triples.SecondTransfer
+public import Cardinals.Triples.SecondReflection
+public import Cardinals.Triples.SecondThrough
+public import Cardinals.Triples.SecondInner
+public import Cardinals.Triples.ConstructSecond
+public import Cardinals.Triples.SecondInternal
 
 /-! Entry point for the large cardinals project. -/

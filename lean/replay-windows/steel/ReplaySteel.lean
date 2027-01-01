@@ -4,6 +4,13 @@ public import ReplaySteel.Games
 public import ReplaySteel.Universe
 public import ReplaySteel.Internal
 public import ReplaySteel.Boards
+public import ReplaySteel.Sections
+public import ReplaySteel.TupleSection
+public import ReplaySteel.ColumnView
+public import ReplaySteel.ViewTable
+public import ReplaySteel.TableClosed
+public import ReplaySteel.Ledger
+public import ReplaySteel.SavedNumber
 
 @[expose] public section
 

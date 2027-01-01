@@ -4,6 +4,7 @@
 # Status: draft.
 # Changes at import: none.
 # Not peer reviewed.
+# Updated 2027-01-01 by Codex (GPT-6) from revision b259a59b2348. Added seven modules.
 # Same toolchain and dependency setup as check.sh. Run after check.sh.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -95,6 +96,13 @@ modules=(
   Cardinals.Triples.ConstructDecode
   Cardinals.Triples.ConstructPackedTruth
   Cardinals.Triples.ConstructEnumeration
+  Cardinals.Triples.SecondTower
+  Cardinals.Triples.SecondTransfer
+  Cardinals.Triples.SecondReflection
+  Cardinals.Triples.SecondThrough
+  Cardinals.Triples.SecondInner
+  Cardinals.Triples.ConstructSecond
+  Cardinals.Triples.SecondInternal
 )
 bash reflection-lake.sh --wfail build "${modules[@]}"
 bash reflection-lake.sh env lean -DwarningAsError=true MahloAudit.lean

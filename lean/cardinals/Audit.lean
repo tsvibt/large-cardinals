@@ -315,3 +315,15 @@ run_cmd do
 #print axioms Cardinals.Triples.Code.Internal.MatrixPA.Tuples.Prior.TrialOrder.Named.Raw.Profile.Bottom.Restriction.internal_model
 #print axioms Cardinals.Triples.enumerationClosure
 #print axioms Cardinals.Triples.f_implies_diagonalReflection
+#print axioms Cardinals.Triples.Iteration.reflect_iteration
+#print axioms Cardinals.Triples.TwinRegions.club_second
+#print axioms Cardinals.Triples.AmbientPair.transfer_second
+#print axioms Cardinals.Triples.SecondReflection.consequence
+#print axioms Cardinals.Triples.Construct.unfold_secondThrough
+#print axioms Cardinals.Triples.Construct.strong_of_second
+#print axioms Cardinals.Triples.Construct.InnerClub.secondThrough
+#print axioms Cardinals.Triples.second_model_of_triples
+#print axioms Cardinals.Triples.second_satisfiable_of_triples
+#print axioms Cardinals.Triples.secondReflection_iff
+#print axioms Cardinals.Triples.second_reflection_of_triples
+#print axioms Cardinals.Triples.f_implies_secondReflection

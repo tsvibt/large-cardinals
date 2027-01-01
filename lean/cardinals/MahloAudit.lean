@@ -2,6 +2,7 @@ module
 
 import Cardinals.Triples.ConstructFinite
 import Cardinals.Triples.ConstructEnumeration
+import Cardinals.Triples.SecondInternal
 meta import Lean
 
 open Lean in
@@ -103,5 +104,17 @@ example (U : SetTheory) (fin : Set.Finite U) (sub : U ⊆ diagonalTheory) :
 #check Stack.witnesses
 #print axioms Cardinals.Triples.enumerationClosure
 #print axioms Cardinals.Triples.f_implies_diagonalReflection
+#print axioms Cardinals.Triples.Iteration.reflect_iteration
+#print axioms Cardinals.Triples.TwinRegions.club_second
+#print axioms Cardinals.Triples.AmbientPair.transfer_second
+#print axioms Cardinals.Triples.SecondReflection.consequence
+#print axioms Cardinals.Triples.Construct.unfold_secondThrough
+#print axioms Cardinals.Triples.Construct.strong_of_second
+#print axioms Cardinals.Triples.Construct.InnerClub.secondThrough
+#print axioms Cardinals.Triples.second_model_of_triples
+#print axioms Cardinals.Triples.second_satisfiable_of_triples
+#print axioms Cardinals.Triples.secondReflection_iff
+#print axioms Cardinals.Triples.second_reflection_of_triples
+#print axioms Cardinals.Triples.f_implies_secondReflection
 
 example : 𝗣𝗔 ⊢ F 🡒 diagonalReflection := f_implies_diagonalReflection

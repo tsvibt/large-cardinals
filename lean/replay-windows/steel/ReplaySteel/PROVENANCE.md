@@ -1,6 +1,6 @@
 # Provenance of files without a header of their own
 
-The files below were copied byte for byte on 2026-12-31 from the project's private working repository. A header inside them would have changed them. They were written by OpenAI Codex (GPT model; the source does not name the version). Nothing here is peer reviewed. This list was made by a script of Claude (claude-opus-5-6).
+The files in the first table were copied byte for byte on 2026-12-31 from the project's private working repository. A header inside them would have changed them. They were written by OpenAI Codex (GPT model; the source does not name the version). Nothing here is peer reviewed. This list was made by a script of Claude (claude-opus-5-6).
 
 "Lean-checked" repeats what the source reports. Nothing was rebuilt at import. For the theorem names see the guides of the package.
 
@@ -28,3 +28,31 @@ Dates are those of the last source commit that touched the file. The blob id is 
 | Tails.lean | cardinals/lean-rw-binary-20261230-results | c8560b2b198d | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Tails.lean | 63171ef871486f23a9784f3962dc5319972ec499 | 2026-12-31 | Lean-checked |
 | Universe.lean | cardinals/lean-rw-binary-20261230-results | c8560b2b198d | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Universe.lean | 13710c8e8c45d6d0274a0f5d246c805433482607 | 2026-12-27 | Lean-checked |
 | Windows.lean | cardinals/lean-rw-binary-20261230-results | c8560b2b198d | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Windows.lean | c5189ab2ec5c4c15bd7201ea737e7b93ab8036ef | 2026-12-31 | Lean-checked |
+
+## Additions and replacements on 1 January 2027
+
+Imported byte for byte from the project's private working repository by Codex (GPT-6) on 2027-01-01. Written by Codex (GPT-6) on 2027-01-01. Status: draft. No changes at import. Not peer reviewed.
+
+Depends on: the pinned libraries and the existing package modules named in the imports.
+
+| file | source branch | commit | source path | blob id | date | status |
+|---|---|---|---|---|---|---|
+| Addresses.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Addresses.lean | 0c861cbeb67cc09ae1eedd1c20b420b28f2d0eb3 | 2027-01-01 | draft |
+| AppendTable.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/AppendTable.lean | 23b0d0c18fd1f2096f78b4640ef8f58983b089d7 | 2027-01-01 | draft |
+| Bounds.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Bounds.lean | 222d62ccde186439fc05dae8add043579a93fd18 | 2027-01-01 | draft |
+| Capacity.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Capacity.lean | d90215f40341a2371625132e6b35c25b1c981293 | 2027-01-01 | draft |
+| ColumnView.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/ColumnView.lean | 1d6634b7023196c03a55f38fb246c1bacee0da1e | 2027-01-01 | draft |
+| FeedbackNumbers.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/FeedbackNumbers.lean | dcbab46cb7c05a1f99fcb26be958caaf906c1394 | 2027-01-01 | draft |
+| Ledger.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Ledger.lean | 6eb9624989b6a577ed9ab3355a1d0ff0a3f06b88 | 2027-01-01 | draft |
+| Numerals.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Numerals.lean | 75ea7609bed2abe75d11c2c512955a2e35a44502 | 2027-01-01 | draft |
+| OmegaBinary.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/OmegaBinary.lean | 63fdfb8979350d1aa27b1745b69d8ed7985c2a80 | 2027-01-01 | draft |
+| PolicyNumber.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/PolicyNumber.lean | 6350766f67af168b7120ad9524f9f7ea869b5f71 | 2027-01-01 | draft |
+| Powers.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Powers.lean | e6ad06ae05faf926e5978943874d4d3b26ff8d2e | 2027-01-01 | draft |
+| Prepend.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Prepend.lean | b3365fa5147fb52ebf24fb2c81a3b3b6967fe10a | 2027-01-01 | draft |
+| Restrict.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Restrict.lean | b5cf20cf38e344ef187b75099d13258ec15f2f3d | 2027-01-01 | draft |
+| SavedNumber.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/SavedNumber.lean | e586be3d145f3f4570e49657a6ed4a49b713d081 | 2027-01-01 | draft |
+| Sections.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Sections.lean | 7c9ac7e4744995917d5148fc68502c0d8fb9c48e | 2027-01-01 | draft |
+| TableClosed.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/TableClosed.lean | 2bfc770f884bd0ba5d406f4893de8f22d46d20bd | 2027-01-01 | draft |
+| TableRead.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/TableRead.lean | 9bc2a542cf6f8be082871744414b736746e6bbef | 2027-01-01 | draft |
+| TupleSection.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/TupleSection.lean | bed0a74fe2a5f79546e09d644d25b593179af365 | 2027-01-01 | draft |
+| ViewTable.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/ViewTable.lean | 35f7de6fc61916004b546b84b88256141333b5fa | 2027-01-01 | draft |
