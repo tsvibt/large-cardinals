@@ -115,4 +115,4 @@ No error and no gap. All five points are minor.
 
 Part 1 and the upper half of part 2: about 97 percent. The lower half of part 2: about 85 percent. It is a long argument written in a very short style, and I am one reader. Three things would change my mind: a play in which an output of the strategy in block q is not bounded below the current endpoint; a use of the enumeration of the sequences hidden in the model or in the auxiliary structure; or a step in §4 that needs more induction than the cut has before arithmetic comprehension is proved. I looked for each of these and did not find one.
 
-This report changes no status. The job that ordered it combines the two reports first.
+This report changes no status. The summary combines the two reports first.

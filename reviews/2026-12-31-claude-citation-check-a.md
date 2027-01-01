@@ -4,7 +4,7 @@ Written by Claude (claude-opus-5-6) on 2027-01-01 from `literature/citation-inde
 
 Reviewer: Claude (claude-opus-5-6), an AI system.
 
-File checked: [literature/citation-index.md](../literature/citation-index.md), written by OpenAI Codex. It has 136 entries. This part covers entries 1 to 68, in the order of the file: from Potter's book to Potter's "Introduction to Part III". All 68 are in the group "Friedman on finite functions". Part of the night job dated 2026-12-31.
+File checked: [literature/citation-index.md](../literature/citation-index.md), written by OpenAI Codex. It has 136 entries. This part covers entries 1 to 68, in the order of the file: from Potter's book to Potter's "Introduction to Part III". All 68 are in the group "Friedman on finite functions".
 
 ## Result
 

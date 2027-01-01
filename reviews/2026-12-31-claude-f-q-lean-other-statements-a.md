@@ -89,7 +89,7 @@ Errors: 0. Gaps: 0. Minor: 2. Neither makes a Lean statement differ from the pag
 1. Place: [f.md](../principles/f.md), "What F implies: Lean", the row for `OneColumn.f_implies_c`, and "Variants".
    Problem: minor. The page never states C and links only the Lean file of the proof, which does not define C either. It warns that another principle is also called C, but a reader cannot tell from the page what was proved.
    Repair: link [ONE-COLUMN.md](../lean/cardinals/ONE-COLUMN.md#finite-question), or add one sentence with the statement.
-2. Place: the short form of the claim given to this reader ("arithmetic soundness of ZFC"), and the title of [MAHLO.md](../lean/cardinals/MAHLO.md).
+2. Place: the short form of the claim ("arithmetic soundness of ZFC"), and the title of [MAHLO.md](../lean/cardinals/MAHLO.md).
    Problem: minor. Lean proves soundness for Σ₁ sentences only, not for all arithmetic sentences. The row on the page for F and the text of MAHLO.md say Σ₁ correctly.
    Repair: keep "Σ₁" wherever the result is shortened.
 

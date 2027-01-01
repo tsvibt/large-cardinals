@@ -1,4 +1,4 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rank-exact-cover, commit 7c345ed10832, path jobs/2026-12-30-rank-exact-cover/Exact-Cover-simplified.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 2 links remapped, a passage referring to private messages cut and its neighbours restated. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rank-exact-cover, commit 7c345ed10832, path jobs/2026-12-30-rank-exact-cover/Exact-Cover-simplified.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 2 links remapped, one passage cut and its neighbours restated. Not peer reviewed.
 
 # Exact and Cover with the top color hidden
 

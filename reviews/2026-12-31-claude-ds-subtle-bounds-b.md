@@ -10,7 +10,7 @@ other vendor: yes
 claim: ZFC with the one axiom "for every k there is a k-subtle cardinal" proves DS. ZFC + DS proves the consistency of ZFC with a k-subtle cardinal for each standard k, given the part of Friedman's published proof that follows his Lemma 5.2.
 verdict: holds as written
 
-This verdict covers the argument in the note. It does not cover Friedman's theorems, which I took from his paper (see "Not checked"). The brief for this report asked for no change of status, so the status lines are untouched.
+This verdict covers the argument in the note. It does not cover Friedman's theorems, which I took from his paper (see "Not checked"). I changed no status line.
 
 ## The claim as I understood it
 

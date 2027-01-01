@@ -88,4 +88,4 @@ What stays draft: the comparison with the Laver period statement and the other r
 
 Where it is recorded: the header of singular.md, the [principle page](../principles/arrows.md), the [list of principles](../principles/README.md), the definition page [measurable](../definitions/measurable.md), the topic pages [woodin](../results/woodin/README.md) and [measurable](../results/measurable/README.md), the [history table](../history/README.md), and dated notes in the [overview of the folder](../results/woodin/partial-swaps/README.md) and in the [history entry](../history/lines/measurable-woodin-and-others.md). In `history/sources.tsv` and `site/data/source-map.json` nothing was changed, because the file holds other remarks too. A raised status counts as news for the site, so a news item is still to be written.
 
-There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits singular.md can take the six points from here.
+There is no ledger entry for the writer's side, because no error or gap stands. The next edit of singular.md can take the six points from here.

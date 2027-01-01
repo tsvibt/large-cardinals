@@ -79,4 +79,4 @@ The status of three equivalences goes from draft to **checked by a second reader
 - The status is repeated on the pages for [F](../principles/f.md) and [PF](../principles/pf.md), on the topic pages [F](../results/f/README.md) and [program](../results/program/README.md), and in the [history](../history/lines/f.md#cardinalsf-probabilistic-square-roots).
 - The one-word entries for whole files in `history/sources.tsv` and `site/data/source-map.json` are unchanged, because the files hold other claims too. Nothing under `site/` was changed. A raised status counts as news for the site, so a news item is still to be written.
 
-There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits these files can take the points from here.
+There is no ledger entry for the writer's side, because no error or gap stands. The next edit of these files can take the points from here.

@@ -35,7 +35,7 @@ This report checks definitions, relations and references. It does not check the 
 4. Four rows said “such an M” with nothing to refer to (super, strongly and weakly Ramsey, strongly unfoldable). They now name κ-models or weak κ-models. Source: Gitman, Definitions 1.2, 1.4 and 1.5; Lücke, Motto Ros and Schlicht, [§4](https://arxiv.org/pdf/1506.03364#page=20).
 5. Five references had no author, and four of them had a label in place of a title. The papers are by Baldwin; by Carmody, Gitman and Habič; by Fritz and Lorenzin; by Lücke, Motto Ros and Schlicht; and by Arai. Source: first pages of the papers, and the journal page for Baldwin. Each does contain what it is cited for, as far as read.
 
-The same three rows are out of order in the atlas data, [`hierarchy.js`](../site/data/hierarchy.js). This job may not edit `site/`, so they still need to be corrected there.
+The same three rows are out of order in the atlas data, [`hierarchy.js`](../site/data/hierarchy.js). Nothing under `site/` was changed here, so they still need to be corrected there.
 
 ## Errors found on the pages
 

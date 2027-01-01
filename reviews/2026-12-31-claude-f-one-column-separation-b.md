@@ -134,7 +134,7 @@ Errors: 0. Gaps: 0. Minor points: 6. None of them affects a step.
    Problem: minor. They are short, and a reader who wants the coding must go to the lower referee report. For numbers alone the templates there are more than enough.
    Repair: point to the exact passage, "L3 continued", steps 1, 2, 3 and 6.
 
-For the orchestrator, not a finding about the proof: the principle page of F does not list this separation, and the Lean note on C says that it is open whether PA proves "C implies F". Under the consistency of PA + C this argument answers that question negatively.
+Not a finding about the proof: the principle page of F does not list this separation, and the Lean note on C says that it is open whether PA proves "C implies F". Under the consistency of PA + C this argument answers that question negatively.
 
 ## What the result depends on
 
@@ -143,7 +143,7 @@ For the orchestrator, not a finding about the proof: the principle page of F doe
 - The finite claim, sections 2 to 6 of F-internal-C. A draft. I checked it.
 - It does not depend on the label interpretation, graph records, forcing, or any large cardinal.
 
-The status was not changed here, because this job may not do so. As far as this reading goes, the claims (1), "F implies R(PA + C)" and the conditional separation could carry "checked by a second reader". Sections 7 and 8 of F-internal-C could not.
+The status was not changed here. As far as this reading goes, the claims (1), "F implies R(PA + C)" and the conditional separation could carry "checked by a second reader". Sections 7 and 8 of F-internal-C could not.
 
 ## Confidence
 

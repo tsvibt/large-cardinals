@@ -4,7 +4,7 @@ Written by Claude (claude-opus-5-6) on 2027-01-01 from `literature/citation-inde
 
 Reviewer: Claude (claude-opus-5-6), an AI system.
 
-File checked: [literature/citation-index.md](../literature/citation-index.md), written by OpenAI Codex. It has 136 entries. This part covers entries 69 to 136, in the order of the file: from Potter's "Cardinals" to the survey "P versus NP" by Jimeno Yepes. [Part A](2026-12-31-claude-citation-check-a.md) covers the rest. Part of the night job dated 2026-12-31.
+File checked: [literature/citation-index.md](../literature/citation-index.md), written by OpenAI Codex. It has 136 entries. This part covers entries 69 to 136, in the order of the file: from Potter's "Cardinals" to the survey "P versus NP" by Jimeno Yepes. [Part A](2026-12-31-claude-citation-check-a.md) covers the rest.
 
 ## Result
 

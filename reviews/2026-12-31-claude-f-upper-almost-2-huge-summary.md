@@ -76,4 +76,4 @@ The status of the two claims goes from draft to **checked by a second reader**, 
 - The same bounds for [FC](../principles/fc.md) and [PF](../principles/pf.md) go through other arguments as well. They keep their status.
 - Nothing under `site/` was changed. A raised status counts as news for the site, so a news item is still to be written.
 
-There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits N can take the six points from here.
+There is no ledger entry for the writer's side, because no error or gap stands. The next edit of N can take the six points from here.

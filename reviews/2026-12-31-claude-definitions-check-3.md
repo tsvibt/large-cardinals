@@ -64,4 +64,4 @@ No definition was found to be false, and no stated relation was found to be fals
 ## For others
 
 - [ineffable](../definitions/ineffable.md), in part 2, still calls the slides of item 7 the paper by Holy, Lücke and Njegomir.
-- The short labels come from the atlas data under `site/data/`, which this job may not edit. The wrong labels and places of items 6 to 8 need to be corrected there too.
+- The short labels come from the atlas data under `site/data/`, which was not changed here. The wrong labels and places of items 6 to 8 need to be corrected there too.

@@ -32,7 +32,7 @@ J(n) does not contradict Choice, because only definable colorings are tested. Th
 
 - Gabriel Goldberg, [*Strongly compact cardinals and ordinal definability*](https://math.berkeley.edu/~goldberg/Papers/StronglyCompactCardinalsAndOrdinalDefinability.pdf), §3. Journal of Mathematical Logic, article 2250010; the linked copy is dated August 10, 2021.
 
-Project notes cited by the atlas for this entry: [J(n) · UNF](../results/unf/copying-jumps/UNF-definable-jonsson.md), [UNF handoff](../results/unf/copying-jumps/README.md).
+Project notes cited by the atlas for this entry: [J(n) · UNF](../results/unf/copying-jumps/UNF-definable-jonsson.md), [UNF research notes](../results/unf/copying-jumps/README.md).
 
 ## Principles and results in this repository
 

@@ -37,7 +37,7 @@ They contradict each other on no step. They differ in coverage, and only outside
 
 The number of each finding in its report is in brackets.
 
-1. **"D and S lie lower still"** (a1, b1). This is the short form in which the claim was given to the readers. It can suggest that D and S lie below a huge cardinal. They lie above it. By V, section 7.1, three marks already give a rank model with a proper class of superhuge cardinals. V says this correctly, so the fault is in the short form. The claim above is worded to avoid it.
+1. **"D and S lie lower still"** (a1, b1). This is a short form of the claim. It can suggest that D and S lie below a huge cardinal. They lie above it. By V, section 7.1, three marks already give a rank model with a proper class of superhuge cardinals. V says this correctly, so the fault is in the short form. The claim above is worded to avoid it.
 2. **The cut map: V, section 6.1, "This gives B₀ in V_β"** (a2, b2). B₀ asks for λ < θ < ν, and the text does not say why this holds. The reason is that v(κ+1) = λ+1, and that ν is regular. The section cited at the start of 6.1, [C-endpoint-upper.md](../results/f/columns-and-reflection/C-endpoint-upper.md), section 7, gives θ > λ and the rank of the graph. Repair: one sentence.
 3. **Hu's H(1): N, section 7.3** (b3). The statement is named but not written out. The text does list what the measure satisfies, and that is the statement. Repair: say so.
 4. **"By proof translation over PA": N, section 6.2** (a4). The translation is not described there. V, section 6.2, describes it in two sentences. Repair: refer to it.
@@ -76,4 +76,4 @@ The status of this claim goes from draft to **checked by a second reader**. [AGE
 - The one-word entries for the whole files in `history/sources.tsv` and `site/data/source-map.json` stay, because the files hold other claims too.
 - Nothing under `site/` was changed. A raised status counts as news for the site, so a news item is still to be written.
 
-There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits N or V can take the points from here.
+There is no ledger entry for the writer's side, because no error or gap stands. The next edit of N or V can take the points from here.

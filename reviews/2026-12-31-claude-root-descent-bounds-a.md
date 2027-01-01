@@ -98,4 +98,4 @@ Errors: none. Gaps: none. Minor points: three. None is needed for the verdict.
 
 A row in some Laver table that breaks one of the four facts under "Transfer to finite tables", or a misreading of the indices in Corollary 8. I tested the facts by script and the indices by hand and in the smallest cases. A $k$-move descent for $h=1$ at a level $n\le b_k$ would refute the bound. The script found none through level 10.
 
-This job changed no status line. Whoever combines the reports does that.
+This report changes no status line.

@@ -73,4 +73,4 @@ All four are minor. None changes a step of the proof.
 
 High, about 95 percent that the proof of both claims is correct. The most delicate places are (8) together with the initial-segment test, and the row (p,κ,ν) of the table in §2.3. My view would change if a legality test for trees were shown to fail for the root in §4 at some width, or if restriction failed to be a homomorphism at some infinite width. Both would have to escape the hand proof.
 
-No status line was changed by this reader. That step is left to a later job.
+No status line was changed by this reader. That step is left for later.

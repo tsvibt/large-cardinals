@@ -93,4 +93,4 @@ The status of this claim goes from draft to **checked by a second reader**, with
 - C keeps its status. So do the one-word entries for whole files in `history/sources.tsv` and `site/data/source-map.json`, because those files hold other claims too.
 - Nothing under `site/` was changed. A raised status counts as news for the site, so a news item is still to be written.
 
-There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits U or P can take points 1 to 3 from here.
+There is no ledger entry for the writer's side, because no error or gap stands. The next edit of U or P can take points 1 to 3 from here.

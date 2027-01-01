@@ -10,7 +10,7 @@ other vendor: yes
 claim: PA together with the Deletion principle D proves uniform Π⁰₂ reflection for T = ZFC + "there are at least d supercompact cardinals" for each standard d + the scheme of rank embeddings with unbounded critical images stated in choice.md, section 1, parts 1 and 2.
 verdict: holds as written
 
-Counts: 0 errors, 0 gaps, 6 minor points. This is a paper reading, not a machine check. I changed no status line, because this job only writes reports.
+Counts: 0 errors, 0 gaps, 6 minor points. This is a paper reading, not a machine check. I changed no status line.
 
 ## The claim as I understood it
 

@@ -107,4 +107,4 @@ These would change the verdict:
 
 ## Status
 
-I changed no status, proof or principle page. By the rules, "holds as written" allows the status "checked by a second reader, assuming Theorem 7.10 of Koellner and Woodin". That step is left to the job that collects the reports. If the other report has a lower verdict, the lower one stands.
+I changed no status, proof or principle page. By the rules, "holds as written" allows the status "checked by a second reader, assuming Theorem 7.10 of Koellner and Woodin". The summary of the two reports decides that. If the other report has a lower verdict, the lower one stands.

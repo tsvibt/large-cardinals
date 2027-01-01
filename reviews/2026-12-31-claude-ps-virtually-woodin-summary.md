@@ -69,4 +69,4 @@ The status of the four claims goes from draft to **checked by a second reader**,
 - Moving words keeps its status. Its comparison with Partial Swaps goes through its own proof, which was not read here.
 - Nothing under `site/` was changed. A raised status counts as news for the site, so a news item is still to be written.
 
-There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits these files can take the six points from here.
+There is no ledger entry for the writer's side, because no error or gap stands. The next edit of these files can take the six points from here.

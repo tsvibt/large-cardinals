@@ -1,4 +1,4 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/laver-tables-and-wholeness, commit efca023a223b, path jobs/2026-12-25-laver-tables-and-wholeness/originals/woodin-hugeness-prior-art.md in the project's private working repository. Written 2026-12-25 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: none. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/laver-tables-and-wholeness, commit efca023a223b, path jobs/2026-12-25-laver-tables-and-wholeness/originals/woodin-hugeness-prior-art.md in the project's private working repository. Written 2026-12-25 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: one phrase reworded in section A3. Not peer reviewed.
 
 # Prior art on finite principles from Woodin cardinals and hugeness
 
@@ -54,7 +54,7 @@ Friedman also pursued natural mathematical statements at this height.
 - [FOM #17, Propositions B and D](https://fomarchive.ugent.be/1998-April/001858.html), with [the correction at the beginning of #18](https://fomarchive.ugent.be/1998-April/001863.html), announces statements on countable sets and Borel operations implying consistency of the scheme with each finite number of Woodins. The upper bound uses infinitely many Woodins.
 - [FOM #105, §5](https://fomarchive.ugent.be/2001-April/004878.html) studies indiscernibility of infinite sequences of Turing degrees under contractions. [FOM #173, Proposition 2.1 and Theorem 2.2](https://fomarchive.ugent.be/2003-May/006637.html) uses sections of Borel images of countable subsets of real three-space. The latter announces an ω-model of ZFC plus projective determinacy over ATR₀.
 
-These use genuinely infinite data. They are relevant lower-bound precedents, and their statements do not supply the requested numerical rule.
+These use genuinely infinite data. They are relevant lower-bound precedents, and their statements do not supply the numerical rule sought here.
 
 ### A4. An obstruction to a tempting finite reduction
 

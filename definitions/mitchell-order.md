@@ -54,7 +54,7 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 - Erin Carmody, Victoria Gitman and Miha E. Habič, [*A Mitchell-like order for Ramsey and Ramsey-like cardinals*](https://arxiv.org/pdf/1609.07645), Fundamenta Mathematicae 248 (2020), 1–32. Its introduction recalls the Mitchell order on normal measures.
 
-Project notes cited by the atlas for this entry: [UNF handoff](../results/unf/copying-jumps/README.md).
+Project notes cited by the atlas for this entry: [UNF research notes](../results/unf/copying-jumps/README.md).
 
 ## Principles and results in this repository
 

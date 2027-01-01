@@ -71,4 +71,4 @@ The status stays **draft**. [AGENTS.md](../AGENTS.md) asks that a reader went th
 2. The header of L gives one status for the whole file. It does not name part 2 as a separate claim. Part 1 has a report that asks for repairs, so the file as a whole cannot be raised.
 3. The uniform step is complete only with A, and A is itself a draft.
 
-What would settle it: the repairs asked for in part 1, the small repairs above, and a second reading of 6B. I changed no header, no principle page and no other report. There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits L can take the six points from here.
+What would settle it: the repairs asked for in part 1, the small repairs above, and a second reading of 6B. I changed no header, no principle page and no other report. There is no ledger entry for the writer's side, because no error or gap stands. The next edit of L can take the six points from here.

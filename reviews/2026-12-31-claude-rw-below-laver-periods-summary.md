@@ -74,4 +74,4 @@ The one result of this repository that the argument uses is the upper bound for 
 - The [overview](../results/rw/replay-windows/README.md) and the [assessment](../results/rw/replay-windows/research-status.md) restate the claim and keep their status. So do the one-word entries for whole files in `history/sources.tsv` and `site/data/source-map.json`, because the audit holds other claims too.
 - Nothing under `site/` was changed. A raised status counts as news for the site, so a news item is still to be written.
 
-There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits the audit can take the five points from here.
+There is no ledger entry for the writer's side, because no error or gap stands. The next edit of the audit can take the five points from here.

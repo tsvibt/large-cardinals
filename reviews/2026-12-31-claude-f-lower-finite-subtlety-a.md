@@ -49,7 +49,7 @@ None of this tests pairing, stationarity or the logical transfer.
 
 - L as a whole. I read all of it. I rechecked its seed, the endpoint repair, the two-cutoff comparison and the facts about the segments (§§1, 6A to 6C, 7A). I did not redo the two closures in L §3, the set interpretation in §5, or the Mahlo part in §§7B to 7D in full detail.
 - Hu's Lemmas 5.4, 6.1 and 6.2 and Propositions 7.3 and 7.4. I read the proofs and used the statements with the weaker hypotheses that L needs. Hu is a preprint.
-- S §9, the comparison with Friedman's Proposition B. It cites Theorem 4.18 of his 1998 Annals paper. The linked copy could not be opened safely, so I did not compare the statement. The claim reviewed here does not use it.
+- S §9, the comparison with Friedman's Proposition B. It cites Theorem 4.18 of his 1998 Annals paper. I did not open the linked copy, so I did not compare the statement. The claim reviewed here does not use it.
 - The cited lecture notes on constructibility and the other links. I took the standard facts on trust.
 - There is no formal check of any part of this argument, and I read no Lean file.
 

@@ -63,4 +63,4 @@ The status stays **draft**. Both reports cover the whole argument for the claim 
 1. Both readers took the tree algebra as given. Every step from the hypotheses to F uses it, and its own status is draft.
 2. The header of each file gives one status for the whole file. The README also claims section 7.2, which report b did not verify. A raised status could be read as covering it.
 
-What would settle it: a decision on the tree algebra from the reports on the almost 2-huge bound, and headers that name this claim separately. I changed no header, no principle page and no other report. There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits these files can take the three points from here.
+What would settle it: a decision on the tree algebra from the reports on the almost 2-huge bound, and headers that name this claim separately. I changed no header, no principle page and no other report. There is no ledger entry for the writer's side, because no error or gap stands. The next edit of these files can take the three points from here.

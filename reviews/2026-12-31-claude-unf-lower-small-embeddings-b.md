@@ -10,7 +10,7 @@ other vendor: yes
 claim: PA together with UNF proves uniform Π⁰₂ reflection for T₁ = ZF + "Ord is essentially subtle" + "there are at least k weakly supercompact cardinals" for every k, and for T₂ = ZFC + "Ord is essentially subtle" + "there are at least k measurable cardinals" for every k.
 verdict: holds as written
 
-Counts: 0 errors, 0 gaps, 4 minor points. This is a paper reading, not a machine check. The line `Status:` of the result was left alone, because this job only writes reports.
+Counts: 0 errors, 0 gaps, 4 minor points. This is a paper reading, not a machine check. The line `Status:` of the result was left alone.
 
 ## The claim as I understood it
 

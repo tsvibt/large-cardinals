@@ -73,4 +73,4 @@ The status of this claim goes from draft to **checked by a second reader**, assu
 - The one-word entries for the whole files in `history/sources.tsv` and `site/data/source-map.json` stay "draft", because the files hold other claims too.
 - Nothing under `site/` was changed. A raised status counts as news for the site, so a news item is still to be written.
 
-There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits the two files can take the eight points from here.
+There is no ledger entry for the writer's side, because no error or gap stands. The next edit of the two files can take the eight points from here.

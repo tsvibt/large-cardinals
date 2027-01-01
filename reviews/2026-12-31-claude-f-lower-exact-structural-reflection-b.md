@@ -77,7 +77,7 @@ The files also claim the comparisons: huge proves R(T-dagger) and each R(T_m); T
 - The bounded forcing test, which the first file takes from its reference H (F-almost-huge.md) and its review.
 - The continuation lemma and its stronger form Φ⁺. I read them but did not referee them.
 - The upper bound R(T_B) ⇒ F, used in the chain of §12 of the first file.
-- Sections 1 to 4.1 of the first file were outside this task. I used them as given.
+- Sections 1 to 4.1 of the first file were not checked here. I used them as given.
 - The Σ_n translation in D §9 was read and found plausible in the form used here. It was not refereed as a separate result.
 - The AI referee reports that lie beside the two files were not read, nor was any other report on this claim.
 

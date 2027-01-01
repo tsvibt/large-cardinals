@@ -30,7 +30,7 @@ Each entry is one branch of the project's private working repository. The proofs
 - **Question:** can DD be turned back into LT by choosing many answers ("transports") on a board so that they are compatible with each other?
 - **Approach:** a snapshot of all work of 23 to 25 December, arranged around the last attempt at the reversal.
 - **Outcome: draft, and conditional.** Many competing transports can agree on all old data and still differ on new cells. DD implies LT is reduced to one compatibility condition, condition (12) of the note. That condition is **open**, and the note says the adaptation needs independent review.
-- **Where the text is now:** [DD-paired-transports.md](../../results/delayed-deletion/laver-reversal-attempts/DD-paired-transports.md). Nothing was imported from this branch itself. The same files were imported from two slightly later snapshots, described in the next two entries. The handoff notes, the index and some scratch scripts are not published.
+- **Where the text is now:** [DD-paired-transports.md](../../results/delayed-deletion/laver-reversal-attempts/DD-paired-transports.md). Nothing was imported from this branch itself. The same files were imported from two slightly later snapshots, described in the next two entries. Some working notes and scratch scripts are not published.
 
 ## cardinals/delayed-deletion-and-finite-principles
 
@@ -84,7 +84,7 @@ Each entry is one branch of the project's private working repository. The proofs
 - **Approach:** standard incompleteness arguments, written as short proof sketches.
 - **Outcome: draft.** All finite iterations of "this theory is consistent", and their union, fit strictly between ZFC with one inaccessible cardinal and ZFC with two, if the larger theory is consistent. A chain of axioms leads from one inaccessible to a Mahlo cardinal. The argument gives no numerical distance.
 - **Correction recorded:** an earlier ordering was wrong. A proper class of inaccessibles comes before an inaccessible limit of inaccessibles.
-- **Where the text is now:** [RESEARCH.md](../../results/program/consistency-strength-gaps/RESEARCH.md). The handoff note is not published.
+- **Where the text is now:** [RESEARCH.md](../../results/program/consistency-strength-gaps/RESEARCH.md). One working note is not published.
 
 ## cardinals/laver-wholeness-thread
 

@@ -82,4 +82,4 @@ The status of these claims goes from draft to **checked by a second reader**: th
 - The bounds from the [weaker rank embeddings](2026-12-31-claude-f-upper-rank-embeddings-summary.md) stay draft. One of the two reasons given there is now gone. The other, a header that covers more than was read, remains.
 - The one-word entries for whole files in `history/sources.tsv` and `site/data/source-map.json` are unchanged, because the files hold other claims too. Nothing under `site/` was changed. A raised status counts as news for the site, so a news item is still to be written.
 
-There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits these files can take the points from here.
+There is no ledger entry for the writer's side, because no error or gap stands. The next edit of these files can take the points from here.

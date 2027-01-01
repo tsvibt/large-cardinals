@@ -74,4 +74,4 @@ On the last two days some work was written up as separate notes, next to the web
 
 ## Not published
 
-An index of these notes, a to-do list, a draft whose content is in the prefix-agreement note, one unexplained search script, and downloaded copies of other people's texts. The literature pages link to the originals instead.
+Some working files, and a draft whose content is in the prefix-agreement note. For texts by other authors, the literature pages link to the originals.

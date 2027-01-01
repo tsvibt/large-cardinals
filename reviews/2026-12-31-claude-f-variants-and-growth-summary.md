@@ -78,4 +78,4 @@ The status of claims (1), (2) and (4) goes from draft to **checked by a second r
 - Other write-ups repeat the comparison with LT in their own words, for example [F and hugeness explained](../results/f/f-and-hugeness-explained/README.md). They were not read here and keep the status draft.
 - The one-word entries for whole files in `history/sources.tsv` and `site/data/source-map.json` are unchanged, because the files hold other claims too. Nothing under `site/` was changed. A raised status counts as news for the site, so a news item is still to be written.
 
-There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits these files can take the points from here.
+There is no ledger entry for the writer's side, because no error or gap stands. The next edit of these files can take the points from here.

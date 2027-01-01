@@ -98,4 +98,4 @@ These stay as they were:
 
 The header of the write-up is the reference. The status is repeated on the pages for [square-root descent](../principles/root-descent.md) and [LT](../principles/lt.md), in the [list of principles](../principles/README.md), on the [topic page](../results/laver/README.md), in the [history table](../history/README.md), and in a dated note in the [history entry](../history/lines/delayed-deletion-and-laver.md#cardinalslaver-tables-and-wholeness). The one-word entries for the whole file in `history/sources.tsv` and `site/data/source-map.json` stay "draft", because the file holds other claims too. Nothing under `site/` was changed. A raised status counts as news for the site, so a news item is still to be written.
 
-I changed no proof. There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits the write-up can take the five points from here.
+I changed no proof. There is no ledger entry for the writer's side, because no error or gap stands. The next edit of the write-up can take the five points from here.

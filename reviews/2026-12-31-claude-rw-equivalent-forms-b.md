@@ -113,4 +113,4 @@ Small random or exhaustive tests, a few seconds in all. None failed. They test t
 
 About 95 percent that the three equivalences are provable in PA by this route, and about 90 percent that no step needs more than the small additions named above. The places with the most moving parts are the simulation of feedback under Odd in UNIFORM and the twelve-round simulation in the audit. A concrete history in which one of these two breaks an inspection would change the verdict. So would a colouring where the staggered counts of MATRIX section 3 depend on a column not yet visible. A formal proof of the chain V4 -> three levels -> RW would raise my confidence most.
 
-No status was changed in this job.
+This report changes no status.

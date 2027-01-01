@@ -13,7 +13,7 @@ takes: none
 ## Plan
 
 1. Rules for both sides, the gate, the ledger, and the template for reports.
-2. Import write-ups, proofs, check scripts and Lean projects into `results/`, `lean/` and `literature/`, each with its provenance. The mathematics is not changed. Passages that quote private messages are restated or cut, and the header says so.
+2. Import write-ups, proofs, check scripts and Lean projects into `results/`, `lean/` and `literature/`, each with its provenance. The mathematics is not changed. Passages not meant for publication are restated or cut, and the header says so.
 3. Pages written by Claude from the imported material: `principles/`, `definitions/`, `method/`, `history/`.
 4. The atlas as static files, in `site/`.
 5. Lean builds in GitHub Actions.

@@ -74,4 +74,4 @@ What stays draft: the full question and its equivalence with "L_d for every d", 
 
 Where it is recorded: the headers of Arrows.md and of the shortlist, the [principle page](../principles/arrows.md), the [list of principles](../principles/README.md), the definition page [measurable](../definitions/measurable.md), the topic pages [measurable](../results/measurable/README.md) and [program](../results/program/README.md), the [history table](../history/README.md), and a dated note in the [history entry](../history/lines/measurable-woodin-and-others.md). In `history/sources.tsv` the word for each whole file stays "draft", because the files hold other claims too. Nothing under `site/` was changed. A raised status counts as news for the site, so a news item is still to be written.
 
-There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits these files can take the seven points from here.
+There is no ledger entry for the writer's side, because no error or gap stands. The next edit of these files can take the seven points from here.

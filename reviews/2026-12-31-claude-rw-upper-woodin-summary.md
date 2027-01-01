@@ -71,4 +71,4 @@ The status of this one claim goes from draft to **checked by a second reader**, 
 - Q, U and the [overview](../results/rw/replay-windows/README.md) keep their status. So do the one-word entries for whole files in `history/sources.tsv` and `site/data/source-map.json`, because those files hold other claims too.
 - Nothing under `site/` was changed. A raised status counts as news for the site, so a news item is still to be written.
 
-There is no ledger entry for the writer's side, because no error or gap stands. The next job that edits R, Q or U can take the six points from here.
+There is no ledger entry for the writer's side, because no error or gap stands. The next edit of R, Q or U can take the six points from here.

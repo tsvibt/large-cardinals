@@ -39,11 +39,11 @@ The number of each finding in its report is in brackets.
 ## Points judged mistaken, in part
 
 - **b3, first half.** Report b says that the row in [lean/README.md](../lean/README.md) does not say that the two reflection theorems are outside PA. The row does not say it in words. But the page explains its own usage: "PA proves that F implies X" is a derivation in PA, and a statement without "PA" is a theorem of Lean's own logic. The row leaves out "PA proves", and it lists F under "assumes". The same section says that the numbers in set theories are the elements of ω. Nothing is wrong there. Adding "outside PA" would still help a reader who skips that section.
-- **a2, first half.** This is about a short form of the claim in the reader's task, not about a text in the repository. The pages for F and Q do not use that short form.
+- **a2, first half.** This is about a short form of the claim, not about a text in the repository. The pages for F and Q do not use that short form.
 
 ## What I checked again
 
-I read the six files named in the task, and the definitions they rest on.
+I read six files, and the definitions they rest on.
 
 - **Q implies F.** `q_implies_f_isigma1` is 𝗜𝚺₁ ⊢ Q 🡒 F, and `q_implies_f` is the same for PA. In [Codes.lean](../lean/cardinals/Cardinals/Triples/Codes.lean), the flag `true` gives exponent four with the fourth point, and `false` gives exponent three with the interval rule. `Q` uses `true` and `F` uses `false`.
 - **Consecutive marks.** `five_points` gives exactly the three missing quadruples. `fillSentence` keeps all five codes, so "in the same table" is right. "Consecutive" means next to each other in the list of marks.
@@ -67,4 +67,4 @@ No status is changed. "Lean-checked" stays for the seven theorems, as reported b
 
 "Checked by a second reader" is not set. [AGENTS.md](../AGENTS.md) asks for a reading of the whole argument, and the readers compared statements and did not read the proofs. What this summary adds is the comparison of the Lean statements with the words.
 
-There is no ledger entry and no note on the page for F, because no error or gap stands. The next job that edits these pages can take the four points from here.
+There is no ledger entry and no note on the page for F, because no error or gap stands. The next edit of these pages can take the four points from here.

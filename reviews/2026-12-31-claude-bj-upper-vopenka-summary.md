@@ -70,4 +70,4 @@ The status of these two upper bounds goes from draft to **checked by a second re
 - The upper bounds for Cuts stay draft. Whether one supercompact cardinal is enough stays open, and no lower bound is known.
 - Nothing under `site/` was changed. A raised status counts as news for the site, so a news item is still to be written.
 
-There is no ledger entry for the writer's side, because no error or gap stands. The next job of the writer's side that edits Block-jumps.md can take the seven points from here.
+There is no ledger entry for the writer's side, because no error or gap stands. The writer's next edit of Block-jumps.md can take the seven points from here.

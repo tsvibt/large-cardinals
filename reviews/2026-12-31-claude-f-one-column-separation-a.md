@@ -154,4 +154,4 @@ What would raise it: a Lean proof of the finite claim of F-internal-C.md, sectio
 
 It does not depend on the label interpretation, the graph comparisons or the forcing used by the stronger lower bounds for F.
 
-No status was changed by this reader. The job that assigned the report leaves that to the summary of both reports.
+No status was changed by this reader. That is left to the summary of both reports.
