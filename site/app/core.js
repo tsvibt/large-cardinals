@@ -1,0 +1,226 @@
+// Shared by every view: helpers for building elements, the address and the state read from it, saved settings,
+// and the pieces that several views show.
+// Written by OpenAI Codex (GPT model), 29-31 December 2026. Ported to a static site, and split by view, by Claude
+// (claude-opus-5-6).
+import { conclusions } from "./inference.js";
+import { kinds } from "./relations.js";
+import { reviewIds, statusLabels, statusMarks } from "../data/literature.js";
+import { groups, inScope, secondary } from "./layout.js";
+import { principles, references, rows } from "../data/catalog.js";
+import { glyph, icon } from "./art.js";
+
+export const $ = (s) => document.querySelector(s);
+export const el = (tag, cls = "", txt = "") => {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (txt) node.textContent = txt;
+  return node;
+};
+export const div = (cls, txt) => el("div", cls, txt);
+export function button(name, fn, cls = "") {
+  const b = el("button", cls, name);
+  b.onclick = fn;
+  return b;
+}
+export function link(label, url) {
+  const a = el("a", "pill", label + " ↗");
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  return a;
+}
+export const ids = Object.fromEntries([...rows, ...principles].map((x) => [x.id, x]));
+export const title = (id) => ids[id]?.name || id;
+export const labels = { paper: "Paper", lean: "Lean", goal: "Open" };
+export const controls = Object.keys(labels);
+export let sources, pages;
+export function useSite(site) {
+  ({ sources, pages } = site);
+}
+// Every address is built from this file's own place, so the site works under any path.
+export const data = (name) => new URL("../data/" + name, import.meta.url);
+// The reading pages are left out of a build until their text is in the repository.
+export function reference(key) {
+  const [label, url] = references[key];
+  const page = url.match(/^review\/([a-z-]+)\.html/)?.[1];
+  return page && !pages.includes(page) ? null : [label, url];
+}
+export const chart = $("#chart"),
+  detail = $("#detail"),
+  dialog = $("#dialog"),
+  content = $("#content");
+export const views = ["map", "literature", "implications", "origins"];
+export const tabs = ["bounds", "statement", "history"];
+export const reportFilters = { all: "All", review: "Expanded review", ...statusLabels };
+export const sourceScopes = { all: "All sources", project: "Project", literature: "Literature", review: "Expanded review" };
+export const prefs = {
+  getItem(key) {
+    try {
+      return localStorage.getItem("cardinals:" + key);
+    } catch {
+      return null;
+    }
+  },
+  setItem(key, value) {
+    try {
+      localStorage.setItem("cardinals:" + key, value);
+    } catch { /* URL state remains available. */ }
+  },
+};
+export let state = {};
+export const arrowKinds = Object.keys(kinds);
+
+function read() {
+  const [view, id, tab, sort, filter, folds, arrows, scope, status] = location.hash.slice(1).split("/");
+  const enabled = controls.filter((k) => (filter || prefs.getItem("layers") || "plg").includes(k[0]));
+  const raw = folds ?? prefs.getItem("families") ?? "-";
+  const item = Object.hasOwn(ids, id) ? ids[id] : null;
+  const library = view === "literature" || (view === "map" && item?.ranges?.length === 0);
+  const selected = library ? (item?.status ? item : ids.LT) : item;
+  const subset =
+    Object.hasOwn(sourceScopes, scope) && (!selected?.shape || inScope(selected, scope))
+      ? scope
+      : "all";
+  const open = groups.filter((g) =>
+    raw === "all" || raw.split(",").includes(g) || (item?.id && secondary(item) && item.family === g)
+  );
+  const activeArrows = arrowKinds.filter((k) =>
+    (arrows ?? prefs.getItem("arrows") ?? "dra").includes(k[0])
+  );
+  return {
+    open,
+    activeArrows,
+    scope: subset,
+    status: Object.hasOwn(reportFilters, status) && matchesStatus(selected, status) ? status : "all",
+    view: library ? "literature" : views.includes(view) ? view : "map",
+    id: view === "implications" && !conclusions.has(id) ? "e" : selected?.id || "F",
+    tab: view === "implications"
+      ? (["to", "catalogue"].includes(tab) ? tab : "from")
+      : tabs.includes(tab)
+      ? tab
+      : "bounds",
+    reverse: (sort || prefs.getItem("order")) === "up",
+    enabled: ["literature", "review"].includes(subset) && !enabled.includes("paper")
+      ? controls
+      : enabled.length
+      ? enabled
+      : controls,
+  };
+}
+export function hash(s) {
+  return "#" +
+    [
+      s.view,
+      s.id,
+      s.tab,
+      s.reverse ? "up" : "down",
+      s.enabled.map((k) => k[0]).join(""),
+      s.open.length === groups.length ? "all" : s.open.join(",") || "-",
+      s.activeArrows.map((k) => k[0]).join("") || "-",
+      s.scope,
+      s.status,
+    ].join("/");
+}
+// Take the state from the address. Returns the one before.
+export function follow() {
+  const old = state;
+  state = read();
+  return old;
+}
+export const stacked = () => document.body?.clientWidth <= 1030;
+export function go(patch, focus = false) {
+  const next = { ...state, ...patch };
+  location.hash = hash(next);
+  if (focus && stacked()) {
+    setTimeout(() => detail.scrollIntoView({ block: "start" }), 25);
+  }
+}
+export const select = (id) => {
+  if (state.view === "literature" && !ids[id].status) {
+    go({ view: "map", id, tab: "bounds", enabled: controls }, true);
+    return;
+  }
+  const hidden = ids[id].ranges?.every((r) => !state.enabled.includes(r.kind));
+  go({ id, tab: "bounds", ...(hidden ? { enabled: controls } : {}) }, true);
+};
+
+export function explore(id, tab) {
+  go({ view: "implications", id, tab, activeArrows: arrowKinds });
+}
+export function openReports(review) {
+  const id = review
+    ? (reviewIds.has(state.id) ? state.id : "GT")
+    : (ids[state.id].status ? state.id : "LT");
+  go({ view: "literature", id, tab: "bounds", status: review ? "review" : "all" });
+}
+
+// The family that was just folded, and where its button was on the screen. The next drawing keeps it there.
+let anchor;
+export function takeAnchor() {
+  const taken = anchor;
+  anchor = null;
+  return taken;
+}
+export function toggleFamily(group) {
+  const open = group
+    ? groups.filter((x) => state.open.includes(x) !== (group === x))
+    : state.open.length === groups.length
+    ? []
+    : groups;
+  prefs.setItem("families", open.join(","));
+  if (group) {
+    const button = chart.querySelector('[data-group="' + group + '"]');
+    if (button) anchor = { group, y: button.getBoundingClientRect().top };
+  }
+  const current = ids[state.id];
+  const hidden = !current.shape && secondary(current) && !open.includes(current.family);
+  go({ open, ...(hidden ? { id: current.family } : {}) });
+}
+
+export const order = () => state.reverse ? [...rows].reverse() : rows;
+export const describe = (p) => p.id + " · " + p.name;
+export function hint(node, txt) {
+  node.dataset.hint = txt;
+  node.setAttribute("aria-label", txt.replaceAll("\n", ". "));
+  return node;
+}
+
+export function sourceName(p) {
+  return p.status ? "From the literature" : "Our project";
+}
+export function literatureTag() {
+  const tag = el("span", "literatureTag", "LIT");
+  tag.prepend(icon("literature"));
+  tag.setAttribute("aria-label", "From the literature");
+  return tag;
+}
+
+export function memberLink(p, cls, tab) {
+  const a = el("a", cls);
+  a.href = hash({ ...state, id: p.id, tab });
+  if (state.id === p.id) a.setAttribute("aria-current", "true");
+  a.onclick = (event) => {
+    if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+    event?.preventDefault();
+    if (dialog.open) dialog.close();
+    go({ id: p.id, tab }, true);
+  };
+  return a;
+}
+
+export function node(id) {
+  const item = ids[id];
+  if (!item) return el("span", "muted", id);
+  const b = button(item.name, () => select(id), "small" + (state.id === id ? " active" : ""));
+  if (item.shape) b.prepend(glyph(item.shape, 28));
+  if (item.status) b.prepend(literatureTag());
+  return b;
+}
+
+export function badge(status) {
+  return el("span", "badge lit-" + status, statusMarks[status] + " " + statusLabels[status]);
+}
+export function matchesStatus(p, status) {
+  if (status === "review") return reviewIds.has(p?.id);
+  return status === "all" || p?.status === status || p?.extra?.status === status;
+}

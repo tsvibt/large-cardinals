@@ -1,0 +1,156 @@
+/* The controls above the chart, the key above it and the key below it.
+   Written by OpenAI Codex (GPT model), 29-31 December 2026, as part of style.css. Split by Claude (claude-opus-5-6). */
+.bar {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+  flex: none;
+}
+#layers {
+  gap: 6px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+#layers button {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--faint);
+  padding: 6px 10px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px #ffffff10;
+}
+#layers button[aria-pressed=true] {
+  background: color-mix(in srgb,var(--c) 10%,transparent);
+  color: var(--c);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--c) 22%,transparent);
+}
+#layers button:hover {
+  filter: brightness(1.28);
+}
+#layers button[aria-pressed=false] .key {
+  background: none;
+  border: 1px solid;
+}
+#legend {
+  font-size: 11px;
+  flex-wrap: wrap;
+  padding: 10px 15px;
+  gap: 6px 15px;
+  color: #abb8c7;
+  border-top: 1px solid var(--line);
+}
+#legend span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#legend b {
+  font: 12px var(--mono);
+  color: #d7e2ed;
+}
+@container atlas (max-width:1270px) {
+  .bar {
+    padding: 8px;
+  }
+  #layers button {
+    padding: 5px 8px;
+  }
+}
+@container atlas (max-width:775px) {
+  .bar {
+    gap: 7px;
+  }
+  #legend {
+    gap: 3px 12px;
+    padding: 8px;
+  }
+  #layers button {
+    padding: 5px 7px;
+  }
+}
+#arrows:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--line);
+  background: #13191f;
+}
+.edgeKey {
+  color: #bfcad4;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.edgeKey b {
+  font: 600 18px/1 var(--mono);
+  color: var(--edge);
+}
+.edgeKey:hover {
+  color: var(--edge);
+}
+.edgeKey[aria-pressed=false] {
+  opacity: .5;
+  text-decoration: line-through;
+}
+@container atlas (max-width:775px) {
+  #arrows:not(:empty) {
+    gap: 8px;
+    padding: 6px 7px;
+  }
+  .edgeKey {
+    font-size: 11px;
+    gap: 3px;
+  }
+}
+
+/* The gold book identifies an external principle independently of its evidence. */
+#mapKey, .sourceKey, .statusKey, .sourceExample, .plainSample {
+  display: flex;
+  align-items: center;
+}
+#mapKey, .sourceKey, .statusKey {
+  flex-wrap: wrap;
+}
+#mapKey {
+  color: var(--secondary);
+  font-size: 12px;
+  gap: 8px 18px;
+}
+.sourceKey { gap: 6px 16px; }
+.sourceExample { gap: 7px; }
+.sourceExample { white-space: nowrap; }
+.plainSample {
+  gap: 3px;
+  color: #d0dce9;
+  font: 600 12px var(--mono);
+}
+.plainSample svg { color: #afc4df; }
+.statusKey {
+  gap: 6px;
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+}
+.keyTitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--faint);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+#layers .keyTitle { margin: 0 2px 0 9px; }
+@container workspace (max-width: 1370px) {
+  #mapKey {
+    width: 100%;
+    order: 3;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+}
+@container workspace (max-width: 800px) {
+  .statusKey { padding-left: 0; border: 0; }
+  .keyTitle { display: none; }
+  #mapKey, .sourceKey { gap: 6px 12px; }
+}
+.scope { font: inherit; font-size: 12px; background: #191e25; padding: 5px 6px; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
