@@ -134,11 +134,26 @@
 #keyToggle[aria-expanded=true] { color: var(--accent); border-color: #87e7cd55; }
 .narrowOnly, #chosenFilters { display: none; }
 #briefKey {
+  flex: 1;
+  min-width: 0;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 4px 18px;
+  gap: 4px 14px;
   line-height: 1.35;
+}
+/* Beside the two lines of the bar: on a wide chart one line, otherwise sources above arrows. */
+.briefMarks, .briefGroup { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 14px; }
+#briefKey .barKey { flex: none; gap: 9px; padding-left: 3px; white-space: nowrap; }
+.briefGroup { flex-wrap: nowrap; gap: 9px; white-space: nowrap; }
+.briefGroup .keyItem { gap: 5px; }
+.briefGroup .badge { padding-block: 0; }
+.briefGroup .edgeKey { white-space: nowrap; gap: 4px; }
+.briefGroup .edgeKey b { font-size: 15px; }
+@container workspace (max-width:1000px) {
+  .briefGroup .briefSign { display: none; }
+}
+@container workspace (max-width:870px) {
+  .briefArrows, .briefGroup > :not(.briefLiterature) { display: none; }
 }
 .bar:not(.folded) #briefKey { display: none; }
 main.mapping .bar.folded #mapKey,
@@ -154,7 +169,12 @@ main.mapping .bar.folded + #arrows { display: none; }
   line-height: 1.4;
   color: var(--secondary);
 }
-.keyColumns { columns: 205px; column-gap: 22px; }
+/* More of the key is below: the last lines fade. */
+#mapKey.more {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 44px),transparent);
+  mask-image: linear-gradient(#000 calc(100% - 44px),transparent);
+}
+.keyColumns { columns: 190px; column-gap: 20px; }
 .keyPart { margin-bottom: 12px; }
 .keyPart h3 {
   margin-bottom: 4px;
@@ -266,7 +286,9 @@ main.mapping .bar.folded + #arrows { display: none; }
   #keyHead { order: -1; }
   .narrowOnly { display: inline; }
   #keyToggle { padding-inline: 11px; }
-  #briefKey { display: none; }
+  /* Of the key only the mark of the literature stays. */
+  #briefKey > :not(.briefMarks), .briefArrows, .briefGroup > :not(.briefLiterature) { display: none; }
+  #briefKey { flex: none; }
   #chosenFilters { display: flex; flex-wrap: wrap; gap: 0 8px; line-height: 1.35; }
   #chosenFilters span { display: inline-flex; align-items: center; gap: 4px; color: var(--c); }
   #keyToggle, #fold, #flip, .scope, #layers button, .edgeKey { min-height: 36px; }
@@ -276,5 +298,8 @@ main.mapping .bar.folded + #arrows { display: none; }
 }
 @container atlas (max-width:600px) {
   main.mapping:not(.railed) .arrowNote { display: none; }
+  /* Two short lines beside the button: what is chosen, and the mark of the literature. */
+  .bar.folded #keyHead { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; }
+  .bar.folded #keyToggle { grid-row: span 2; }
 }
 .scope { font: inherit; font-size: 12px; background: #191e25; padding: 5px 6px; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }

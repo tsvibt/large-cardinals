@@ -127,10 +127,37 @@ function mapKey() {
   if (frame.hidden) return;
   const { shown, boxes, ranges, singles, bar, kinds, project, literature, count } = onScreen();
   const has = (test) => ranges.find(test);
+  const outside = boxes.filter((box) => box.p.status);
+  const frames = outside.map((box) => new Set(box.members.map((p) => p.status)));
+  const framed = Object.keys(frameMeaning).filter((name) => frames.some((set) => set.size === 1 && set.has(name)));
+  const extra = (name) => outside.some((box) => box.members.some((p) => p.extra?.status === name));
+  const projectSample = () => {
+    const sample = el("span", "plainSample", project.id);
+    sample.prepend(glyph(project.shape, 20));
+    return sample;
+  };
 
   if (bar) brief.append(barKey(bar.kind));
   else for (const kind of kinds) brief.append(keyItem(samplePin(kind), "", evidenceMeaning[kind]));
-  if (literature) brief.append(keyItem(literatureTag(), "", "from the literature"));
+  // Project against literature, the frames and the arrows. bar.css shows as much as there is room for.
+  const marks = div("briefMarks"), sources = div("briefGroup"), arrows = div("briefGroup briefArrows");
+  if (project) sources.append(keyItem(projectSample(), "", "project"));
+  if (literature) {
+    const item = keyItem(literatureTag(), "", "literature");
+    item.classList.add("briefLiterature");
+    sources.append(item, ...framed.map((name) => el("span", "badge lit-" + name, statusLabels[name])));
+  }
+  arrows.append(...arrowKinds.map((kind) => edgeButton(kind, "briefArrow")));
+  for (const [name, mark, sign, meaning] of [
+    ["conjecture", "questionMark", "?", "also a conjecture"], ["issue", "issueMark", "!", "gap in the cited proof"],
+  ]) {
+    if (!extra(name)) continue;
+    const item = keyItem(el("span", mark, sign), "", meaning);
+    item.classList.add("briefSign");
+    arrows.append(item);
+  }
+  marks.append(sources, arrows);
+  brief.append(marks);
 
   const bars = section("Bars");
   if (bar) bars.append(barKey(bar.kind), el("p", "", "The two ends are separate claims. Nothing is claimed about the levels between them."));
@@ -152,11 +179,7 @@ function mapKey() {
   }
 
   const entries = section("Entries");
-  if (project) {
-    const sample = el("span", "plainSample", project.id);
-    sample.prepend(glyph(project.shape, 20));
-    entries.append(keyItem(sample, "", "an entry of this project"));
-  }
+  if (project) entries.append(keyItem(projectSample(), "", "an entry of this project"));
   if (literature) entries.append(keyItem(literatureTag(), "", "from the literature"));
   if (count) {
     entries.append(keyItem(el("b", "countSample", "×" + count), "", "entries whose bars look the same share a box; they need not be equivalent"));
@@ -169,19 +192,14 @@ function mapKey() {
   key.append(entries);
 
   if (literature) {
-    const outside = boxes.filter((box) => box.p.status);
-    const frames = outside.map((box) => new Set(box.members.map((p) => p.status)));
     const status = section("Frames of literature entries");
     status.classList.add("statusKey");
-    for (const [name, meaning] of Object.entries(frameMeaning)) {
-      if (frames.some((set) => set.size === 1 && set.has(name))) {
-        status.append(keyItem(el("span", "badge lit-" + name, statusLabels[name]), "", meaning));
-      }
+    for (const name of framed) {
+      status.append(keyItem(el("span", "badge lit-" + name, statusLabels[name]), "", frameMeaning[name]));
     }
     if (frames.some((set) => set.size > 1)) {
       status.append(keyItem(el("span", "badge mixedSample", "Mixed"), "", "entries with different statuses in one box"));
     }
-    const extra = (name) => outside.some((box) => box.members.some((p) => p.extra?.status === name));
     if (extra("conjecture")) {
       status.append(keyItem(el("span", "questionMark", "?"), "", "the source also states a conjecture; the frame is about the bound drawn here"));
     }
@@ -218,6 +236,13 @@ $("#keyToggle").onclick = () => {
   if (!narrow()) prefs.setItem("key", keyOpen ? "open" : "closed");
   showKey(keyOpen);
 };
+// A key that is taller than its frame fades out at the lower edge until its end is reached.
+function keyEnd() {
+  const frame = $("#mapKey");
+  frame.classList.toggle("more", frame.scrollHeight - frame.clientHeight - frame.scrollTop > 2);
+}
+$("#mapKey").onscroll = keyEnd;
+new ResizeObserver(keyEnd).observe($("#mapKey"));
 
 // The chosen source and evidence in words, for the folded bar on a narrow screen.
 function chosenFilters() {
@@ -237,6 +262,7 @@ function chosenFilters() {
 
 export function toolbar() {
   mapKey();
+  keyEnd();
   chosenFilters();
   const fold = $("#fold");
   fold.hidden = state.view !== "map";
@@ -299,17 +325,19 @@ export function toolbar() {
   }
 }
 
+// Explains one kind of arrow, and shows or hides it.
+function edgeButton(kind, cls = "") {
+  const b = button(kinds[kind], () => {
+    const activeArrows = arrowKinds.filter((k) => state.activeArrows.includes(k) !== (kind === k));
+    if (state.view === "map") prefs.setItem("arrows", activeArrows.map((k) => k[0]).join("") || "-");
+    go({ activeArrows });
+  }, (cls + " edgeKey " + kind).trim());
+  b.prepend(el("b", "", "↳"));
+  b.setAttribute("aria-pressed", state.activeArrows.includes(kind));
+  return b;
+}
 export function edgeButtons() {
-  for (const kind of arrowKinds) {
-    const b = button(kinds[kind], () => {
-      const activeArrows = arrowKinds.filter((k) => state.activeArrows.includes(k) !== (kind === k));
-      if (state.view === "map") prefs.setItem("arrows", activeArrows.map((k) => k[0]).join("") || "-");
-      go({ activeArrows });
-    }, "edgeKey " + kind);
-    b.prepend(el("b", "", "↳"));
-    b.setAttribute("aria-pressed", state.activeArrows.includes(kind));
-    $("#arrows").append(b);
-  }
+  $("#arrows").append(...arrowKinds.map((kind) => edgeButton(kind)));
   if (state.view !== "map") return;
   $("#arrows").append(el(
     "p",

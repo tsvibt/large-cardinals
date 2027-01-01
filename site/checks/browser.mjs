@@ -194,12 +194,18 @@ const tests = {
   overlap: "map, first load and scrolled right: no two cardinal names overlap",
   mapTouch: "touch screens, map: every row, fold button and entry label is at least 36 px wide and high",
   strip: "up to 1030 px: pressing an entry, a box, a row or a bar names it in the strip over the map, the map and the page stay, and the focus is kept; Details leads to the panel and back. Wider: no strip",
+  inSight: "map: an entry or a cardinal that is off the screen, chosen by its address or by a press, comes into view beside the name column and below the strip, and the strip names it",
+  keyLine: "map, key folded: from 1280 px up the line has the project, the literature, its statuses and the arrows, no taller than 44 px; below 776 px the mark of the literature is beside the button",
+  keyEnd: "map, key open: its last line can be reached, and a key that goes on below fades out",
+  newsKeeps: "from 1031 px up: the selected entry stays in view when the news column opens and closes",
+  links36: "touch screens: links to notes, small pills and the links to the ends of a bar are at least 36 px high",
   touch24: "touch screens: nothing to press is under 24 px wide or high",
   touch36: "touch screens: nothing to press is under 36 px wide or high (advice only)",
 };
 // A miss is a line in the report. It makes the run fail only on the screens named here.
 // Whoever repairs a test adds its screens, or "all". touch36 stays advice.
-const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"], columns: ["all"], news: ["all"], mapTouch: ["all"], strip: ["all"] };
+const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"], columns: ["all"], news: ["all"], mapTouch: ["all"], strip: ["all"],
+  inSight: ["all"], keyLine: ["all"], keyEnd: ["all"], newsKeeps: ["all"], links36: ["all"] };
 const screens = [
   ...[360, 414, 768].map((width) => ({ name: String(width), width, touch: true })),
   ...[1024, 1280, 1440, 1920, 3440].map((width) => ({ name: String(width), width })),
@@ -259,6 +265,9 @@ function result(screen, view, test, good, text) {
   if (!good && must) report("check", `${screen.name} px, ${view}: not true that ${tests[test]}: ${text}`);
 }
 async function touchTargets(screen, view, part = "body") {
+  const low = await evaluate(`return [...document.querySelectorAll(${JSON.stringify(part)} + " :is(.newsRead, .pill, .small, .jump, .memberId, .end button)")]
+    .filter((e) => { const r = e.getBoundingClientRect(); return r.height && r.height < 35.5 && e.matches("a, button"); }).map((e) => e.textContent)`);
+  result(screen, view, "links36", !low.length, `${low.length} too low: ${low.slice(0, 4).join("; ")}`);
   const { count, small } = await evaluate(targets(part));
   for (const [test, field] of [["touch24", "under24"], ["touch36", "under36"]]) {
     const some = small.filter((e) => e[field]), total = some.reduce((n, e) => n + e[field], 0);
@@ -272,7 +281,9 @@ async function stripTest(screen) {
     const spot = await evaluate(looking + `
       for (const e of all(${JSON.stringify(find)})) {
         const r = e.getBoundingClientRect(), x = (r.left + r.right) / 2;
-        for (let y = Math.max(r.top + 8, 0); y < Math.min(r.bottom, innerHeight); y += 12) if (at(e, x, y)) return { x, y };
+        // Not right below the strip: with a longer text it would cover what was pressed, and the map would move.
+        const from = e.closest("#chart") ? document.querySelector("#strip").getBoundingClientRect().bottom + 70 : 0;
+        for (let y = Math.max(r.top + 8, from); y < Math.min(r.bottom, innerHeight); y += 12) if (at(e, x, y)) return { x, y };
       }`);
     if (!spot) return miss.push("nothing to press: " + find);
     if (screen.touch) {
@@ -297,6 +308,15 @@ async function stripTest(screen) {
       await evaluate(`const chart = document.querySelector("#chart"), a = chart.getBoundingClientRect(), b = document.querySelector(${JSON.stringify(presses[0])}).getBoundingClientRect();
         chart.scrollBy(b.right - a.right + 20, b.top - a.top - a.height / 2); await new Promise((done) => setTimeout(done, 100));`);
     }
+    // An entry that is partly hidden moves into view when it is pressed. Here it is whole, so the map has to stay.
+    await evaluate(`const chart = document.querySelector("#chart"), a = chart.getBoundingClientRect(), left = document.querySelector(".axis").getBoundingClientRect().right;
+      for (const e of document.querySelectorAll(${JSON.stringify(presses[0])})) {
+        const r = e.getBoundingClientRect(), box = (e.closest(".interval") ?? e).getBoundingClientRect();
+        if (r.bottom < a.top + 70 || r.top > Math.min(a.bottom, innerHeight) - 20 || box.right < left + 20 || box.left > a.right - 20) continue;
+        if (e.closest(".interval")) chart.scrollLeft += box.left < left ? box.left - left : Math.max(0, box.right - a.right + 1);
+        break;
+      }
+      await new Promise((done) => setTimeout(done, 100));`);
     const before = await now();
     for (const press of presses) await tap(press);
     const after = await now();
@@ -326,6 +346,91 @@ async function stripTest(screen) {
   const back = await now();
   if (!back.shown || back.focus !== "stripDetails") miss.push("the way back does not show the strip");
   return miss;
+}
+// The selected entry in view, and the key. Each part starts from a first visit.
+async function sightTest(screen, view, visit, address) {
+  const width = screen.width / (screen.zoom ?? 100) * 100, narrow = width <= 1030;
+  const helpers = looking + `const $ = (s) => document.querySelector(s);
+    const miss = [], visible = (e) => !!e && e.getBoundingClientRect().height > 0;
+    const chosen = () => {
+      const e = $(".head.active, .row.active"), r = e.getBoundingClientRect(), box = (e.closest(".interval") ?? e).getBoundingClientRect(), chart = $("#chart").getBoundingClientRect();
+      const left = e.matches(".head") ? $(".axis").getBoundingClientRect().right : chart.left, strip = $("#strip").getBoundingClientRect();
+      if (box.left < left - 1.5 || box.right > chart.right + 1.5) return "beside the map, " + [box.left, box.right, left, chart.right].map(Math.round);
+      if (Math.max(r.bottom, box.bottom) < Math.max(chart.top, strip.bottom) || Math.min(r.top, box.top) > Math.min(chart.bottom, innerHeight)) return "above or below the map";
+      if (strip.height && !$("#strip strong").textContent.includes($("#detail h2").textContent)) return "the strip says " + $("#strip strong").textContent;
+    };`;
+  let miss = await evaluate(helpers + `
+    for (const id of ["GW", "LT", "FR", "A1", "UNF", "RW"]) {
+      for (const how of ["address", "press"]) {
+        location.hash = "#map/F/bounds/down/plg/-/dra/all";
+        await wait(120);
+        const head = all(".head").find((e) => (e.dataset.members ?? e.children[1].textContent).split(" ").includes(id));
+        if (how === "press" && head && !head.dataset.members) head.click();
+        else if (how === "press" && head) { head.click(); all(".groupEntry").find((e) => e.hash.startsWith("#map/" + id + "/")).click(); }
+        else location.hash = "#map/" + id + "/bounds/down/plg/-/dra/all";
+        await wait(120);
+        if (location.hash.split("/")[1] !== id || !$(".head.active, .row.active")) continue;
+        const wrong = chosen();
+        if (wrong) miss.push(id + " by " + how + ": " + wrong);
+      }
+    }
+    for (const n of [0, 12, all(".row").length - 1]) {
+      const name = all(".rowname")[n].textContent;
+      all(".row")[n].click();
+      await wait(120);
+      const wrong = chosen();
+      if (wrong) miss.push(name + ": " + wrong);
+    }
+    return miss;`);
+  result(screen, view, "inSight", !miss.length, miss.join("; "));
+  for (const id of ["GW", "LT"]) {
+    await evaluate(`location.hash = "#map/F"; await new Promise((done) => setTimeout(done, 150)); location.hash = "#map/${id}"; await new Promise((done) => setTimeout(done, 150));`);
+    await picture(`w${screen.name}-chosen-${id}`);
+  }
+
+  await visit(address, view);
+  if (width >= 1280 || width < 776) {
+    miss = await evaluate(helpers + `
+      const wanted = ${width < 776} ? [".literatureTag"] : [".barKey", ".plainSample", ".literatureTag", ".badge.lit-published", ".badge.lit-claim", ".badge.lit-announced", ".edgeKey.direct", ".edgeKey.rank", ".edgeKey.ambient"];
+      for (const s of wanted) { const e = $("#briefKey " + s); if (!visible(e) || !label(e)) miss.push("not seen: " + s); }
+      const edge = $("#keyHead").getBoundingClientRect().right + 1;
+      for (const e of all("#briefKey .keyItem, #briefKey .badge, #briefKey .edgeKey")) if (visible(e) && e.getBoundingClientRect().right > edge) miss.push("cut off: " + e.textContent);
+      const high = Math.round($("#keyHead").getBoundingClientRect().height / (globalThis.pageZoom?.() ?? 1));
+      if (high > 44) miss.push(high + " px high");
+      return miss;`);
+    result(screen, view, "keyLine", !miss.length, miss.join("; "));
+  }
+  miss = await evaluate(helpers + `
+    $("#keyToggle").click();
+    await wait(150);
+    const key = $("#mapKey"), last = all("#mapKey .keyPart > *").sort((a, b) => a.getBoundingClientRect().bottom - b.getBoundingClientRect().bottom).at(-1);
+    const more = key.scrollHeight > key.clientHeight + 2;
+    if (more !== key.classList.contains("more")) miss.push("fading is wrong at the start");
+    key.scrollTop = key.scrollHeight;
+    await wait(150);
+    if (key.classList.contains("more")) miss.push("still fading at the end");
+    if (last.getBoundingClientRect().bottom > key.getBoundingClientRect().bottom + 1) miss.push("the end is cut off");
+    key.scrollTop = 0;
+    await wait(150);
+    return miss;`);
+  result(screen, view, "keyEnd", !miss.length, miss.join("; "));
+  await picture(`w${screen.name}-key`);
+
+  await visit(address, view);
+  if (!narrow) {
+    miss = await evaluate(helpers + `
+      for (const what of ["first press", "second press"]) {
+        $("#toggleNews").click();
+        await wait(150);
+        const wrong = chosen();
+        if (wrong) miss.push(what + ": " + wrong);
+      }
+      $("#toggleNews").click();
+      await wait(150);
+      return miss;`);
+    result(screen, view, "newsKeeps", !miss.length, miss.join("; "));
+    await picture(`w${screen.name}-news-column`);
+  }
 }
 const origin = new URL(base).origin;
 for (const screen of screens) {
@@ -380,6 +485,8 @@ for (const screen of screens) {
       if (narrow && !hidden) await visit(address, view);
       const miss = narrow ? (hidden ? ["no strip"] : await stripTest(screen)) : hidden ? [] : ["a strip"];
       result(screen, view, "strip", !miss.length, miss.join("; "));
+      await visit(address, view);
+      await sightTest(screen, view, visit, address);
     }
   }
   if (screen.touch) {

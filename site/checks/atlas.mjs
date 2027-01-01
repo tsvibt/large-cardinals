@@ -102,6 +102,9 @@ class Stub {
   querySelector(q) {
     return this.all().find((c) => c.matches(q));
   }
+  closest() {
+    return null; // the stub has no parents
+  }
   showModal() {
     this.open = true;
   }

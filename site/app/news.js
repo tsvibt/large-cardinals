@@ -6,6 +6,7 @@ import {
 } from "./core.js";
 import { note } from "./dialogs.js";
 import { findings } from "../data/news.js";
+import { selectedInView, showSelected } from "./map.js";
 import { references } from "../data/catalog.js";
 import { installPanels } from "./panels.js";
 
@@ -25,12 +26,14 @@ function cover() {
   }
 }
 function showNews(open) {
+  const inView = selectedInView();
   panel.hidden = !open;
   $("#newsSplitter").hidden = !open;
   toggleNews.setAttribute("aria-expanded", String(open));
   main.classList.toggle("withNews", open);
   installPanels(main, prefs, open ? "panelWidthsWithNews" : "panelWidths", [400, 300, 240]);
   cover();
+  if (inView && !stacked()) showSelected(); // the map has become narrower or wider
 }
 
 // The column follows the choice made before, or else the width. A page that the news would cover starts without it.

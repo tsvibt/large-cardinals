@@ -3,7 +3,7 @@
 // (claude-opus-5-6).
 import { $, chart, data, detail, follow, prefs, stacked, state, takeAnchor, title, useSite } from "./core.js";
 import { toolbar } from "./bar.js";
-import { map } from "./map.js";
+import { map, showSelected } from "./map.js";
 import { explorer } from "./implications.js";
 import { originList } from "./origins.js";
 import { inspect } from "./selection.js";
@@ -12,7 +12,7 @@ import { libraryView } from "./library.js";
 import { fitNews, startNews, uncover } from "./news.js";
 import { pageScale } from "./panels.js";
 
-// Whether the last press was on the map. Then the map already shows what was pressed, and need not move.
+// Whether the last press was on the map. Then the map moves only if what was pressed is partly hidden.
 let onMap = false;
 document.addEventListener("click", (event) => {
   onMap = !!event.target.closest?.("#chart .plot, .groupEntry");
@@ -75,24 +75,12 @@ function render() {
       chart.scrollTop += (button.getBoundingClientRect().top - anchor.y) / pageScale();
       button.focus({ preventScroll: true });
     }
-  } else if (pressed) return;
+  } else if (pressed) showSelected({ pressed });
   else if (
     old.view !== state.view || old.id !== state.id || old.reverse !== state.reverse ||
     old.open?.join() !== state.open.join() || old.scope !== state.scope || old.status !== state.status
   ) {
-    const current = chart.querySelector(
-      ".head.active,.row.active,.tree.active,.rel.active,.report.active",
-    );
-    if (!current) return;
-    const box = chart.getBoundingClientRect(), rect = current.getBoundingClientRect();
-    const axis = chart.querySelector(".axis");
-    if (rect.right > box.right) chart.scrollLeft += (rect.right - box.right) / pageScale() + 12;
-    else if (
-      axis && current.classList.contains("head") && rect.left < axis.getBoundingClientRect().right
-    ) chart.scrollLeft += (rect.left - axis.getBoundingClientRect().right) / pageScale() - 12;
-    if (
-      (old.reverse === state.reverse || !old.view) && (rect.top < box.top || rect.bottom > box.bottom)
-    ) chart.scrollTop += (rect.top - box.top - box.height / 3) / pageScale();
+    showSelected({ upright: old.reverse === state.reverse || !old.view });
   }
 }
 

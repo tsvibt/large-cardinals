@@ -149,6 +149,54 @@ function singleHead(p) {
   return head;
 }
 
+// Where the selected entry is, and the part of the chart in which it can be seen: right of the name column, and below
+// the strip where that lies over the chart.
+function sight() {
+  const current = chart.querySelector(".head.active,.row.active,.tree.active,.rel.active,.report.active,.listed.active");
+  if (!current) return null;
+  const box = chart.getBoundingClientRect(), rect = current.getBoundingClientRect(), scale = pageScale();
+  const whole = current.closest(".interval")?.getBoundingClientRect() ?? rect; // the bars, as wide as the column
+  const axis = current.classList.contains("head") && chart.querySelector(".axis");
+  const view = {
+    left: axis ? axis.getBoundingClientRect().right : box.left,
+    right: box.left + chart.clientWidth * scale,
+    top: box.top,
+    bottom: box.top + chart.clientHeight * scale,
+  };
+  if (stacked()) {
+    const top = Math.max(view.top, $("#strip").getBoundingClientRect().bottom);
+    const bottom = Math.min(view.bottom, globalThis.innerHeight);
+    // With little of the chart on screen, the page is about to move there.
+    if (bottom - top > 150) Object.assign(view, { top, bottom });
+  }
+  return { current, rect, whole, view, scale };
+}
+const beside = ({ whole, view }) => whole.left < view.left - 1 || whole.right > view.right + 1;
+export function selectedInView() {
+  const at = sight();
+  return !!at && !beside(at) && at.whole.bottom > at.view.top && at.whole.top < at.view.bottom;
+}
+// Scroll the chart until the column of the selected entry is in view, and its label. Something that was pressed on
+// the map stays at its height while any of it can be seen.
+export function showSelected({ pressed = false, upright = true } = {}) {
+  const at = sight();
+  if (!at) return;
+  const { current, rect, whole, view, scale } = at;
+  if (beside(at)) {
+    chart.scrollLeft += whole.left < view.left
+      ? (whole.left - view.left) / scale - 12
+      : (whole.right - view.right) / scale + 12;
+  }
+  const away = pressed
+    ? Math.max(rect.bottom, whole.bottom) < view.top + 12 || Math.min(rect.top, whole.top) > view.bottom - 12
+    : rect.top < view.top || rect.bottom > view.bottom;
+  if (!upright || !away) return;
+  chart.scrollTop += (rect.top - view.top - (view.bottom - view.top) / 3) / scale;
+  // The last rows of a chart that goes on below the window: the page has to move as well.
+  const below = current.getBoundingClientRect().bottom - view.bottom;
+  if (stacked() && below > 0) globalThis.scrollBy(0, below + 12);
+}
+
 // On a narrow screen the arrows take room from the entries, so they are off until asked for.
 // map.css shows this switch only there. Wider maps always have the arrows.
 function arrowSwitch() {
@@ -161,10 +209,7 @@ function arrowSwitch() {
     prefs.setItem("rail", on ? "on" : "off");
     show(on);
     if (on && !state.activeArrows.length) go({ activeArrows: arrowKinds });
-    // The name column has just changed its width. Keep the selected entry in sight.
-    const current = chart.querySelector(".head.active");
-    const over = current ? current.getBoundingClientRect().right - chart.getBoundingClientRect().right : 0;
-    if (over > 0) chart.scrollLeft += over / pageScale() + 12;
+    showSelected({ pressed: true }); // the name column has just changed its width
   }, "railSwitch");
   b.prepend(el("b", "", "↳"));
   show(prefs.getItem("rail") === "on");
