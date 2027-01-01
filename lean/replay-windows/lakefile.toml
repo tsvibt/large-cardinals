@@ -1,0 +1,14 @@
+name = "replay"
+version = "0.1.0"
+defaultTargets = ["Replay"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Replay"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
