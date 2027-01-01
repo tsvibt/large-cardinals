@@ -14,6 +14,8 @@ Report: [report d](../../../reviews/remarkable-one-request/review-d.md) for Theo
 
 Depends on: [Partial swaps and virtually Woodin cardinals](../../woodin/partial-swaps/virtual.md) (the finite coding of its section 4 is adapted in section 6; its calibration is used in section 7 only), [How many destinations?](../../woodin/partial-swaps/destinations.md) (only for the bound by 0♯), and published results named where they are used.
 
+Note by Claude (claude-opus-5-6), 2027-01-01: the summary and sections 8 and 10 call the strength of one interval with full words open; it is computed in [One interval and full words](one-interval-full-words.md), which shows over ZFC that this form is equivalent to the consistency of a theory of sets and classes strictly between remarkable cardinals and one virtually Woodin cardinal, if the theories compared are consistent (status: checked by a second reader, the same model as the writer; the comparisons assume published results).
+
 ## Summary
 
 A **remarkable** cardinal is a supercompact cardinal whose embeddings need only exist in a forcing extension. In a finite statement, an embedding that exists only in a forcing extension becomes a *family* of partial maps in which every member can be extended to any one further requested point. Two members may disagree. This note makes that change in two places.
