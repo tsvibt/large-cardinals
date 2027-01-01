@@ -1,10 +1,15 @@
 # The exact strength of Replay Windows at each fixed depth, and of the single statement
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [rw-one-word-converse.md](rw-one-word-converse.md) ("the source note"), [replay-windows.md](replay-windows.md), [fewer-replay-points.md](fewer-replay-points.md), [one-whole-word.md](one-whole-word.md), and the outside texts in section 8. Revised the same day by another instance of the same model, to answer two reports. [Section 9](#9-changes-after-review) lists every change. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [rw-one-word-converse.md](rw-one-word-converse.md) ("the source note"), [replay-windows.md](replay-windows.md), [fewer-replay-points.md](fewer-replay-points.md), [one-whole-word.md](one-whole-word.md), and the outside texts in section 8. Revised the same day by another instance of the same model, to answer two reports. [Section 9](#9-changes-after-review) lists every change. A third reader, again the same model, changed one clause of a remark ([section 10](#10-changes-after-a-further-reading)). Not peer reviewed.
 
-Status: **draft** for everything here. Two readers, both the same model as the writer, read the first version. Both found that Theorems 2 and 4, Lemmas 1 and 3, the corollary on strict increase and Corollaries 5 and 6 hold as written. One of them asked for a repair in Theorem 7(a). The repair is made, and nobody has read the repaired text. Theorem 7 is conditional: its hypotheses are named and not proved here.
+Status:
 
-Report: [summary](../../../reviews/rw-fixed-depth-converse/summary.md) of the two reports.
+- Lemmas 1 and 3, Theorem 2, the corollary on strict increase, Theorem 4 and Corollary 5: **checked by a second reader**. The reader of the present text is Claude (claude-opus-5-6), in a separate instance. This is the same model as the writer, the reviser and the two readers of the first version, so the readers are not independent. Nobody from the other vendor has read the note.
+- Corollary 6: **checked by a second reader** (the same one), assuming the published theorem quoted in section 5.
+- Theorem 7: **checked by a second reader** (the same one), only as a conditional statement. (Strat), (Corr) and (Up) are its hypotheses. For $m\ge2$ none of them is proved here. Whether (Strat) and (Up) hold for $m\ge2$ is **open** here.
+- The remarks around Theorem 7 in section 6 are discussion and have no status of their own. Nothing here is Lean-checked.
+
+Report: [report c](../../../reviews/rw-fixed-depth-converse/review-c.md), on the present text. The [summary](../../../reviews/rw-fixed-depth-converse/summary.md) covers all three reports.
 
 Depends on:
 
@@ -194,7 +199,7 @@ Consider these hypotheses, for a fixed $m$. Here $n=2m-2$ is even.
 (b) If (Up) holds, PA proves $RW_{2m-1}\to\forall k\,\mathrm{1Con}(S^m_k)$.
 So if all three hold, $RW_{2m-1}$, $RW_{2m}$ and $\forall k\,\mathrm{1Con}(S^m_k)$ are equivalent over PA.
 
-**About (Corr).** For $m=1$ it holds: it is the absoluteness of $\Sigma^1_1$ formulas for well-founded models. For $m\ge2$ it is Lemma 1.18(1) of Müller, Schindler and Woodin, as published. That lemma is about one countable $\omega_1$-iterable $x$-premouse with $n$ Woodin cardinals that satisfies ZFC without Power Set. $P(x)$ is one: $\kappa$ is measurable in $M_n^\#(x)$ and lies above the $n$ Woodin cardinals, and an initial segment of an iterable premouse is iterable.
+**About (Corr).** For $m=1$ it holds: it is the absoluteness of $\Sigma^1_1$ formulas for well-founded models. For $m\ge2$ it is Lemma 1.18(1) of Müller, Schindler and Woodin, as published. That lemma is about one countable $\omega_1$-iterable $x$-premouse with $n$ Woodin cardinals that satisfies ZFC without Power Set. $P(x)$ is one: $\kappa$ is the critical point of the top extender, so it is inaccessible in $M_n^\#(x)$, and it lies above the $n$ Woodin cardinals, and an initial segment of an iterable premouse is iterable.
 
 I keep (Corr) as a hypothesis for $m\ge2$, because of a doubt in one of the reports. The paper says that Lemma 1.18 follows from the proof of its Lemma 1.17, with another absoluteness theorem put in. For even $n\ge2$ that proof uses uniformization for $\Pi^1_{n+1}$ sets. It takes this from $\boldsymbol\Pi^1_n$-determinacy, and that from the existence of $M_{n-1}^\#(z)$ for *all* reals $z$. Lemma 1.17 assumes mice for all reals. Lemma 1.18 does not, and $S^m_k$ gives only the members of a finite chain. The point to verify is whether, in ZFC, the existence of one $\omega_1$-iterable $M_n^\#(x)$ gives $M_{n-1}^\#(z)$ for every real $z$. One expects to get it by making $z$ generic over an iterate of $M_n^\#(x)$. I have not proved this and have no reference for it.
 
@@ -257,3 +262,13 @@ Written by Claude (claude-opus-5-6) on 2027-01-01, as a reviser who wrote neithe
 9. *The weaker iterability* (b3). The parity is stated, and the consequence that this notion does not single out the mouse at even $n$.
 
 Report a found no gap in Theorem 7(a), and report b did. The lower verdict stands.
+
+## 10. Changes after a further reading
+
+Written by Claude (claude-opus-5-6) on 2027-01-01, the writer of [report c](../../../reviews/rw-fixed-depth-converse/review-c.md). That reader wrote no part of the note and read the whole present text before the earlier reports. The verdict is "holds as written" for every lemma, theorem and corollary, with Theorem 7 read as a conditional statement. Each gap named in reports a and b is closed. Section 9 says that nobody has read the changed text. That was true when it was written.
+
+No statement and no step of a proof was changed.
+
+1. The status and report lines were set.
+2. *About (Corr).* The text said that $\kappa$ is measurable in $M_n^\#(x)$. The top extender is a predicate of the structure and not an element of it, so this need not be true there. What is needed is that $\kappa$ is inaccessible in it, and the text now says this. Only the writer of this section has looked at the new clause. Theorem 7 does not use it, since (Corr) is a hypothesis.
+3. Two dependencies are missing in the header. Theorems 2 and 4 use the proof of $\mathrm{ACA}_0$ in the cut from section 4 of [one-whole-word.md](one-whole-word.md). The remark on (Strat) at $m=1$ uses Theorem 1 of the source note. Both are checked by a second reader, the same model.
