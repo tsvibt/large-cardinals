@@ -1,6 +1,7 @@
 // Provenance: ported 2026-12-31 into the public repository from the project's local atlas, file catalog.js.
 // Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
 // Changes at the port: reading-page addresses made relative, one source that is not published removed, two process words replaced.
+// Corrected 2026-12-31 by Claude (claude-opus-5-6): the Lean bound of F and the base theory of the lower bound of GW.
 import { literature, literatureOrigins, literatureReferences } from "./literature.js";
 import { expand, reading } from "./hierarchy.js";
 // Every row is a landmark. Logical arrows are recorded separately.
@@ -218,10 +219,10 @@ const fPaper = paper(
 const fLean = lean(
   "h2",
   "diag",
-  "Formal upper & external soundness",
+  "Formal upper & Σ₁ soundness",
   "ZFC + H(2) proves the arithmetic sentence F via Q. The cut Q → F is checked in IΣ₁.",
-  "F gives external arithmetic Σ₁ soundness for ZFC with unbounded diagonal Mahlo iteration. Lean also verifies a PA test for each fixed finite subtheory. The single PA proof for the literal ZFC extension still needs EnumerationClosure for internally coded unary cuts.",
-  "Lean 4.37.1 axiom audits and kernel replay reported. A repeated check compiled dependencies from source, replayed 73 focused modules and audited 16,437 declarations in the full project.",
+  "PA proves that F implies arithmetic Σ₁ reflection for ZFC with unbounded diagonal Mahlo iteration. This is one theorem of PA about all coded proofs from that theory (f_implies_diagonalReflection in ConstructEnumeration.lean). The lemma it needed, EnumerationClosure, is proved in the same file.",
+  "Lean-checked, as the sources report; not yet rebuilt in this repository's continuous integration. The sources report a full build with Lean 4.37.1, an axiom audit of 16,579 declarations and a kernel replay of 82 focused modules. The packaged check script did not run to its end. Its remaining steps were run directly.",
   ["two", "mahloNote", "internal", "high"],
   { review: true },
 );
@@ -549,7 +550,7 @@ export const principles = [
         "v",
         "Provability & consistency",
         "Two Vopěnka cardinals suffice for GW₂.",
-        "The proposed reversal yields consistency of ZFC + one Vopěnka cardinal over PA. No soundness claim.",
+        "Over ZFC, the proposed reversal yields consistency of ZFC + one Vopěnka cardinal. A version over PA is only a plan. No soundness claim.",
         "Draft only. The reverse construction and proof coding need review.",
         ["gw", "jumps"],
       ),

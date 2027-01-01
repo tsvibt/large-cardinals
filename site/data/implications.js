@@ -4,6 +4,7 @@
 // The only implications the atlas computes with. Catalogue links in hierarchy.js also include draft
 // comparisons, interpretations and rank models, which are not premises here. app/inference.js composes
 // these rules. The first argument of each rule says what kind of witness the consequence has.
+// Corrected 2026-12-31 by Claude (claude-opus-5-6): the reason for the step from Tₚ to class-many ineffables.
 import { rows } from "./catalog.js";
 import { archive } from "./archive.js";
 
@@ -292,7 +293,7 @@ ambient(
   "Fix standard n ≥ 2. Apply Tₚ at arity n+1 above any bound and use Baumgartner’s equivalence, Theorem 2.6. Witnesses may vary with n.",
   ["finite", "guide"],
 );
-ambient("tp", "ine", "The pair case is equivalent to ineffability on a regular uncountable cardinal.", [
+ambient("tp", "ine", "Tₚ itself asks for arbitrarily large regular uncountable cardinals with the partition property at each arity. At arity two this property is equivalent to ineffability, so there are arbitrarily large ineffable cardinals.", [
   "finite",
 ]);
 for (

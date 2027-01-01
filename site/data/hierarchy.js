@@ -1,6 +1,7 @@
 // Provenance: ported 2026-12-31 into the public repository from the project's local atlas, file hierarchy.js.
 // Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
 // Changes at the port: the link to the diagram file became a source entry.
+// Corrected 2026-12-31 by Claude (claude-opus-5-6): the Lean result of F named at the landmark Diagonal Mahlo.
 import { archive } from "./archive.js";
 // Family order is a reading order. Only the labelled edges assert consequences.
 export const reading = {
@@ -824,7 +825,7 @@ export function expand(base) {
     "Lean",
     d +
       "Require arbitrarily large κ with D(κ,κ) and unboundedly many γ satisfying D(γ,γ) in every club of κ.",
-    "The Lean assertion quantifies over every club in the target model. F implies external Σ₁ soundness for this ZFC extension. The internal PA theorem targets an auxiliary theory.",
+    "The Lean assertion quantifies over every club in the target model. Lean proves in PA that F implies arithmetic Σ₁ reflection for this ZFC extension, as the sources report.",
     ["mahloNote"],
     [["pcma", "arbitrarily large first stages"], ["hyper", "take a witness"]],
   );
