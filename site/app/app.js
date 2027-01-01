@@ -47,13 +47,12 @@ function render() {
   $("#legend").replaceChildren();
   $("#arrows").replaceChildren();
 
-  let selectedGroup;
-  if (state.view === "map") selectedGroup = map();
+  if (state.view === "map") map();
   else if (state.view === "list") projectList();
   else if (state.view === "literature") libraryView();
   else if (state.view === "implications") explorer();
   else originList();
-  inspect(selectedGroup);
+  inspect();
   strip();
   refocus();
   document.title = title(state.id) + " · Large cardinal atlas";

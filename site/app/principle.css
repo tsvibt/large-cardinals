@@ -1,0 +1,290 @@
+/* The panel of a principle: one column at every width, never wider than a comfortable line.
+   Written by Claude (claude-opus-5-6), 1 January 2027. */
+.principle {
+  max-width: 46rem;
+  padding: 16px 18px 28px;
+}
+.principle p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cdd6e0;
+  white-space: normal;
+}
+.principle .quiet,
+.principle small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a4b2c2;
+}
+.principle .quiet {
+  margin-top: 5px;
+}
+.principle a:hover,
+.textLink:hover {
+  text-decoration: underline;
+}
+.principle strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.textLink {
+  display: inline;
+  color: var(--paper);
+  text-align: left;
+}
+
+/* Header */
+.rowLine,
+.nameLine {
+  display: flex;
+  align-items: center;
+  gap: 8px 10px;
+}
+.rowLine {
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.familyRow {
+  order: 0;
+  width: auto;
+  height: auto;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.familyGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.memberId {
+  min-width: 32px;
+  padding: 4px 6px;
+  text-align: center;
+  justify-content: center;
+  color: var(--lit);
+  font: 600 12px/15px var(--mono);
+  border: 1px var(--border) var(--lit);
+  border-radius: 5px;
+}
+.principle .memberId:hover { background: var(--soft); text-decoration: none; }
+.memberId[aria-current],
+.principle .memberId[aria-current]:hover { background: var(--lit); color: #10151a; }
+.nameLine svg {
+  flex: none;
+  color: var(--accent);
+}
+.nameLine h2 {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 23px;
+  line-height: 1.2;
+}
+.principle .code {
+  flex: none;
+  font: 600 13px/1.4 var(--mono);
+  color: var(--accent);
+}
+.nameLine .code {
+  font-size: 15px;
+}
+/* One line of text that may break, with the tag in front and the status behind it. */
+.fromLine {
+  margin-top: 9px;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.fromLine > a,
+.fromLine > span:not(.badge, .literatureTag) {
+  margin-inline: 8px;
+  color: #a9bdd6;
+}
+.fromLine .literatureTag {
+  vertical-align: -3px;
+}
+.fromLine .badge + .badge {
+  margin-left: 6px;
+}
+
+/* Blocks */
+.principlePart,
+.principleFolds {
+  margin-top: 22px;
+}
+.principleBody[aria-busy] {
+  min-height: 60vh;
+}
+.principle h3 {
+  margin: 0 0 9px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.principle h4 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #a4b2c2;
+}
+.principle :is(.statementText, .historyText) > * + * {
+  margin-top: 11px;
+}
+.principle :is(.statementText, .historyText) p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #e0e7ee;
+}
+.statementText :is(ol, ul) {
+  margin-bottom: 0;
+  padding-left: 24px;
+}
+.statementText li {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #e0e7ee;
+}
+.statementText li + li,
+.principle .statementText li > p + p {
+  margin-top: 8px;
+}
+.statementText .formula {
+  padding-block: 11px;
+  margin-block: -7px;
+}
+.principle math {
+  font-size: 1.04em;
+}
+.boundGroup:not(h3 + .boundGroup),
+.principle .boundGroup + .quiet {
+  margin-top: 18px;
+}
+.bound {
+  padding-left: 12px;
+  border-left: 3px solid color-mix(in srgb,var(--c, #72808c) 70%,transparent);
+}
+.bound + .bound,
+.bound + .fold,
+.boundGroup .fold .bound {
+  margin-top: 15px;
+}
+.boundHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+.boundAt {
+  color: var(--c);
+  font-size: 13px;
+  text-align: left;
+}
+.boundAt:hover { text-decoration: underline; }
+.bound.found {
+  border-left-color: var(--c);
+  outline: 1px solid var(--c);
+  outline-offset: 5px;
+  border-radius: 1px;
+}
+.principle .sourceLine,
+.leanLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  margin-top: 5px;
+  font-size: 12.5px;
+}
+.principle .sourceLine > span {
+  color: #a4b2c2;
+}
+.principle code {
+  font: 12px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.principle .leanState {
+  margin-top: 16px;
+}
+.relative {
+  display: grid;
+  grid-template-columns: 3.4em minmax(0,11em) minmax(0,1fr);
+  align-items: baseline;
+  gap: 1px 10px;
+  padding: 6px 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.relation {
+  font-size: 13px;
+  color: #bdc8d4;
+}
+.fold > summary {
+  padding: 7px 0;
+  font-size: 13px;
+  color: var(--paper);
+  cursor: pointer;
+}
+.fold > summary:hover { color: white; }
+.fold > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.principleFolds > .fold {
+  border-top: 1px solid var(--line);
+}
+.principleFolds > .fold:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.principleFolds > .fold > summary {
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--ink);
+}
+.principleFolds > .fold[open] {
+  padding-bottom: 14px;
+}
+.principle .historyText p {
+  font-size: 14px;
+}
+.plainList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #bdc8d4;
+}
+.plainList li + li {
+  margin-top: 7px;
+}
+.quiet + .plainList {
+  margin-top: 9px;
+}
+.principleFoot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.principle .return {
+  flex: none;
+  margin: 0;
+}
+@container info (max-width:480px) {
+  .principle { padding-inline: 15px; }
+  .relative { grid-template-columns: 3.4em minmax(0,1fr); }
+  .relation { grid-column: 2; }
+  .nameLine h2 { font-size: 21px; }
+  .statementText :is(ol, ul) { padding-left: 20px; }
+  .statementText .formula { font-size: .9em; }
+}
+/* Large enough for a finger. The lines of text stay where they are. */
+@media (pointer:coarse) {
+  .memberId { min-width: 36px; }
+  .fold > summary { min-height: 36px; }
+  .boundAt { min-width: 36px; padding-block: 9px; margin-block: -9px; }
+  .principle :is(.sourceLine, .leanLine) { gap: 4px 16px; }
+  .principle :is(.sourceLine a, .relativeName, .principleFoot button, .plainList a) { padding-block: 9px; margin-block: -5px; }
+}

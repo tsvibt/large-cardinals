@@ -102,6 +102,12 @@ class Stub {
   querySelector(q) {
     return this.all().find((c) => c.matches(q));
   }
+  querySelectorAll(q) {
+    return this.all().filter((c) => c.matches(q));
+  }
+  removeAttribute(k) {
+    delete this.attributes[k];
+  }
   closest() {
     return null; // the stub has no parents
   }
@@ -135,6 +141,7 @@ Object.assign(globalThis, {
     querySelector: $,
     createElement: (tag) => new Stub(tag),
     createElementNS: (_, tag) => new Stub(tag),
+    createTextNode: (text) => Object.assign(new Stub("#text"), { textContent: text }),
     addEventListener: (name, fn) => name === "keydown" && typed.push(fn),
   },
 
@@ -159,10 +166,17 @@ check(query(".report").length === reviewIds.size && reviewIds.size === 18, "revi
 check(query(".litTopic").length === reviewGroups.length, "review reading order");
 check(query(".report")[0].querySelector(".badge.lit-issue"), "D.22 visible in list");
 check(query(".report")[0].querySelector(".placement").textContent.includes("(conditional)"), "conditional GT in list");
-// A link to a reading page is shown exactly when the build has the page.
-const readingLink = (key) => $("#detail").all().some((e) => e.href === references[key][1]) ===
-  pages.includes(references[key][1].match(/^review\/([a-z-]+)\.html/)[1]);
-check(readingLink("reviewRepair"), "direct gap note");
+// The panel of a principle. The header is there at once, and the rest when the record has come.
+const panel = () => $("#detail").all();
+const words = () => panel().map((n) => n.textContent ?? "").join("");
+const bodyOf = () => $("#detail").querySelector(".principleBody");
+check($("#detail").querySelector("h2") === undefined && panel().find((n) => n.tag === "h2").textContent && bodyOf().attributes["aria-busy"] === "true" && !bodyOf().children.length,
+  "the header before the record");
+const { fromOld, load: loadRecord, ready } = await module("app/record.js");
+for (const p of principles) await loadRecord(p);
+await new Promise((done) => setTimeout(done, 50));
+check(!bodyOf().attributes["aria-busy"] && bodyOf().querySelector(".definitionPart"), "the record arrives");
+check(panel().some((e) => e.href === references.treeLower[1]), "a source of GT");
 const atlasIds = new Set([...reviewIds, ...projectVariants]);
 const reviewPins = principles.filter((p) => atlasIds.has(p.id) && p.ranges.length);
 check(reviewPins.length === 11, "nine literature placements and two project variants");
@@ -176,16 +190,15 @@ for (const [id, target] of [["FR","srp"], ["K4","srp"], ["SR","srp"], ["IX","mah
 }
 check(literature.filter((p) => p.status === "issue").every((p) => !p.ranges.length), "no issue pins");
 check(!literature.some((p) => projectVariants.includes(p.id)), "local variants stay in project");
-$("#detail").all().find((b) => b.textContent?.startsWith("Show on strength map")).onclick();
+$("#detail").all().find((b) => b.textContent?.startsWith("Show on map")).onclick();
 events.hashchange();
 checkHeads(reviewPins, "review map membership");
 check(query(".head.hasIssue.active").length, "GT on review map");
 check(query(".groupHead").map((h) => h.dataset.members).join("|") === "FR K4 SR|TD KS", "only review members");
 check(query(".pin.conditional").length === 2, "two conditional lower pins");
-$("#detail").all().find((b) => b.children[1]?.textContent?.startsWith("DS · Project")).onclick();
+$("#detail").all().find((b) => b.matches(".relativeName") && b.textContent === principles.find((p) => p.id === "DS").name).onclick();
 events.hashchange();
 check(query(".head.active")[0].children[1].textContent === "DS", "GT to DS");
-check(readingLink("reviewStars"), "DS proof note");
 $("#literature").onclick();
 events.hashchange();
 check(query(".report").length === reviewIds.size, "return to expanded review");
@@ -234,7 +247,7 @@ for (const k of ["p", "g", "l", "pl", "pg", "lg", "plg"]) {
 for (const id of entries) {
   for (const tab of ["statement", "bounds", "history"]) {
     load("#map/" + id + "/" + tab + "/down/plg");
-    check($("#detail").children.length >= 2, id);
+    check(principles.some((p) => p.id === id) ? bodyOf().children.length >= 2 : $("#detail").children.length >= 2, id);
   }
 }
 load("#map/F/bounds/down/plg");
@@ -246,7 +259,7 @@ check(issue, "flagged shift closure");
 issue.onclick();
 events.hashchange();
 check(
-  $("#detail").all().some((n) => n.textContent?.includes("Take R empty")),
+  $("#detail").all().some((n) => n.matches(".problem"))  && words().includes("has a known problem"),
   "reason for withholding calibration",
 );
 load("#literature/ST/bounds/down/plg/-/dra/all/conjecture");
@@ -254,7 +267,7 @@ check(query(".report.active")[0].href.startsWith("#literature/ST/"), "deep-link 
 check(query(".report").every((r) => r.querySelector(".badge.lit-conjecture")), "conjecture filter");
 check(!query(".report").some((r) => r.href.startsWith("#literature/LT/")), "LT status is specific to Hu");
 load("#literature/LT/bounds");
-const toMap = $("#detail").all().find((b) => b.textContent?.startsWith("Show on strength map"));
+const toMap = $("#detail").all().find((b) => b.textContent?.startsWith("Show on map"));
 toMap.onclick();
 events.hashchange();
 check(query(".head.active")[0].children[1].textContent === "LT", "literature to strength");
@@ -303,8 +316,8 @@ for (const direction of ["up", "down"]) {
   check(key.hidden && !$("#keyToggle").hidden && key.querySelector(".literatureTag"), "the key is closed, and explains LIT");
   check(key.querySelector(".questionMark") && query(".head.hasConjecture").length > 0, "conjecture key");
   checkHeads(principles.filter((p) => p.ranges.length), "all entries after grouping");
-  check(query(".literatureTag").length === placed.length - 18, "one book per visible literature box");
-  const expectedGroups = ["FR K4 SR IC IM KG UK US", "FE AP BR IX", "PH KM GS HY EW",
+  check(query(".literatureTag").length === placed.length - 17, "one book per visible literature box");
+  const expectedGroups = ["FR K4 SR IC IM KG UK", "FE AP BR IX", "PH KM GS HY EW",
     "ET FP 3Q", "EC XM", "FB FD WS", "TD LS KS"];
   check(query(".groupHead").length === expectedGroups.length, "all matching tracks grouped");
   for (const head of query(".head")) {
@@ -321,7 +334,7 @@ for (const direction of ["up", "down"]) {
       for (const [i, id] of headIds(head).entries()) {
         const p = principles.find((p) => p.id === id);
         const row = list[i];
-        check(row.href.startsWith("#map/" + id + "/bounds/" + direction), id + " target");
+        check(row.href.startsWith("#map/" + id + "/-/" + direction), id + " target");
         check(row.all().some((el) => el.textContent === p.ranges[0].label), id + " individual base");
         check(row.querySelector(p.status ? ".badge.lit-" + p.status : ".paper"), id + " status");
         if (id === "UK") check(row.querySelector(".badge.lit-conjecture"), "UK secondary status");
@@ -343,7 +356,7 @@ for (const direction of ["up", "down"]) {
       );
     }
   }
-  check($("#detail").querySelector(".originLabel").querySelector(".literatureTag"), "book on details");
+  check($("#detail").querySelector(".fromLine").querySelector(".literatureTag"), "book on details");
   const interval = (id) => query(".interval").find((box) => headIds(box.querySelector(".head")).includes(id));
   const mixed = interval("IM");
   for (const id of ["FB", "EC", "ET"]) {
@@ -365,35 +378,35 @@ for (const direction of ["up", "down"]) {
   events.hashchange();
   check(!$("#dialog").open && query(".groupHead.active")[0].children[0].textContent === "IM", "select from pin");
   const members = () => $("#detail").all().filter((n) => n.matches(".memberId"));
-  check(members().length === 8 && members().find((a) => a.attributes["aria-current"]).textContent === "IM", "selection strip");
+  check(members().map((a) => a.textContent).join(" ") === "FR K4 SR IC IM KG UK" && members().find((a) => a.attributes["aria-current"]).textContent === "IM", "the row above the name");
   members().find((a) => a.textContent === "UK").onclick();
   events.hashchange();
-  check(location.hash.startsWith("#map/UK/bounds/" + direction) && query(".lane").length === 16, "switch member in place");
+  check(location.hash.startsWith("#map/UK/-/" + direction) && query(".lane").length === 16, "switch member in place");
   interval("ET").querySelector(".track").onclick();
   $("#content").children[2].onclick();
   events.hashchange();
-  check(location.hash.startsWith("#map/3Q/bounds/") && members().length === 3, "project bar opens picker");
+  check(location.hash.startsWith("#map/3Q/-/") && members().length === 5, "project bar opens picker");
   load("#map/RW/bounds/" + direction + "/p/-/dra/all");
-  check(interval("RW") === interval("ET") && members().length === 4, "paper-only RW");
+  check(interval("RW") === interval("ET") && members().length === 5, "paper-only RW");
   check(interval("F") === interval("PF") && interval("FC") !== interval("F"), "review check distinguishes otherwise matching pins");
   check(interval("F").querySelector(".pin.review"), "keep reviewed marker");
   $("#layers").querySelector(".lean").onclick();
   events.hashchange();
-  check(interval("RW") !== interval("ET") && !members().length && interval("RW").querySelector(".head.active"), "Lean restores separate RW");
+  check(interval("RW") !== interval("ET") && interval("RW").querySelector(".head.active"), "Lean restores separate RW");
   load("#map/PH/statement/" + direction + "/plg/-/dra/literature");
   check(query(".groupHead.active")[0].dataset.members === expectedGroups[2], "1-consistency group deep link");
-  check(members().length === 5 && !members().some((a) => a.textContent === "A1"), "Con(PA) stays separate");
+  check(members().length === 5 && !members().some((a) => a.textContent === "A1"), "PH has the four of its strength beside it");
   members()[1].onclick();
   events.hashchange();
-  check(location.hash.startsWith("#map/KM/statement/"), "preserve selected tab");
+  check(location.hash.startsWith("#map/KM/-/") && members().length === 6, "a new link names no part of the panel");
   load("#map/IX/bounds/" + direction + "/plg/-/dra/review");
-  check(!query(".groupHead.active").length && !members().length, "single visible Mahlo member");
+  check(!query(".groupHead.active").length, "single visible Mahlo member");
 }
 load("#map/F/bounds/down/lg/-/dra/all");
 check(!query(".literatureTag").length, "paper turned off");
 load("#map/FB/bounds/down/plg/-/dra/literature");
 checkHeads(placed, "literature filter");
-check($("#detail").querySelector(".badge.lit-conjecture"), "published with conjecture");
+check($("#detail").querySelector(".badge.lit-published"), "the status of FB");
 check(
   query(".head.lit-claim").length && query(".head.lit-published").length &&
     query(".head.lit-announced").length,
@@ -405,7 +418,7 @@ scope.onchange();
 events.hashchange();
 checkHeads(principles.filter((p) => !p.status), "project filter");
 check(!query(".literatureTag").length, "project only");
-check($("#detail").querySelector(".originLabel").textContent.includes("Our project"), "project detail");
+check(!$("#detail").querySelector(".fromLine"), "no line about the source for an entry of the project");
 // The key explains every mark that the map uses exactly once, with every filter, and the six statuses.
 for (const scope of ["all", "project", "literature", "review"]) {
   for (const kinds of ["plg", "p", "l", "g"]) {
@@ -849,7 +862,8 @@ pressKey(leftGrip, "Home");
 check(mainGrid().startsWith("minmax(400px,400fr)") && mainGrid().endsWith("1572fr)"), "minimum chart");
 $("#toggleNews").onclick();
 check(mainGrid() === withNews && !rightGrip.hidden, "restore three panels");
-location.hash = "#literature/GT/bounds/down/plg/-/dra/review/review";
+// Landmarks keep the two columns and their divider. A principle has one column.
+location.hash = "#map/w";
 events.hashchange();
 const inner = () => $("#detail").querySelector(".columns");
 const [facts, innerGrip, bounds] = inner().children;
@@ -857,7 +871,10 @@ facts.width = 415;
 bounds.width = 465;
 pointer(innerGrip, "pointerdown", 415);
 pointer(innerGrip, "pointerup", 475);
-location.hash = "#map/F/bounds/down/plg";
+location.hash = "#map/F";
+events.hashchange();
+check(!inner(), "one column for a principle");
+location.hash = "#map/h";
 events.hashchange();
 check(inner().style.gridTemplateColumns === "minmax(280px,475fr) var(--grip) minmax(280px,405fr)", "inner widths survive navigation");
 check(mainGrid() === withNews, "outer widths survive navigation");
@@ -921,10 +938,119 @@ for (const id of entries) {
     check(sources[key].text ? text.textContent.length > 20 && text.textContent !== "Loading…" : !text, key + " text");
   }
 }
-const offered = new Set(entries.flatMap((id) => { const x = [...rows, ...principles].find((e) => e.id === id); return [x.source, ...(x.refs ?? []), ...(x.ranges ?? []).flatMap((r) => r.refs)]; }).filter((k) => sources[k]));
+const offered = new Set(rows.flatMap((x) => x.refs).filter((k) => sources[k]));
 check([...offered].every((k) => opened.has(k)), "source dialogs not reached: " + [...offered].filter((k) => !opened.has(k)));
 check([...storage.keys()].every((k) => k.startsWith("cardinals:")), "storage keys");
 for (const [key, [label, url]] of Object.entries(references)) {
   check(label && (/^https:\/\//.test(url) || /^review\/[a-z-]+\.html/.test(url)), "address of " + key);
 }
+
+// The panel of each principle, with its record and without one: the order of the parts, the row of buttons, every
+// bound and question of the record once, and links that lead somewhere.
+const site = await (await serve(base + "data/site.json")).json();
+const core = await module("app/core.js"), { showBound } = await module("app/principle.js");
+const shape = (n) => n.tag === "#text" ? n.textContent : (n.textContent ?? "") + n.children.map(shape).join("");
+const ends = (tree) => tree.map((n) => typeof n === "string" ? n : ends(n.slice(2))).join("");
+const noteLink = new Set(Object.values(sources).flatMap((s) => s.page ?? []));
+function panelTest(p, record, where) {
+  const all = panel(), heads = all.filter((n) => ["h2", "h3"].includes(n.tag)).map((n) => n.textContent);
+  const wanted = [p.name, "Definition", "Strength bounds", ...(record.related.length ? ["Related principles"] : [])];
+  check(heads.join("|") === wanted.join("|"), where + ": headings " + heads);
+  const last = bodyOf().children.findIndex((n) => n.matches(".principleFolds"));
+  check(last < 0 || bodyOf().children.slice(last).every((n) => n.matches(".principleFolds,.principleFoot")), where + ": the folds come last");
+  check(all.filter((n) => n.matches(".bound")).length === record.bounds.length + record.questions.length + record.problems.length, where + ": bounds");
+  const whole = shape(bodyOf());
+  check(record.statement.length ? whole.includes(ends(record.statement)) : whole.includes("Statement not yet written up here."), where + ": statement");
+  check(!/\[\[|\[object|NaN/.test(whole), where + ": a stray mark");
+  check(!whole.includes(p.summary), where + ": the old description");
+  for (const b of record.bounds.filter((b) => b.checked === "draft")) {
+    const group = all.filter((n) => n.matches(".boundGroup")).find((g) => shape(g).includes(ends(b.claim)) && g.children[0].textContent !== "Proved");
+    check(group, where + ": a draft stands apart from what is proved");
+  }
+  for (const a of all.filter((n) => n.tag === "a")) {
+    const [, view, id] = a.href?.match(/^#(map|literature|list)\/([^/]+)/) ?? [];
+    check(view ? entries.includes(id) : noteLink.has(a.href?.split("#")[0]) || a.href?.startsWith("review/") || /^https:/.test(a.href) && a.rel === "noopener noreferrer",
+      where + ": link " + a.href);
+  }
+}
+for (const p of principles) {
+  load("#map/" + p.id);
+  check(site.records[p.id]?.file && site.records[p.id].name === p.name, p.id + " has a record");
+  panelTest(p, ready(p), p.id);
+  // The map and the panel say the same: each end of a bar is a bound of that kind in the record.
+  const { bounds, questions } = ready(p);
+  const told = [...questions.map((q) => ["goal", "exact", q.at]),
+    ...bounds.map((b) => [b.status !== "proved" ? "goal" : b.how === "Lean-checked" ? "lean" : "paper", b.side, b.at])];
+  for (const r of p.ranges) {
+    for (const [side, at] of [["upper", r.top], ["lower", r.bottom]]) {
+      check(!at || told.some(([kind, s, place]) => kind === r.kind && [side, "exact"].includes(s) && place === at), `${p.id}: the ${side} end of its ${r.kind} bar at ${at} is not in its record`);
+    }
+  }
+  const row = panel().filter((n) => n.matches(".memberId")), codes = row.map((a) => a.textContent).join(" ");
+  for (const a of row) {
+    load(a.href);
+    check(panel().find((n) => n.matches(".code")).textContent === a.textContent, p.id + ": the button " + a.textContent);
+    const there = panel().filter((n) => n.matches(".memberId"));
+    check(there.filter((b) => b.attributes["aria-current"]).map((b) => b.textContent).join() === a.textContent, "the current button is marked");
+    const back = there.map((b) => b.textContent);
+    check(back.includes(p.id) && back.filter((c) => codes.split(" ").includes(c)).join(" ") === codes.split(" ").filter((c) => back.includes(c)).join(" "), p.id + ": one order");
+  }
+}
+load("#map/F");
+const rowOf = () => panel().filter((n) => n.matches(".memberId")).map((n) => n.textContent).join(" ");
+check(rowOf() === "F FC PF Q P", "the row of F");
+// The matching bound for a bar: the Lean bound at 2-huge, and not the paper bound.
+showBound("F", "lean", "h2");
+check(panel().filter((n) => n.matches(".found")).map((n) => n.dataset.kind + " " + n.dataset.at).join() === "lean h2", "the bound of a bar");
+const withRecords = { ...core.records };
+for (const p of principles) core.records[p.id] = { ...withRecords[p.id], file: undefined };
+for (const p of principles) {
+  load("#map/" + p.id);
+  panelTest(p, fromOld(p), p.id + " without a record");
+  check(!shape(bodyOf()).includes(p.statement), "the older wording is not shown");
+}
+Object.assign(core.records, withRecords);
+
+// A slow answer for an entry that was left is dropped. A failed one can be asked for again.
+const real = globalThis.fetch;
+let waitingFor = [];
+globalThis.fetch = (url) => new Promise((done, fail) => waitingFor.push({ url: String(url), done: () => real(url).then(done), fail }));
+// Every record is known by now, so new names stand in for entries that are not.
+core.ids.slowA = { ...core.ids.GW, id: "slowA" };
+core.ids.slowB = { ...core.ids.TC, id: "slowB" };
+core.records.slowA = core.records.GW;
+core.records.slowB = core.records.TC;
+load("#map/slowA");
+load("#map/slowB");
+check(waitingFor.length === 2, "two requests");
+waitingFor[1].done();
+await new Promise((done) => setTimeout(done, 60));
+const shownNow = shape(bodyOf());
+waitingFor[0].done();
+await new Promise((done) => setTimeout(done, 60));
+check(shownNow.length > 200 && shape(bodyOf()) === shownNow && shownNow.includes(ends(ready(core.ids.TC).note)), "the slow answer is dropped");
+waitingFor = [];
+core.ids.slowC = { ...core.ids.GW, id: "slowC" };
+core.records.slowC = core.records.GW;
+load("#map/slowC");
+waitingFor[0].fail(Error("offline"));
+await new Promise((done) => setTimeout(done, 20));
+check(shape(bodyOf()).includes("This could not be loaded."), "a failed request says so");
+bodyOf().all().find((n) => n.textContent === "Try again").onclick();
+waitingFor[1].done();
+await new Promise((done) => setTimeout(done, 60));
+check(bodyOf().querySelector(".definitionPart"), "try again");
+globalThis.fetch = real;
+// Nothing but the listed tags, attributes and addresses becomes an element.
+const { build } = await module("app/record.js");
+for (const bad of [["script", {}], ["p", { onclick: "x" }], ["p", { style: "x" }], ["a", { href: "javascript:x" }], ["a", { href: "http://x" }], ["img", {}]]) {
+  let refused = false;
+  try {
+    build([bad]);
+  } catch {
+    refused = true;
+  }
+  check(refused, "refused: " + JSON.stringify(bad));
+}
+console.error("Panels of principles: order, rows, bounds, missing records, slow and failed answers passed");
 console.error({ sourceDialogs: opened.size, sources: Object.keys(sources).length, readingPages: pages.length });

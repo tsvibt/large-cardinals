@@ -34,9 +34,12 @@ export const title = (id) => ids[id]?.name || id;
 export const labels = { paper: "Paper", lean: "Lean", goal: "Open" };
 export const controls = Object.keys(labels);
 // newsSlugs: the address of each item of the news. terms: the words that the statement of a principle defines.
-export let sources, pages, newsSlugs, terms;
+// records: for each principle the name, the row of buttons and the file of its record. lean: the state of the Lean builds.
+export let sources, pages, newsSlugs, terms, records, lean;
 export function useSite(site) {
-  ({ sources, pages, news: newsSlugs, terms } = site);
+  ({ sources, pages, news: newsSlugs, terms, records, lean } = site);
+  // A record has the name without the code of another principle in front.
+  for (const [id, record] of Object.entries(records)) if (record.name) ids[id].name = record.name;
 }
 // Every address is built from this file's own place, so the site works under any path.
 export const data = (name) => new URL("../data/" + name, import.meta.url);
@@ -126,7 +129,7 @@ function read() {
       ? (["to", "catalogue"].includes(tab) ? tab : "from")
       : tabs.includes(tab)
       ? tab
-      : "bounds",
+      : "",
     reverse: (sort || prefs.getItem("order")) === "up",
     enabled: ["literature", "review"].includes(subset) && !enabled.includes("paper")
       ? controls
@@ -135,12 +138,13 @@ function read() {
       : controls,
   };
 }
+// Older addresses name a part of the panel in the third place. New ones do so only under Implications.
 export function hash(s) {
   return "#" +
     [
       s.view,
       s.id,
-      s.tab,
+      s.view === "implications" ? s.tab : "-",
       s.reverse ? "up" : "down",
       s.enabled.map((k) => k[0]).join(""),
       s.open.length === groups.length ? "all" : s.open.join(",") || "-",
@@ -230,15 +234,16 @@ export function literatureTag() {
   return tag;
 }
 
-export function memberLink(p, cls, tab) {
-  const a = el("a", cls);
-  a.href = hash({ ...state, id: p.id, tab });
+// A link to a principle. Literature shows no principle of the project, so there it leads to the map, as select() does.
+export function memberLink(p, cls) {
+  const a = el("a", cls), away = state.view === "literature" && !p.status;
+  a.href = hash({ ...state, id: p.id, ...(away ? { view: "map", enabled: controls } : {}) });
   if (state.id === p.id) a.setAttribute("aria-current", "true");
   a.onclick = (event) => {
     if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
     event?.preventDefault();
     if (dialog.open) dialog.close();
-    go({ id: p.id, tab }, true);
+    select(p.id);
   };
   return a;
 }

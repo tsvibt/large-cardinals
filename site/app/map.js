@@ -2,7 +2,7 @@
 // Written by OpenAI Codex (GPT model), 29-31 December 2026. Ported to a static site, and split by view, by Claude
 // (claude-opus-5-6).
 import {
-  $, arrowKinds, badge, button, chart, content, describe, detail, div, el, go, hint, ids, labels, literatureTag,
+  $, arrowKinds, badge, button, chart, content, describe, div, el, go, hint, ids, labels, literatureTag,
   memberLink, prefs, select, sourceName, stacked, state, title, toggleFamily,
 } from "./core.js";
 import { modal } from "./dialogs.js";
@@ -12,6 +12,7 @@ import { statusLabels } from "../data/literature.js";
 import { arrange, consequence, families, secondary } from "./layout.js";
 import { glyph } from "./art.js";
 import { pageScale } from "./panels.js";
+import { showBound } from "./principle.js";
 
 function track(p, r, at, group) {
   const t = at(r.top), b = r.bottom ? at(r.bottom) : t;
@@ -21,15 +22,13 @@ function track(p, r, at, group) {
     title(r.top) + (r.bottom && t !== b ? " to " + title(r.bottom) : "") +
     (r.conditional ? " · conditional lower" : "") + (r.review ? "\n" + r.audit : "");
   const node = hint(
-    button("", group?.open ?? (() => {
+    button("", group?.open ?? ((event) => {
       select(p.id);
       if (stacked()) return; // the strip over the map has the bounds
-      setTimeout(() => {
-        const item = detail.querySelector(".claim." + r.kind);
-        if (item) {
-          detail.scrollTop = Math.max(0, item.offsetTop - detail.clientHeight + item.offsetHeight + 12);
-        }
-      }, 40);
+      // The end of the bar that was pressed, or the one nearer to where it was pressed.
+      const box = node.getBoundingClientRect(), y = 100 * ((event?.clientY || box.top) - box.top) / (box.height || 1);
+      const lower = event?.detail && Math.abs(y - b) < Math.abs(y - t);
+      showBound(p.id, r.kind, lower ? r.bottom : r.top);
     }), "track " + r.kind),
     group?.overview ?? text,
   );
@@ -77,7 +76,7 @@ const memberReport = (p) => visibleRanges(p).map((r) => r.label).join(" · ");
 function groupList(members, label) {
   modal(label, "groupList");
   for (const p of members) {
-    const row = memberLink(p, "groupEntry " + memberClass(p), "bounds");
+    const row = memberLink(p, "groupEntry " + memberClass(p));
     const text = el("span");
     text.append(el("strong", "", describe(p)), el("small", "", memberReport(p)));
     const status = div("entryStatus");
@@ -115,17 +114,6 @@ function groupHead(members, current) {
   );
   if (first.status) head.append(literatureTag());
   return { head, open, overview };
-}
-
-export function memberNav(members) {
-  const links = div("memberNav");
-  links.append(el("span", "", groupLabel(members[0])));
-  for (const p of members) {
-    const link = memberLink(p, "memberId " + memberClass(p), state.tab);
-    link.textContent = p.id;
-    links.append(hint(link, describe(p) + "\n" + memberReport(p) + " · " + (statusLabels[p.status] || sourceName(p))));
-  }
-  return links;
 }
 
 function singleHead(p) {
@@ -216,7 +204,6 @@ function arrowSwitch() {
 
 export function map() {
   const { shown, lanes, pos } = arrange(state);
-  let selectedGroup;
   $("main").style.setProperty("--tracks", lanes.length);
   const plot = div("plot");
   plot.style.setProperty("--count", lanes.length);
@@ -283,7 +270,6 @@ export function map() {
       box.style.top = 100 * first / shown.length + "%";
       box.style.height = 100 * (last - first + 1) / shown.length + "%";
       const group = members.length > 1 ? groupHead(members, current) : null;
-      if (group && current) selectedGroup = members;
       const at = (id) => 100 * (pos(id) - first + .5) / (last - first + 1);
       if (state.reverse && ranges.some((r) => consequence(p, r) && !r.exact && pos(r.bottom) === first)) {
         box.classList.add("tagAbove");
@@ -296,5 +282,4 @@ export function map() {
   }
   plot.append(axis, body);
   chart.append(plot);
-  return selectedGroup;
 }

@@ -147,7 +147,7 @@ expect(await press(`$("#help").click(); return $("#dialog").open && $("#content"
 await picture("guide");
 expect(await press(`$("#close").click(); $("#find").click(); const i = $("#content input"); i.value = "woodin"; i.dispatchEvent(new Event("input")); return all("#content .jump").length > 1`), "search");
 await picture("search");
-expect(await press(`$("#close").click(); $("#detail .sources button").click(); await wait(300); return $("#dialog").open && $("#content").textContent.length > 20 && !$("#content").textContent.includes("Loading")`), "source dialog");
+expect(await press(`$("#close").click(); location.hash = "#map/w/-/down/plg/-/dra/all"; await wait(200); $("#detail .sources button").click(); await wait(300); return $("#dialog").open && $("#content").textContent.length > 20 && !$("#content").textContent.includes("Loading")`), "source dialog");
 await picture("source");
 expect(await press(`$("#close").click(); all(".edge")[0].dispatchEvent(new MouseEvent("click", { bubbles: true })); return $("#dialog").open && !!$("#content .proofStep")`), "arrow dialog");
 await picture("arrow");
@@ -213,14 +213,18 @@ const tests = {
   inSight: "map: an entry or a cardinal that is off the screen, chosen by its address or by a press, comes into view beside the name column and below the strip, and the strip names it",
   key: "map: the key is closed at first, its last line can be reached when it is open, one that goes on below fades out, nothing in it is cut off, and Escape closes it and gives the focus back",
   newsKeeps: "from 1031 px up: the selected entry stays in view when the news column opens and closes",
-  links36: "touch screens: links to notes, small pills and the links to the ends of a bar are at least 36 px high",
+  links36: "touch screens: links to notes, small pills, the buttons of the relatives and the links to landmarks are at least 36 px high",
+  panel: "panel of a principle, at its first, largest and smallest width: one left edge, one block under the other, headings in order, and no formula cut off or wider than its place",
+  parts: "an older address that names the bounds, the statement or the history shows that part; up to 1030 px the page stays at the map",
+  barBound: "from 1031 px up: pressing a bar marks its bound in the panel and brings it into view; below, the page stays at the map",
   touch24: "touch screens: nothing to press is under 24 px wide or high",
   touch36: "touch screens: nothing to press is under 36 px wide or high (advice only)",
 };
 // A miss is a line in the report. It makes the run fail only on the screens named here.
 // Whoever repairs a test adds its screens, or "all". touch36 stays advice.
 const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"], columns: ["all"], news: ["all"], mapTouch: ["all"], strip: ["all"],
-  inSight: ["all"], key: ["all"], mapTop: ["all"], newsKeeps: ["all"], newsRemembered: ["all"], newsAddress: ["all"], links36: ["all"] };
+  inSight: ["all"], key: ["all"], mapTop: ["all"], newsKeeps: ["all"], newsRemembered: ["all"], newsAddress: ["all"], links36: ["all"],
+  panel: ["all"], parts: ["all"], barBound: ["all"] };
 const screens = [
   ...[360, 414, 768].map((width) => ({ name: String(width), width, touch: true })),
   ...[1024, 1280, 1440, 1920, 3440].map((width) => ({ name: String(width), width })),
@@ -294,7 +298,7 @@ function result(screen, view, test, good, text) {
   if (!good && must) report("check", `${screen.name} px, ${view}: not true that ${tests[test]}: ${text}`);
 }
 async function touchTargets(screen, view, part = "body") {
-  const low = await evaluate(`return [...document.querySelectorAll(${JSON.stringify(part)} + " :is(.newsRead, .pill, .small, .jump, .memberId, .end button)")]
+  const low = await evaluate(`return [...document.querySelectorAll(${JSON.stringify(part)} + " :is(.newsRead, .pill, .small, .jump, .memberId, .boundAt)")]
     .filter((e) => { const r = e.getBoundingClientRect(); return r.height && r.height < 35.5 && e.matches("a, button"); }).map((e) => e.textContent)`);
   result(screen, view, "links36", !low.length, `${low.length} too low: ${low.slice(0, 4).join("; ")}`);
   const { count, small } = await evaluate(targets(part));
@@ -369,7 +373,7 @@ async function stripTest(screen) {
   const panel = await now();
   if (panel.focus !== "detail" || (Math.abs(panel.panel) > 2 && !panel.end)) miss.push(`Details: focus on ${panel.focus}, panel at ${panel.panel}`);
   await picture(`w${screen.name}-strip-details`);
-  const linked = await enter("#detail .end button");
+  const linked = await enter("#detail .boundAt");
   if (linked.id === "F" || linked.focus !== "detail" || (Math.abs(linked.panel) > 2 && !linked.end)) miss.push(`link in the panel: focus on ${linked.focus}, panel at ${linked.panel}`);
   await tap("#detail .return");
   const back = await now();
@@ -497,6 +501,94 @@ async function sightTest(screen, view, visit, address) {
   where = `${view} at ${screen.name}`;
   result(screen, view, "newsAddress", !miss.length, miss.join("; "));
 }
+// The panel of a principle: short and long ones, one with a wide formula, from the literature, and one without a statement.
+const panelEntries = ["F", "FC", "FR", "LT", "RW", "CD"];
+const panelLook = looking + `
+  const panelMiss = (id) => {
+    const miss = [], panel = document.querySelector("#detail"), one = (s) => panel.querySelector(s), box = (e) => e.getBoundingClientRect(), name = (e) => e.className || e.tagName;
+    if (one(".principleBody")?.hasAttribute("aria-busy") !== false) return [id + ": not loaded"];
+    const blocks = [...one(".principleHead").children, ...one(".principleBody").children], inner = [...panel.querySelectorAll(".principlePart > *, .boundGroup > *, .principleFolds > *")];
+    const edge = Math.round(box(blocks[0]).left);
+    for (const e of [...blocks, ...inner]) if (Math.abs(box(e).left - edge) > 1) miss.push("another left edge: " + name(e));
+    blocks.forEach((e, i) => { if (i && box(e).top < box(blocks[i - 1]).bottom - 1) miss.push("beside the one before: " + name(e)); });
+    const heads = [...panel.querySelectorAll("h2, h3, h4")], level = (e) => +e.tagName[1];
+    if (level(heads[0]) !== 2 || heads.filter((e) => level(e) === 2).length !== 1 || heads.some((e, i) => i && level(e) > level(heads[i - 1]) + 1)) miss.push("order of headings");
+    const shown = heads.filter((e) => level(e) === 3).map((e) => e.textContent).join(), wanted = ["Definition,Strength bounds", "Definition,Strength bounds,Related principles"];
+    if (!wanted.includes(shown)) miss.push("sections: " + shown);
+    for (const e of panel.querySelectorAll("details")) e.open = true;
+    const inside = (e) => { const css = getComputedStyle(e); return box(e).right - parseFloat(css.paddingRight); };
+    for (const m of panel.querySelectorAll("math")) {
+      const frame = m.closest(".formula");
+      if (frame && ["auto", "scroll"].includes(getComputedStyle(frame).overflowX)) {
+        if (frame.scrollHeight > frame.clientHeight + 1) miss.push("a formula is cut off below");
+        if (box(frame).right > inside(panel) + 1) miss.push("the frame of a formula is too wide");
+      } else if (box(m).right > inside(one(".principle")) + 1) miss.push("a formula is too wide: " + m.textContent.slice(0, 20));
+    }
+    if (panel.scrollWidth > panel.clientWidth + 1) miss.push("the panel scrolls sideways");
+    if (document.documentElement.scrollWidth > document.documentElement.clientWidth) miss.push("the page scrolls sideways");
+    return miss.map((text) => id + ": " + text);
+  };
+  const entry = async (id, tab = "-") => {
+    location.hash = "#map/" + id + "/" + tab + "/down/plg/-/dra/all";
+    for (let i = 0; i < 40; i++) { await wait(100); if (document.querySelector("#detail .code")?.textContent === id && !document.querySelector("#detail [aria-busy]")) break; }
+  };`;
+async function panelTest(screen, view, visit) {
+  // Every principle on a narrow and on a wide screen, a few of them on the others.
+  const list = ![360, 1440].includes(screen.width) || screen.zoom ? JSON.stringify(panelEntries) : `(await import(${JSON.stringify(base + "data/catalog.js")})).principles.map((p) => p.id)`;
+  const wide = screen.width / (screen.zoom ?? 100) * 100 > 1030, every = `for (const id of ${list}) { await entry(id); miss.push(...panelMiss(id)); }`;
+  await visit("", view);
+  let miss = await evaluate(panelLook + `const miss = []; ${every} return miss;`);
+  if (wide) {
+    for (const [key, size] of [["ArrowLeft", "largest"], ["ArrowRight", "smallest"]]) {
+      const more = await evaluate(panelLook + `const miss = [], handle = [...document.querySelectorAll("main > .splitter")].find((e) => !e.hidden && e.nextElementSibling?.id === "detail");
+        if (!handle) return ["no divider"];
+        handle.focus();
+        for (let i = 0; i < 90; i++) handle.dispatchEvent(new KeyboardEvent("keydown", { key: "${key}", bubbles: true }));
+        ${every} return miss;`);
+      miss.push(...more.map((text) => size + " panel, " + text));
+      await picture(`w${screen.name}-panel-${size}`);
+    }
+  }
+  result(screen, view, "panel", !miss.length, miss.slice(0, 8).join("; "));
+
+  // The three parts that older addresses name.
+  await visit("#map/FR/bounds/down/plg/-/dra/all", view);
+  miss = await evaluate(panelLook + `const miss = [], panel = document.querySelector("#detail"), top = (s) => panel.querySelector(s).getBoundingClientRect().top - panel.getBoundingClientRect().top;
+    const near = (s) => { const y = top(s); return y > -2 && y < panel.clientHeight / 2 || panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2 && y < panel.clientHeight; };
+    for (const first of [true, false]) {
+      await entry("FR", "bounds");
+      if (${wide} ? !near(".strengthPart") : scrollY) miss.push("bounds");
+      await entry("FR", "statement");
+      if (!panel.querySelector(".definitionPart .statementText") || scrollY) miss.push("statement");
+      await entry("FR", "history");
+      if (!panel.querySelector("[data-fold=history]").open || (${wide} ? !near("[data-fold=history]") : scrollY)) miss.push("history");
+    }
+    return [...new Set(miss)];`);
+  result(screen, view, "parts", !miss.length, miss.join("; "));
+
+  // Pressing a bar leads to its bound.
+  await visit("#map/F/-/down/plg/-/dra/all", view);
+  miss = await evaluate(panelLook + `const miss = [], panel = document.querySelector("#detail");
+    for (const id of ["RW", "FC", "LT", "F"]) {
+      const head = all(".head").find((e) => e.hash?.startsWith("#map/" + id + "/") || e.children[1]?.textContent === id);
+      const bar = head?.closest(".interval")?.querySelector(".track:not([aria-haspopup])");
+      if (!bar) continue;
+      bar.click();
+      await wait(700);
+      if (location.hash.split("/")[1] !== id) { miss.push(id + ": not selected"); continue; }
+      const found = panel.querySelector(".bound.found"), a = panel.getBoundingClientRect();
+      if (!${wide}) { if (found || scrollY) miss.push(id + ": the page or the panel moved"); continue; }
+      const r = found?.getBoundingClientRect(), kind = [...bar.classList].find((c) => ["lean", "paper", "goal"].includes(c));
+      if (!found) miss.push(id + ": no bound is marked");
+      else if (found.dataset.kind !== kind) miss.push(id + ": another kind of bound");
+      else if (r.top < a.top - 1 || r.top > Math.min(a.bottom, innerHeight) - 30) miss.push(id + ": its bound is not in view");
+      document.querySelectorAll(".bound.found").forEach((e) => e.classList.remove("found"));
+      globalThis.barsTried = (globalThis.barsTried ?? 0) + 1;
+    }
+    if (${wide} && !(globalThis.barsTried >= 2)) miss.push("only " + (globalThis.barsTried ?? 0) + " bars were pressed");
+    return miss;`);
+  result(screen, view, "barBound", !miss.length, miss.join("; "));
+}
 const origin = new URL(base).origin;
 for (const screen of screens) {
   await send("Emulation.setDeviceMetricsOverride", { width: screen.width, height: 900, deviceScaleFactor: 1, mobile: !!screen.touch });
@@ -564,6 +656,7 @@ for (const screen of screens) {
       result(screen, view, "strip", !miss.length, miss.join("; "));
       await visit(address, view);
       await sightTest(screen, view, visit, address);
+      await panelTest(screen, view, visit);
     }
   }
   if (screen.touch) {

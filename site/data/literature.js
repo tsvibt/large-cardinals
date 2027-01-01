@@ -1,6 +1,8 @@
 // Provenance: ported 2026-12-31 into the public repository from the project's local atlas, file literature.js.
 // Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
 // Changes at the port: none in the content.
+// Changed on 2027-01-01 by Claude (claude-opus-5-6): US has no bar on the map any more, because its printed form has an
+// elementary proof. The record of US gives the argument.
 // These are reports of specific versions. No rule in implications.js comes from a paper pin.
 const osu = "https://u.osu.edu/friedman.8/files/";
 const fom = "https://fomarchive.ugent.be/";
@@ -538,18 +540,22 @@ entry(
   "US",
   "Shifted free sequences",
   "wave",
-  "announced",
+  "issue",
   "Harvey Friedman · 2014 · extended abstract",
   "fReduce",
   "The chosen vertices and their shifts must stay independent, while initial segments cover newly generated vertices.",
   ush +
     "Use the order-invariant graphs of Definition 1.4 on rational sets of size ≤ k. For all k,n,r ≥ 1 choose vertices x₁,…,xᵣ jointly free with their shifts. Whenever s = (8kni)! ≤ r, every size-≤k subset y of {0,…,n} ∪ x₁ ∪ … ∪ xᵢ occurs by s or has a neighbor by s of maximum ≤ max y. Set max ∅ = 0.",
-  srp(
-    "EFA",
-    "Propositions 3.2 and 3.4, Theorem 3.5. We spell out the prefix condition for indices that exist. The bounded version caps numerator and denominator magnitudes at (8knr)!. No full proof in this abstract.",
-  ),
+  null,
   "srp",
   "Add shift compatibility to the finite free-set reduction problem. The factorial deadline makes the obligations finite.",
+  {
+    status: "issue",
+    title: "As printed, it has an elementary proof",
+    text:
+      "The printed definition of order equivalence compares two sets only through xᵢ < yⱼ. Then adjacency depends only on the sizes of the two sets, and the statement has an elementary proof. The abstract announces an equivalence over EFA with the consistency of SRP (Theorem 3.5), without a full proof. That does not fit the printed statement if SRP is consistent. Found by an AI reader.",
+    refs: ["fReduce"],
+  },
 );
 
 entry(

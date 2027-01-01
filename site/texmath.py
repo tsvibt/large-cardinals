@@ -275,6 +275,8 @@ class Parser:
 
     def command(self, name):
         if name in LETTERS:
+            if name[0].isupper():  # capitals stand upright in print: Σ₁, Π₁
+                return f'<mi mathvariant="normal">{LETTERS[name]}</mi>'
             return f"<mi>{LETTERS[name]}</mi>"
         if name in OPERATORS:
             return "<mo>" + html.escape(OPERATORS[name]) + "</mo>"
@@ -329,8 +331,10 @@ class Parser:
             return f'<mrow><mo>(</mo><mfrac linethickness="0">{self.group()}{self.group()}</mfrac><mo>)</mo></mrow>'
         if name == "sqrt":
             return f"<msqrt>{self.group()}</msqrt>"
-        if name in ("overline", "bar", "hat", "widehat", "tilde", "vec"):
-            mark = {"overline": "¯", "bar": "¯", "hat": "^", "widehat": "^", "tilde": "~", "vec": "→"}[name]
+        if name == "overline":  # a line over the whole group. Browsers do not stretch the sign ¯
+            return f'<mrow class="overlined">{self.group()}</mrow>'
+        if name in ("bar", "hat", "widehat", "tilde", "vec"):
+            mark = {"bar": "¯", "hat": "^", "widehat": "^", "tilde": "~", "vec": "→"}[name]
             return f"<mover>{self.group()}<mo>{mark}</mo></mover>"
         if name == "pmod":
             return f'<mrow><mspace width="1em"></mspace><mo>(</mo><mi>mod</mi><mspace width="0.3em"></mspace>{self.group()}<mo>)</mo></mrow>'

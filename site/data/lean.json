@@ -1,0 +1,9 @@
+{
+ "text": "The notes that came with the Lean files report that all of them build. The Lean page of the repository does not yet record a build of its own.",
+ "date": "2027-01-01",
+ "states": {
+  "cardinals": "reported to build by the sources; not yet built in this repository's continuous integration.",
+  "replay": "reported to build by the sources; not yet built in this repository's continuous integration.",
+  "replaySteel": "reported to build by the sources; not yet built in this repository's continuous integration."
+ }
+}

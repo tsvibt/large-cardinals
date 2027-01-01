@@ -18,6 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "tools")]
+import badrecords  # noqa: E402
 import preview  # noqa: E402
 import routes  # noqa: E402
 
@@ -79,6 +80,7 @@ def main():
     base = f"http://{preview.HOST}:{args.port}{preview.PREFIX}"
     try:
         print("\n".join(routes.run(args.port, build)), flush=True)
+        print(badrecords.run(), flush=True)
         with tempfile.TemporaryDirectory(prefix="atlas-modules-") as folder:
             folder = str(Path(folder).resolve())
             subprocess.run(DENO + [f"--allow-read={folder}", f"--allow-write={folder}", str(HERE / "atlas.mjs"), base, Path(folder).as_uri()], check=True, timeout=300)

@@ -75,7 +75,7 @@ function sampleBar(kind) {
 }
 function barKey() {
   const key = div("barKey"), ends = div("barEnds");
-  const ways = ["this assumption proves it", "it proves this"];
+  const ways = ["this assumption proves it", "it proves consistency or reflection for this, as the tag says"];
   if (state.reverse) ways.reverse();
   for (const [i, place] of ["top: ", "bottom: "].entries()) {
     const end = el("span", "", ways[i]);

@@ -1,0 +1,76 @@
+"""The build refuses a record of a principle that breaks a rule. Used by run.py.
+
+Each case changes one thing in a copy of the record of F, in a temporary folder. Nothing in the repository is changed.
+Written by Claude (claude-opus-5-6), 1 January 2027.
+"""
+import copy
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(SITE)]
+import build  # noqa: E402
+
+
+def cases(good):
+    def change(name, expected, edit):
+        record = copy.deepcopy(good)
+        edit(record)
+        return name, expected, record
+    lean = next(n for n, b in enumerate(good["bounds"]) if "lean" in b)
+    draft = next(n for n, b in enumerate(good["bounds"]) if b["checked"] == "draft")
+    yield change("HTML in the statement", "statement_md", lambda r: r.update(statement_md=r["statement_md"] + "\n\n<script>x</script>\n"))
+    yield change("a heading", "statement_md", lambda r: r.update(statement_md="# F\n\n" + r["statement_md"]))
+    yield change("an unknown formula", "formula", lambda r: r.update(statement_md=r["statement_md"] + "\n\n$\\nosuchcommand$\n"))
+    yield change("a marker that stays", "[[", lambda r: r.update(statement_md=r["statement_md"] + "\n\nA [[differs]] B\n"))
+    yield change("an item lost in a paragraph", "list item", lambda r: r.update(statement_md=r["statement_md"] + "\n\nText\n2. item\n"))
+    yield change("a web address", "history_md", lambda r: r.update(history_md="See https://example.org/."))
+    yield change("a script address", "", lambda r: r.update(history_md="See [this](javascript:alert)."))
+    yield change("an unknown field", "unknown field", lambda r: r.update(comment="x"))
+    yield change("a missing field", "missing", lambda r: r.pop("history_md"))
+    yield change("a wrong type", "wrong type", lambda r: r["bounds"][0].update(main="yes"))
+    yield change("a missing file", "no file", lambda r: r["bounds"][0]["sources"].append("results/f/none.md"))
+    yield change("a reference that is not in the table", "unknown reference", lambda r: r["bounds"][0]["sources"].append("nosuchkey"))
+    yield change("a wrong line of a Lean file", "does not name", lambda r: r["bounds"][lean]["lean"].update(line=1))
+    yield change("a draft called Lean-checked", "does not fit", lambda r: r["bounds"][draft].update(checked="Lean-checked"))
+    yield change("a row that is not on the map", "no row", lambda r: r["bounds"][0].update(at="nosuchrow"))
+    yield change("an unknown status", "allowed words", lambda r: r["bounds"][0].update(status="certain"))
+    yield change("a button out of order", "order", lambda r: r["buttons"].reverse())
+    yield change("a button without a line under Related", "no line", lambda r: r.update(related=[x for x in r["related"] if x["code"] != "Q"]))
+    yield change("a path of a computer", "private", lambda r: r.update(history_md="From /" + "Users/name/file."))
+    yield change("the wrong name of the file", "name of the file", lambda r: r.update(code="Q"))
+    yield change("no statement and no reason", "statement_note", lambda r: r.update(statement_md="", statement_status="not available in the sources"))
+
+
+def run():
+    """Returns a line for the report. Raises AssertionError when a bad record passes."""
+    sources, texts = build.load_sources()
+    made, _ = build.all_pages(None, sources, texts)
+    good = json.loads((SITE / "data/principles/f.json").read_text(encoding="utf-8"))
+    count = 0
+    with tempfile.TemporaryDirectory(prefix="atlas-records-") as folder:
+        file = Path(folder).resolve() / "f.json"
+
+        def attempt(record):
+            file.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+            build.load_records(sources, made, file.parent)
+        attempt(good)
+        for name, expected, record in cases(good):
+            try:
+                attempt(record)
+            except SystemExit as stopped:
+                if "data/principles/f.json" not in str(stopped) or expected not in str(stopped):
+                    raise AssertionError(f"{name}: stopped with {stopped}")
+                count += 1
+            else:
+                # A script address is no link of the program: the text stays and the address goes.
+                _, files = build.load_records(sources, made, file.parent)
+                if name != "a script address" or "javascript" in json.dumps(files):
+                    raise AssertionError(f"{name}: the build accepts it")
+    return f"{count} kinds of bad records stop the build"
+
+
+if __name__ == "__main__":
+    print(run())

@@ -28,16 +28,6 @@ table { width: 100%; border-collapse: collapse; font-size: .92em; }
 td,th { padding: .65em; border: 1px solid #36404b; vertical-align: top; text-align: left; }
 th { background: #1a232b; overflow-wrap: break-word; }
 table { max-width: 100%; overflow-x: auto; }
-.formula { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .8em; }
-.formula.numbered { display: flex; align-items: center; gap: 1.5em; }
-.numbered > math { flex: 1 0 auto; }
-.tag { flex: none; color: #b6c5cc; }
-mtd.cell-l { text-align: left; padding-inline: 0 1em; }
-mtd.cell-r { text-align: right; padding-inline: 1em 0; }
-mtable.array > mtr > mtd { padding-inline: .6em; }
-mtd.bar { border-left: 1px solid #72808c; }
-mtd.line { border-top: 1px solid #72808c; }
-.boxed { border: 1px solid #72808c; padding: .45em .6em; }
 pre { max-width: 100%; box-sizing: border-box; overflow-x: auto; padding: .8em 1em; background: #171e25; border-radius: 6px; line-height: 1.45; }
 code { font-size: .9em; }
 details { margin: 1em 0; }

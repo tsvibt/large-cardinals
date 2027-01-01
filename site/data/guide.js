@@ -14,7 +14,7 @@ export const guide = [
   ],
   [
     "Numbered boxes",
-    "A count such as ×3 groups entries with matching visible tracks. Shared bounds alone do not imply equivalence. Project and literature entries stay separate. Hover for names, then click a box or bar to choose an entry. The IDs above its title switch between group members. Evidence filters change the groups.",
+    "A count such as ×3 groups entries with matching visible tracks. Shared bounds alone do not imply equivalence. Project and literature entries stay separate. Hover for names, then click a box or bar to choose an entry. The buttons above its name lead to variants and equivalent statements. Evidence filters change the groups.",
   ],
   [
     "Literature",

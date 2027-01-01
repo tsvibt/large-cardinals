@@ -1,0 +1,17 @@
+/* Formulas made by texmath.py, in the notes, the reading pages and the panel of a principle. The rules of base.css and
+   reading.css for text do not reach into them. Moved out of reading.css by Claude (claude-opus-5-6), 1 January 2027. */
+.formula { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .8em; }
+/* A formula with the comma or the full stop behind it. */
+.closed { white-space: nowrap; }
+.formula.numbered { display: flex; align-items: center; gap: 1.5em; }
+.numbered > math { flex: 1 0 auto; }
+.tag { flex: none; color: #b6c5cc; }
+mtd.cell-l { text-align: left; padding-inline: 0 1em; }
+mtd.cell-r { text-align: right; padding-inline: 1em 0; }
+/* The content of a cell is a block for Chrome, and text-align does not move it. */
+mtd.cell-r { text-align: -webkit-right; }
+mtable.array > mtr > mtd { padding-inline: .6em; }
+mtd.bar { border-left: 1px solid #72808c; }
+mtd.line { border-top: 1px solid #72808c; }
+.overlined { border-top: 1px solid; padding-top: .12em; margin-inline: .04em; }
+.boxed { border: 1px solid #72808c; padding: .45em .6em; }

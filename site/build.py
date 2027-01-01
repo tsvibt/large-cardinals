@@ -20,6 +20,7 @@ import sys
 import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
+from types import SimpleNamespace
 from urllib.parse import unquote, urlsplit
 
 SITE = Path(__file__).resolve().parent
@@ -27,6 +28,7 @@ REPO = SITE.parent
 sys.path[:0] = [str(SITE), str(REPO / "tools")]
 sys.dont_write_bytecode = True
 import check  # noqa: E402
+import records  # noqa: E402
 import texmath  # noqa: E402
 
 GITHUB = "https://github.com/tsvibt/large-cardinals/"
@@ -180,6 +182,7 @@ def shell(title, nav, article):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · Large cardinal atlas</title>
 <link rel="icon" href="../app/mark.svg">
+<link rel="stylesheet" href="../app/math.css">
 <link rel="stylesheet" href="../app/reading.css"></head>
 <body>{nav}
 {article}</body></html>
@@ -272,7 +275,7 @@ def render(slug, page, text, near, present):
     scope = "review/review" if page["scope"] == "review" else "all/all"
     nav = "".join(f'\n<a href="{s}.html">{html.escape(t)}</a>' for s, t in
                   [("finitary-search", "Review"), ("finite-stars", "Star argument"), ("citation-index", "Citation index")] if s in present)
-    nav = (f"""<nav><a href="../#{page['view']}/{page['entry']}/bounds/down/plg/-/dra/{scope}">← Atlas · {page['entry']}</a>{nav}"""
+    nav = (f"""<nav><a href="../#{page['view']}/{page['entry']}/-/down/plg/-/dra/{scope}">← Atlas · {page['entry']}</a>{nav}"""
            f"<span>{html.escape(page['date'])}</span></nav>")
     return shell(title[1] if title else slug, nav, article), seen, unknown
 
@@ -307,7 +310,7 @@ def note(key, where, source, record, near):
     at = "/" + entry if entry else ""
     nav = ('<nav><a class="home" href="../">Large cardinals</a>'
            f'<a href="../#map{at}">Strength</a><a href="../#list{at}">List</a><a href="../#literature">Literature</a><a href="../#implications">Implications</a><a href="../#origins{at}">Origins</a>'
-           + (f'<a class="entry" href="../#map/{entry}/bounds/down/plg/-/dra/all">Entry {html.escape(entry)}</a>' if entry else "") + "</nav>")
+           + (f'<a class="entry" href="../#map/{entry}/-/down/plg/-/dra/all">Entry {html.escape(entry)}</a>' if entry else "") + "</nav>")
     return shell(source["title"], nav, article), seen, unknown
 
 
@@ -363,6 +366,46 @@ def all_pages(extra, sources, records):
 def report(name, unknown):
     if unknown:
         print(f"note: {name}: {len(unknown)} formulas shown as TeX source: " + "; ".join(sorted(set(unknown))))
+
+
+# ---- records of the principles ---------------------------------------------------------------------------------------
+
+def repo_public():
+    """Whether the pages may link to the repository on GitHub. config.json says so; without the file they may not."""
+    path = SITE / "config.json"
+    value = read_json(path).get("repo_public") if path.is_file() else False
+    if not isinstance(value, bool):
+        stop("config.json: repo_public is true or false")
+    return value
+
+
+def load_records(sources, made, folder=SITE / "data/principles"):
+    """The panels of the principles: (index for site.json, files). `made` has the typeset pages by name."""
+    catalog, literature, hierarchy = (read(SITE / f"data/{name}.js") for name in ("catalog", "literature", "hierarchy"))
+    landmarks = catalog[:catalog.index("function principle(")] + hierarchy
+    where = {row["public_path"]: key for key, row in read_json(SITE / "data/source-map.json").items() if row.get("public_path")}
+    pages = {path: sources[key]["page"] for path, key in where.items() if "page" in sources[key]}
+    pages |= {page["source"]: f"review/{slug}.html" for slug, page in read_json(SITE / "data/pages.json").items() if f"review/{slug}.html" in made}
+    index = re.findall(r"^\| \[([^\]]+)\]\(([a-z0-9-]+\.md)\)", read(REPO / "definitions/README.md"), re.M)
+
+    def row_of(path):
+        for name, page in index:
+            if path == "definitions/" + page:
+                found = re.search(r'"(\w+)",\s*"' + re.escape(name) + '"', landmarks)
+                if found:
+                    return found[1]
+
+    def section(page, heading):
+        ids = re.findall(r'\bid="([^"]+)"', made[page])
+        fits = [heading] if heading in ids else [i for i in ids if heading and same_section(i, heading)]
+        return f"{page}#{fits[0]}" if len(fits) == 1 else page
+    tools = SimpleNamespace(
+        stop=stop, read=read, typeset=typeset, repo_file=repo_file, near=pages.get, row_of=row_of, section=section,
+        row=lambda name: f'"{name}"' in landmarks, references=set(re.findall(r"^  (\w+): \[", catalog + literature + hierarchy, re.M)),
+        listed=lambda code, kind: f'"{code}"' in (catalog if kind == "ours" else literature),
+        label=lambda path: sources[where[path]]["label"] if path in where else None, github=GITHUB if repo_public() else None,
+        private=lambda text: check.LOCAL_PATH.search(text) or check.OTHER_REPO.search(text) or check.CREDENTIAL.search(text) or any(check.emails(text)))
+    return records.load(folder, tools)
 
 
 # ---- what is checked before anything is written out ------------------------------------------------------------------
@@ -470,7 +513,7 @@ def security(stamp, files, facts, sources, pages):
         kind = name.rsplit(".", 1)[-1]
         count, size = kinds.get(kind, (0, 0))
         kinds[kind] = (count + 1, size + len(body))
-    first = [n for n in files if n == "index.html" or n.startswith("app/") and not n.endswith("reading.css") or n.startswith("data/") and "/sources/" not in n]
+    first = [n for n in files if n == "index.html" or n.startswith("app/") and not n.endswith("reading.css") or n.startswith("data/") and "/sources/" not in n and "/principles/" not in n]
     lines = [f"# What was checked in build {stamp}", "",
              "Written by `site/build.py`. The build fails when one of these checks fails, so this file is a list of passed checks.",
              "Loading the pages in a browser is a separate check, made by `site/checks/run.py`. It adds its result at the end of this file, and the full list to `BROWSER.md`. Without that section the check was not run on this build.", "",
@@ -479,17 +522,18 @@ def security(stamp, files, facts, sources, pages):
     lines += [f"| {k} | {n} | {size:,} |" for k, (n, size) in sorted(kinds.items())]
     lines += ["", "What one page loads, in bytes before compression:", "", "| page | bytes |", "|---|---|",
               f"| index.html, with its scripts, styles and data | {sum(len(files[n]) for n in first):,} |",
-              f"| the text of a source, on a click | {min(len(b) for n, b in files.items() if '/sources/' in n):,} to {max(len(b) for n, b in files.items() if '/sources/' in n):,} |"]
-    lines += [f"| {n}, with zoom.js, reading.css and mark.svg | {len(b) + sum(len(files[x]) for x in ('app/zoom.js', 'app/reading.css', 'app/mark.svg')):,} |" for n, b in files.items() if n.startswith("review/")]
+              f"| the text of a source, on a click | {min(len(b) for n, b in files.items() if '/sources/' in n):,} to {max(len(b) for n, b in files.items() if '/sources/' in n):,} |",
+              f"| the record of a principle, when it is chosen | {min(len(b) for n, b in files.items() if '/principles/' in n):,} to {max(len(b) for n, b in files.items() if '/principles/' in n):,} |"]
+    lines += [f"| {n}, with zoom.js, math.css, reading.css and mark.svg | {len(b) + sum(len(files[x]) for x in ('app/zoom.js', 'app/math.css', 'app/reading.css', 'app/mark.svg')):,} |" for n, b in files.items() if n.startswith("review/")]
     notes = [len(b) for n, b in files.items() if n.startswith("note/")]
     if notes:
-        lines.append(f"| one of the {len(notes)} pages in note/, with the same three files | {min(notes) + sum(len(files[x]) for x in ('app/zoom.js', 'app/reading.css', 'app/mark.svg')):,} to {max(notes) + sum(len(files[x]) for x in ('app/zoom.js', 'app/reading.css', 'app/mark.svg')):,} |")
+        lines.append(f"| one of the {len(notes)} pages in note/, with the same four files | {min(notes) + sum(len(files[x]) for x in ('app/zoom.js', 'app/math.css', 'app/reading.css', 'app/mark.svg')):,} to {max(notes) + sum(len(files[x]) for x in ('app/zoom.js', 'app/math.css', 'app/reading.css', 'app/mark.svg')):,} |")
     lines += ["", "No other type is present. Every file and folder name starts with a letter or digit and uses only letters, digits, dot, underscore and dash. No link between the files goes to a folder without an `index.html`.",
               "", "## Every address the pages and scripts can request", "",
               "Loaded by the HTML pages (all relative, all present in the build):", ""] + [f"- {x}" for x in facts["loads"]]
     lines += ["", "Imported by the scripts:", ""] + [f"- {x}" for x in facts["imports"]]
     lines += ["", "Requested by the scripts, in full:", ""] + [f"- {x}" for x in facts["fetches"]]
-    lines += ["", '`data(name)` is `new URL("../data/" + name, import.meta.url)`, so the requests are `data/site.json` and '
+    lines += ["", '`data(name)` is `new URL("../data/" + name, import.meta.url)`, so the requests are `data/site.json`, `data/principles/<file>.json` for the files named there, and '
               f"`data/sources/<id>.json` for the {len(sources)} ids in `data/site.json`. The ids come from that file and from the code, never from the address bar.",
               "", "## Searches with no result", "",
               "Inline scripts, event handler attributes, `style` attributes, `<style>`, `<base>`, frames, forms, `http-equiv`, active content in SVG, `url(` or `@import` in style sheets."]
@@ -530,7 +574,11 @@ def main():
         files[name] = page.encode()
     for key, record in texts.items():
         files[f"data/sources/{key}.json"] = dump(record).encode()
-    files["data/site.json"] = dump({"stamp": args.stamp, "sources": sources, "pages": pages, "news": news_slugs(), "terms": defined_terms()}).encode()
+    index, panels = load_records(sources, made)
+    files |= {name: dump(panel).encode() for name, panel in panels.items()}
+    lean = records.build_state(SITE / "data/lean.json", read(REPO / "lean/README.md"), stop)
+    files["data/site.json"] = dump({"stamp": args.stamp, "sources": sources, "pages": pages, "news": news_slugs(), "terms": defined_terms(),
+                                    "records": index, "lean": lean}).encode()
     files["data/health.json"] = dump({"ok": True, "stamp": args.stamp, "files": len(files) + 1}).encode()
     files = dict(sorted(files.items()))
 

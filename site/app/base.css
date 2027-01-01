@@ -100,7 +100,6 @@ nav,
 #layers,
 .sources,
 #legend,
-.subnav,
 .related {
   display: flex;
   align-items: center;
@@ -151,8 +150,7 @@ nav {
   height: 100%;
   gap: 24px;
 }
-nav button,
-.subnav button {
+nav button {
   height: 100%;
   border-bottom: 2px solid transparent;
   padding: 2px 3px 0;
@@ -160,8 +158,7 @@ nav button,
   font-weight: 540;
   color: #a3aebb;
 }
-nav .on,
-.subnav .on {
+nav .on {
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -638,6 +635,4 @@ aside {
   .pill, .small, .jump, .newsRead, .memberId { min-height: 36px; }
   .small { min-width: 36px; }
   a.pill, .newsRead, .memberId { display: inline-flex; align-items: center; }
-  /* These stand between lines of text. The area grows and the lines stay. */
-  .end button { padding-block: 8px; margin-block: -8px; }
 }
