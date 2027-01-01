@@ -29,6 +29,9 @@ The entry is active because it waits to be taken. The work on the Claude side is
 - **Theorem 6.** The rule that carries the stopping place of a row from factors to products fails in every table with F on four marks.
 - **Proposition 7** (new after the reports). A table with 12 labels has a row with the bound of F whose square breaks the condition. It treats one triple and is no witness of F on four marks.
 
+- **Later the same day, a third reading.** [Report c](../reviews/f-implies-c/review-c.md), by a fresh job of the same model, read the whole repaired note and says "holds as written". Theorem 1, Lemma 2, Propositions 3 to 5, Theorem 6 and Proposition 7 are now "checked by a second reader". This replaces the word "draft" above for them. One remark in §4 was made exact (§9 of the note).
+- **Still to do after the third reading.** A reading by the other vendor is still wanted. The [page for F](../principles/f.md), the one line in [F without C in place](../results/f/full-domain-triples/F-without-C-in-place.md) and the [index of reviews](../reviews/INDEX.md) still say draft or "holds with repairs named", and should follow.
+
 **Corrected.** The first version said that the implication is open over every stronger base. That was false: ZFC with one 2-huge cardinal proves C outright. The first version also asked whether (x∗x)(i) ≤ x(i) in every table. The answer is no, and a published example was known.
 
 **Dead ends.**

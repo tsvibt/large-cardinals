@@ -1,25 +1,28 @@
-# Summary of two reports: does F imply the continuation rule C?
+# Summary of three reports: does F imply the continuation rule C?
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [f-implies-c.md](../../results/f/full-domain-triples/f-implies-c.md). Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [f-implies-c.md](../../results/f/full-domain-triples/f-implies-c.md). Updated the same day by the writer of [report c](review-c.md), a third reader of the same model, who read the repaired text. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two reports. It wrote neither the first text of the note nor the reports, but it made the repairs listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model
-claim: Whether F implies C for all sizes stays open over PA. Proved over PA: (Theorem 1) a row a→b→c has a continuation to d exactly when the table cut at d has a one-row extension a→b→c→d. (Proposition 3) C′(k+1) implies C(k), where C′ lets the row depend on d. (Propositions 4 and 5) C(k) implies F⁺(k) on the same marks, where F⁺ also keeps the square of the row below d on all levels below c. (Theorem 6) the length rule for continuing rows fails in every table with F on four marks.
-verdict: holds with repairs named
+claim: Whether F implies C for all sizes stays open over PA. Proved over PA: (Theorem 1) a row a→b→c has a continuation to d exactly when the table cut at d has a one-row extension a→b→c→d. (Proposition 3) C′(k+1) implies C(k), where C′ lets the row depend on d. (Propositions 4 and 5) C(k) implies F⁺(k) on the same marks, where F⁺ also keeps the square of the row below d on all levels below c. (Theorem 6) the length rule for continuing rows fails in every table with F on four marks. (Proposition 7) A table with 12 labels has a row with the bound of F for one triple whose square breaks the condition of F⁺.
+verdict: holds as written
 
-Both readers say that every numbered statement and its proof hold as written. The repairs concern one false sentence about strong theories, and one question that was called open and has a known negative answer. Every finding is answered in the note. Nobody has read the repaired text, so the status stays **draft**.
+**Now.** Report c read the whole repaired text and says "holds as written" for Theorem 1, Lemma 2, Propositions 3 to 5, Theorem 6 and Proposition 7. This verdict is for the present text. The two earlier verdicts are for the text before the repairs. The sections from "Where the reports differ" to "What I checked again" are by the job that made the repairs and are left as it wrote them.
 
-Both readers read the same uncommitted text. Its SHA-256 begins with 4f4300bfdd2f, and this job found the same value before it changed anything. The revised note is the one committed together with this summary.
+In the first round, both readers said that every numbered statement and its proof hold as written. The repairs concern one false sentence about strong theories, and one question that was called open and has a known negative answer. Every finding is answered in the note, and report c finds each of them closed.
 
-## The two verdicts
+Readers a and b read the same uncommitted text. Its SHA-256 begins with 4f4300bfdd2f, and this job found the same value before it changed anything. Report c read the revised note as committed.
+
+## The three verdicts
 
 | report | reader | verdict | errors | gaps | minor |
 |---|---|---|---|---|---|
 | a | Claude (claude-opus-5-6) | holds with repairs named | 1, a question called open that is answered | 0 | 4 |
 | b | Claude (claude-opus-5-6) | holds with repairs named | 1, in §5; and the same question | 0 | 2 |
+| c, on the repaired text | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 1, a remark in §4, repaired |
 
-The counts are this job's. None of the errors is in a proof. The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
+The counts for a and b are those of the job that made the repairs. None of the errors is in a proof. The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
 ## Where the reports differ
 
@@ -41,9 +44,9 @@ The number in the report is in brackets. Section 8 of the note gives the same li
 
 No statement of Theorem 1 to Theorem 6 changed.
 
-## New, and read by nobody
+## New in the repaired text
 
-Proposition 7 as it stands. The 11 labels and the added level come from report b. This job wrote the general proof that a new highest level can always be added. It also added that no row 0→1→3 of the table with 12 labels has a continuation to level 5. The proposition treats a single triple. It does not show that F fails to imply F⁺.
+Proposition 7 as it stands. Report c is its first reading. The 11 labels and the added level come from report b. This job wrote the general proof that a new highest level can always be added. It also added that no row 0→1→3 of the table with 12 labels has a continuation to level 5. The proposition treats a single triple. It does not show that F fails to imply F⁺.
 
 ## What I checked again
 
@@ -51,7 +54,6 @@ This is not a third full reading. I followed the passages that changed, and the 
 
 ## Not checked by anyone here
 
-- The repaired text and Proposition 7, by anyone but the job that wrote them down.
 - Laver's theorem on the classical tables. It serves only a remark on the sample of the script.
 - The two failed constructions that §4 of the note tells without writing them out. Nothing rests on them.
 - Q from one 2-huge cardinal, and Q ⇒ C. Both are taken from [earlier](../2026-12-31-claude-f-tree-algebra-summary.md) [reports](../2026-12-31-claude-f-variants-and-growth-summary.md).
@@ -59,8 +61,10 @@ This is not a third full reading. I followed the passages that changed, and the 
 
 ## Status
 
-**Draft**, for Theorem 1, Lemma 2, Propositions 3 to 5, Theorem 6 and Proposition 7.
+Set by the third reader.
 
+- **Checked by a second reader:** Theorem 1, Lemma 2, Propositions 3 to 5, Theorem 6 and Proposition 7. All three readers are the same model as the writer.
+- **Draft:** the accounts of failed constructions in §4.
 - **Open:** whether PA proves that F implies C. Also open: whether PA proves that F implies F⁺.
-- Wanted: a reading of the repaired text, by the other vendor if possible. The [ledger entry](../../ledger/2027-01-01-claude-research-f-implies-c.md) asks for it.
-- The [source note](../../results/f/full-domain-triples/F-without-C-in-place.md) has one new line that points to this note. The [page for F](../../principles/f.md) names it as a draft. The site was not changed.
+- Wanted: a reading by the other vendor. The [ledger entry](../../ledger/2027-01-01-claude-research-f-implies-c.md) asks for it.
+- The [source note](../../results/f/full-domain-triples/F-without-C-in-place.md) has one new line that points to this note. That line and the [page for F](../../principles/f.md) still name it as a draft. The third reader left both as they are. The site was not changed.
