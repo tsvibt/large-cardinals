@@ -70,7 +70,7 @@ The note relies on the earlier equivalence between RW and the matrix game and do
 
 ## Known problems, refuted versions
 
-- With no bound on the overlap, the cover version for the stronger sibling condition is **refuted** (argument on paper, draft; [end of the cover section](../results/rw/conflicting-trees/README.md#stronger-cover-theorem)).
-- A version that asks for a family of partial maps closed under all restrictions is **refuted**, already for $d=h=2$ (argument on paper, draft; [Alternatives, section 3](../results/rw/conflicting-trees/Alternatives.md#3-the-exact-obstruction-to-hereditary-closure)).
+- With no bound on the overlap, the cover version for the stronger sibling condition is **refuted**, for $d=2$, $k=6$ and every $n$ (argument on paper, checked by a second reader (Claude, claude-opus-5-6): [summary of two reports](../reviews/2026-12-31-claude-nearby-versions-refuted-summary.md); [end of the cover section](../results/rw/conflicting-trees/README.md#stronger-cover-theorem)).
+- A version that asks for a family of partial maps closed under all restrictions is **refuted**, already for $d=h=2$ and every $n$ (argument on paper, checked by a second reader (Claude, claude-opus-5-6): [summary of two reports](../reviews/2026-12-31-claude-nearby-versions-refuted-summary.md); [Alternatives, section 3](../results/rw/conflicting-trees/Alternatives.md#3-the-exact-obstruction-to-hereditary-closure)).
 - The case $d=k=1$ of the one-level test can be empty. The reverse proof uses larger dimensions.
 - No refutation or retraction of the main statement is recorded in the sources.

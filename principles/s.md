@@ -34,9 +34,9 @@ It restricts an earlier principle, [RW](rw.md): only the first start may be play
 
 | bound | kind | status | where |
 |---|---|---|---|
-| ZFC proves it, uniformly in $d$ and $k$ | paper proof, using Borel determinacy | draft | [the theorem and sections 2 to 4](../results/rw/replay-windows/one-game-investigation.md) |
-| If ZFC is consistent, then PA with this statement does not prove Con(ZFC) | paper proof, from the line above | draft | [opening theorem](../results/rw/replay-windows/one-game-investigation.md) |
-| For each fixed $d$, second-order arithmetic with determinacy for projective sets defined without real parameters suffices | paper proof | draft | [audit, section 6.1](../results/rw/replay-windows/replay-windows-audit.md#61-upper-bound-without-arbitrary-real-parameters) |
+| ZFC proves it, uniformly in $d$ and $k$ | paper proof, using Borel determinacy | checked by a second reader, assuming Martin's published theorem ([summary](../reviews/2026-12-31-claude-s-zfc-proof-summary.md)) | [the theorem and sections 2 to 4](../results/rw/replay-windows/one-game-investigation.md) |
+| If ZFC is consistent, then PA with this statement does not prove Con(ZFC) | paper proof, from the line above | checked by a second reader, on the same condition ([summary](../reviews/2026-12-31-claude-s-zfc-proof-summary.md)) | [opening theorem](../results/rw/replay-windows/one-game-investigation.md) |
+| For each fixed $d$, second-order arithmetic with determinacy for projective sets defined without real parameters suffices | paper proof | checked by a second reader ([summary](../reviews/2026-12-31-claude-s-zfc-proof-summary.md)) | [audit, section 6.1](../results/rw/replay-windows/replay-windows-audit.md#61-upper-bound-without-arbitrary-real-parameters) |
 
 The sources call the best possible upper bound a separate question. It is **open**. The atlas plots no lower bound.
 
@@ -49,4 +49,4 @@ The sources call the best possible upper bound a separate question. It is **open
 
 - The audit proposed this game as a possible replacement for RW. The ZFC proof came afterwards and answers the audit's open question. The source's own decision is that the game is too weak for the large cardinal target.
 - The proof does not carry over to RW. A new board that depends on earlier answers can change the countable collection of reals on which the proof rests ([section 5](../results/rw/replay-windows/one-game-investigation.md#5-scope-and-prior-work)).
-- No refutation or retraction of the ZFC proof is recorded. It has had no independent check that the sources mention.
+- No refutation or retraction of the ZFC proof is recorded. The sources mention no independent check. Two AI readers of one vendor have since read it here, and both found that it holds as written. Four minor points of wording stand ([summary](../reviews/2026-12-31-claude-s-zfc-proof-summary.md)).

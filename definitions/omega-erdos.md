@@ -39,4 +39,4 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
-- **[Common-source copies](../principles/cs.md)** (CS), Exact and Cover versions. Upper bound: an inaccessible cardinal with this property. Status: drafts, [Exact](../results/supercompact/exact-and-cover/source-exact.md) and [Cover](../results/supercompact/exact-and-cover/source-cover.md). The lower bound is consistency of the [finite subtlety scheme](finite-subtlety-scheme.md).
+- **[Common-source copies](../principles/cs.md)** (CS), Exact and Cover versions. Upper bound: an inaccessible cardinal with this property. Status: checked by a second reader ([summary of two reports](../reviews/2026-12-31-claude-cs-erdos-upper-summary.md)), [Exact](../results/supercompact/exact-and-cover/source-exact.md) and [Cover](../results/supercompact/exact-and-cover/source-cover.md). The lower bound is consistency of the [finite subtlety scheme](finite-subtlety-scheme.md), and it is a draft.

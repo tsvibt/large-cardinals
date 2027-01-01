@@ -59,10 +59,10 @@ The rows apply to both the exact and the cover version.
 
 | bound | kind | status | source |
 |---|---|---|---|
-| An inaccessible cardinal with the regressive ω-Erdős property suffices | paper proof | draft | [exact version](../results/supercompact/exact-and-cover/source-exact.md), [cover version](../results/supercompact/exact-and-cover/source-cover.md) |
-| One measurable cardinal suffices. It is strictly stronger in consistency strength than the hypothesis above. | paper proof | draft | [cover version](../results/supercompact/exact-and-cover/source-cover.md) |
+| An inaccessible cardinal with the regressive ω-Erdős property suffices | paper proof | checked by a second reader (Claude, claude-opus-5-6): [summary of two reports](../reviews/2026-12-31-claude-cs-erdos-upper-summary.md) | [exact version](../results/supercompact/exact-and-cover/source-exact.md), [cover version](../results/supercompact/exact-and-cover/source-cover.md) |
+| One measurable cardinal suffices. It is strictly stronger in consistency strength than the hypothesis above. | paper proof | checked by a second reader (Claude, claude-opus-5-6), as in the first row. "Strictly" assumes that ZFC with a measurable cardinal is consistent. | [cover version](../results/supercompact/exact-and-cover/source-cover.md) |
 | A normal measure concentrating on highly supercompact cardinals suffices | paper proof | draft, replaced by the first row | [first upper bound](../results/supercompact/exact-and-cover/common-source.md#paper-upper-bound) |
-| Each version implies the matching original return-map principle, over PA | paper proof | draft | [reduction](../results/supercompact/exact-and-cover/common-source.md#reduction-over-pa) |
+| Each version implies the matching original return-map principle, over PA | paper proof | checked by a second reader (Claude, claude-opus-5-6), as in the first row | [reduction](../results/supercompact/exact-and-cover/common-source.md#reduction-over-pa) |
 | Each version implies Con(T), over ZFC | paper proof, through the row above | draft. It imports a published proof by Friedman. | [Strength, §6](../results/supercompact/exact-and-cover/Strength.md#6-consequences-and-logical-accounting) |
 | Lean | none | none | |
 

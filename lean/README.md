@@ -22,7 +22,7 @@ CI: `replay`: reported to build by the sources; not yet built in this repository
 
 CI: `replaySteel`: reported to build by the sources; not yet built in this repository's continuous integration.
 
-"Continuous integration" means builds run by GitHub Actions on a clean machine. Until such a build passes, the status **Lean-checked** on this page only repeats what the sources report. No log of those builds was available when this page was written.
+"Continuous integration" means builds run by GitHub Actions on a clean machine. The workflow is prepared ([CI.md](CI.md)) and **has not run yet** in this repository. Until such a build passes, the status **Lean-checked** on this page only repeats what the sources report. No log of those builds was available when this page was written.
 
 What the sources report:
 
@@ -32,14 +32,14 @@ What the sources report:
 
 ## The two principles in brief
 
-**F** asks, for every n, for a finite table with one operation. The operation is left distributive: x(yz) = (xy)(xz). It must have n marked elements in increasing order, and certain rows must realize every three marks. The exact rules are in [cardinals/TRIPLES.md](cardinals/TRIPLES.md#the-finite-question), and the Lean definition is `Table.IsF` in [Basic.lean](cardinals/Cardinals/Triples/Basic.lean). **Q** in this package is a stronger version, with exponent four in place of three.
+**F** asks, for every n, for a finite table with one operation. The operation is left distributive: x(yz) = (xy)(xz). It must have n marked elements in increasing order, and for every three marks some row must visit them in turn. When a fourth, higher mark is given, such a row must also keep every label below the third mark under the fourth. The exact rules are in [cardinals/TRIPLES.md](cardinals/TRIPLES.md#the-finite-question), and the Lean definition is `Table.IsF` in [Basic.lean](cardinals/Cardinals/Triples/Basic.lean). **Q** in this package is a stronger version, with exponent four in place of three.
 
 **RW** is about a finite game between Challenger and Keeper on strings of bits. It says that for every budget k ≥ 1 there is a horizon n > k at which Keeper wins on every board. The rules are in [the finite question](../results/rw/replay-windows/README.md#the-finite-question), and the Lean definition is in [Game.lean](replay-windows/Replay/Game.lean). **Q** in this package is a different statement from the Q above: new tables are registered in each round instead of fed back.
 
 ## Words used in the tables
 
 - **PA** is Peano arithmetic. **IΣ₁** is a weak part of PA. **Z** is Zermelo set theory, **ZF** adds Replacement, **ZFC** adds Choice.
-- **Σ₁ reflection for T**: whenever T proves that some number passes a mechanical test, such a number exists. In set theories the numbers are the elements of ω.
+- **Σ₁ reflection for T**: whenever T proves that some number passes a mechanical test, such a number exists. In set theories the numbers are the elements of ω. In the theorems of `cardinals` inside PA, Lean uses a close variant: T proves "partial truth holds of the code x", and then partial truth holds of x. Lean proves that the two forms agree over the ordinary numbers. That they agree inside PA for all codes at once is a standard argument on paper, not in Lean ([REFLECTION.md](cardinals/REFLECTION.md#the-choice-of-proof-predicate), [review](../reviews/2026-12-31-claude-f-lean-statements-summary.md)).
 - "PA proves that F implies X" is a formal derivation in PA. "F implies X" without PA is a theorem of Lean's own logic, which is stronger than PA.
 - **Conditional**: the theorem takes an unproved statement as a hypothesis. The "assumes" column names it.
 - **Mahlo**, **measurable**, **Woodin** and **2-huge** are large cardinal notions, in increasing order of strength. Each package uses its own formal version.
@@ -112,7 +112,7 @@ The full name of `f_implies_con_z` has the longer prefix `Cardinals.Triples.Code
 
 ### Not proved
 
-- **F itself**, and whether ZFC proves F: open.
+- **F itself**: open. No Lean theorem says whether ZFC proves F. But if ZFC is consistent it does not: PA proves that F implies the consistency of ZF, so ZFC would prove its own consistency. See the remark on `f_implies_con_zf` on [the page for F](../principles/f.md#known-problems-refutations-retractions).
 - **The gap.** The upper bound is near 2-huge and the lower bound near Mahlo. No lower bound near huge cardinals is proved: open. No strict separation in consistency strength is claimed either.
 - **F implies reflection for iterated ineffability**: open, the main target. Lean has the implication only from an unproved hypothesis, `Rise.Interprets` in [RiseReflection.lean](cardinals/Cardinals/Triples/RiseReflection.lean). Earlier forms of that hypothesis are also unproved: `ReadsSeeds`, `BuildsComparisons`, `InterpretsSelection`, `InterpretsNames`, `InterpretsTrials`, `InterpretsBounded`.
 - **Two unproved hypotheses that are no longer needed**: `Rise.Builds` in [FreeLower.lean](cardinals/Cardinals/Triples/FreeLower.lean) and `ImageSupply` in [ReplLower.lean](cardinals/Cardinals/Triples/ReplLower.lean). They belong to other routes to Z and ZF.
@@ -168,11 +168,12 @@ Status of every row: Lean-checked, as the sources report. A conditional row is c
 
 ### Not proved
 
-- **RW itself**, whether ZFC proves RW, and whether RW is strictly weaker than the Laver table principle: open.
+- **RW itself**: open. Whether ZFC proves RW is also open here. If ZFC is consistent and the hypothesis `W.KW` holds, `W.lower` rules it out for the arithmetic sentence.
+- **RW strictly weaker than the Laver table principle**: not in Lean. A paper proof is checked by a second reader, under [stated assumptions](../principles/rw.md#status-and-bounds).
 - **The Koellner and Woodin input** `W.KW` / `W.KWmodels`: assumed, not proved in Lean.
 - **The tower route at all depths**: `W.BoundedDiagrams` and the related hypothesis `W.TrackFlip` are unproved. The missing part is a theory of iteration trees. See [ITERATION.md](replay-windows/ITERATION.md).
 - **The definitions of "Woodin cardinal"** used in the two packages and in the literature are not proved to agree.
-- **RW and Q equivalent inside PA**: not derived. `replay_equiv` is a theorem about the ordinary numbers.
+- **RW and Q equivalent inside PA**: not derived in Lean. `replay_equiv` is a theorem about the ordinary numbers. A [paper proof](../results/rw/replay-windows/replay-windows-audit.md) inside PA is checked by a second reader ([report](../reviews/2026-12-31-claude-rw-below-laver-periods-summary.md)).
 
 ## Package `replaySteel` (RW from infinitely many Woodin cardinals)
 
@@ -237,7 +238,10 @@ These counts concern this repository's files, not the downloaded dependencies. T
 
 ## Doubts to keep in mind
 
-- **Do the definitions say what the words say?** Lean checks proofs, not meanings. No comparison by a second reader of the Lean definitions of F, RW, the Mahlo theory or the Woodin sentence with their descriptions in words is recorded.
+- **Do the definitions say what the words say?** Lean checks proofs, not meanings. For each of the two principles, two AI readers (Claude models, not independent of each other) compared main theorems and their definitions with the words. They read no proofs and ran no build.
+  - [F](../reviews/2026-12-31-claude-f-lean-statements-summary.md): `twoHuge_proves_F`, `zfc_H2_implies_F`, `f_implies_zf_reflection` and `f_implies_diagonalReflection`, with the definitions of F, of the measure of 2-huge type and of the diagonal Mahlo theory. Combined verdict: holds with repairs named. No error. One gap, in the words on the page for F: the two forms of Σ₁ reflection described above. This page now says so; the page for F does not yet.
+  - [RW](../reviews/2026-12-31-claude-rw-lean-statements-summary.md): `RW_of_infinitely_many_Woodins`, `replay_equiv` and `W.lower`, with the game and the Woodin definitions. Combined verdict: holds with repairs named. No error and no gap stands. Seven points of wording do. One of them: Lean does not compare the three forms of "Woodin cardinal".
+  - The other theorems on this page have not been compared by a second reader here. The definitions inside outside libraries were mostly taken on trust.
 - The plain-words columns were written from the theorem statements and the guides. The proofs were not read for this page.
 
 ## Where the files came from

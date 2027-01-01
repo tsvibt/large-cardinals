@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/measurable-prefixes, commit 533829f921a5, path jobs/2026-12-30-measurable-prefixes/Rows.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: none. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/measurable-prefixes, commit 533829f921a5, path jobs/2026-12-30-measurable-prefixes/Rows.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The counterexample (section “The counterexample”: the same-row version of Two equal maxima fails for k = 4 at every n ≥ 4) is checked by a second reader (Claude, claude-opus-5-6, two reports). The same-row equivalent stays draft. Changes at import: none. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-nearby-versions-refuted-summary.md](../../../reviews/2026-12-31-claude-nearby-versions-refuted-summary.md), for that claim only.
 
 # Can the two strings be identical?
 

@@ -4,7 +4,7 @@ Written by Claude (claude-opus-5-6) on 2026-12-31 from the imported write-ups li
 
 Letters of a block are to be moved past its end, one requested letter at a time, while a greedily chosen set of words stays the same. Two different continuations of a move may disagree.
 
-The write-ups call this principle P. That is not the P of [Bare Triples](p.md). A shorter form of it is called **Moving words** (W).
+The write-ups call this principle P. That is not the P of [Bare Triples](p.md). A shorter form of it is called **Moving words** (W). The code **PS**, used for this principle in the lists of this repository, was assigned by Claude. It does not occur in the sources.
 
 ## The finite statement
 
@@ -89,15 +89,15 @@ This change brings in forcing. In the upper argument the partial maps are finite
 
 ## Status and bounds
 
-Whether the principle holds is **open** in the sense that it is proved only from hypotheses beyond ZFC. Nothing about it is checked in Lean. The overview mentions a separate paper review of two steps, but no report is in this repository. So every bound stays a draft, as reported by the source.
+Whether the principle holds is **open** in the sense that it is proved only from hypotheses beyond ZFC. Nothing about it is checked in Lean. The overview mentions a separate paper review of two steps, but that report is not in this repository. Two reports written here cover four of the five bounds below. The bound for Moving words stays a draft, as reported by the source.
 
 | bound | kind | status | where |
 |---|---|---|---|
-| ZFC with $m$ virtually Woodin cardinals proves $P_m$ | paper proof | draft | [section 3](../results/woodin/partial-swaps/virtual.md#3-upper-proof) |
-| ZFC proves that $P_m$ implies $\operatorname{Con}(T_{m-1})$ | paper proof | draft | [sections 4 and 5](../results/woodin/partial-swaps/virtual.md#4-from-the-finite-problem-to-a-linear-order-with-partial-symmetries) |
-| ZFC proves that $P$ is equivalent to $\operatorname{Con}(T_{\rm fin})$ | paper proof | draft | [section 6](../results/woodin/partial-swaps/virtual.md#6-diagonal-comparisons-and-open-checks) |
+| ZFC with $m$ virtually Woodin cardinals proves $P_m$ | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming published results of Dimopoulos, Gitman and Nielsen: [summary of two reports](../reviews/2026-12-31-claude-ps-virtually-woodin-summary.md) | [section 3](../results/woodin/partial-swaps/virtual.md#3-upper-proof) |
+| ZFC proves that $P_m$ implies $\operatorname{Con}(T_{m-1})$ | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming published results of Dimopoulos, Gitman and Nielsen: [summary of two reports](../reviews/2026-12-31-claude-ps-virtually-woodin-summary.md) | [sections 4 and 5](../results/woodin/partial-swaps/virtual.md#4-from-the-finite-problem-to-a-linear-order-with-partial-symmetries) |
+| ZFC proves that $P$ is equivalent to $\operatorname{Con}(T_{\rm fin})$ | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming published results of Dimopoulos, Gitman and Nielsen: [summary of two reports](../reviews/2026-12-31-claude-ps-virtually-woodin-summary.md) | [section 6](../results/woodin/partial-swaps/virtual.md#6-diagonal-comparisons-and-open-checks) |
 | ZFC proves that Moving words is equivalent to $\operatorname{Con}(T_{\rm fin})$ | paper proof | draft | [Moving words](../results/woodin/partial-swaps/words.md#proposed-calibration) |
-| ZFC with $0^\sharp$ proves $P$ | paper proof, by a separate route | draft | [How many destinations?](../results/woodin/partial-swaps/destinations.md#a-substantially-lower-upper-bound-for-the-uncapped-problem) |
+| ZFC with $0^\sharp$ proves $P$ | paper proof, by a separate route | checked by a second reader (Claude, claude-opus-5-6), assuming Silver's theorem and published results of Dimopoulos, Gitman and Nielsen: [summary of two reports](../reviews/2026-12-31-claude-ps-virtually-woodin-summary.md) | [How many destinations?](../results/woodin/partial-swaps/destinations.md#a-substantially-lower-upper-bound-for-the-uncapped-problem) |
 
 For a fixed number $m$ of intervals there is a gap of one cardinal. All comparisons are over ZFC. The sources claim no comparison over PA.
 
@@ -117,3 +117,7 @@ Dropping a rule can remove the strength. Without the extension rule, or without 
 - **The last day matters** (draft). If Moving words asks for the exact greedy set on the last day too, the demand is impossible for all large $n$ ([controls](../results/woodin/partial-swaps/words.md#controls-and-strength-of-the-choices)).
 - **The scripts** check single examples and local steps. They do not test the principle or the bounds.
 - No refutation or retraction of Partial Swaps is recorded in the sources.
+
+## Review notes
+
+- **2026-12-31, the bounds by virtually Woodin cardinals and by 0♯.** Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proofs: [report a](../reviews/2026-12-31-claude-ps-virtually-woodin-a.md) and [report b](../reviews/2026-12-31-claude-ps-virtually-woodin-b.md) both say "holds as written". The [summary](../reviews/2026-12-31-claude-ps-virtually-woodin-summary.md) agrees. No error and no gap stands. Four bounds in the table go from draft to **checked by a second reader**. The conditions: they assume published results of Dimopoulos, Gitman and Nielsen, and the bound by 0♯ also assumes Silver's theorem. Both readers went through the step that the source calls least verified and found no fault. The coding by one graph is described there and not written out. Moving words, the version with few destinations and the stronger form were not read and stay drafts.

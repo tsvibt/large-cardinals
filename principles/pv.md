@@ -50,9 +50,9 @@ Kind of origin: **a large cardinal, by way of an infinite characterization.**
 
 | bound | kind | status | source |
 |---|---|---|---|
-| R(T_p) implies PV, over PA | paper proof | draft | [weaker bounds, §1](../results/supercompact/exact-and-cover/Weaker-bounds.md) |
+| R(T_p) implies PV, over PA | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming only textbook theorems: [summary of two reports](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md) | [weaker bounds, §1](../results/supercompact/exact-and-cover/Weaker-bounds.md) |
 | One strongly compact cardinal suffices | paper proof | draft, improved by the row above | [one-cardinal upper arguments](../results/supercompact/exact-and-cover/team-prices.md#one-cardinal-upper-arguments) |
-| PV implies Con(T), over ZFC | paper proof | draft. It imports a published proof by Friedman, which the source did not verify in full. | [lower bound](../results/supercompact/exact-and-cover/team-prices.md#lower-bound-from-the-plain-fragment) |
+| PV implies Con(T), over ZFC | paper proof | draft. The step to Friedman's Lemma 5.3, over PA, is checked by a second reader ([summary](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md)). The rest imports a published proof by Friedman, which the source did not verify in full. | [lower bound](../results/supercompact/exact-and-cover/team-prices.md#lower-bound-from-the-plain-fragment) |
 | PV follows from finite subtlety | not claimed | open when later offers can read both earlier successes and earlier failures | [Strength, §7](../results/supercompact/exact-and-cover/Strength.md#team-prices) |
 | Lean | none | none | |
 
@@ -67,3 +67,7 @@ Kind of origin: **a large cardinal, by way of an infinite characterization.**
 - **No evidence of strength near strongly compact cardinals.** The lower bound comes from the plain part of the rule, with no real decision by a team.
 - **The infinite characterization does not transfer.** Recovering a strongly compact cardinal from the finite rules is open.
 - No refutation or retraction was found.
+
+## Review notes
+
+- **2026-12-31, the upper bound from finite degrees of compactness.** Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proof: [report a](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-a.md) and [report b](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-b.md) both say "holds as written". The [summary](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md) agrees. No error and no gap stands. Checked by a second reader: the upper bound R(T_p), and the step from PV to Friedman's Lemma 5.3. The bound Con(T) stays draft, because nobody here checked Friedman's argument after that lemma.

@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rank-exact-cover, commit 7c345ed10832, path jobs/2026-12-30-rank-exact-cover/Weaker-bounds.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: none. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rank-exact-cover, commit 7c345ed10832, path jobs/2026-12-30-rank-exact-cover/Weaker-bounds.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for two claims, which are checked by a second reader (Claude, claude-opus-5-6), assuming only textbook theorems: the theorem of section 1, that over PA Σ⁰₁ soundness of the finite-degree scheme gives Shared Team Prices, and Private Team Prices for the version without normality; and Shared implies Private (section 5). Changes at import: none. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md](../../../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md), for those two claims only.
 
 # Weaker upper bounds for Team Prices and common-source copies
 

@@ -1,5 +1,5 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/laver-tables-and-wholeness, commit efca023a223b, path jobs/2026-12-25-laver-tables-and-wholeness/originals/delayed-deletion.md in the project's private working repository. Written 2026-12-25 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: none. Not peer reviewed.
-
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/laver-tables-and-wholeness, commit efca023a223b, path jobs/2026-12-25-laver-tables-and-wholeness/originals/delayed-deletion.md in the project's private working repository. Written 2026-12-25 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The claim of sections 1 to 6 is checked by a second reader (Claude, claude-opus-5-6; two reports): PA proves LT ⇒ DD and DD ⇒ uniform Σ₁ reflection for PA, the second assuming Freund's published Theorem 3.12, and the 26-mask board of section 3 admits no left-distributive choice of answers. Sections 7 and 8 are draft. Changes at import: none. Not peer reviewed.
+> Report: [reviews/2026-12-31-claude-dd-laver-upper-pa-lower-summary.md](../../../reviews/2026-12-31-claude-dd-laver-upper-pa-lower-summary.md), for that claim only.
 # Delayed deletion and the strength of finite filters
 
 Research draft · December 24, 2026

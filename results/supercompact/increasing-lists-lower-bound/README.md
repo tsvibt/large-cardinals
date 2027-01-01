@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/deletion-supercompact, commit 4cc61ff2e11b, path jobs/2026-12-31-deletion-supercompact/README.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 5 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/deletion-supercompact, commit 4cc61ff2e11b, path jobs/2026-12-31-deletion-supercompact/README.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: checked by a second reader (Claude, claude-opus-5-6), for the displayed lower bound for T only, assuming earlier drafts: the step from D to jumps in increasing-lists/README.md, UNF-reflection.md sections 1 to 7, UNF-sets.md, and UNF-higher.md sections 1 to 4 with "Small forcing and W" in section 6. It also rests on UNF-embeddings.md, which is checked by a second reader. The other statements in this file are draft. Changes at import: 5 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-deletion-lower-supercompact-summary.md](../../../reviews/2026-12-31-claude-deletion-lower-supercompact-summary.md), for that bound only.
 
 # D reaches supercompactness by ordering the comparison maps
 

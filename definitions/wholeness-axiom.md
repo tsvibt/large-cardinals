@@ -27,4 +27,4 @@ Project notes cited by the atlas for this entry: [Research guide](../results/pro
 
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
-- Benchmark only: the Laver period statement. Delayed deletion follows from that statement (draft). The converse is open. See [the research guide](../results/program/early-guides/cardinals-summary.md).
+- Benchmark only: the Laver period statement. Delayed deletion follows from that statement (checked by a second reader, [report](../reviews/2026-12-31-claude-dd-laver-upper-pa-lower-summary.md)). The converse is open. See [the research guide](../results/program/early-guides/cardinals-summary.md).

@@ -42,7 +42,7 @@ Quoted from [the first note on P](../results/huge/overlapping-triples/2026-12-26
 
 ## Equivalent description
 
-It is enough to ask for triples of **consecutive** marks. Two overlapping triples p → q → r and q → r → s supply the other two triples on those four marks, and induction gives the rest. See [the precise statement, §1](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md#1-the-precise-statement) (draft).
+It is enough to ask for triples of **consecutive** marks. Two overlapping triples p → q → r and q → r → s supply the other two triples on those four marks, and induction gives the rest. See [the precise statement, §1](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md#1-the-precise-statement). It is a step of the construction below and has the same status.
 
 ## Origin
 

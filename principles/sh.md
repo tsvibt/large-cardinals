@@ -48,10 +48,10 @@ Kind of origin: **a large cardinal, by way of an infinite characterization; also
 
 | bound | kind | status | source |
 |---|---|---|---|
-| R(T_s) implies SH, over PA | paper proof | draft | [weaker bounds, §§1–2](../results/supercompact/exact-and-cover/Weaker-bounds.md) |
+| R(T_s) implies SH, over PA | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming only textbook theorems: [summary of two reports](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md) | [weaker bounds, §§1–2](../results/supercompact/exact-and-cover/Weaker-bounds.md) |
 | One supercompact cardinal suffices | paper proof | draft, improved by the row above | [one-cardinal upper arguments](../results/supercompact/exact-and-cover/team-prices.md#one-cardinal-upper-arguments) |
-| SH implies PV | paper proof | draft | [weaker bounds, §5](../results/supercompact/exact-and-cover/Weaker-bounds.md) |
-| SH implies Con(T), over ZFC | paper proof | draft. It imports a published proof by Friedman, which the source did not verify in full. | [lower bound](../results/supercompact/exact-and-cover/team-prices.md#lower-bound-from-the-plain-fragment) |
+| SH implies PV | paper proof | checked by a second reader, as in the first row | [weaker bounds, §5](../results/supercompact/exact-and-cover/Weaker-bounds.md) |
+| SH implies Con(T), over ZFC | paper proof | draft. The step to Friedman's Lemma 5.3, over PA, is checked by a second reader ([summary](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md)). The rest imports a published proof by Friedman, which the source did not verify in full. | [lower bound](../results/supercompact/exact-and-cover/team-prices.md#lower-bound-from-the-plain-fragment) |
 | One strongly compact cardinal suffices for SH | not claimed | open | [weaker bounds](../results/supercompact/exact-and-cover/Weaker-bounds.md) |
 | SH follows from finite subtlety | not claimed | open | [Strength, §7](../results/supercompact/exact-and-cover/Strength.md#team-prices) |
 | Lean | none | none | |
@@ -69,3 +69,7 @@ Kind of origin: **a large cardinal, by way of an infinite characterization; also
 - **The restricted results do not settle SH.** The note on restricted reading explains which comparison breaks the argument in general.
 - **The sources differ by date.** The older page gives one supercompact cardinal as the bound. The later page gives a strictly weaker assumption, assuming consistency.
 - No refutation or retraction was found.
+
+## Review notes
+
+- **2026-12-31, the upper bound from finite degrees of compactness.** Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proof: [report a](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-a.md) and [report b](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-b.md) both say "holds as written". The [summary](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md) agrees. No error and no gap stands. Checked by a second reader: the upper bound R(T_s), SH implies PV, and the step from SH to Friedman's Lemma 5.3. The bound Con(T) stays draft, because nobody here checked Friedman's argument after that lemma.

@@ -8,12 +8,13 @@ There are 31 pages: 29 on principles of this project, and 2 on questions from th
 
 ## How to read the tables
 
+- **Code** is a short name for the principle. The codes **PS** (Partial Swaps) and **A** (A Family of Arrows) were assigned by Claude for this repository, not by the sources. The sources call Partial Swaps P, and use A only with an index.
 - **Tied to** names the large cardinal notion that the principle came from or was aimed at. It is not a claim about strength. Several principles turned out much weaker than their origin.
 - **Above** is the best assumption listed on the page that suffices to prove the principle. **Below** is the strongest consequence listed there. The strength of the principle lies between the two.
 - **Con(T)** says that the theory T proves no contradiction. **R(T)** says more: whenever T proves that a mechanical search succeeds, it does succeed.
 - **PA** is Peano arithmetic. **ZFC** is the usual set theory.
 - **T** is ZFC with the [finite subtlety scheme](../definitions/finite-subtlety-scheme.md): for each standard number d, an axiom that there is a d-subtle cardinal. These cardinals lie far below measurable ones.
-- **Status** is the status of the bounds in the row, in the words defined in [AGENTS.md](../AGENTS.md#status-words). "Draft" means an argument on paper by an AI system, not independently checked. "Lean-checked" here means: reported by the source, and **not yet rebuilt in this repository's continuous integration**.
+- **Status** is the status of the bounds in the row, in the words defined in [AGENTS.md](../AGENTS.md#status-words). "Draft" means an argument on paper by an AI system, not independently checked. "Checked by a second reader" means by an AI system; [the index of reviews](../reviews/INDEX.md) lists the reviews made here. "Lean-checked" here means: reported by the source, and **not yet rebuilt in this repository's continuous integration**, whose workflow is prepared and has not run.
 - The principles themselves are open unless the row says otherwise: no proof from ZFC alone and no refutation is known here.
 
 The pages give the sources, the exact base theories and the weaker bounds.
@@ -38,8 +39,8 @@ The pages give the sources, the exact base theories and the weaker bounds.
 | ET | Extremal trees, also Conflicting Trees | the same as RW | Equivalent to RW over PA. | checked by a second reader: the equivalence. The bounds are draft | [et.md](et.md) |
 | 3Q | Three Questions | the same as RW | Equivalent to RW over PA. | checked by a second reader: the equivalence. The bounds are draft | [3q.md](3q.md) |
 | FP | Finite pile | the same as RW | Equivalent to RW over PA. | checked by a second reader: the equivalence. The bounds are draft | [fp.md](fp.md) |
-| S | One public game | the same as RW | ZFC proves it. It is a control: it shows which rule RW needs. | draft | [s.md](s.md) |
-| PS | Partial Swaps, also Moving words | [virtually Woodin](../definitions/virtually-woodin.md), much weaker than Woodin | Above: ZFC + [0♯](../definitions/zero-sharp.md). Equivalent over ZFC to the consistency of ZFC with the scheme "at least m virtually Woodin cardinals", one axiom for each standard m. One failed finite search would refute it. Not a relative of RW. The sources call it P. | draft | [partial-swaps.md](partial-swaps.md) |
+| S | One public game | the same as RW | ZFC proves it. It is a control: it shows which rule RW needs. | checked by a second reader, assuming Martin's published Borel determinacy theorem | [s.md](s.md) |
+| PS | Partial Swaps, also Moving words | [virtually Woodin](../definitions/virtually-woodin.md), much weaker than Woodin | Above: ZFC + [0♯](../definitions/zero-sharp.md). Equivalent over ZFC to the consistency of ZFC with the scheme "at least m virtually Woodin cardinals", one axiom for each standard m. One failed finite search would refute it. Not a relative of RW. The sources call it P. | checked by a second reader (AI), assuming published theorems ([summary](../reviews/2026-12-31-claude-ps-virtually-woodin-summary.md)); Moving words: draft | [partial-swaps.md](partial-swaps.md) |
 | BM | Boolean matrix copies | [Woodin](../definitions/woodin.md) | Above: one Woodin cardinal. Equivalent over PA to the consistency of a class theory with a [weak form of the Vopěnka principle](../definitions/ord-is-woodin.md). Line stopped: too close to a model of set theory in disguise. | draft | [bm.md](bm.md) |
 
 ### Jumps and words (Vopěnka and supercompact cardinals)
@@ -47,7 +48,7 @@ The pages give the sources, the exact base theories and the weaker bounds.
 | code | name | tied to | best bounds in one line | status | page |
 |---|---|---|---|---|---|
 | UNF | Unique normal forms | [Vopěnka](../definitions/vopenka.md) | Above: one Vopěnka cardinal. Below: reflection for ZFC with [proper classes of strong and of Woodin cardinals](../definitions/strong-and-woodin-classes.md). | checked by a second reader: both bounds, each assuming a published theorem | [unf.md](unf.md) |
-| D | Deletion (not delayed deletion DD) | [Vopěnka](../definitions/vopenka.md), by way of UNF | Above: one Vopěnka cardinal. Below: Π⁰₂ reflection for ZFC with, for each standard d, at least d [supercompact](../definitions/supercompact.md) cardinals, conditional on earlier drafts. D implies UNF. | draft | [deletion.md](deletion.md) |
+| D | Deletion (not delayed deletion DD) | [Vopěnka](../definitions/vopenka.md), by way of UNF | Above: one Vopěnka cardinal. Below: Π⁰₂ reflection for ZFC with, for each standard d, at least d [supercompact](../definitions/supercompact.md) cardinals, conditional on earlier drafts. D implies UNF. | draft; the lower bound is checked by a second reader, assuming earlier drafts ([report](../reviews/2026-12-31-claude-deletion-lower-supercompact-summary.md)) | [deletion.md](deletion.md) |
 | JI | One infinite jump system (not a finite statement) | [Vopěnka](../definitions/vopenka.md) | Above: one Vopěnka cardinal. JI implies UNF. | draft | [ji.md](ji.md) |
 | BJ | Blocks of Copying Jumps | [supercompact](../definitions/supercompact.md) | Above: one Vopěnka cardinal, by way of a hypothesis on iterated supercompactness. Below: nothing known. | draft; lower bound open | [bj.md](bj.md) |
 | GW | Greedy Words, with m intervals | [Vopěnka](../definitions/vopenka.md) | Above: m Vopěnka cardinals. Below: Con(ZFC + m−1 Vopěnka cardinals). | draft | [gw.md](gw.md) |
@@ -60,9 +61,9 @@ Drafts show that all five need less than the cardinals they were aimed at.
 |---|---|---|---|---|---|
 | EC | Rank Exact and Cover | [supercompact](../definitions/supercompact.md) (Exact), [strongly compact](../definitions/strongly-compact.md) (Cover) | Above: R(T). Below: Con(T). | checked by a second reader: the upper bound over ZFC, assuming published theorems. draft: the lower bound | [ec.md](ec.md) |
 | XM | Crossed Matchings | the same two | Above: R(T). Below: Con(T). | checked by a second reader: for 2k+1 marks, one (2k+1)-ineffable cardinal suffices, assuming published theorems. draft: R(T) suffices, and the lower bound | [xm.md](xm.md) |
-| CS | Common-Source Copies | the same two, by way of EC | Above: an inaccessible cardinal with the [regressive ω-Erdős property](../definitions/omega-erdos.md). Below: Con(T). | draft | [cs.md](cs.md) |
-| PV | Private Team Prices | [strongly compact](../definitions/strongly-compact.md) | Above: R of a [scheme of finite degrees of compactness](../definitions/finite-degree-compactness.md). Below: Con(T). | draft | [pv.md](pv.md) |
-| SH | Shared Team Prices | [supercompact](../definitions/supercompact.md) | Above: R of the [matching scheme with normal measures](../definitions/finite-degree-compactness.md). Below: Con(T). SH implies PV. | draft | [sh.md](sh.md) |
+| CS | Common-Source Copies | the same two, by way of EC | Above: an inaccessible cardinal with the [regressive ω-Erdős property](../definitions/omega-erdos.md). Below: Con(T). | checked by a second reader: the upper bound. draft: the lower bound | [cs.md](cs.md) |
+| PV | Private Team Prices | [strongly compact](../definitions/strongly-compact.md) | Above: R of a [scheme of finite degrees of compactness](../definitions/finite-degree-compactness.md). Below: Con(T). | checked by a second reader: the upper bound. draft: the lower bound | [pv.md](pv.md) |
+| SH | Shared Team Prices | [supercompact](../definitions/supercompact.md) | Above: R of the [matching scheme with normal measures](../definitions/finite-degree-compactness.md). Below: Con(T). SH implies PV. | checked by a second reader: the upper bound and SH implies PV. draft: the lower bound | [sh.md](sh.md) |
 
 ### Questions around the Laver tables
 
@@ -70,7 +71,7 @@ The Laver tables are finite multiplication tables that come from [rank-into-rank
 
 | code | name | tied to | best bounds in one line | status | page |
 |---|---|---|---|---|---|
-| DD | Delayed deletion | rank-into-rank, by way of LT | Above: LT. Below: R(ZFC + [stationary partitions in every finite arity](../definitions/stationary-partitions.md)); the source asks for an audit of this bound. Whether DD gives LT back is open. | draft | [dd.md](dd.md) |
+| DD | Delayed deletion | rank-into-rank, by way of LT | Above: LT. Below: R(ZFC + [stationary partitions in every finite arity](../definitions/stationary-partitions.md)); this bound stays a draft after a [reading here](../reviews/2026-12-31-claude-dd-lower-stationary-partitions-summary.md), because it rests on a preprint not checked here. Whether DD gives LT back is open. | draft; checked by a second reader: LT implies DD, and, assuming a published theorem of Freund, DD implies R(PA) ([report](../reviews/2026-12-31-claude-dd-laver-upper-pa-lower-summary.md)) | [dd.md](dd.md) |
 | D₂ | Square-root descent | [rank-into-rank](../definitions/rank-into-rank.md) | Above: LT. Below: very fast growth, but no consistency bound. | draft; lower bound open | [root-descent.md](root-descent.md) |
 | Conjecture F (not the F above) | Simultaneous filtering of Laver rows | [huge](../definitions/huge.md) | No strength is claimed. One of two inclusions has a paper proof. | open; the one inclusion is draft | [laver-filtering.md](laver-filtering.md) |
 
@@ -79,7 +80,7 @@ The Laver tables are finite multiplication tables that come from [rank-into-rank
 | code | name | tied to | best bounds in one line | status | page |
 |---|---|---|---|---|---|
 | LP+ | Leftmost Paths, two grids plus | [measurable](../definitions/measurable.md) | Above: [two measurable cardinals with a Ramsey cardinal above](../definitions/two-measurables-and-a-ramsey.md). Below: R(ZFC + one measurable cardinal). | checked by a second reader: both bounds, assuming parts of an earlier note that is a draft and, for the upper bound, published theorems of Martin | [lp-plus.md](lp-plus.md) |
-| A | A Family of Arrows | [measurable](../definitions/measurable.md) | Above: an infinite increasing sequence of measurable cardinals. Below: R(ZFC + d measurable cardinals) for each standard d. Equivalent over PA to "for every d, L_d", where L_d is the game of LP+ with d grids and no extra entry. | draft | [arrows.md](arrows.md) |
+| A | A Family of Arrows | [measurable](../definitions/measurable.md) | Above: an infinite increasing sequence of measurable cardinals. Below: R(ZFC + d measurable cardinals) for each standard d. Equivalent over PA to "for every d, L_d", where L_d is the game of LP+ with d grids and no extra entry. | draft; for each fixed level d, the equivalence of A_d and L_d and the bounds R(ZFC + d measurable cardinals) below A_(d+2) and above A_d are checked by a second reader, assuming the bounds for Leftmost Paths | [arrows.md](arrows.md) |
 | CD | Bounded descent in Cᵢ terms | [measurable](../definitions/measurable.md) | Above: an inner model with a measurable cardinal, resting on a claim of Taranovsky. Below: nothing known. | draft; lower bound open | [cd.md](cd.md) |
 | DS | Insertion on disjoint stars | [subtle cardinals of finite degree](../definitions/n-ineffable-and-n-subtle.md), by way of Friedman's work | Above: ZFC + [all degrees of subtlety in one axiom](../definitions/all-subtle-degrees.md). Below: Con(T); the source calls this a proposed reduction. | draft | [ds.md](ds.md) |
 

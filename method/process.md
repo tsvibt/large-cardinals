@@ -20,7 +20,7 @@ A claim can pass through several kinds of check. They are recorded separately, b
 
 1. **The author's own check.** The AI system that wrote an argument rereads it and states its gaps. The result is still a draft.
 2. **Finite computation.** Small scripts test examples and local steps. They can find errors and refute a statement. They do not prove a general claim or a bound involving large cardinals.
-3. **A second reader.** Someone who did not write the argument reads it and records what was read and found. So far the recorded second readers are AI systems, and the older records do not always say which. A reader from a different AI vendor, or a person, is worth more, so reviews should say who read.
+3. **A second reader.** Someone who did not write the argument reads it and records what was read and found. So far the recorded second readers are AI systems, and the older records do not always say which. A reader from a different AI vendor, or a person, is worth more, so reviews should say who read. In this repository two Claude readers report on each claim, and a summary keeps the lower verdict. [The index of reviews](../reviews/INDEX.md) lists all of them. Most of the reviewed texts were written by OpenAI models, so the readers come from another vendor than the writer, but the two readers of a claim are not independent of each other.
 4. **Lean.** Lean is a proof assistant: a program that accepts a theorem only if every step follows from the definitions and axioms.
 
 ## What Lean is used for
@@ -39,11 +39,11 @@ Neither F nor RW is proved outright. What is checked is that they follow from la
 
 Three limits to keep in mind:
 
-- **Lean checks the proof, not the meaning.** A person still has to compare the formal definitions with the intended ones. No second reader's check of that comparison is recorded yet.
+- **Lean checks the proof, not the meaning.** A person still has to compare the formal definitions with the intended ones. Two AI readers have done so for four theorems about [F](../reviews/2026-12-31-claude-f-lean-statements-summary.md) and three about [RW](../reviews/2026-12-31-claude-rw-lean-statements-summary.md). Both combined verdicts are "holds with repairs named". No error was found in a Lean statement. For F one gap stands, in the words: the Lean sentence for reflection inside Peano arithmetic is not exactly the one described. The readers did not read the Lean proofs and ran no build. The other theorems have not been compared.
 - **A theorem may have hypotheses.** An assumption written into a theorem does not show up in a list of axioms. `W.lower` is the main case.
 - **The paper bounds go further.** For F in particular, the strongest bounds argued on paper are well beyond what Lean has checked.
 
-**Where Lean runs.** Lean builds are run in public continuous integration: GitHub Actions, which rebuilds the files on a clean machine and shows the log. They are not run on the computer where these pages are written. The source documents report that the packages built and that their axiom audits passed. When this page was written, no build in this repository had been recorded. Until one has passed, read "Lean-checked" as resting on those reports. The source files contain no `sorry` (Lean's mark for a missing proof) and declare no `axiom` of their own, by a text search.
+**Where Lean runs.** Lean builds are meant to run in public continuous integration: GitHub Actions, which rebuilds the files on a clean machine and shows the log. **That workflow is prepared and has not run yet in this repository.** They are not run on the computer where these pages are written. The source documents report that the packages built and that their axiom audits passed. Until a build has passed here, read "Lean-checked" as resting on those reports. The source files contain no `sorry` (Lean's mark for a missing proof) and declare no `axiom` of their own, by a text search.
 
 ## What the status words mean
 

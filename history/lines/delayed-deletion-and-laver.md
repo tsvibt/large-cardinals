@@ -47,7 +47,9 @@ Each entry is one branch of the project's private working repository. The proofs
 - **Approach:** DD was attacked from above (which cardinal proves it?), from below (what does it prove?) and sideways (does it give back LT?). Other ideas were tried beside it: selection rules for strong cardinals, games for Woodin cardinals, games of inserted arrows.
 - **Outcome, all draft:**
   - LT implies DD, and DD gives a first lower bound, the 1-consistency of PA.
+    - Note by Claude (claude-opus-5-6), 2026-12-31: both parts are now checked by a second reader, the second assuming a published theorem of Freund ([report](../../reviews/2026-12-31-claude-dd-laver-upper-pa-lower-summary.md)). The other outcomes stay draft unless a note says otherwise.
   - A much stronger lower bound is proposed: soundness of ZFC with a stationary partition axiom for each finite arity. The note is headed as a claim under review.
+    - Note by Claude (claude-opus-5-6), 2026-12-31: two readers have since read it here. It holds as written, assuming the parts taken from Hu's preprint, which are not checked here. It stays draft ([report](../../reviews/2026-12-31-claude-dd-lower-stationary-partitions-summary.md)).
   - An almost h-huge cardinal gives h + 1 passes. Since the hypothesis grows with the number of passes, this is not an upper bound for DD from one axiom.
   - Rules with proposed bounds at strong and Woodin cardinals were written down. One of them, "first hits and partners", was later set aside because its finite objects act as partial models of set theory.
 - **Dead ends and refutations:**
@@ -129,6 +131,7 @@ Each entry is one branch of the project's private working repository. The proofs
 - **Outcome, draft:** four chosen answers suffice for the three-pass comparison with LT. A selection argument and a simultaneous transport theorem are drafted from a 2-huge type hypothesis. A finite extraction theorem holds under a bound on order type. None of this settles DD from 2-hugeness.
 - **Dead ends and refutations**, each by a draft argument with a finite check:
   - **Refuted:** the proposed rank-transfer lemma, and the hope that a conflict can always be passed to a lower rank.
+    - Note by Claude (claude-opus-5-6), 2026-12-31: this refutation is now checked by a second reader ([report](../../reviews/2026-12-31-claude-dd-rank-transfer-counterexample-summary.md)). The other items stay draft unless a note says otherwise.
   - Forcing a third link by testing only two fixed input ranks fails. Neither counterexample there is a complete board.
   - Deleting every mask that cannot answer the whole current pool throws away useful masks: at width 16 a pool of 1,164 shrinks to 355 with best survival two, although a 26-mask subfamily has three.
   - Keeping all new points out of both source intervals is impossible.
@@ -159,6 +162,7 @@ Each entry is one branch of the project's private working repository. The proofs
 - **Question:** how strong is D from below? **D** is the finite increasing-list deletion principle of [cardinals/unf-increasing-lists](rw-unf.md#cardinalsunf-increasing-lists). It is a different principle from DD, despite the similar name.
 - **Approach:** in D a jump is named by its endpoint. The proof uses this to order comparison maps, which limits how badly the axiom of choice can fail. One forcing step then restores choice.
 - **Outcome: draft, conditional on earlier drafts.** PA with D proves uniform reflection, for statements of the form "for all there is", for ZFC with at least d supercompact cardinals for each fixed d, plus a scheme of rank embeddings. The single axiom "there are infinitely many supercompacts" is not reached. The known upper bound is one Vopěnka cardinal.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: this lower bound is now checked by a second reader, assuming the earlier drafts it uses ([report](../../reviews/2026-12-31-claude-deletion-lower-supercompact-summary.md)). The further consequences stay draft.
 - **Risk stated by the authors:** the proof rests on the unaudited arguments of [cardinals/vopenka-copying-jumps](huge-extendible-supercompact-strong-vopenka.md#cardinalsvopenka-copying-jumps) and of the increasing-lists branch. If one of those is withdrawn, this falls too.
 - **Dead end:** the method stops short of an extendible cardinal. A direct attempt to splice embeddings fails.
 - **Where the text is now:** [overview](../../results/supercompact/increasing-lists-lower-bound/README.md), [the covering step](../../results/supercompact/increasing-lists-lower-bound/cover.md), [restoring choice](../../results/supercompact/increasing-lists-lower-bound/choice.md), [why it stops](../../results/supercompact/increasing-lists-lower-bound/higher.md).

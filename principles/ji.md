@@ -41,7 +41,7 @@ Nothing about it is checked in Lean.
 |---|---|---|---|
 | ZFC with one Vopěnka cardinal proves it | paper proof | draft, with one step repaired later (see below) | [upper argument](../results/program/quantifier-tradeoffs/Jumps.md#upper-argument) |
 | It implies finite UNF | paper proof | draft | [why it implies finite UNF](../results/program/quantifier-tradeoffs/Jumps.md#why-it-implies-finite-unf) |
-| Through UNF: uniform $\Pi^0_2$ reflection for ZFC with proper classes of strong and of Woodin cardinals | paper proof, conditional on the separate UNF drafts | draft | [two successive collapses](../results/unf/copying-jumps/UNF-squares.md#1-proposed-result) |
+| Through UNF: uniform $\Pi^0_2$ reflection for ZFC with proper classes of strong and of Woodin cardinals | paper proof, through the row above and the bound for UNF | draft: the step from this statement to UNF. The [bound for UNF](unf.md#status-and-bounds) is checked by a second reader, assuming a published theorem | [two successive collapses](../results/unf/copying-jumps/UNF-squares.md#1-proposed-result) |
 | Finite UNF implies it | conjectured | open | [opening paragraph](../results/program/quantifier-tradeoffs/Jumps.md) |
 
 The atlas states the implication to UNF over ZFC and claims no equivalence over PA.

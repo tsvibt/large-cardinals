@@ -56,7 +56,7 @@ These results belong to other authors. The status words describe what this proje
 
 | Variant | Status | Where |
 |---|---|---|
-| [Delayed deletion](dd.md): keep the period-doubling positions as masks and drop the table | LT ⇒ DD is a draft. The reverse is open | [dd.md](dd.md) |
+| [Delayed deletion](dd.md): keep the period-doubling positions as masks and drop the table | LT ⇒ DD is checked by a second reader ([report](../reviews/2026-12-31-claude-dd-laver-upper-pa-lower-summary.md)). The reverse is open | [dd.md](dd.md) |
 | [Simultaneous filtering](laver-filtering.md): do the doubling records of rows filter each other exactly? | open | [laver-filtering.md](laver-filtering.md) |
 | [Square-root descent](root-descent.md): step down to smaller tables through square roots | upper bound from LT is a draft. The reverse is open | [root-descent.md](root-descent.md) |
 | [Periods of rows one and two (L2)](l2.md) | open | [l2.md](l2.md) |

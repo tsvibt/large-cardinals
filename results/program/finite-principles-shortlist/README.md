@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/finite-principles-shortlist, commit 37003323106b, path jobs/2026-12-31-finite-principles-shortlist/README.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 26 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/finite-principles-shortlist, commit 37003323106b, path jobs/2026-12-31-finite-principles-shortlist/README.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The fixed-level bounds in section 4, that for each standard d ≥ 1 PA proves that A_(d+2) implies R(M_d) and that R(M_d) implies A_d, are checked by a second reader (Claude, claude-opus-5-6, two reports). They assume the bounds for Leftmost Paths, which are checked by a second reader under conditions of their own (parts of an earlier grid draft, and a published theorem of Martin for the second implication). Changes at import: 26 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-arrows-measurable-bounds-summary.md](../../../reviews/2026-12-31-claude-arrows-measurable-bounds-summary.md), for that claim only.
 
 # Five finite principles by large-cardinal target
 

@@ -45,6 +45,7 @@ On the last two days some work was written up as separate notes, next to the web
 - **Question:** the measurable principle [A Family of Arrows](measurable-woodin-and-others.md#cardinalsmeasurable-prefixes) asks for a largest family of conflicting diagrams. Can this be relaxed?
 - **Outcome: draft.** Yes: a cover in which each assignment is met by a bounded number of diagrams gives an equivalent principle, after a change of width.
 - **Refuted:** a family that is short by even one diagram fails, and a cover without any bound fails in every dimension. How much growing overlap is allowed is **open**.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: both refutations are now checked by a second reader ([report](../../reviews/2026-12-31-claude-nearby-versions-refuted-summary.md)).
 - **Where the text is now:** [overlapping covers](../../results/measurable/overlapping-covers/notes/2026-12-30-arrows.md).
 
 ## Prefix agreement and weakly compact cardinals

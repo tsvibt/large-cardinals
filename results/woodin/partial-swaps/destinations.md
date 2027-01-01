@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/virtual-woodin-partial-swaps, commit ac280d448445, path jobs/2026-12-31-virtual-woodin-partial-swaps/destinations.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 2 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/virtual-woodin-partial-swaps, commit ac280d448445, path jobs/2026-12-31-virtual-woodin-partial-swaps/destinations.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The claim that ZFC with 0♯ proves P is checked by a second reader (Claude, claude-opus-5-6), assuming Silver's theorem on indiscernibles and published results of Dimopoulos, Gitman and Nielsen. Changes at import: 2 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-ps-virtually-woodin-summary.md](../../../reviews/2026-12-31-claude-ps-virtually-woodin-summary.md), for that claim only.
 
 # How many destinations does one letter need?
 

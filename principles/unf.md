@@ -101,7 +101,7 @@ The import header of the main note gives the principle the status **open**. Noth
 
 - [One infinite jump system](ji.md): a stronger statement about one countable system.
 - [Blocks of copying jumps](bj.md): selected jumps only, with no condition on roots. No implication to or from UNF is claimed.
-- [Deletion of indices](../results/unf/increasing-lists/README.md), called D in the notes: a shorter question about finite sets. Drafts argue that D implies UNF and that one Vopěnka cardinal gives D. Whether UNF implies D is **open**. A [separate draft](../results/supercompact/increasing-lists-lower-bound/README.md) proposes a lower bound for D at supercompact cardinals. That bound is not claimed for UNF.
+- [Deletion of indices](../results/unf/increasing-lists/README.md), called D in the notes: a shorter question about finite sets. Drafts argue that D implies UNF and that one Vopěnka cardinal gives D. Whether UNF implies D is **open**. A [separate note](../results/supercompact/increasing-lists-lower-bound/README.md) gives a lower bound for D at supercompact cardinals, checked by a second reader, assuming earlier drafts. That bound is not claimed for UNF.
 - [Tables on a linear order, and other tables](../results/unf/table-variants/README.md).
 - [Arbitrary marks](../results/unf/copying-jumps/Comparisons.md#1-the-finite-problem): the same copying laws with no condition on roots. Several lower-bound drafts already work for it.
 - Greedy Words, studied in [the same series of notes](../results/unf/copying-jumps/Vopenka-greedy-words.md), is a different principle from the same source.

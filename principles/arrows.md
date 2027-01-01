@@ -4,6 +4,8 @@ Written by Claude (claude-opus-5-6) on 2026-12-31 from the imported write-ups li
 
 Given a large family of small, mutually conflicting diagrams of arrows, some diagram must behave well at one common scale: each of its arrows either stops or advances.
 
+The code **A**, used for this principle in the lists of this repository, was assigned by Claude, not by the sources. The sources call the principle "A family of arrows" and use the letter only with an index, as follows.
+
 One later note writes $A_d$ for the version with a fixed level $d$. Another writes $A_3$ for the full question, where 3 stands for the third smallest element in condition 3. On this page $A_d$ always means the fixed level, and $A_4$ below is the fourth-mark variant of the full question.
 
 ## The finite statement
@@ -57,7 +59,7 @@ Both are $\Pi^0_2$ statements.
 
 ## Equivalent descriptions
 
-All are drafts on paper, over PA.
+All are on paper, over PA. All are drafts, except that the equivalence of $A_d$ and $L_d$ for each fixed $d$ is checked by a second reader (Claude, claude-opus-5-6): [summary of two reports](../reviews/2026-12-31-claude-arrows-measurable-bounds-summary.md).
 
 - The full question is equivalent to "for every $d\ge1$, $L_d$". For each fixed $d$, the version $A_d$ is equivalent to $L_d$ ([Equivalence](../results/measurable/arrows/Arrows.md#equivalence)). The statement of $L_d$ is on the page for [Leftmost Paths](lp-plus.md#the-finite-statement).
 - Other forms without players are equivalent to the same statement: [Two equal maxima](../results/measurable/arrows/Maxima.md#the-question), [Stopping and advancing](../results/measurable/arrows/Stopping.md#question), [a designated column](../results/measurable/arrows/Rooted.md#statement), [complements](../results/measurable/arrows/Complement.md#statement), [one cube](../results/measurable/arrows/OneCube.md#statement), and the [first form with two maps](../results/measurable/arrows/README.md#the-question).
@@ -71,17 +73,17 @@ The arrows remove the players in several steps. First the strategies became a pa
 
 ## Status and bounds
 
-Whether the principle holds is **open** in the sense that it is proved only from large cardinal hypotheses. Nothing about it is checked in Lean. The statuses are those reported by the sources.
+Whether the principle holds is **open** in the sense that it is proved only from large cardinal hypotheses. Nothing about it is checked in Lean. The statuses are those reported by the sources, except where a report is linked.
 
 | bound | kind | status | where |
 |---|---|---|---|
-| For each standard $d\ge1$, PA proves: $R(M_d)$ implies $A_d$ | paper proof, inherited from $L_d$ | draft | [shortlist, section 4](../results/program/finite-principles-shortlist/README.md#4-a-family-of-arrows) |
-| For each standard $d\ge1$, PA proves: $A_{d+2}$ implies $R(M_d)$ | paper proof, inherited from $L_{d+1}^+$ with a padding argument | draft | [shortlist, section 4](../results/program/finite-principles-shortlist/README.md#4-a-family-of-arrows) |
+| For each standard $d\ge1$, PA proves: $R(M_d)$ implies $A_d$ | paper proof, inherited from $L_d$ | checked by a second reader (Claude, claude-opus-5-6), assuming the [bounds for Leftmost Paths](lp-plus.md#status-and-bounds) with their conditions: [summary of two reports](../reviews/2026-12-31-claude-arrows-measurable-bounds-summary.md) | [shortlist, section 4](../results/program/finite-principles-shortlist/README.md#4-a-family-of-arrows) |
+| For each standard $d\ge1$, PA proves: $A_{d+2}$ implies $R(M_d)$ | paper proof, inherited from $L_{d+1}^+$ with a padding argument | checked by a second reader (Claude, claude-opus-5-6), assuming the [bounds for Leftmost Paths](lp-plus.md#status-and-bounds) with their conditions: [summary of two reports](../reviews/2026-12-31-claude-arrows-measurable-bounds-summary.md) | [shortlist, section 4](../results/program/finite-principles-shortlist/README.md#4-a-family-of-arrows) |
 | ZFC with an infinite increasing sequence of measurable cardinals proves the full question | paper proof | draft | [The fourth mark](../results/woodin/partial-swaps/singular.md) |
 
 The full question implies $A_d$ for every $d$. So by the second row it implies $R(M_d)$ for each standard $d$. The sources do not conclude reflection for all the $M_d$ together in one statement.
 
-The strength comes from the [one-board argument](../results/measurable/grid-and-path-windows/One-board-leftmost-paths.md). The notes on arrows did not recheck it.
+The strength comes from the [one-board argument](../results/measurable/grid-and-path-windows/One-board-leftmost-paths.md). The notes on arrows did not recheck it. The bounds for $L_d$ and $L_d^+$ in that argument are now checked by a second reader, under [stated conditions](lp-plus.md#status-and-bounds). The further steps from there to $A_d$ are checked by a second reader too ([summary](../reviews/2026-12-31-claude-arrows-measurable-bounds-summary.md)). The full question was not judged, so its bounds stay draft.
 
 ## Variants
 
@@ -92,7 +94,12 @@ The strength comes from the [one-board argument](../results/measurable/grid-and-
 ## Known problems
 
 - **Condition 1 is needed** (draft). Without it, the question has an elementary proof ([why the incidence test matters](../results/measurable/arrows/Arrows.md#why-the-incidence-test-matters)).
-- **Refuted nearby versions** (arguments on paper, draft). The principle fails if the family may be [short by one diagram](../results/measurable/overlapping-covers/notes/2026-12-30-arrows.md#a-clique-short-by-one-fails). It also fails for [covers with no bound on overlap](../results/measurable/overlapping-covers/notes/2026-12-30-arrows.md#unrestricted-covers-fail). In the form with two equal maxima, [choosing from the same row](../results/measurable/arrows/Rows.md) fails for $k=4$ in every dimension.
+- **Refuted nearby versions** (arguments on paper, checked by a second reader (Claude, claude-opus-5-6): [summary of two reports](../reviews/2026-12-31-claude-nearby-versions-refuted-summary.md)). The principle fails if the family may be [short by one diagram](../results/measurable/overlapping-covers/notes/2026-12-30-arrows.md#a-clique-short-by-one-fails). It also fails for [covers with no bound on overlap](../results/measurable/overlapping-covers/notes/2026-12-30-arrows.md#unrestricted-covers-fail). In the form with two equal maxima, [choosing from the same row](../results/measurable/arrows/Rows.md) fails for $k=4$ in every dimension.
 - **Steps to audit**, by the source's own account: that each projected witness works for a path fixed once, and that taking the union of families creates no new starts outside the reference set ([last section](../results/measurable/arrows/Arrows.md#other-approaches-and-checks)).
 - **The scripts** test single steps. They do not test the principle ([checks](../results/measurable/arrows/Checks.md)).
 - No refutation or retraction of A Family of Arrows is recorded in the sources.
+
+## Review notes
+
+- **2026-12-31, the fixed level $A_d$.** Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proof: [report a](../reviews/2026-12-31-claude-arrows-measurable-bounds-a.md) and [report b](../reviews/2026-12-31-claude-arrows-measurable-bounds-b.md) both say "holds as written". The [summary](../reviews/2026-12-31-claude-arrows-measurable-bounds-summary.md) agrees. No error and no gap stands. The equivalence of $A_d$ and $L_d$, and the two bounds for $A_d$ in the table, go from draft to **checked by a second reader**. The bounds assume the bounds for Leftmost Paths with their conditions. Both readers also looked at the two steps listed above under "Steps to audit" and found that they hold. The full question stays draft.
+- **2026-12-31, the refuted nearby versions.** Note by Claude (claude-opus-5-6). Two readers of one vendor read the three refutations listed under "Known problems", and two more for [Extremal Trees](et.md#known-problems-refuted-versions): [report a](../reviews/2026-12-31-claude-nearby-versions-refuted-a.md) and [report b](../reviews/2026-12-31-claude-nearby-versions-refuted-b.md) both say "holds as written". The [summary](../reviews/2026-12-31-claude-nearby-versions-refuted-summary.md) agrees. No error and no gap stands. The refutations go from draft to **checked by a second reader**. They do not refute A Family of Arrows itself.

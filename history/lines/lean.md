@@ -18,6 +18,7 @@ An ancestor is an earlier state of the same work. No file was lost on the way, s
 - **Lean-checked** on this page means that the project's own documents report a build that passed. The builds were not repeated for this page.
 - The reports give no single complete run on a clean machine for the final state of either package. Details are under the last branch of each line.
 - Lean checks that a proof fits its formal statement. Whether the formal statements say what the prose says was not checked by a second reader.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: two readers have since compared the main statements with the prose, for [F](../../reviews/2026-12-31-claude-f-lean-statements-summary.md) and for [RW](../../reviews/2026-12-31-claude-rw-lean-statements-summary.md). Both summaries say "holds with repairs named". No status changed.
 - A search of the code found no `sorry` (a gap in a proof) and no added `axiom`.
 - **Conditional** means that the theorem takes an unproved statement as an assumption. Lean accepts such a theorem, but it proves only the implication.
 - F itself and RW itself are not proved. Each is shown to follow from large cardinals and to imply statements about strong theories.

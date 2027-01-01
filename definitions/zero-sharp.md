@@ -35,4 +35,4 @@ Project notes cited by the atlas for this entry: [Research guide](../results/pro
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
 - **[Delayed deletion](../principles/dd.md)** (DD). Whether DD gives Σ₁ reflection for ZFC + “0♯ exists” is **open**. A criterion and the missing step: [trace bounds](../results/delayed-deletion/lower-bound/DD-trace-bounds.md) (draft).
-- **[Partial Swaps](../principles/partial-swaps.md)** (P). ZFC + “0♯ exists” proves P (draft, [How many destinations?](../results/woodin/partial-swaps/destinations.md)).
+- **[Partial Swaps](../principles/partial-swaps.md)** (P). ZFC + “0♯ exists” proves P ([How many destinations?](../results/woodin/partial-swaps/destinations.md)). Checked by a second reader (Claude, claude-opus-5-6), assuming Silver's theorem and published results of Dimopoulos, Gitman and Nielsen ([summary of two reports](../reviews/2026-12-31-claude-ps-virtually-woodin-summary.md)).

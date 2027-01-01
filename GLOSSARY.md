@@ -16,10 +16,10 @@ All are statements about finite objects, except JI. Unless the last column says 
 | [BM](principles/bm.md) | Boolean matrix copies | How far can a graph copy its own matrices of bits? | line stopped: too close to a model of set theory in disguise |
 | [CD](principles/cd.md) | Bounded descent in Cᵢ terms | How long can a descending list of terms be when the length of its codes is limited? | no lower bound known |
 | Conjecture F | [Simultaneous filtering of Laver rows](principles/laver-filtering.md) | A statement about where the periods of rows in the Laver tables double. | **not** the principle F |
-| [CS](principles/cs.md) | Common-Source Copies | One block of points is copied onto every subset of the same size in a larger block, and scores are kept. | needs less than it was aimed at (draft) |
+| [CS](principles/cs.md) | Common-Source Copies | One block of points is copied onto every subset of the same size in a larger block, and scores are kept. | needs less than it was aimed at (checked by a second reader) |
 | [D](principles/deletion.md) | Deletion | Indices are deleted from a finite table round by round. Some must survive a given number of rounds. | not DD and not D₂; implies UNF (draft) |
 | [D₂](principles/root-descent.md) | Square-root descent | A statement about squares and periods in the Laver tables. | no consistency bound known |
-| [DD](principles/dd.md) | Delayed deletion | Strings of bits, called masks, delete items from a list. | follows from LT (draft); the converse is open |
+| [DD](principles/dd.md) | Delayed deletion | Strings of bits, called masks, delete items from a list. | follows from LT (checked by a second reader); the converse is open |
 | [DS](principles/ds.md) | Insertion on disjoint stars | An insertion rule on finite sets of numbers, drawn from work of Harvey Friedman. | draft |
 | [EC](principles/ec.md) | Rank Exact and Cover | A finite board must contain a copy of itself that preserves certain colorings. | needs less than it was aimed at (draft) |
 | [ET](principles/et.md) | Extremal trees, also Conflicting Trees | A form of RW without a game, about largest families of conflicting trees. | equivalent to RW (draft) |
@@ -33,13 +33,13 @@ All are statements about finite objects, except JI. Unless the last column says 
 | [LT](principles/lt.md) | The Laver period statement | The periods of the first rows of the Laver tables grow without bound. | from the literature; the project's benchmark |
 | [P](principles/p.md) | Bare Triples | F without its second rule. | has an elementary proof: checked by a second reader, assuming parts of earlier notes that are drafts |
 | [PF](principles/pf.md) | Partial Functions | F restated with a finite list of partial functions. | equivalent to F: checked by a second reader (AI agents, reported by the source) |
-| [PS](principles/partial-swaps.md) | Partial Swaps, also Moving words | Letters are moved past the end of a block, one at a time, while a greedily chosen set of words stays the same. | the sources call it P, but it is not Bare Triples; draft |
+| [PS](principles/partial-swaps.md) | Partial Swaps, also Moving words | Letters are moved past the end of a block, one at a time, while a greedily chosen set of words stays the same. | the sources call it P, but it is not Bare Triples; main bounds checked by a second reader (AI), assuming published theorems |
 | [PV](principles/pv.md) | Private Team Prices | Players on a board are offered tokens at prices, and may take only their own. | needs less than it was aimed at (draft) |
 | [Q](principles/q.md) | Marked Quadruples | As F, but one row must visit any four marks. | implies F (Lean-checked, reported by the source). In the Lean package `replay`, Q is [another statement](lean/README.md#the-two-principles-in-brief) |
 | [RW](principles/rw.md) | Replay Windows | A finite game in which the opponent may replay earlier decisions. | has Lean proofs |
 | [S](principles/s.md) | One public game | A simpler relative of RW. | ZFC proves it (draft), so it serves as a control |
 | [SH](principles/sh.md) | Shared Team Prices | PV, but a player may also take tokens of others. | needs less than it was aimed at (draft) |
-| [UNF](principles/unf.md) | Unique normal forms | A finite system of jumps in which undoing jumps always leads from a point to one final point. | draft lower bound; the upper bound is checked by a second reader |
+| [UNF](principles/unf.md) | Unique normal forms | A finite system of jumps in which undoing jumps always leads from a point to one final point. | both bounds are checked by a second reader, each assuming a published theorem |
 | [XM](principles/xm.md) | Crossed Matchings | A board of words is scored, then copied, and the copying map joins the board. The old scores must still be right. | needs less than it was aimed at (draft) |
 
 ## Codes of theories and hypotheses
@@ -95,7 +95,7 @@ Names of large cardinals are marked with "(cardinal)". In these entries an *embe
 - **Conditional theorem**: a theorem that takes an unproved statement as a hypothesis. The Lean lower bound for RW is the main case. [More](lean/README.md#words-used-in-the-tables)
 - **Consistency**: a theory is consistent if no proof from it ends in a contradiction. Written Con(T). [More](definitions/finitary-principle.md#strength-statements)
 - **Consistency strength**: an order between theories. T is at least as strong as S if a weak base theory proves "if T is consistent, then S is consistent". It gives no distance. [More](definitions/finitary-principle.md#strength-statements)
-- **Continuous integration, or CI**: automatic builds on a clean machine, here by GitHub Actions. No build of the Lean packages had been recorded here when this page was written. [More](lean/CI.md)
+- **Continuous integration, or CI**: automatic builds on a clean machine, here by GitHub Actions. The workflow for the Lean packages is prepared and has not run yet. [More](lean/CI.md)
 - **Control**: a variant of a principle that is known to be weak. It shows which rule carries the strength. [Example](principles/s.md)
 - **Critical point**: the first ordinal that an elementary embedding moves. Most large cardinals here are critical points. [More](principles/f.md#definitions)
 
@@ -127,7 +127,7 @@ Names of large cardinals are marked with "(cardinal)". In these entries an *embe
 
 ### H
 
-- **Holds as written, holds with repairs named, gap, wrong**: the four possible verdicts of a second reader's report. A verdict is not itself a status. [More](reviews/README.md#the-four-verdicts)
+- **Holds as written, holds with repairs named, gap, wrong**: the four possible verdicts of a second reader's report. A verdict is not itself a status. [More](reviews/README.md#the-four-verdicts), and [all reviewed claims](reviews/INDEX.md)
 - **Huge (cardinal)**: the critical point κ of an embedding of V such that M contains every sequence of its members of length j(κ). [More](definitions/huge.md)
 
 ### I

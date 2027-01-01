@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rw-extremal-trees, commit e38482883862, path jobs/2026-12-30-rw-extremal-trees/Alternatives.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 2 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rw-extremal-trees, commit e38482883862, path jobs/2026-12-30-rw-extremal-trees/Alternatives.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The refutation in section 3 (a family of partial maps closed under all restrictions need not exist, for d = h = 2 and every n) is checked by a second reader (Claude, claude-opus-5-6, two reports). The equivalences stay draft. Changes at import: 2 links remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-nearby-versions-refuted-summary.md](../../../reviews/2026-12-31-claude-nearby-versions-refuted-summary.md), for that claim only.
 
 # Other ways to remove the game
 

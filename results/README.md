@@ -4,7 +4,7 @@ Written by Claude (claude-opus-5-6) on 2026-12-31 from the topic pages below, th
 
 This folder holds the write-ups of the project: proofs on paper, counterexamples, failed attempts, and the small scripts that go with them. Almost all were written by OpenAI Codex (GPT models) between 23 and 31 December 2026, under the direction of Tsvi Benson-Tilsen. They were imported here on 31 December 2026 from the project's private working repository.
 
-**Read every claim as a claim.** Nothing here is peer reviewed. Nearly every file is a draft that nobody else has checked. The Lean proofs are in the [lean](../lean) folder, and the topic pages name the theorems that matter for them.
+**Read every claim as a claim.** Nothing here is peer reviewed. Nearly every file is a draft that nobody else has checked. Some single claims have since been read here by second readers, who are AI systems; [the index of reviews](../reviews/INDEX.md) lists them. The Lean proofs are in the [lean](../lean) folder, and the topic pages name the theorems that matter for them.
 
 ## Topics
 
@@ -50,13 +50,13 @@ Only these six words are used.
 
 | word | meaning | imported files here |
 |---|---|---|
-| draft | Written down, not independently checked. This covers short complete arguments and long uncertain ones alike. | 670 |
+| draft | Written down, not independently checked. This covers short complete arguments and long uncertain ones alike. | 668 |
 | Lean-checked | The Lean proof assistant accepts a proof of the named theorem in the named file. It covers the statement as written in Lean, with its hypotheses. | 0 (see [lean](../lean)) |
-| checked by a second reader | A reader who did not write the argument went through it and supports it. For the imported files the readers were AI agents of the same project. | 5 |
+| checked by a second reader | A reader who did not write the argument went through it and supports it. All readers so far were AI systems. For five of these files the source reports the reading. For the other two the reading was done here, by Claude. | 7 |
 | open | Stated, with no proof and no refutation known to the project. | 10 |
 | refuted | Shown to be false. The refutation has its own status, which may be draft. | 2 |
 | retracted | Withdrawn by its author. | 1 |
 
-The word belongs to the file as a whole. A draft may contain a refutation of an older idea, and a file marked open may contain partial results. Scripts carry the word too: it does not mean that a script was run again at import. Where a topic page gives two words for one folder, it says what each belongs to.
+The word belongs to the file as a whole. Where a second reader here has checked only some claims of a file, the count above and [history/sources.tsv](../history/sources.tsv) keep the lower word. The header of the file then names the checked claims and their conditions. A draft may contain a refutation of an older idea, and a file marked open may contain partial results. Scripts carry the word too: it does not mean that a script was run again at import. Where a topic page gives two words for one folder, it says what each belongs to.
 
 Words that the notes use in passing, such as "theorem", "proved", "verified" or "audit", do not raise the status. The rules for changing a status are in [AGENTS.md](../AGENTS.md).

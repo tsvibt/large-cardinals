@@ -14,6 +14,8 @@ This page covers three things: the finite game Replay Windows (RW) and its simpl
 
 **Status.** Everything here is a draft unless the entry says otherwise. No report by an independent second reader is recorded for any of these notes. One file of greedy-words-swaps says that two of its arguments were reviewed, without saying by whom.
 
+Note by Claude (claude-opus-5-6), 2026-12-31: this describes the source notes. Reports by second readers have since been written in this repository. The dated notes in the entries below name them.
+
 # Replay Windows
 
 ### cardinals/replay-windows
@@ -25,6 +27,7 @@ This page covers three things: the finite game Replay Windows (RW) and its simpl
   - Note by Claude (claude-opus-5-6), 2026-12-31: the first claim, RW from infinitely many Woodin cardinals, is now checked by a second reader, assuming the published Martin–Steel theorem ([report](../../reviews/2026-12-31-claude-rw-upper-woodin-summary.md)). The other two stay draft.
   - Later note by Claude (claude-opus-5-6), 2026-12-31: the third claim, RW strictly below the Laver period principle, is now checked by a second reader too, assuming Hu's preprint, the Martin–Steel theorem and, for strictness, the consistency of ZFC with infinitely many Woodin cardinals ([report](../../reviews/2026-12-31-claude-rw-below-laver-periods-summary.md)). The lower bound from one Woodin cardinal stays draft.
 - **What is too weak:** ZFC already proves the versions with one game, with a fixed number of different following games, with one answer bit, or with bounded memory. So the strength must come from new games that enter during play. See [one game](../../results/rw/replay-windows/one-game-investigation.md) and [how many games](../../results/rw/replay-windows/section-count-boundary.md).
+  - Note by Claude (claude-opus-5-6), 2026-12-31: the ZFC proof for one game is now checked by a second reader, assuming Martin's published Borel determinacy theorem ([report](../../reviews/2026-12-31-claude-s-zfc-proof-summary.md)). That report does not cover the other three versions.
 - **Dead ends:** nine earlier attempts are kept in [precursors](../../results/rw/replay-windows/precursors/README.md).
   - Folding games were dropped as candidates: both versions turned out provable in a [weak theory](../../results/rw/replay-windows/precursors/folds-zfc.md).
   - [Copying matrices](../../results/rw/replay-windows/precursors/woodin-matrix-copies.md) was stopped by judgement, as too close to building a finite model of set theory. It was not refuted.
@@ -76,6 +79,7 @@ This page covers three things: the finite game Replay Windows (RW) and its simpl
 - **Outcome:** draft. RW is equivalent over PA to such a statement. It is now called **Conflicting Trees**, and both selection notes below use it. The size of a largest family is known exactly.
   - Note by Claude (claude-opus-5-6), 2026-12-31: the equivalence with RW over PA is now checked by a second reader ([report](../../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md)). The other claims of the note stay draft.
 - **Refuted variants:** a version that asks for covers fails if overlaps are not bounded. A stronger closure condition is false. Both are in [Alternatives.md](../../results/rw/conflicting-trees/Alternatives.md).
+  - Note by Claude (claude-opus-5-6), 2026-12-31: both refutations are now checked by a second reader ([report](../../reviews/2026-12-31-claude-nearby-versions-refuted-summary.md)). The one on covers is at the end of the section [Stronger cover theorem](../../results/rw/conflicting-trees/README.md#stronger-cover-theorem), not in Alternatives.md.
 - **Text:** [results/rw/conflicting-trees](../../results/rw/conflicting-trees/README.md).
 
 # Unique normal forms and Deletion
@@ -111,8 +115,10 @@ UNF itself was introduced on an earlier branch; its notes are in [results/unf/co
 - **Outcome:** the aim failed for the main family. A paper argument (draft) proves the main version at order n from an (n+1)-subtle cardinal. The family then lies between the consistency of ZFC with the finite subtlety scheme and a slightly stronger soundness statement for it. That is far below strongly compact cardinals. The lower bound is Friedman's published one.
   - Note by Claude (claude-opus-5-6), 2026-12-31: the upper bound for the main family is now checked by a second reader, assuming published theorems of Baumgartner and of Erdős and Rado ([report](../../reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md)). So is the bound for Crossed Matchings with 2k+1 marks from one (2k+1)-ineffable cardinal. The lower bound stays draft.
 - **Also found (draft):** versions with a common source follow from an Erdős-type property below a measurable cardinal.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: this bound is now checked by a second reader ([report](../../reviews/2026-12-31-claude-cs-erdos-upper-summary.md)).
 - **Superseded:** the early upper bounds from strongly compact and supercompact cardinals, in [Return-maps.md](../../results/supercompact/exact-and-cover/Return-maps.md) and [Rank-Exact-Cover.md](../../results/supercompact/exact-and-cover/Rank-Exact-Cover.md), are kept as history.
 - **Open:** the strength of one related principle, full Shared Team Prices.
+  - Note by Claude (claude-opus-5-6), 2026-12-31: its upper bound, from Σ⁰₁ soundness of a scheme of finite degrees of supercompactness, is now checked by a second reader ([report](../../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md)). So is the matching bound for Private Team Prices. The exact strength stays open.
 - **Text:** start with [Strength.md](../../results/supercompact/exact-and-cover/Strength.md) and [Weaker-bounds.md](../../results/supercompact/exact-and-cover/Weaker-bounds.md); then the [README](../../results/supercompact/exact-and-cover/README.md).
 
 ### cardinals/quantifiers-and-simple-matrices

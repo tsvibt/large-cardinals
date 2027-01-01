@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/virtual-woodin-partial-swaps, commit ac280d448445, path jobs/2026-12-31-virtual-woodin-partial-swaps/virtual.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 3 links remapped, description of internal commit searches restated. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/virtual-woodin-partial-swaps, commit ac280d448445, path jobs/2026-12-31-virtual-woodin-partial-swaps/virtual.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for three claims, which are checked by a second reader (Claude, claude-opus-5-6), assuming published results of Dimopoulos, Gitman and Nielsen: T_m proves P_m (section 3); ZFC proves that P_m implies Con(T_(m−1)) (sections 4 and 5); ZFC proves that P is equivalent to Con(T_fin) (section 6). Changes at import: 3 links remapped, description of internal commit searches restated. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-ps-virtually-woodin-summary.md](../../../reviews/2026-12-31-claude-ps-virtually-woodin-summary.md), for those three claims only.
 
 # Partial swaps and virtually Woodin cardinals
 

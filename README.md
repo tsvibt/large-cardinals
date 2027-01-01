@@ -1,6 +1,6 @@
 # Finite principles related to large cardinals
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from the index pages of this repository's folders and the pages in `principles/`. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from the index pages of this repository's folders, the pages in `principles/` and the summaries in `reviews/`. Not peer reviewed.
 
 Some questions about finite objects, such as tables, trees, words and games, seem to need very large infinities to answer. This repository collects such questions, and attempts to prove how much infinity each one needs.
 
@@ -23,19 +23,24 @@ The two bounds usually differ, and then the exact strength is unknown. A princip
 
 | what | how much | status |
 |---|---|---|
-| [Principles](principles/README.md) with a page | 28: 26 of this project, 2 from the literature | nearly all bounds are draft |
-| [Write-ups](results/README.md) and their scripts | 688 imported files in 15 topics | 670 draft, 10 open, 5 checked by a second reader (an AI system), 2 refuted, 1 retracted |
-| [Lean proofs](lean/README.md) | 3 packages, about two principles and close variants | Lean-checked as the sources report; **not yet rebuilt in this repository's continuous integration** |
-| [Reports by second readers](reviews/README.md) made in this repository | none yet | |
+| [Principles](principles/README.md) with a page | 31: 29 of this project, 2 from the literature | most bounds are draft; some are checked by a second reader (an AI system) |
+| [Write-ups](results/README.md) and their scripts | 688 imported files in 15 topics | by file: 668 draft, 10 open, 7 checked by a second reader (an AI system), 2 refuted, 1 retracted. Some files marked draft hold single claims that are checked |
+| [Lean proofs](lean/README.md) | 3 packages, about two principles and close variants | Lean-checked as the sources report. **The automatic build is prepared here and has not run yet** |
+| [Claims reviewed in this repository](reviews/INDEX.md) | 38, each read by two AI readers (Claude models) | combined verdicts: 29 "holds as written", 9 "holds with repairs named". More reviews are being added; the linked table has the current count |
 
-**Draft** means a written argument that nobody has independently checked. It may be wrong. The other status words are explained in [the results page](results/README.md#status-words).
+**Draft** means a written argument that nobody has independently checked. It may be wrong. "Holds as written" is the verdict of a report and not a status: some claims with that verdict stay draft, because they rest on other drafts. The status words are explained in [the results page](results/README.md#status-words).
 
-**What Lean covers.** Lean is a program that checks every step of a proof written in its language. The Lean proofs are about [Full-Domain Triples](principles/f.md) (F) and [Replay Windows](principles/rw.md) (RW). They do not prove F or RW outright. As the sources report, Lean has accepted these:
+**What Lean covers.** Lean is a program that checks every step of a proof written in its language. The Lean proofs are about [Full-Domain Triples](principles/f.md) (F) and [Replay Windows](principles/rw.md) (RW). They do not prove F or RW outright. As the sources report, Lean has accepted the proofs listed below. The workflow that would rebuild them [in the open](lean/CI.md) has not run yet, so no build in this repository confirms it.
 
 - A cardinal assumption near "2-huge" proves F. In the other direction, F implies that ZFC with an iterated form of Mahlo cardinals is sound for statements that a search succeeds. These two bounds are very far apart.
 - Infinitely many Woodin cardinals give RW. In the other direction, RW implies that ZFC with one Woodin cardinal is consistent, but **only if** a theorem of Koellner and Woodin is taken as an unproved hypothesis.
 
-The drafts on paper claim much more than this. No second reader has recorded a comparison of the Lean definitions with the statements in words.
+The arguments on paper claim much more than this.
+
+**Do the Lean statements say what the words say?** Two AI readers compared them for the main theorems, and a summary combines their reports. They read statements and definitions. They did not read the proofs or run a build.
+
+- [For F](reviews/2026-12-31-claude-f-lean-statements-summary.md), four theorems: holds with repairs named. No error was found. One gap stands, in the words: inside Peano arithmetic, Lean uses a slightly different sentence for "the theory is sound for such statements" than the page for F describes.
+- [For RW](reviews/2026-12-31-claude-rw-lean-statements-summary.md), three theorems: holds with repairs named. No error and no gap stands. Seven points of wording on the page for RW do.
 
 **What failed.** Most early candidates did. Some examples:
 
@@ -46,7 +51,7 @@ The drafts on paper claim much more than this. No second reader has recorded a c
 
 No principle that has a page here is refuted. Refuted variants are listed on the pages, and failed attempts in [the history](history/README.md).
 
-**What is open.** No principle of this project has an exact strength that is checked by Lean. For F it is open whether one huge cardinal suffices. It is also open whether ZFC alone proves F, or RW.
+**What is open.** No principle of this project has an exact strength that is checked by Lean. F and RW are themselves open: each is proved only from large cardinals. For F it is open whether one huge cardinal suffices. If ZFC is consistent, ZFC alone does not prove F, because F implies the consistency of ZF (Lean-checked, as the sources report). The same would follow for RW from its lower bound, which is a draft on paper and conditional in Lean.
 
 ## Where to start
 
@@ -66,9 +71,9 @@ No principle that has a page here is refuted. Refuted variants are listed on the
 - [history/](history/README.md): what was tried, in order, and what became of it.
 - [literature/](literature/README.md): reviews of published work.
 - [site/](site/README.md): the atlas, as a static web site.
-- [reviews/](reviews/README.md): reports by second readers, and how to write one.
+- [reviews/](reviews/README.md): reports by second readers, and how to write one. [The index](reviews/INDEX.md) lists every reviewed claim with its verdicts.
 - [ledger/](ledger/README.md): who is working on what.
-- `tools/`: [the check](tools/check.py) that runs before every push, and [a preview server](tools/preview.py) for the site.
+- `tools/`: [the check](tools/check.py) that runs before every push, [a preview server](tools/preview.py) for the site, and [the script](tools/reviews_index.py) that rebuilds the index of reviews.
 - [AGENTS.md](AGENTS.md): the rules for the AI agents that work here.
 
 ## The atlas

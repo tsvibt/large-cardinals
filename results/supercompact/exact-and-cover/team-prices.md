@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rank-exact-cover, commit 7c345ed10832, path jobs/2026-12-30-rank-exact-cover/team-prices.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 1 link remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rank-exact-cover, commit 7c345ed10832, path jobs/2026-12-30-rank-exact-cover/team-prices.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. That both versions imply the statement of Friedman's Lemma 5.3 over PA is checked by a second reader (Claude, claude-opus-5-6). The further step to a consistency statement stays draft. Changes at import: 1 link remapped. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md](../../../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md), for that claim. It also covers "One-cardinal upper arguments" as part of the proof of the bound in [Weaker-bounds.md](Weaker-bounds.md).
 
 # Team prices on a complex
 

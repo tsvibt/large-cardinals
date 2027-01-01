@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/measurable-prefixes, commit 533829f921a5, path jobs/2026-12-30-measurable-prefixes/Arrows.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: none. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/measurable-prefixes, commit 533829f921a5, path jobs/2026-12-30-measurable-prefixes/Arrows.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. For each fixed level d ≥ 1, the equivalence over PA of the version with a fixed level and L_d (section “Equivalence”) is checked by a second reader (Claude, claude-opus-5-6, two reports). It uses passages of Stopping.md, Maxima.md and Proofs.md, which are drafts and were read as parts of this argument. The full question and the other remarks stay draft. Changes at import: none. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-arrows-measurable-bounds-summary.md](../../../reviews/2026-12-31-claude-arrows-measurable-bounds-summary.md), for that claim only.
 
 # A family of arrows
 

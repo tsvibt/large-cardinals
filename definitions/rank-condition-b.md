@@ -21,7 +21,7 @@ B is stated only with maps between ranks, which are sets. It needs no embedding 
 
 ## Remarks
 
-**Place in the hierarchy (draft).** ZFC + B proves that some rank is a model of ZFC with a [huge](huge.md) cardinal. ZFC with an [almost 2-huge](almost-2-huge.md) cardinal proves that some rank is a model of ZFC + B. If the theories are consistent, this puts B strictly between the two in consistency strength.
+**Place in the hierarchy** (checked by a second reader: two reports, both by Claude, claude-opus-5-6; [summary](../reviews/2026-12-31-claude-f-upper-strength-order-summary.md)). ZFC + B proves that some rank is a model of ZFC with a [huge](huge.md) cardinal. ZFC with an [almost 2-huge](almost-2-huge.md) cardinal proves that some rank is a model of ZFC + B. If the theories are consistent, this puts B strictly between the two in consistency strength.
 
 The project later found weaker sufficient conditions. See [shorter rank embeddings](../results/f/variable-prefixes/README.md) and [rank and extensions](../results/f/rank-and-extensions/README.md). In the first of these notes the letter D names a different hypothesis.
 

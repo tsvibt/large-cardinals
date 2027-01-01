@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-variable-prefixes, commit 9eabcf9c7bd3, path jobs/2026-12-27-f-variable-prefixes/README.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 7 links remapped; one heading renamed. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/f-variable-prefixes, commit 9eabcf9c7bd3, path jobs/2026-12-27-f-variable-prefixes/README.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The order of the hypotheses in §§3 and 6 (B above B₀ above D above S_∀ above S_<ω, in reflection strength) is checked by a second reader (two reports, both by Claude, claude-opus-5-6); strictness assumes that the stronger theory is consistent. That D and S suffice for F stays a draft. Changes at import: 7 links remapped; one heading renamed. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-f-upper-strength-order-summary.md](../../../reviews/2026-12-31-claude-f-upper-strength-order-summary.md), for the order of the hypotheses only.
 
 # Full-domain triples from shorter rank embeddings
 

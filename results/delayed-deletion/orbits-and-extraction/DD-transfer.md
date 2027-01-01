@@ -1,4 +1,6 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/dd-orbits-and-extraction, commit 3489f689484b, path jobs/2026-12-27-cardinals-dd-orbits-and-extraction/DD-transfer.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: none. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/dd-orbits-and-extraction, commit 3489f689484b, path jobs/2026-12-27-cardinals-dd-orbits-and-extraction/DD-transfer.md in the project's private working repository. Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version). Status: checked by a second reader (Claude, claude-opus-5-6; two reports) for the claim of sections 1 to 8: the rank-transfer lemma fails in an explicit ranked monoid of masks, in which every finite subset lies in a finite submonoid solving all ordinary DD squares. The remarks of section 9 are draft. Changes at import: none. Not peer reviewed.
+>
+> Report: [reviews/2026-12-31-claude-dd-rank-transfer-counterexample-summary.md](../../../reviews/2026-12-31-claude-dd-rank-transfer-counterexample-summary.md), for that claim only.
 
 # A counterexample to rank transfer for DD
 

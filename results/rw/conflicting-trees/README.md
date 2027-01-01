@@ -1,6 +1,8 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rw-extremal-trees, commit e38482883862, path jobs/2026-12-30-rw-extremal-trees/README.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for one claim. The claim that PA proves the main theorem on largest families (section "The principle"; proof in sections 1 to 4) equivalent to RW is checked by a second reader (Claude, claude-opus-5-6). Changes at import: 2 links remapped. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/rw-extremal-trees, commit e38482883862, path jobs/2026-12-30-rw-extremal-trees/README.md in the project's private working repository. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft, except for two claims. The claim that PA proves the main theorem on largest families (section "The principle"; proof in sections 1 to 4) equivalent to RW is checked by a second reader (Claude, claude-opus-5-6). The failure of covers with no bound on overlap, for the stronger sibling condition (last paragraph of “Stronger cover theorem”, for d = 2, k = 6 and every n), is checked by a second reader (Claude, claude-opus-5-6, two reports). Changes at import: 2 links remapped. Not peer reviewed.
 >
-> Report: [reviews/2026-12-31-claude-rw-equivalent-forms-summary.md](../../../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md), for that claim only.
+> Report: [reviews/2026-12-31-claude-rw-equivalent-forms-summary.md](../../../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md), for the first claim only.
+>
+> Report: [reviews/2026-12-31-claude-nearby-versions-refuted-summary.md](../../../reviews/2026-12-31-claude-nearby-versions-refuted-summary.md), for the second claim only.
 
 # Replay Windows as an extremal theorem about finite trees
 

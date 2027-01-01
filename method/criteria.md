@@ -79,7 +79,7 @@ The project looks for short questions about finite objects whose answers need la
 
 14. **Strictly below the Laver period statement.** *(Guidance, in line with his direction.)* A new candidate that implies the benchmark is set aside as a target. One that turns out equivalent to it adds length and no new strength. A proof that the benchmark implies the candidate leaves open whether the candidate is strictly weaker.
     - *Why:* the strength of the benchmark is already described. The aim is to represent other strengths.
-    - *Example:* the benchmark implies delayed deletion, by a draft argument. Whether the converse holds is **open**.
+    - *Example:* the benchmark implies delayed deletion, by an argument checked by a second reader ([report](../reviews/2026-12-31-claude-dd-laver-upper-pa-lower-summary.md)). Whether the converse holds is **open**.
     - *Limit:* this is a target for new candidates only. A proof that a known principle implies the benchmark is a result worth having, and one is being looked for in the case of delayed deletion.
 
 ## Its place among known results
