@@ -10,7 +10,7 @@ other vendor: yes
 claim: F yields, by finite combinatorics, arbitrarily high and long chains of columns with two nested copies, and a system of finite records on them. If a false halting assertion were provable, these would give an arithmetically defined structure with full comprehension and induction, whose numbers cannot satisfy that assertion.
 verdict: holds as written
 
-The verdict covers sections 1 to 4 of the first file, the construction in its section 6A, and the revisions, L1 and L2 of the second file. The two files are read together, and with sections 5 to 8 of [Hu's preprint](https://hexagonmath.org/pdf/2612.03816v1), which the argument uses by reference. Without that preprint the text is not a complete proof. This report changes no status. That step is left to the coordinating job.
+The verdict covers sections 1 to 4 of the first file, the construction in its section 6A, and the revisions, L1 and L2 of the second file. The two files are read together, and with sections 5 to 8 of [Hu's preprint](https://hexagonmath.org/pdf/2612.03816v1), which the argument uses by reference. Without that preprint the text is not a complete proof. This report changes no status. That step is left to a later job.
 
 Errors: 0. Gaps: 0. Minor points: 7.
 

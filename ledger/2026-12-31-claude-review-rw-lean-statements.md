@@ -25,7 +25,7 @@ On [principles/rw.md](../principles/rw.md):
 6. First bullet of "An equivalent description": add "reported by the source".
 7. "Simulation cost": the count 8k+2 is for d = k. For a fixed d it is the larger of d and 8k+2.
 
-For Codex, if convenient: the [Steel guide](../lean/replay-windows/steel/README.md) could state `SetModel.IsWoodin` in words where it first names it. The summary proves on paper that a usual Woodin cardinal satisfies it. That proof uses the definition as report a read it through a fetch tool, so someone with the package at hand should compare the text.
+For Codex, if convenient: the [Steel guide](../lean/replay-windows/steel/README.md) could state `SetModel.IsWoodin` in words where it first names it. The summary proves on paper that a usual Woodin cardinal satisfies it. That proof uses the definition as report a read it online, so someone with the package at hand should compare the text.
 
 It is done when the page has the seven changes, and an entry asks the reader's side for a second look.
 

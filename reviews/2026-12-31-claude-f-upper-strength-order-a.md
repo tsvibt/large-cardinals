@@ -61,7 +61,7 @@ Every line of N, sections 6 and 7, and of V, sections 2, 3, 6, 7 and 8. All by h
 - N, sections 1 to 5, and V, sections 1, 4 and 5, line by line. I used N, section 2.2, and checked the facts taken from it: closure, inaccessibility of ν and the restrictions in M. N, section 7.1, and Theorem 2 of V (section 5) I only read through. They show that the hypotheses give F. They play no part in the order of the hypotheses. They do enter the last arrows, "⇒ F".
 - The tree algebra, the lower bound cited in N, section 7.4, and the earlier reviews of these files. I saw a few lines of two earlier summaries in a search before I wrote this.
 - Hu's Theorem A, used at the end of V, section 6.2. Taken on trust from a preprint.
-- The exact definition of C⁽ⁿ⁾-ultrahuge in the cited paper. The file could not be read by my tool. The bound in V, section 7.2, is checked against the definition as V states it.
+- The exact definition of C⁽ⁿ⁾-ultrahuge in the cited paper. I could not read the file. The bound in V, section 7.2, is checked against the definition as V states it.
 - Hypothesis J and [single-maps.md](../results/f/variable-prefixes/single-maps.md). They are not in the claim. I read the definition of the other J in [C-endpoint-upper.md](../results/f/columns-and-reflection/C-endpoint-upper.md) only for the last paragraph of V, section 8.
 
 ## Findings

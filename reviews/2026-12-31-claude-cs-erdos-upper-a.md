@@ -89,4 +89,4 @@ All six are minor. They ask for a clearer sentence and do not affect the verdict
 
 About 95 percent that the argument is correct as written, and a little higher that the statement is true. The PA reduction and the Cover proof are the surest parts. What would change my mind is a fault in the transfer step of Exact, section 4. Examples are a score decision that is not invariant under the finite permutations, or a code for an incoming inverse that the outgoing map moves in more than its first entries. I looked for both and found neither.
 
-This report changes no status. The brief for this reading left that to a later step.
+This report changes no status.

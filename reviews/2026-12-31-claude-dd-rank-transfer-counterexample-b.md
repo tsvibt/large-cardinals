@@ -10,7 +10,7 @@ other vendor: yes
 claim: ZFC proves that there is a countable ranked monoid of masks with all the simultaneous transport laws in which a failure to fix projected replies does not pass to an answer or to any row of lower rank, while every finite subset lies in a finite submonoid solving all ordinary DD squares
 verdict: holds as written
 
-No error and no gap. Three minor points of wording. This request did not allow changes to a status, so the `Status:` and `Report:` lines of the result are untouched.
+No error and no gap. Three minor points of wording. The `Status:` and `Report:` lines of the result are untouched.
 
 ## The claim as I understood it
 

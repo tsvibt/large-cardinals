@@ -10,7 +10,7 @@ other vendor: yes
 claim: PA + F proves uniform arithmetic Σ⁰₁ reflection for ZFC + "there is an extendible cardinal". This is statement (1) of the file. Before forcing, the argument produces a model of ZF that contains, as a set, an elementary embedding between ranks, statement (7).
 verdict: holds as written
 
-The verdict is conditional. It assumes the two-copies interpretation and its comparison of labels (see "What the result depends on"), which this reader was told to assume. It covers the basic bound (1) only. It does not cover the strengthening in §9. No status was changed with this report.
+The verdict is conditional. It assumes the two-copies interpretation and its comparison of labels (see "What the result depends on"), which this reader assumed. It covers the basic bound (1) only. It does not cover the strengthening in §9. No status was changed with this report.
 
 ## The claim in this reader's words
 

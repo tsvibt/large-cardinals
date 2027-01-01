@@ -101,4 +101,4 @@ About 97 percent for part (1), helped by the separate Lean proof of the same equ
 
 What would change it: an error in Hu's direction from LT to reflection, which would remove the support for both (2) and (3); an error in the upper bound for RW; or a mismatch between the order of moves in RW and in Q that I read wrongly.
 
-No status was changed. The task for this report excluded that.
+No status was changed.

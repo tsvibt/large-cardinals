@@ -106,4 +106,4 @@ No errors and no gaps. Four minor points of exposition. None affects the proof.
 
 About 93 percent that the claim is correct and that the argument proves it as written. The likeliest place for an overlooked error is the finite cut, where many requests interact. A concrete board on which a request at height L forces a new face of height at least L would change the verdict. So would an offer on the cut board that is absent on the infinite one.
 
-This report changes no status line, because the job's brief excluded that.
+This report changes no status line.

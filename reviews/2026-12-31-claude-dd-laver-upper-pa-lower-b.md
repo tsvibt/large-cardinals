@@ -91,4 +91,4 @@ About 96 percent that sections 1 to 6 prove the claim, given Freund's theorem. W
 
 No other result in this repository. Outside it: Freund's Theorem 3.12 (published on arXiv), for the last step to reflection only. The bound that every board for L passes has width above 2^{F_α(n)} does not use it.
 
-The status lines were left unchanged, because this job was asked only to report. The combined verdict belongs in a summary.
+The status lines were left unchanged. The combined verdict belongs in a summary.

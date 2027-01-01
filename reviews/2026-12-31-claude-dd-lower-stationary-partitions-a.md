@@ -10,7 +10,7 @@ other vendor: yes
 claim: PA proves that DD implies uniform arithmetic Σ₁ reflection for T, where T is ZFC with one axiom for each n ≥ 2 saying that arbitrarily large κ satisfy the stationary partition property P_n.
 verdict: holds as written
 
-This verdict takes Hu's preprint as correct where the text says that its argument is unchanged. I read those parts of the preprint, but I did not referee it. The job that asked for this report sets statuses separately, so no status was changed here.
+This verdict takes Hu's preprint as correct where the text says that its argument is unchanged. I read those parts of the preprint, but I did not referee it. No status was changed here.
 
 Links: [the text read](../results/delayed-deletion/lower-bound/delayed-deletion-large-cardinal-bound.md), [the principle page](../principles/dd.md), [Hu's preprint, version 1](https://hexagonmath.org/pdf/2612.03816v1). Below, "H" before a number means that preprint.
 

@@ -81,4 +81,4 @@ About 95 percent that the theorem and this proof are correct. What would change 
 
 No other result in this repository. It depends on Hamkins, Theorem 8, and standard facts about measurable cardinals.
 
-The reader's job did not permit a change of status. The `Status:` and `Report:` lines are left to the job that commits this report.
+This report changes no status. The `Status:` and `Report:` lines are left to the job that commits this report.

@@ -8,11 +8,11 @@ other vendor: yes
 claim: ZFC + D proves F. Over PA, arithmetic reflection for the theory S proves F, and so does arithmetic reflection for the theory J, which asks for one elementary map per marked triple. D, S and J lie below the earlier hypothesis B, and so below an almost 2-huge cardinal, in the order given by reflection.
 verdict: holds as written
 
-Counts: 0 errors, 0 gaps, 4 minor points. The verdict assumes the tree algebra (see "What the result depends on"), as this reading was asked to do.
+Counts: 0 errors, 0 gaps, 4 minor points. The verdict assumes the tree algebra (see "What the result depends on").
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 
-No status line was changed by this reader. The job that asked for the report handles statuses.
+No status line was changed by this reader.
 
 ## The claim as I understood it
 

@@ -117,4 +117,4 @@ About 88 percent that the three assertions hold by these arguments. The remainin
 
 What would change the verdict: a place where the selected bad map depends on more than the tail of its block; a failure of the uniform bound for some coordinate at the start of a new block; or a clause of the certificate that is not arithmetic in the coded data. I looked for each of these and found none.
 
-This report changes no status. The orchestrating job decides on the status lines after both reports are in.
+This report changes no status. The status lines are decided after both reports are in.

@@ -62,7 +62,7 @@ Every step named here was worked through by hand.
 
 ## Not checked
 
-- **The tree algebra.** I took left distributivity, restriction, padding and local finiteness as given, as the assignment allowed. I read sections U1 and U2 of `results/f/full-domain-triples/reports/F-upper-bound-audit.md` for the definitions and did not referee them. The source behind them, `results/delayed-deletion/upper-bound-attempts/DD-generated-filters.md`, was not read.
+- **The tree algebra.** I took left distributivity, restriction, padding and local finiteness as given. I read sections U1 and U2 of `results/f/full-domain-triples/reports/F-upper-bound-audit.md` for the definitions and did not referee them. The source behind them, `results/delayed-deletion/upper-bound-attempts/DD-generated-filters.md`, was not read.
 - **C-endpoint-upper.md outside section 4.** The file was open in full, but only section 4 was checked. The claim does not depend on the rest. The definition of B₀ that the README uses is restated there.
 - **From almost 2-huge to B.** This is in `results/f/exact-structural-reflection/F-almost-2-huge-upper.md`. I read it for the definition of B and did not referee it.
 - **README section 7.2** (long extenders, ultrahuge cardinals) was read as a sketch and not verified. The README says that the main theorem does not use it, and that is right. The published definitions it cites were not looked up.

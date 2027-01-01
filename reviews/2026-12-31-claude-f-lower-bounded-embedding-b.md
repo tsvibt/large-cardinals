@@ -56,7 +56,7 @@ Every step of §§1–6, §8 and §10.2 was read line by line.
 
 ## Not checked
 
-- L and A were read in full as the interface, but not refereed. Their conclusions are assumed, as the task says. S (`F-all-finite-subtleties.md`) was read for §3 only; its descent is not used.
+- L and A were read in full as the interface, but not refereed. Their conclusions are assumed. S (`F-all-finite-subtleties.md`) was read for §3 only; its descent is not used.
 - Hu's preprint ([2612.03816v1](https://hexagonmath.org/pdf/2612.03816v1)): I read §§5.2–9 and 15–16 in the public PDF. I checked the statements used and followed the proofs of Lemmas 15.1, 16.1 and 16.2. I took his arithmetic in PA (§§2, 8.3) on trust.
 - §7 (the measurable fallback), §9 (the correctness scheme), §10.1 and §10.3 were read but not refereed. The claim does not depend on them.
 - The cited works of Solovay, Reinhardt and Kanamori, of Hou and of Bagaria were not looked up. They only name the benchmarks.

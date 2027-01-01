@@ -85,4 +85,4 @@ Nothing else in this repository. §§2 to 5 are self-contained. Only the motive,
 
 About 99 percent for the main claim: two generators, exactly n levels, and the ten-element extension. About 98 percent for the exact counts and lengths. The hand check and two separate programs agree. A failing triple for some n, or an omitted case in the last part of the distributive law in §2, would change the verdict. The operation compares only a few neighbouring positions, so I would expect such a failure to show already for n ≤ 6, where every triple was tested.
 
-I changed no status line. The task for this report excluded that.
+I changed no status line.

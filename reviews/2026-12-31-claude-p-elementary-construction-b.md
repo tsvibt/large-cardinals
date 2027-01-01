@@ -118,7 +118,7 @@ My confidence that P holds with this construction is about 97 percent. For the f
 
 What would change it: a coincidence between two labels of different types that endpoints §4 or §5 misses and that first appears at a later round, or a place in the lift where a row that is not active is treated as active. I looked for both and found neither. A Lean proof of the step from N to 2^N would settle the matter.
 
-This report changes no status line. The job that asked for it reserves that step.
+This report changes no status line. That step is left to the job that collects the reports.
 
 ## What the result depends on
 

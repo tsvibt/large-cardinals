@@ -93,4 +93,4 @@ My verdict would change if Theorem 0.1 had a hypothesis that the abstract omits 
 
 ## Status
 
-I was asked to change no status, so the result file and the principle page are as they were. Whoever combines the reports can set the status.
+I changed no status, so the result file and the principle page are as they were. Whoever combines the reports can set the status.

@@ -10,7 +10,7 @@ verdict: holds as written
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 
-The verdict is conditional on part 1, which I was told to assume and did not referee. No status was changed: this job was told to change none.
+The verdict is conditional on part 1, which I assumed and did not referee. No status was changed.
 
 Short names used here:
 
@@ -19,7 +19,7 @@ Short names used here:
 - **S** is `results/f/full-domain-triples/drafts/F-all-finite-subtleties.md`.
 - **Hu** is the preprint that L adapts, [number 2612.03816v1](https://hexagonmath.org/pdf/2612.03816v1).
 
-A is part of the argument I was asked to read. So I had seen an earlier reader's opinion before I reached mine.
+A is part of the argument read here. So I had seen an earlier reader's opinion before I reached mine.
 
 ## The claim as I understood it
 

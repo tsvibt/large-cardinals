@@ -10,7 +10,7 @@ other vendor: yes
 claim: PA + F proves uniform arithmetic Σ⁰₁ reflection for ZFC + "there is an almost huge cardinal". This is statement (AH) of the file.
 verdict: holds as written
 
-The verdict is conditional. It assumes the bounded embedding note and both parts of the two-copies note, as this reader was told to do. It covers (AH) and the strict comparison in §7. It does not cover the optional extra measurables in §7. No status was changed with this report.
+The verdict is conditional. It assumes the bounded embedding note and both parts of the two-copies note. It covers (AH) and the strict comparison in §7. It does not cover the optional extra measurables in §7. No status was changed with this report.
 
 Count: 0 errors, 0 gaps, 4 minor points.
 
