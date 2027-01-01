@@ -95,6 +95,15 @@ def run(port, build, public, ready=True):
     check({f"review/{slug}.html" for slug in site["pages"]} | notes == set(pages), "reading pages and notes")
     raw = {name: body.count('<code class="tex">') for name, body in pages.items()}
     check(sum(raw.values()) <= 30, f"{sum(raw.values())} formulas shown as TeX source, more than 30")
+    # A sign between two brackets, as in (a*b)*(a*c), keeps its space. Only a sign that stands for itself has none.
+    for name, body in served.items():
+        if name.startswith(("review/", "note/")):
+            tight = re.search(r'\)</mo><mo lspace="0" rspace="0">[^<|]*</mo><mo[^>]*>\(', body.decode())
+        elif name.startswith("data/principles/"):
+            tight = re.search(r'"\)"\],\s*\["mo",\s*\{"lspace":\s*"0",\s*"rspace":\s*"0"\},\s*"[^"|]*"\],\s*\["mo",[^\]]*"\("', body.decode())
+        else:
+            continue
+        check(not tight, f"{name}: a sign without space between two formulas: {tight and tight[0]}")
     for name, body in pages.items():
         check(body.count(zoom) == 1 and "<script" not in body.replace(zoom, ""), name + ": scripts")
         # Where the text comes from is said in plain words at the foot, without the branch and path of the original.

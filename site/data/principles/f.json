@@ -25,7 +25,7 @@
    "reason": "variant"
   }
  ],
- "statement_md": "**Tables.** Let $A$ be a finite set with an element $e$ and a binary operation $*$ such that, for all $x,y,z\\in A$,\n\n$$\n\\begin{aligned}\ne*x&=x,\\qquad x*e=e,\\\\\nx*(y*z)&=(x*y)*(x*z).\n\\end{aligned}\n$$\n\nWrite $x\\preceq y$ if $x*(x*(x*y))=e$. Assume that $\\preceq$ is a total preorder on $A$: it is reflexive and transitive, and $x\\preceq y$ or $y\\preceq x$ for all $x,y\\in A$.\n\nCall $x$ and $y$ equivalent if $x\\preceq y$ and $y\\preceq x$. The *levels* of $A$ are the equivalence classes, ordered by $\\preceq$. Let $\\delta(x)$ be the level of $x$ and put $\\infty=\\delta(e)$. This is the highest level, because $x*e=e$ gives $x\\preceq e$ for every $x$.\n\n**Principle F.** For every integer $k\\ge1$ there are such a table $(A,e,*)$ and levels $m_1<\\cdots<m_k<\\infty$ of it, called *marks*, such that the following two conditions hold.\n\n1. For all marks $a<b<c$ there is $x\\in A$ with\n\n    $$\n    \\delta(x)=a,\\quad \\delta(x*x)=b,\\quad \\delta(x*(x*x))=c.\n    $$\n\n2. For all marks $a<b<c<d$ there is $x\\in A$ that satisfies the three equations of 1 and, in addition, $\\delta(x*y)<d$ for every $y\\in A$ with $\\delta(y)<c$.\n",
+ "statement_md": "**Tables.** Let $A$ be a finite set with an element $e$ and a binary operation $*$ such that, for all $x,y,z\\in A$,\n\n$$\n\\begin{aligned}\ne*x&=x,\\qquad x*e=e,\\\\\nx*(y*z)&=(x*y)*(x*z).\n\\end{aligned}\n$$\n\nWrite $x\\preceq y$ if $x*(x*(x*y))=e$. Assume that $\\preceq$ is a total preorder on $A$: it is reflexive and transitive, and $x\\preceq y$ or $y\\preceq x$ for all $x,y\\in A$.\n\nCall $x$ and $y$ equivalent if $x\\preceq y$ and $y\\preceq x$. The *levels* of $A$ are the equivalence classes, ordered by $\\preceq$. Let $\\delta(x)$ be the level of $x$ and put $\\infty=\\delta(e)$. This is the highest level, because $x*e=e$ gives $x\\preceq e$ for every $x$.\n\n**Principle F.** For every integer $k\\ge1$ there are such a table $(A,e,*)$ and levels $m_1<\\cdots<m_k<\\infty$ of it, called *marks*, such that the following two conditions hold.\n\n1. For all marks $a<b<c$ there is $x\\in A$ with\n\n    $$\n    \\begin{aligned}\n    \\delta(x)&=a,\\\\\n    \\delta(x*x)&=b,\\\\\n    \\delta(x*(x*x))&=c.\n    \\end{aligned}\n    $$\n\n2. For all marks $a<b<c<d$ there is $x\\in A$ that satisfies the three equations of 1 and, in addition, $\\delta(x*y)<d$ for every $y\\in A$ with $\\delta(y)<c$.\n",
  "statement_status": "complete",
  "statement_note": "",
  "statement_source": [
@@ -617,7 +617,7 @@
  "related": [
   {
    "code": "FC",
-   "relation": "equivalent to F; the proof of the direction from FC to F has a gap about the base theory, with a repair proposed",
+   "relation": "equivalent to F; the step from FC to F has a gap about the base theory",
    "over": "PA",
    "how": "paper argument",
    "sources": [
@@ -637,8 +637,8 @@
   },
   {
    "code": "Q",
-   "relation": "implies F, already over $I\\Sigma_1$",
-   "over": "PA",
+   "relation": "implies F",
+   "over": "$I\\Sigma_1$",
    "how": "Lean-checked",
    "sources": [
     "lean/cardinals/Cardinals/Triples/Statements.lean",
@@ -657,7 +657,7 @@
   },
   {
    "code": "LT",
-   "relation": "implies F, assuming Theorem A of a preprint by Hu, which is not checked here; under the same assumption PA does not prove the converse, if ZFC with H(2) is consistent",
+   "relation": "implies F, assuming Theorem A of a preprint by Hu, which is not checked here",
    "over": "PA",
    "how": "paper argument",
    "sources": [

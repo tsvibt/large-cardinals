@@ -163,7 +163,7 @@
   },
   {
    "code": "ET",
-   "relation": "equivalent to FP, since both are equivalent to RW; a statement about largest families of finite trees, without players",
+   "relation": "equivalent to FP, since both are equivalent to RW; about largest families of finite trees, without players",
    "over": "PA",
    "how": "paper argument",
    "sources": [

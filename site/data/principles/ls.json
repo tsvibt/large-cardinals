@@ -14,7 +14,7 @@
  "statement_basis": "cited work read",
  "complexity": {
   "written": "Pi^0_2",
-  "text": "",
+  "text": "For given $k$ and $N$ there are finitely many words, so only the quantifiers over $k$ and $N$ are unbounded.",
   "lower": null,
   "source": []
  },

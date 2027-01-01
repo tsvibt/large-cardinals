@@ -41,6 +41,8 @@ def cases(good):
     yield change("a button without a line under Related", "no line", lambda r: r.update(related=[x for x in r["related"] if x["code"] != "Q"]))
     yield change("a path of a computer", "private", lambda r: r.update(history_md="From /" + "Users/name/file."))
     yield change("the wrong name of the file", "name of the file", lambda r: r.update(code="Q"))
+    yield change("a class without a source or a reason", "complexity.text", lambda r: r["complexity"].update(source=[], text=""))
+    yield change("no class and no reason", "complexity.text", lambda r: r["complexity"].update(written=None, text=""))
     yield change("no statement and no reason", "statement_note", lambda r: r.update(statement_md="", statement_status="not available in the sources"))
 
 
@@ -69,6 +71,32 @@ def run():
                 _, files = build.load_records(sources, made, file.parent)
                 if name != "a script address" or "javascript" in json.dumps(files):
                     raise AssertionError(f"{name}: the build accepts it")
+        # A variant with a difference that has no mark, and a principle without a record.
+        variant = json.loads((SITE / "data/principles/p.json").read_text(encoding="utf-8"))
+        other = file.parent / "p.json"
+        for text in (variant["statement_md"], variant["statement_md"].replace("x*(x*(x*y))=e", "x*(x*y)=e")):
+            file.write_text(json.dumps(good, ensure_ascii=False), encoding="utf-8")
+            other.write_text(json.dumps(variant | {"statement_md": text}, ensure_ascii=False), encoding="utf-8")
+            try:
+                index, _ = build.load_records(sources, made, file.parent)
+            except SystemExit as stopped:
+                if text == variant["statement_md"] or "without a mark" not in str(stopped):
+                    raise AssertionError(f"a difference without a mark: stopped with {stopped}")
+                count += 1
+            else:
+                if text != variant["statement_md"]:
+                    raise AssertionError("a difference without a mark: the build accepts it")
+        codes = build.principle_codes()
+        if len(codes) != 72 or len(set(codes)) != 72:
+            raise AssertionError(f"{len(codes)} principles in the data of the map")
+        try:
+            build.records.complete(index, codes, build.stop)
+        except SystemExit as stopped:
+            if "no record for" not in str(stopped):
+                raise AssertionError(f"a missing record: stopped with {stopped}")
+            count += 1
+        else:
+            raise AssertionError("a missing record: the build accepts it")
     return f"{count} kinds of bad records stop the build"
 
 

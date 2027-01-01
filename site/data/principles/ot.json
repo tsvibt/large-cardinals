@@ -15,7 +15,7 @@
  "statement_basis": "cited work read",
  "complexity": {
   "written": "Pi^0_2",
-  "text": "",
+  "text": "For given $k$ there are finitely many such graphs, and a given finite sequence can be checked, so only the quantifiers over $k$ and the sequence are unbounded.",
   "lower": null,
   "source": []
  },

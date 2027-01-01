@@ -10,6 +10,7 @@ import { implied } from "./list.js";
 import { consequence } from "./layout.js";
 import { literature, projectVariants, reviewGroups, reviewIds } from "../data/literature.js";
 import { glyph } from "./art.js";
+import { classTag } from "./record.js";
 
 const reviewTopics = new Map(reviewGroups.flatMap(([topic, list]) => list.map((id) => [id, topic])));
 const reportsFor = (status) => status === "review"
@@ -70,7 +71,7 @@ export function libraryView() {
     const icon = el("span", "reportIcon");
     icon.append(glyph(p.shape, 33), el("b", "", p.id));
     const main = el("span", "reportMain"), line = el("span", "reportTitle");
-    line.append(el("strong", "", p.name), badge(p.status));
+    line.append(el("strong", "", p.name), ...classTag(p.id), badge(p.status));
     if (p.extra && p.extra.status !== p.status) line.append(badge(p.extra.status));
     const r = p.ranges[0], under = r && (implied[consequence(p, r)] ?? "");
     const placement = !r

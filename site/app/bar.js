@@ -10,6 +10,7 @@ import { kinds } from "./relations.js";
 import { groups, inScope } from "./layout.js";
 import { principles } from "../data/catalog.js";
 import { icon } from "./art.js";
+import { classTag } from "./record.js";
 
 for (const name of [...views, "find", "help"]) $("#" + name).prepend(icon(name));
 
@@ -99,6 +100,12 @@ function section(name, cls, ...items) {
   return part;
 }
 
+function classSample() {
+  const [tag] = classTag("F");
+  tag.classList.add("classSample");
+  return tag;
+}
+
 function mapKey() {
   const key = div("keyColumns"), statuses = div("keyStatuses"), signs = div();
   statuses.append(
@@ -113,6 +120,7 @@ function mapKey() {
     keyItem(el("b", "countSample", "×3"), "", "three entries with the same bars share a box; they need not be equivalent"),
     keyItem(el("b", "foldSample", "+4"), "", "four variants of this cardinal are folded away; press to show them"),
     keyItem(el("span", "hatchSample", "↝"), "", "off scale: placed by topic, and its height means nothing"),
+    keyItem(classSample(), "", "the form of a statement as written: Π begins with “for all” and Σ with “there is”. The lower number counts the unbounded quantifiers that alternate. The raised 0 says that they range over finite objects, and 1 over infinite sets"),
   );
   key.append(
     section(

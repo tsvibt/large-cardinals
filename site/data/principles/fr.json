@@ -191,7 +191,7 @@
   },
   {
    "code": "RW",
-   "relation": "is a comparison only: FR asks that a compatible chain of maps exists, and has no opponent who picks the next query",
+   "relation": "for comparison only; FR has no opponent who picks the next query",
    "over": "",
    "how": "paper argument",
    "sources": [

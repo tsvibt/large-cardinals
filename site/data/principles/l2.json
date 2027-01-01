@@ -65,25 +65,17 @@
    "page": "definitions/n-huge.md"
   }
  ],
- "bounds": [
-  {
-   "status": "proved",
-   "side": "upper",
-   "main": true,
-   "claim": "If for every natural number $n$ there is an $n$-huge cardinal, then L2 holds. The author of the question calls this a known consequence. No proof and no reference is given there.",
-   "base_theory": null,
-   "how": "announced in the literature",
-   "checked": "announced",
-   "assumes": "",
-   "remark": "No proof of it was found in the sources read here.",
-   "at": "hall",
-   "sources": [
-    "periodOrder"
-   ]
-  }
- ],
+ "bounds": [],
  "problems": [],
  "open_questions": [
+  {
+   "text": "Does L2 follow if for every natural number $n$ there is an $n$-huge cardinal? The author of the question calls this known and gives no proof and no reference. None was found in the sources read here.",
+   "at": "hall",
+   "sources": [
+    "periodOrder",
+    "principles/l2.md"
+   ]
+  },
   {
    "text": "Is there a proof of L2 without large cardinals?",
    "at": null,
@@ -111,7 +103,7 @@
  "related": [
   {
    "code": "LT",
-   "relation": "does not follow from L2 over PA, if L2 is true; the argument is a draft and uses Hu's preprint",
+   "relation": "does not follow from L2, if L2 is true; the argument is a draft and uses Hu's preprint",
    "over": "PA",
    "how": "paper argument",
    "sources": [

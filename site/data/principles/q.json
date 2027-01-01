@@ -208,8 +208,8 @@
  "related": [
   {
    "code": "F",
-   "relation": "follows from Q, already over $I\\Sigma_1$",
-   "over": "PA",
+   "relation": "follows from Q",
+   "over": "$I\\Sigma_1$",
    "how": "Lean-checked",
    "sources": [
     "lean/cardinals/Cardinals/Triples/Statements.lean"
@@ -237,7 +237,7 @@
   },
   {
    "code": "P",
-   "relation": "the same question for three marks at a time, with $x*(x*(x*y))=e$ in the preorder; it follows from Q and has a finite construction",
+   "relation": "the same question for three marks at a time, with another preorder; it follows from Q",
    "over": "PA",
    "how": "paper argument",
    "sources": [
@@ -248,7 +248,7 @@
   },
   {
    "code": "LT",
-   "relation": "implies Q, assuming Theorem A of a preprint by Hu, which is not checked here; under the same assumption PA does not prove the converse, if ZFC with one axiom for each finite order of hugeness is consistent",
+   "relation": "implies Q, assuming Theorem A of a preprint by Hu, which is not checked here",
    "over": "PA",
    "how": "paper argument",
    "sources": [

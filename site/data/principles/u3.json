@@ -14,7 +14,7 @@
  "statement_basis": "cited work read",
  "complexity": {
   "written": null,
-  "text": "",
+  "text": "No statement is written here, so its quantifiers were not counted.",
   "lower": null,
   "source": []
  },

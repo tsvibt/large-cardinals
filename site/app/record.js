@@ -1,8 +1,6 @@
 // The record of a principle: fetched once when it is first asked for, and the elements made from its texts.
 // Written by Claude (claude-opus-5-6), 1 January 2027. site/records.py makes the files and has the same list of tags.
-import { data, el, ids, records, sources } from "./core.js";
-import { comparisons, moreSources } from "../data/details.js";
-import { origins, references } from "../data/catalog.js";
+import { data, el, records } from "./core.js";
 
 const mathNS = "http://www.w3.org/1998/Math/MathML";
 const plain = new Set(["p", "strong", "em", "ul", "ol", "li", "a", "span"]);
@@ -38,11 +36,33 @@ function make(node) {
 }
 export const build = (tree) => tree.map(make);
 
-const kept = new Map(), waiting = new Map();
-// What is there already, without waiting: the record, or for an entry without one what the older data says.
-export function ready(item) {
-  return records[item.id]?.file ? kept.get(item.id) : fromOld(item);
+// The class of a statement by its quantifiers, such as Pi^0_2, as it is printed: an upright letter with both numbers.
+const letters = { Pi: "Π", Sigma: "Σ" }, spoken = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+export function classOf(name) {
+  const [, letter, upper, lower] = name.match(/^(\w+)\^(\d)_(\d)$/);
+  return build([["math", {}, ["msubsup", {}, ["mi", { mathvariant: "normal" }, letters[letter]], ["mn", {}, lower], ["mn", {}, upper]]]]);
 }
+// The same as a small frame beside the name of a principle, wherever principles are listed by name. Nothing for an entry
+// whose record gives no class.
+export function classTag(id) {
+  const name = records[id]?.class;
+  if (!name) return [];
+  const tag = el("span", "classTag"), [letter, upper, lower] = name.split(/[\^_]/);
+  tag.append(...classOf(name));
+  tag.setAttribute("role", "img");
+  tag.setAttribute("aria-label", [letter, spoken[upper], spoken[lower]].join(" "));
+  return [tag];
+}
+
+// The same in plain characters, for the text that appears over a name.
+export function classText(id) {
+  const [letter, upper, lower] = records[id]?.class?.split(/[\^_]/) ?? [];
+  return letter ? letters[letter] + "⁰¹"[upper] + "₀₁₂₃₄₅₆₇₈₉"[lower] : "";
+}
+
+const kept = new Map(), waiting = new Map();
+// The record, if it is there already.
+export const ready = (item) => kept.get(item.id);
 export function load(item) {
   const file = records[item.id].file;
   if (!waiting.has(item.id)) {
@@ -55,45 +75,4 @@ export function load(item) {
     }));
   }
   return waiting.get(item.id);
-}
-
-// An entry without a record: its bounds, problems and relatives from the data that draws the map, in the form of a record.
-// The older wording of the statement is left out, because it was never compared with its source line by line.
-const literature = {
-  published: ["proved in the literature", "published"],
-  claim: ["proved in the literature", "claimed in a manuscript"],
-  announced: ["announced in the literature", "announced"],
-};
-const cite = (keys) => keys.map((key) => references[key] ? { ref: key } : { label: sources[key].label, href: sources[key].page });
-export function fromOld(p) {
-  const bounds = [], questions = [], problems = [], related = [], from = cite([p.source, ...(moreSources[p.id] ?? [])]);
-  for (const r of p.ranges) {
-    const cited = cite(r.refs), parts = [["upper", r.top, r.upper], ["lower", r.bottom, r.lower]].filter(([, , text]) => text);
-    parts.forEach(([side, at, text], i) => {
-      const remark = i === parts.length - 1 && r.audit ? [r.audit] : null;
-      if (r.kind === "goal") questions.push({ text: [text], at, sources: cited, remark });
-      else {
-        const [how, checked] = r.kind === "lean" ? ["Lean-checked", "Lean-checked"] : literature[p.status] ?? ["paper argument", "draft"];
-        const conditional = r.conditional && side === "lower";
-        bounds.push({ status: "proved", side, main: true, how, checked, claim: [text], at, sources: cited, remark, conditional });
-      }
-    });
-  }
-  if (p.extra) {
-    const text = [p.extra.title + ". " + p.extra.text], cited = cite(p.extra.refs);
-    if (p.extra.status === "issue") problems.push({ text, kind: "issue in the text", sources: cited });
-    else if (literature[p.extra.status]) {
-      const [how, checked] = literature[p.extra.status];
-      bounds.push({ status: "proved", main: true, how, checked, claim: text, at: null, sources: cited });
-    } else bounds.push({ status: "conjectured", main: true, how: null, checked: null, claim: text, at: null, sources: cited });
-  }
-  const relate = (code, text) => {
-    if (ids[code]?.shape && !related.some((x) => x.code === code)) related.push({ code, text: [text], how: null });
-  };
-  for (const [a, b] of origins) {
-    if (a === p.id) relate(b, "developed from this one");
-    if (b === p.id) relate(a, "this one was developed from it");
-  }
-  for (const code of comparisons[p.id] ?? []) relate(code, "for comparison");
-  return { code: p.id, statement: [], note: [], from, bounds, questions, problems, related, history: [], sources: from, reviews: [] };
 }

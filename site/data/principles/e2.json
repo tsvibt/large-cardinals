@@ -23,7 +23,7 @@
  "statement_basis": "cited work read",
  "complexity": {
   "written": "Pi^0_2",
-  "text": "",
+  "text": "The word $w_t$ can be computed from $w$ and $t$, so only the quantifiers over $w$ and $t$ are unbounded.",
   "lower": null,
   "source": []
  },

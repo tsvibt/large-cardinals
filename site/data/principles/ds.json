@@ -23,7 +23,7 @@
  "statement_basis": "repository text",
  "complexity": {
   "written": "Pi^0_2",
-  "text": "",
+  "text": "For given $d$ and $n$ there are finitely many tables and configurations, so only the quantifiers over $d$, $p$ and $n$ are unbounded.",
   "lower": null,
   "source": []
  },

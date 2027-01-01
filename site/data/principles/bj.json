@@ -23,7 +23,7 @@
  "statement_basis": "repository text",
  "complexity": {
   "written": "Pi^0_2",
-  "text": "",
+  "text": "Whether a given finite system has a play of $h$ blocks is a finite check, so only the quantifiers over $h$ and the system are unbounded.",
   "lower": null,
   "source": []
  },
@@ -121,7 +121,7 @@
  "related": [
   {
    "code": "UNF",
-   "relation": "uses the same copying laws and asks for unique roots and a jump at every earlier point; BJ is not claimed to imply it",
+   "relation": "the same copying laws, with unique roots and a jump at every earlier point; no implication is claimed",
    "over": "",
    "how": null,
    "sources": [
@@ -131,7 +131,7 @@
   },
   {
    "code": "JI",
-   "relation": "uses the same copying laws for one infinite system on the natural numbers; the sources do not compare it with BJ",
+   "relation": "the same copying laws, for one infinite system on the natural numbers",
    "over": "",
    "how": null,
    "sources": [

@@ -5,6 +5,7 @@ import { evidenceButtons } from "./bar.js";
 import { consequence } from "./layout.js";
 import { principles, rows } from "../data/catalog.js";
 import { glyph } from "./art.js";
+import { classTag } from "./record.js";
 
 const project = principles.filter((p) => !p.status);
 const level = new Map(rows.map((r, i) => [r.id, i]));
@@ -75,7 +76,7 @@ function entry(p, twin) {
   };
   if (selected) a.setAttribute("aria-current", "true");
   const name = el("span", "listName"), ranges = el("span", "listRanges");
-  name.append(glyph(p.shape, 24), el("small", "listCode", p.id), el("strong", "", p.name));
+  name.append(glyph(p.shape, 24), el("small", "listCode", p.id), el("strong", "", p.name), ...classTag(p.id));
   ranges.append(...visible(p).map((r) => range(p, r)));
   if (twin) ranges.append(el("span", "listTwin", "same range as " + twin.name));
   a.append(name, ranges);

@@ -23,7 +23,7 @@ Only the Python standard library is used, plus the `markdown` module for the rea
 | `app/bar.js`, `bar.css` | tabs, the row of controls above the chart, and the key, which explains every mark of the map once and is closed at first |
 | `app/map.js`, `map.css` | the strength map, with its row and column sizes |
 | `app/principle.js`, `principle.css` | the panel of a principle: one column with the header, the definition, the strength bounds, the related principles, and folds for the rest |
-| `app/record.js` | loads the record of a principle, builds its text from a fixed list of elements, and makes the same from the older data for a principle without a record |
+| `app/record.js` | loads the record of a principle, builds its text from a fixed list of elements, and makes the small frame with the class of a statement, such as Π⁰₂ |
 | `app/selection.js`, `selection.css` | the panel of a landmark. It hands a principle to `principle.js` |
 | `app/math.css` | formulas, in the atlas and in the reading pages |
 | `app/strip.js`, `strip.css` | the selected entry in short, over the chart on screens up to 1030 px wide |
@@ -36,7 +36,7 @@ Only the Python standard library is used, plus the `markdown` module for the rea
 | `data/principles/<code>.json` | the record of one principle: statement, bounds, relatives, history, sources and reviews. `data/principles/README.md` explains the fields |
 | `data/lean.json` | what the site says about the Lean builds. It has to agree with the lines `CI:` in `lean/README.md` |
 | `data/literature.js` | entries from the literature, with their status |
-| `data/details.js` | extra notes, comparisons and labels for single entries |
+| `data/details.js` | the tags at the lower ends of bars, and the landmarks that stay when their family is folded |
 | `data/news.js`, `data/guide.js` | the news column and the reading guide |
 | `data/sources.json` | one record for each source note: label, title, branch, commit, path |
 | `config.json` | the one switch for links to the repository on GitHub: `"repo_public"` is `true` or `false` |
@@ -53,7 +53,7 @@ The style sheets load in the order base, bar, map, math, selection, principle, s
 1. Add an object to `principles` in `data/catalog.js`. Copy the shape of a neighbour. `top` and `bottom` in a range are ids of landmarks.
 2. Add at least one line to `origins` in the same file. The checks ask for it.
 3. Add the source to `data/sources.json`, and a row to `data/source-map.json`. Ids use letters and digits only.
-4. Write its record (next section). Without one the panel shows the bounds of `data/catalog.js`, and the line "Statement not yet written up here." where there is no statement.
+4. Write its record (next section). The build stops if a principle has none. Where the sources do not fix a statement, the record says what is missing, and the panel shows "Statement not yet written up here."
 5. Add a news item to `data/news.js` if it is news.
 
 The field `summary` of an entry is one sentence about it. No page shows it, and the checks look for it in every view.
@@ -68,7 +68,9 @@ The panel shows what stands in `data/principles/<code>.json`. The name of the fi
 
 - The texts are Markdown with TeX between dollar signs. No HTML, no headings, no web addresses: a link to the literature is a key of `references` in `data/catalog.js`, and a link to a file is its path in this repository.
 - A bound names its landmark by the id of a row on the map. Its status words are checked: only a bound with a Lean theorem can say "Lean-checked", and the build looks for that theorem at the named line.
-- The bars on the map still come from `data/catalog.js` and `data/literature.js`. Change both in the same commit. The checks fail when an end of a bar is not a bound of the record.
+- The bars on the map still come from `data/catalog.js` and `data/literature.js`. Change both in the same commit. The checks fail when an end of a bar is not a main bound of the record, and when a main bound or a Lean bound of the record is at another landmark than the bar. The table `beside` in `checks/atlas.mjs` names the few bounds that may be, each with its reason.
+- `complexity` gives the class of the statement as it is written. It stands beside the name in the panel, in every list of names, in the search, and on the map where the columns are wide enough. The record has to name a source for it, or say in one sentence how it was counted. A record without a class says why.
+- In a variant, `[[differs]]` at the start of a paragraph or list item marks what differs from the base statement of its family. The panel draws a line beside it, with a switch. The build compares the two statements and stops at a difference without a mark. A statement that differs in most places has no marks.
 - The buttons above the name follow from equivalence and equal strength in `related`. Both records of a pair have to say the same.
 - The build stops at an unknown or missing field, a word that is not allowed, a file that does not exist and a formula it cannot read, and names the record. `checks/badrecords.py` tests this.
 

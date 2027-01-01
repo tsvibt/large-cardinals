@@ -2,10 +2,10 @@
 // folds for the rest. What it shows comes from the record of the principle (record.js).
 // Written by Claude (claude-opus-5-6), 1 January 2027.
 import {
-  $, badge, button, controls, describe, detail, div, el, go, hint, ids, lean, literatureTag, memberLink, openReports, records,
+  $, badge, button, controls, describe, detail, div, el, go, hint, ids, lean, literatureTag, memberLink, openReports, prefs, records,
   reference, select, stacked, state, title,
 } from "./core.js";
-import { build, load, point, ready } from "./record.js";
+import { build, classOf, classTag, load, point, ready } from "./record.js";
 import { glyph } from "./art.js";
 
 let drawn, address; // the entry in the panel, and the address it was drawn for
@@ -65,7 +65,7 @@ function header(p) {
     $("#stripDetails").focus({ preventScroll: true });
   }, "small return");
   const names = div("nameLine"), h2 = el("h2", "", p.name);
-  names.append(glyph(p.shape, 28), el("b", "code", p.id), h2);
+  names.append(glyph(p.shape, 28), el("b", "code", p.id), h2, ...classTag(p.id));
   if (row.length) {
     const nav = el("nav", "familyRow");
     nav.setAttribute("aria-label", "Variants and equivalents");
@@ -101,11 +101,28 @@ function block(name, heading) {
   part.append(el("h3", "", heading));
   return part;
 }
+// Blocks that differ from the base statement of the family carry a line at their left. The switch for the lines stands
+// beside the heading, and the choice is remembered.
 function definition(record) {
   const part = block("definitionPart", "Definition");
   if (record.statement.length) {
     const text = div("statementText");
     text.append(...build(record.statement));
+    if (record.base) {
+      const head = div("definitionHead");
+      const show = (on) => {
+        text.classList.toggle("marked", on);
+        b.setAttribute("aria-pressed", String(on));
+      };
+      const b = button("Mark differences from " + record.base, () => {
+        const on = prefs.getItem("differences") === "off";
+        prefs.setItem("differences", on ? "on" : "off");
+        show(on);
+      }, "differences");
+      show(prefs.getItem("differences") !== "off");
+      head.append(part.children[0], b);
+      part.replaceChildren(head);
+    }
     part.append(text);
   } else {
     part.append(texts("", "Statement not yet written up here."));
@@ -143,6 +160,8 @@ function dotted(cls, parts) {
   });
   return line.children.length ? [line] : [];
 }
+// The lower end of a bar that the map draws hollow needs something that is not proved there. The panel says the same.
+const hollow = (b, kind) => b.side === "lower" && ids[drawn].ranges.some((r) => r.conditional && r.kind === kind && r.bottom === b.at);
 function claim(b, kind) {
   const box = div("bound " + kind), head = el("p", "boundHead");
   box.dataset.kind = kind;
@@ -154,9 +173,9 @@ function claim(b, kind) {
   }
   if (head.children.length) box.append(head);
   box.append(texts("boundClaim", ...build(b.claim ?? b.text)));
-  const words = [...(argued[b.checked] ?? [])];
+  const words = b.unread ? ["published result, not confirmed here from the cited text"] : [...(argued[b.checked] ?? [])];
   if (b.reader) words.push(words.pop() + ": " + b.reader);
-  box.append(...dotted("quiet", [b.over && over(b.over), ...words, b.conditional && "conditional"]));
+  box.append(...dotted("quiet", [b.over && over(b.over), ...words, hollow(b, kind) && "conditional"]));
   if (b.assumes) box.append(texts("quiet", "Assumes: ", ...build(b.assumes)));
   if (b.remark) box.append(texts("quiet", ...build(b.remark)));
   if (b.lean) {
@@ -197,7 +216,9 @@ function group(name, heading, list) {
   return [box];
 }
 function strength(record) {
-  const part = block("strengthPart", "Strength bounds"), { bounds } = record;
+  // Where nobody compared the record with the cited work, a published bound is known here only from other texts.
+  const unread = ["repository note", "site entry only"].includes(record.basis);
+  const part = block("strengthPart", "Strength bounds"), bounds = record.bounds.map((b) => ({ ...b, unread: unread && b.checked === "published" }));
   const proved = bounds.filter((b) => b.status === "proved");
   const firm = proved.filter((b) => ["Lean-checked", "checked by a second reader", "published"].includes(b.checked));
   const loose = proved.filter((b) => !firm.includes(b)), drafts = loose.filter((b) => b.checked === "draft").length;
@@ -241,6 +262,7 @@ function relatives(record) {
     if (p) {
       name = memberLink(p, "relativeName");
       name.textContent = p.name;
+      name.append(...classTag(p.id));
     } else name = x.href ? point(el("a", "relativeName", x.name), x.href) : el("span", "relativeName", x.name);
     const text = el("span", "relation");
     text.append(...build(x.text));
@@ -257,11 +279,6 @@ function relatives(record) {
 
 // ---- the folds ----
 
-const classWords = { Pi: "Π", Sigma: "Σ" };
-function classOf(name) {
-  const [, letter, upper, lower] = name.match(/^(\w+)\^(\d)_(\d)$/);
-  return build([["math", {}, ["msubsup", {}, ["mi", { mathvariant: "normal" }, classWords[letter]], ["mn", {}, lower], ["mn", {}, upper]]]]);
-}
 function list(items) {
   const ul = el("ul", "plainList");
   for (const parts of items) {
@@ -280,14 +297,14 @@ function files(p, record) {
   }
   const names = new Map(record.bounds.filter((b) => b.lean).map((b) => [b.lean.file, b.lean.href?.split("#")[0]]));
   for (const [file, href] of names) items.push([say("Lean file: "), href ? point(el("a", "", file), href) : el("code", "", file)]);
-  if (complexity?.written) {
-    const parts = [say("Counting quantifiers: "), ...classOf(complexity.written), say(" as written.")];
+  if (complexity.written) {
+    const parts = [say("Counting quantifiers: "), ...classOf(complexity.written), say(" as written, " + (complexity.stated ? "as a source says." : "counted for this record."))];
     if (complexity.lower) {
       parts.push(say(" Equivalent "), ...over(complexity.lower.over), say(" to a "), ...classOf(complexity.lower.class), say(" statement."));
     }
     if (complexity.text.length) parts.push(say(" "), ...build(complexity.text));
     items.push(parts);
-  } else if (complexity) items.push([say("Counting quantifiers: not yet classified. "), ...build(complexity.text)]);
+  } else items.push([say("Counting quantifiers: not yet classified. "), ...build(complexity.text)]);
   if (record.nature === "model-fragment construction") items.push([say("This statement asks for finite pieces of a model of a theory.")]);
   if (record.writer) items.push([say("Record written by " + record.writer + ".")]);
   const readers = {

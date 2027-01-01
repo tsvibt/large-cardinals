@@ -464,6 +464,12 @@ def load_records(sources, made, folder=SITE / "data/principles"):
     return records.load(folder, tools)
 
 
+def principle_codes():
+    """The code of every principle, from the two files that draw the map."""
+    return (re.findall(r'^ +(?:principle|team)\(\s*"([^"]+)"', read(SITE / "data/catalog.js"), re.M)
+            + re.findall(r'^(?:entry\(\s*(?:"[^"]*"|\w+),|checkText\()\s*"([^"]+)"', read(SITE / "data/literature.js"), re.M))
+
+
 # ---- what is checked before anything is written out ------------------------------------------------------------------
 
 FORBIDDEN = {
@@ -597,7 +603,7 @@ def security(stamp, files, facts, sources, pages):
     lines += ["", "In the scripts:", ""] + [f"- {rule}: `{pattern}`" for rule, pattern in FORBIDDEN.items()]
     lines += ["", "## Storage", "", "Local storage only, no cookies. Every key starts with `cardinals:` and no other key is read. The places:", ""] + [f"- {x}" for x in facts["storage"]]
     lines += ["", "Keys kept: `cardinals:layers`, `cardinals:families`, `cardinals:arrows`, `cardinals:order`, `cardinals:listOrder`, `cardinals:rail`, `cardinals:newsTab`, `cardinals:panelWidths`, "
-              "`cardinals:panelWidthsWithNews`, `cardinals:selectionWidths` (display choices) and `cardinals:zoom:<page path>` (zoom level in percent).",
+              "`cardinals:panelWidthsWithNews`, `cardinals:selectionWidths`, `cardinals:differences` (display choices) and `cardinals:zoom:<page path>` (zoom level in percent).",
               "", "## Other hosts named in the files", "",
               "Nothing is loaded from them. They occur as links that the visitor can click, opened with `rel=\"noopener noreferrer\"`, as text in the notes, or as the SVG namespace name.", ""]
     lines += [f"- {host} ({n})" for host, n in sorted(facts["hosts"].items())]
@@ -644,6 +650,7 @@ def main():
     for name, page in made.items():
         files[name] = page.encode()
     index, panels = load_records(sources, made)
+    records.complete(index, principle_codes(), stop)
     files |= {name: dump(panel).encode() for name, panel in panels.items()}
     # The page needs the names and the addresses. Branch, commit and path of the original stay in data/sources.json.
     shown = {key: {k: source[k] for k in ("label", "title", "later", "page") if k in source} for key, source in sources.items()}

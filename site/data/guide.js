@@ -29,6 +29,10 @@ export const guide = [
     "V is the universe, Vα the sets of rank below α. The critical point of an elementary embedding is the first ordinal it moves. A club is a closed unbounded set. A stationary set meets every club. Class-many means unbounded in the ordinals of the indicated universe.",
   ],
   [
+    "Forms such as Π⁰₂",
+    "The small frame beside a name gives the form of the statement by its quantifiers, exactly as it is written here. Π⁰₁ means “for all numbers”, followed by something that a finite check decides. Π⁰₂ means “for every number there is another”, followed by a finite check. Σ begins with “there is”. A raised 1 in place of the 0 stands for a quantifier over infinite sets. A quantifier with a computable bound does not count. Some statements are equivalent to one of a simpler form. The panel says so under “Data and files”, with the theory in which that is argued. It also says why an entry has no such frame.",
+  ],
+  [
     "Evidence",
     "Select an icon or a bar for the statement, bounds and sources. Select a row for definitions and implications. R₁ denotes uniform Σ₁ soundness and R₂ denotes uniform Π⁰₂ reflection. A label at a shared lower endpoint applies to both colors. The order follows broad strength landmarks. Spacing carries no numerical meaning and nearby rows need not be adjacent in strength.",
   ],

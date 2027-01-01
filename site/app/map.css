@@ -276,6 +276,11 @@
 .head.active > svg {
   color: var(--accent);
 }
+.head > .classTag { display: none; }
+@container atlas (min-width:1890px) {
+  main { --narrowest: 66px; }  /* room for the class, also when the news is open or the map is made narrow */
+  .head > .classTag { display: block; padding: 0; border: 0; line-height: normal; font-size: 11px; }
+}
 .head.active > svg {
   filter: drop-shadow(0 0 5px #77e0bc55);
 }

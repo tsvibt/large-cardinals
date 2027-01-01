@@ -138,15 +138,19 @@ def load(folder, tools):
     for code, (stem, record, stop) in raw.items():
         row, reasons = buttons(code, raw, stop)
         index[code] = {"file": stem, "name": record["name"], "row": row, "why": reasons}
+        if record["complexity"]["written"]:
+            index[code]["class"] = record["complexity"]["written"]
         if record["source_line"]:
             index[code]["line"] = Texts(tools, pages, stop).inline("source_line", record["source_line"])
-        files[f"data/principles/{stem}.json"] = made(record, tools, pages, stop)
-    # A principle without a record of its own still stands in the row of the others, and leads back to them.
-    for code in ORDER:
-        others = [c for c, (_, r, _) in raw.items() if any(b["code"] == code for b in r["buttons"])]
-        if code not in raw and others:
-            index[code] = {"row": [sorted([code, *others], key=ORDER.index)], "why": {c: next(b["reason"] for b in raw[c][1]["buttons"] if b["code"] == code) for c in others}}
+        files[f"data/principles/{stem}.json"] = made(record, tools, pages, stop, raw.get(record["family"], (None, None))[1])
     return index, files
+
+
+def complete(index, codes, stop):
+    """Every principle of the atlas has a record. Without one its panel would have nothing to show."""
+    missing = [code for code in codes if code not in index]
+    if missing:
+        stop("data/principles: no record for " + ", ".join(missing))
 
 
 def shape(record, stop):
@@ -179,6 +183,9 @@ def shape(record, stop):
     for name in (record["complexity"]["written"], lower and lower["class"]):
         if name and not CLASSES.match(name):
             stop("complexity", f"{name!r} is not a class such as Pi^0_2")
+    # The class stands beside the name in every list, so the record has to say where it comes from, or why there is none.
+    if not (record["complexity"]["text"] or record["complexity"]["written"] and record["complexity"]["source"]):
+        stop("complexity.text", "a class needs a source or a reason in words, and a missing class needs a reason")
     for part in ("buttons", "defined_terms", "bounds", "problems", "open_questions", "related", "review"):
         for n, item in enumerate(record[part]):
             fields(item, PARTS[part], f"{part}[{n}].")
@@ -276,7 +283,8 @@ class Texts:
         return made[0][2:]
 
     def marked(self, field, text):
-        """The statement. [[differs]] at the start of a paragraph or list item becomes a class of it."""
+        """The statement. [[differs]] at the start of a paragraph or list item becomes a class of it. An item is marked as
+        a whole, with the formulas in it."""
         # Markdown wants an empty line between an indented paragraph and the next item of its list.
         made = self.tree(field, re.sub(r"^( {4}.*\S.*)\n(?=(?:\d+\.|-) )", r"\1\n\n", text, flags=re.M))
 
@@ -290,11 +298,30 @@ class Texts:
                 node[2] = node[2].lstrip().removeprefix("[[differs]]").lstrip()
             for child in node[2:]:
                 walk(child)
+            if node[0] == "li" and not isinstance(node[2], str) and node[2][1].get("class") == "differs":
+                node[1]["class"] = node[2][1].pop("class")
         for node in made:
             walk(node)
         if "[[" in "".join(map(texts, made)):
             self.stop(field, "[[ is left in the text")
         return made
+
+    def compare(self, field, made, record, base):
+        """A statement with marks: every block without a mark stands word for word in the base statement of the family, up
+        to the name of the principle. So no difference goes without a mark."""
+        def blocks(nodes):
+            for node in nodes:
+                if node[0] in ("ul", "ol"):
+                    yield from node[2:]
+                else:
+                    yield node
+
+        def key(node, code):
+            return json.dumps(node, ensure_ascii=False).replace(f"Principle {code}.", "Principle.")
+        known = {key(node, base["code"]) for node in blocks(Texts(self.tools, self.pages, self.stop).marked(field, base["statement_md"]))}
+        for node in blocks(made):
+            if node[1].get("class") != "differs" and key(node, record["code"]) not in known:
+                self.stop(field, f"differs from {base['code']} without a mark: " + texts(node).strip()[:60])
 
     def link(self, field, name):
         """What the page shows for a source. None for the data of this site, which is no source for a reader."""
@@ -329,9 +356,15 @@ class Texts:
         return [x for n, x in enumerate(made) if x and x not in made[:n]]
 
 
-def made(record, tools, pages, stop):
-    """What the page gets for one principle."""
+def made(record, tools, pages, stop, base):
+    """What the page gets for one principle. `base` is the record of the base principle of its family, if it has one."""
     work = Texts(tools, pages, stop)
+    statement = work.marked("statement_md", record["statement_md"]) if record["statement_md"] else []
+    differs = "[[differs]]" in record["statement_md"]
+    if differs:
+        if not base or base is record:
+            stop("statement_md", "[[differs]] in a principle without a base")
+        work.compare("statement_md", statement, record, base)
 
     def at(where, row):
         if row is not None and not tools.row(row):
@@ -405,12 +438,12 @@ def made(record, tools, pages, stop):
             sources.append(dict(link, href=link["href"].split("#")[0]) if link.get("href", "").startswith(("note/", "review/")) else link)
     lower = record["complexity"]["lower"]
     out = {
-        "code": record["code"], "basis": record["statement_basis"], "statement": work.marked("statement_md", record["statement_md"]) if record["statement_md"] else [],
+        "code": record["code"], "basis": record["statement_basis"], "statement": statement, "base": base["code"] if differs else None,
         "note": work.inline("statement_note", record["statement_note"]) if record["statement_note"] else [],
         "from": work.links("statement_source", record["statement_source"]), "bounds": bounds, "problems": problems, "questions": questions, "related": related,
         "history": work.tree("history_md", record["history_md"]) if record["history_md"].strip() else [], "sources": sources, "reviews": reviews,
         "page": work.link("repo_path", record["repo_path"]) if record["repo_path"] else None,
-        "complexity": {"written": record["complexity"]["written"], "text": work.inline("complexity.text", record["complexity"]["text"]) if record["complexity"]["text"] else [],
+        "complexity": {"written": record["complexity"]["written"], "stated": bool(record["complexity"]["source"]), "text": work.inline("complexity.text", record["complexity"]["text"]) if record["complexity"]["text"] else [],
                        "lower": {"class": lower["class"], "over": theory(work, "complexity.lower.over", lower["over"])} if lower else None},
         "nature": record["nature"], "writer": record["written_by"], "reader": record["second_reader"],
     }

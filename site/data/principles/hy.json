@@ -39,7 +39,7 @@
  "statement_basis": "site entry only",
  "complexity": {
   "written": "Pi^0_2",
-  "text": "",
+  "text": "There are finitely many battles from $T$ with a given number of moves, so only the quantifiers over $T$ and $N$ are unbounded.",
   "lower": null,
   "source": []
  },
@@ -134,7 +134,7 @@
   },
   {
    "code": "BD",
-   "relation": "is a principle on braids; the proof that $\\mathrm I\\Sigma_1$ does not prove BD uses a similar process, in which removing one crossing usually adds new ones",
+   "relation": "a principle on braids; a proof about its strength uses a similar process",
    "over": "",
    "how": null,
    "sources": [

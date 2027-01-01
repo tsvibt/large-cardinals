@@ -14,7 +14,7 @@
  "statement_basis": "cited work read",
  "complexity": {
   "written": "Pi^0_2",
-  "text": "",
+  "text": "For given $R$ only finitely many functions $C$ satisfy the bound, so only the quantifiers over $d$, $r$ and $R$ are unbounded.",
   "lower": null,
   "source": []
  },

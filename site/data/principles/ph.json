@@ -143,7 +143,7 @@
   },
   {
    "code": "KS",
-   "relation": "pairs only, with colors below the smaller endpoint and no bound on the size of the set in terms of its least element; the color may still depend on the smaller endpoint",
+   "relation": "pairs only, with colors below the smaller element and min-homogeneous sets",
    "over": "",
    "how": null,
    "sources": [

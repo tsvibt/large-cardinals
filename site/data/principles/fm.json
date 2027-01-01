@@ -20,7 +20,7 @@
  "statement_basis": "cited work read",
  "complexity": {
   "written": "Pi^0_1",
-  "text": "",
+  "text": "The entries of the final matrix can be computed, so only the quantifier over $r$ is unbounded.",
   "lower": null,
   "source": []
  },

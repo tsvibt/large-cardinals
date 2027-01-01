@@ -19,7 +19,7 @@
  "statement_basis": "cited work read",
  "complexity": {
   "written": "Pi^0_1",
-  "text": "",
+  "text": "For given $k$ and $n$ there are finitely many sets $R$ and $A$, so only the quantifiers over $k$ and $n$ are unbounded.",
   "lower": null,
   "source": []
  },

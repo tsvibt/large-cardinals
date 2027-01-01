@@ -379,6 +379,14 @@ def pieces(items):
     return out
 
 
+def alone(items):
+    """A sign that stands for itself, as in "the order <" or "(A, *)", gets no space around it."""
+    sign = re.compile(r"(<msup>)?<mo>(?:&\w+;|[^<(),;:.&]+)</mo>(?(1)<mo>[^<]*</mo></msup>)")  # also with a star, as in "<^*"
+    before, after = (re.compile(f"<mo[^>]*>[{marks}]</mo>") for marks in ("(,;", "),;"))
+    return [item.replace("<mo>", '<mo lspace="0" rspace="0">', 1) if sign.fullmatch(item)
+            and (n == 0 or before.fullmatch(items[n - 1])) and (n == len(items) - 1 or after.fullmatch(items[n + 1])) else item for n, item in enumerate(items)]
+
+
 def mathml(tex, display=False):
     source = tex.strip()
     tags = re.findall(r"\\tag\{([^{}]*)\}", source)
@@ -387,7 +395,7 @@ def mathml(tex, display=False):
     parser = Parser(re.sub(r"\\tag\{[^{}]*\}", "", source).strip())
     note = f'<annotation encoding="application/x-tex">{html.escape(source, quote=False)}</annotation>'
     if not display and "\\\\" not in parser.tokens:
-        items = parser.row()
+        items = alone(parser.row())
         if not items:
             raise Unsupported("empty")
         parts = pieces(items) if visible("".join(items)) > LONG else [items]

@@ -172,7 +172,7 @@ const words = () => panel().map((n) => n.textContent ?? "").join("");
 const bodyOf = () => $("#detail").querySelector(".principleBody");
 check($("#detail").querySelector("h2") === undefined && panel().find((n) => n.tag === "h2").textContent && bodyOf().attributes["aria-busy"] === "true" && !bodyOf().children.length,
   "the header before the record");
-const { fromOld, load: loadRecord, ready } = await module("app/record.js");
+const { classText, load: loadRecord, ready } = await module("app/record.js");
 for (const p of principles) await loadRecord(p);
 await new Promise((done) => setTimeout(done, 50));
 check(!bodyOf().attributes["aria-busy"] && bodyOf().querySelector(".definitionPart"), "the record arrives");
@@ -346,7 +346,8 @@ for (const direction of ["up", "down"]) {
     const external = literature.includes(p);
     check(!!head.querySelector(".literatureTag") === external, "book tag on " + p.id);
     // The text over a name: code, name, and for the literature the status and the author.
-    check(head.dataset.hint === p.id + " · " + p.name + (external ? "\n" + statusLabels[p.status] + " · " + p.by : "") +
+    const form = classText(p.id);
+    check(head.dataset.hint === p.id + " · " + p.name + (form && " · " + form) + (external ? "\n" + statusLabels[p.status] + " · " + p.by : "") +
       ({ issue: "\nAlso: issue in text", conjecture: "\nAlso: conjecture" }[p.extra?.status] ?? ""), "text over " + p.id);
     if (external) {
       check(key.querySelector(".badge.lit-" + p.status), "frame for " + p.status);
@@ -436,6 +437,7 @@ for (const scope of ["all", "project", "literature", "review"]) {
       once(".head.hasIssue", ".issueMark");
       once(".head.hasConjecture", ".questionMark");
       once(".side", ".hatchSample");
+      once(".classTag", ".classSample");
       once(".foldone", ".foldSample");
       once(".marks", ".samplePin.mini");
       for (const kind of Object.keys(kinds)) once(".edge." + kind, ".edgeKey." + kind);
@@ -948,7 +950,7 @@ for (const [key, [label, url]] of Object.entries(references)) {
   check(label && (/^https:\/\//.test(url) || /^review\/[a-z-]+\.html/.test(url)), "address of " + key);
 }
 
-// The panel of each principle, with its record and without one: the order of the parts, the row of buttons, every
+// The panel of each principle: the order of the parts, the row of buttons, every
 // bound and question of the record once, and links that lead somewhere.
 const site = await (await serve(base + "data/site.json")).json();
 const core = await module("app/core.js"), { showBound } = await module("app/principle.js");
@@ -978,6 +980,15 @@ function panelTest(p, record, where) {
 }
 load("#map/F");
 check($("#mapKey").all().filter(toGitHub).map((n) => n.href).join() === (leanFiles ?? ""), "the Lean packages in the key");
+// Bounds of the records at a landmark where no bar of that kind ends, and why. Any other one is a disagreement.
+const beside = new Map([
+  ["F paper upper rankB", "sharper than the end of the bar, which stays at the landmark that most texts name"],
+  ["F lean lower pcma", "weaker than the end of the bar"],
+  ["F lean lower base", "weaker than the end of the bar"],
+  ["DD paper lower pa", "checked, and weaker than the draft at the end of the bar"],
+  ["LT paper upper I3", "published, and weaker than the later equivalence"],
+  ["LT paper lower pa", "checked, and weaker than the later equivalence"],
+]);
 for (const p of principles) {
   load("#map/" + p.id);
   check(site.records[p.id]?.file && site.records[p.id].name === p.name, p.id + " has a record");
@@ -992,11 +1003,24 @@ for (const p of principles) {
   }
   // The map and the panel say the same: each end of a bar is a bound of that kind in the record.
   const { bounds, questions } = ready(p);
-  const told = [...questions.map((q) => ["goal", "exact", q.at]),
-    ...bounds.map((b) => [b.status !== "proved" ? "goal" : b.how === "Lean-checked" ? "lean" : "paper", b.side, b.at])];
+  const told = [...questions.map((q) => ["goal", "exact", q.at, true]),
+    ...bounds.map((b) => [b.status !== "proved" ? "goal" : b.how === "Lean-checked" ? "lean" : "paper", b.side, b.at, b.main])];
+  // And the other way: a main bound or a Lean bound at a landmark is an end of a bar of that kind.
+  bounds.forEach((b, i) => {
+    const [kind, side, at, first] = told[questions.length + i];
+    if (b.status !== "proved" || !at || !first && kind !== "lean") return;
+    const drawn = p.ranges.some((r) => r.kind === kind && (side !== "lower" && r.top === at || side !== "upper" && r.bottom === at || r.exact && r.top === at));
+    const name = [p.id, kind, side, at].join(" ");
+    check(drawn || beside.has(name), name + ": a bound of the record that the map draws elsewhere");
+    if (!drawn) beside.set(name, true);
+  });
+  // The lower end that the map draws hollow is called conditional in the panel.
+  for (const r of p.ranges.filter((r) => r.conditional)) {
+    check(panel().some((n) => n.matches(".bound") && n.dataset.kind === r.kind && n.dataset.at === r.bottom && n.all().some((x) => x.matches(".quiet") && shape(x).includes("conditional"))), p.id + ": a hollow end is conditional in the panel");
+  }
   for (const r of p.ranges) {
     for (const [side, at] of [["upper", r.top], ["lower", r.bottom]]) {
-      check(!at || told.some(([kind, s, place]) => kind === r.kind && [side, "exact"].includes(s) && place === at), `${p.id}: the ${side} end of its ${r.kind} bar at ${at} is not in its record`);
+      check(!at || told.some(([kind, s, place, first]) => first && kind === r.kind && [side, "exact"].includes(s) && place === at), `${p.id}: the ${side} end of its ${r.kind} bar at ${at} is not in its record`);
       // A tick stands where every main bound of that kind is checked, unless the end is hollow. Elsewhere there is none.
       const main = bounds.filter((b) => b.main && b.status === "proved" && b.at === at && [side, "exact"].includes(b.side) && (b.how === "Lean-checked") === (r.kind === "lean"));
       const sure = r.kind !== "goal" && main.length > 0 && main.every((b) => ["checked by a second reader", "Lean-checked"].includes(b.checked));
@@ -1014,20 +1038,73 @@ for (const p of principles) {
     check(back.includes(p.id) && back.filter((c) => codes.split(" ").includes(c)).join(" ") === codes.split(" ").filter((c) => back.includes(c)).join(" "), p.id + ": one order");
   }
 }
+check([...beside.values()].every((x) => x === true), "the list of bounds beside the bars has one that is no longer needed");
 load("#map/F");
 const rowOf = () => panel().filter((n) => n.matches(".memberId")).map((n) => n.textContent).join(" ");
 check(rowOf() === "F FC PF Q P", "the row of F");
 // The matching bound for a bar: the Lean bound at 2-huge, and not the paper bound.
 showBound("F", "lean", "h2");
 check(panel().filter((n) => n.matches(".found")).map((n) => n.dataset.kind + " " + n.dataset.at).join() === "lean h2", "the bound of a bar");
-const withRecords = { ...core.records };
-for (const p of principles) core.records[p.id] = { ...withRecords[p.id], file: undefined };
-for (const p of principles) {
-  load("#map/" + p.id);
-  panelTest(p, fromOld(p), p.id + " without a record");
-  check(!shape(bodyOf()).includes(p.statement), "the older wording is not shown");
+// The class of each statement beside its name, in the panel, in the lists and in the search. An entry has one, or its
+// record says why not.
+{
+  const marks = { Pi: "Π", Sigma: "Σ" }, names = ["zero", "one", "two", "three", "four"];
+  const plainForm = (tag) => tag && tag.all().filter((n) => ["mi", "mn"].includes(n.tag)).map(shape).join("");
+  const wanted = (p) => {
+    const given = core.records[p.id].class, [letter, high, low] = given?.split(/[\^_]/) ?? [];
+    return given && { text: marks[letter] + low + high, name: [letter, names[high], names[low]].join(" ") };
+  };
+  const same = (holder, p, where) => {
+    const tags = holder.all().filter((n) => n.matches(".classTag")), right = wanted(p);
+    check(tags.length === (right ? 1 : 0), where + ": one class for " + p.id);
+    check(!right || plainForm(tags[0]) === right.text && tags[0].attributes["aria-label"] === right.name, where + ": the class of " + p.id);
+  };
+  let classed = 0;
+  for (const p of principles) {
+    load("#map/" + p.id);
+    const { complexity } = ready(p), files = shape($("#detail").all().find((n) => n.dataset.fold === "files"));
+    check((complexity.written ?? undefined) === core.records[p.id].class, p.id + ": class of the index");
+    check(complexity.written ? complexity.stated || complexity.text.length : files.includes("not yet classified") && complexity.text.length, p.id + ": a class with its reason, or why there is none");
+    check(!complexity.text.length || files.includes(ends(complexity.text)), p.id + ": the reason is in the panel");
+    same($("#detail").querySelector(".principleHead"), p, "panel");
+    for (const line of panel().filter((n) => n.matches(".relative"))) {
+      const other = principles.find((x) => x.id === line.children[0].textContent);
+      if (other) same(line, other, "related to " + p.id);
+    }
+    classed += !!complexity.written;
+  }
+  check(classed === 68, "statements with a class: " + classed);
+  load("#list/F/bounds/down/plg");
+  for (const a of query(".listed")) same(a, principles.find((p) => p.id === a.dataset.entry), "list");
+  load("#literature/LT/bounds/down/plg/-/dra/all/all");
+  for (const a of query(".report")) same(a, principles.find((p) => p.id === a.href.split("/")[1]), "literature");
+  $("#find").onclick();
+  const found = $("#content").all().filter((n) => n.matches(".jump"));
+  check(found.length === principles.length + rows.length, "the search lists everything");
+  principles.forEach((p, i) => same(found[i], p, "search"));
+  check(found.slice(principles.length).every((n) => !n.querySelector(".classTag")), "a landmark has no class");
+  $("#close").onclick();
+  load("#map/F/-/down/plg/-/dra/all");
+  for (const head of query(".head")) check(!head.dataset.members || !head.querySelector(".classTag"), "no class on a box with several entries");
 }
-Object.assign(core.records, withRecords);
+// What differs from the base statement is marked, and the switch is remembered.
+{
+  const marked = principles.filter((p) => ready(p).base), where = () => $("#detail").all().find((n) => n.matches(".differences"));
+  check(marked.map((p) => p.id).sort().join(" ") === "A1 E2 ETW FD FM IM KS P Q SH TD", "variants with marks: " + marked.map((p) => p.id));
+  for (const p of principles) {
+    load("#map/" + p.id);
+    check(!!where() === marked.includes(p), p.id + ": the switch for the differences");
+    check(panel().some((n) => n.attributes.class === "differs") === marked.includes(p), p.id + ": marks");
+    if (where()) check(where().textContent === "Mark differences from " + ready(p).base && where().attributes["aria-pressed"] === "true", p.id + ": on at first");
+  }
+  load("#map/Q");
+  where().onclick();
+  check(where().attributes["aria-pressed"] === "false" && storage.get("cardinals:differences") === "off", "the switch goes off");
+  load("#map/P");
+  check(where().attributes["aria-pressed"] === "false", "and stays off for another entry");
+  where().onclick();
+  check(where().attributes["aria-pressed"] === "true" && storage.get("cardinals:differences") === "on", "the switch goes on");
+}
 
 // A slow answer for an entry that was left is dropped. A failed one can be asked for again.
 const real = globalThis.fetch;
@@ -1070,5 +1147,5 @@ for (const bad of [["script", {}], ["p", { onclick: "x" }], ["p", { style: "x" }
   }
   check(refused, "refused: " + JSON.stringify(bad));
 }
-console.error("Panels of principles: order, rows, bounds, missing records, slow and failed answers passed");
+console.error("Panels of principles: order, rows, bounds, classes, differences, slow and failed answers passed");
 console.error({ notesOfLandmarks: offered.size, sources: Object.keys(sources).length, readingPages: pages.length });

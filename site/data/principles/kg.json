@@ -164,7 +164,7 @@
   },
   {
    "code": "K4",
-   "relation": "also asks for nested finite stages with obligations between them, on tuples of natural numbers and without a shift",
+   "relation": "also asks for nested finite stages, on tuples of natural numbers and without a shift",
    "over": "",
    "how": "announced in the literature",
    "sources": [

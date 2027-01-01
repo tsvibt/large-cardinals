@@ -9,6 +9,7 @@ import {
 import { principles, references, rows } from "../data/catalog.js";
 import { glyph } from "./art.js";
 import { pageScale } from "./panels.js";
+import { classTag } from "./record.js";
 
 const tip = $("#tip");
 document.addEventListener("pointermove", (event) => {
@@ -136,6 +137,7 @@ function find() {
         }, true);
       }, "jump");
       b.append(el("span", "", item.shape ? describe(item) : item.name));
+      if (item.shape) b.append(...classTag(item.id));
       if (reason) b.append(el("small", "", reason));
       if (item.status) b.prepend(literatureTag());
       list.append(b);

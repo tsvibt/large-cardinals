@@ -14,7 +14,7 @@
  "statement_basis": "cited work read",
  "complexity": {
   "written": "Pi^0_2",
-  "text": "",
+  "text": "For given $k$ and $r$ there are finitely many selection tables, and the labels of a finite set can be computed, so only the quantifiers over $k$, $r$, $p$, $A$ and $E$ are unbounded.",
   "lower": null,
   "source": []
  },

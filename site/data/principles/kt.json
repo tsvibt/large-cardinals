@@ -15,7 +15,7 @@
  "statement_basis": "cited work read",
  "complexity": {
   "written": "Pi^0_2",
-  "text": "",
+  "text": "For given $c$ and $n$ there are finitely many such sequences up to isomorphism, so only the quantifiers over $c$ and $n$ are unbounded.",
   "lower": null,
   "source": []
  },

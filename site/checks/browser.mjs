@@ -247,6 +247,8 @@ const tests = {
   parts: "an older address that names the bounds, the statement or the history shows that part; up to 1030 px the page stays at the map",
   barBound: "from 1031 px up: pressing a bar marks its bound in the panel and brings it into view; below, the page stays at the map",
   repository: "the link to the repository on GitHub follows the switch. On: the mark beside the title has its name and its place to press, covers nothing and keeps the header as it was, and the panels, the guide, the key and the notes link to it. Off: nothing of this, and no gap",
+  classes: "the form of a principle, such as \u03a0\u2070\u2082, is beside its name in the panel, and no label on the map is wider than its column or leaves its place, also beside the open news",
+  differences: "the marking of what differs in a variant is on at first, its button turns it off and on without moving the text, and the choice is kept at the next visit",
   touch24: "touch screens: nothing to press is under 24 px wide or high",
   touch36: "touch screens: nothing to press is under 36 px wide or high (advice only)",
 };
@@ -254,7 +256,7 @@ const tests = {
 // Whoever repairs a test adds its screens, or "all". touch36 stays advice.
 const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"], columns: ["all"], news: ["all"], mapTouch: ["all"], strip: ["all"],
   inSight: ["all"], key: ["all"], mapTop: ["all"], newsKeeps: ["all"], newsRemembered: ["all"], newsAddress: ["all"], links36: ["all"],
-  panel: ["all"], parts: ["all"], barBound: ["all"], repository: ["all"] };
+  panel: ["all"], parts: ["all"], barBound: ["all"], repository: ["all"], classes: ["all"], differences: ["all"] };
 const screens = [
   ...[360, 414, 768].map((width) => ({ name: String(width), width, touch: true })),
   ...[1024, 1280, 1440, 1920, 3440].map((width) => ({ name: String(width), width })),
@@ -531,8 +533,8 @@ async function sightTest(screen, view, visit, address) {
   where = `${view} at ${screen.name}`;
   result(screen, view, "newsAddress", !miss.length, miss.join("; "));
 }
-// The panel of a principle: short and long ones, one with a wide formula, from the literature, and one without a statement.
-const panelEntries = ["F", "FC", "FR", "LT", "RW", "CD"];
+// The panel of a principle: short and long ones, one with a wide formula, from the literature, one without a statement, and two whose text marks what differs.
+const panelEntries = ["F", "FC", "FR", "LT", "RW", "CD", "P", "ETW"];
 const panelLook = looking + `
   const panelMiss = (id) => {
     const miss = [], panel = document.querySelector("#detail"), one = (s) => panel.querySelector(s), box = (e) => e.getBoundingClientRect(), name = (e) => e.className || e.tagName;
@@ -618,6 +620,58 @@ async function panelTest(screen, view, visit) {
     if (${wide} && !(globalThis.barsTried >= 2)) miss.push("only " + (globalThis.barsTried ?? 0) + " bars were pressed");
     return miss;`);
   result(screen, view, "barBound", !miss.length, miss.join("; "));
+
+  // The form beside the name, in the panel and, on a very wide map, in the labels.
+  miss = await evaluate(panelLook + `const miss = [], box = (e) => e.getBoundingClientRect(), zoom = globalThis.pageZoom?.() ?? 1;
+    for (const id of ["P", "FR", "RW"]) {
+      await entry(id);
+      const tag = document.querySelector("#detail .principleHead .classTag"), name = document.querySelector("#detail h2");
+      if (!tag || !/^[\u03a0\u03a3\u0394]/.test(tag.textContent)) { miss.push(id + ": no form"); continue; }
+      const r = box(tag), h = box(name);
+      if (!r.width || r.right > box(document.querySelector("#detail")).right || r.bottom < h.top || r.top > h.bottom + 40 * zoom) miss.push(id + ": its form is not beside the name");
+      if (lines(tag).some((l) => Math.abs(l.top - lines(tag)[0].top) > r.height / 2)) miss.push(id + ": its form is broken in two");
+    }
+    const labels = (when) => { for (const e of all("#chart .head")) {
+      const a = box(e), column = box(e.closest(".interval"));
+      const inside = [...e.querySelectorAll("*")].map(box).filter((r) => r.width && r.height && (r.left < a.left - 1.5 || r.right > a.right + 1.5));
+      if (e.scrollWidth > e.clientWidth + 1 || a.right > column.right + 1.5 || a.left < column.left - 1.5) miss.push("wider than its column" + when + ": " + e.textContent);
+    } };
+    labels("");
+    if (${wide}) {
+      document.querySelector("#toggleNews").click();
+      await wait(150);
+      labels(" beside the news");
+      document.querySelector("#toggleNews").click();
+      localStorage.removeItem("cardinals:newsTab");
+    }
+    return miss;`);
+  result(screen, view, "classes", !miss.length, miss.slice(0, 8).join("; "));
+  if (screen.width >= 1920) {
+    await evaluate(`document.querySelector("#chart").scrollLeft = 500; await new Promise((done) => setTimeout(done, 150));`);
+    await picture(`w${screen.name}-labels`);
+  }
+
+  // What differs from the first of the family.
+  await visit("#map/P/-/down/plg/-/dra/all", view);
+  const marks = (wanted, press) => evaluate(panelLook + `const miss = [], $ = (s) => document.querySelector(s);
+    for (let i = 0; i < 40 && $("#detail [aria-busy]") || i < 1; i++) await wait(100);
+    const button = $("#detail .differences"), text = $("#detail .statementText"), part = text?.querySelector(".differs");
+    if (!button || !part) return ["no button, or nothing that differs"];
+    const places = () => [...text.querySelectorAll("p, li, .formula")].map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.width, r.height].map(Math.round).join(); }).join(" ");
+    const state = () => [button.getAttribute("aria-pressed") === "true", getComputedStyle(part, "::before").content !== "none"].join();
+    if (state() !== "${wanted},${wanted}") miss.push("wanted ${wanted}, and the button and the lines are " + state());
+    if (!/Mark differences from /.test(button.textContent) || !button.getBoundingClientRect().height) miss.push("the button says " + button.textContent);
+    if (${press}) { const before = places(); button.click(); await wait(100); if (state() !== "${!wanted},${!wanted}") miss.push("pressed, and it is " + state()); if (places() !== before) miss.push("the text moves"); }
+    return miss;`);
+  miss = await marks(true, true);
+  await picture(`w${screen.name}-differences-off`);
+  await open("#map/ETW/-/down/plg/-/dra/all");
+  miss.push(...await marks(false, true));
+  await picture(`w${screen.name}-differences-on`);
+  await open("#map/P/-/down/plg/-/dra/all");
+  miss.push(...await marks(true, false));
+  where = `${view} at ${screen.name}`;
+  result(screen, view, "differences", !miss.length, miss.join("; "));
 }
 // The links to the repository on GitHub, in the build that `base` names now. Returns what is wrong, and the height of the header.
 async function repositoryTest(screen, visit) {

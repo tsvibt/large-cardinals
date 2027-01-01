@@ -286,7 +286,7 @@
   },
   {
    "code": "BJ",
-   "relation": "uses the same copying laws and asks for selected jumps only, with no condition on roots; no implication to or from UNF is claimed",
+   "relation": "the same copying laws, for selected jumps only; no implication is claimed",
    "over": "",
    "how": null,
    "sources": [

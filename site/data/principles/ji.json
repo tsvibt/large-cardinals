@@ -141,7 +141,7 @@
   },
   {
    "code": "BJ",
-   "relation": "uses the same copying laws on a finite set and asks for selected jumps only; the sources compare it with UNF, not with JI",
+   "relation": "the same copying laws on a finite set, for selected jumps only",
    "over": "",
    "how": null,
    "sources": [

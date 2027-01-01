@@ -13,6 +13,7 @@ import { arrange, consequence, families, secondary, ticked } from "./layout.js";
 import { glyph } from "./art.js";
 import { pageScale } from "./panels.js";
 import { showBound } from "./principle.js";
+import { classTag, classText } from "./record.js";
 
 function track(p, r, at, group) {
   const t = at(r.top), b = r.bottom ? at(r.bottom) : t;
@@ -79,7 +80,9 @@ function groupList(members, label) {
   for (const p of members) {
     const row = memberLink(p, "groupEntry " + memberClass(p));
     const text = el("span");
-    text.append(el("strong", "", describe(p)), el("small", "", memberReport(p)));
+    const name = el("span", "entryName");
+    name.append(el("strong", "", describe(p)), ...classTag(p.id));
+    text.append(name, el("small", "", memberReport(p)));
     const status = div("entryStatus");
     if (p.status) {
       status.append(badge(p.status));
@@ -120,7 +123,7 @@ function groupHead(members, current) {
 function singleHead(p) {
   const head = hint(
     button("", () => select(p.id), "head" + (p.id === state.id ? " active" : "")),
-    describe(p) + (p.status ? "\n" + statusLabels[p.status] + " · " + p.by : ""),
+    [describe(p), classText(p.id)].filter(Boolean).join(" · ") + (p.status ? "\n" + statusLabels[p.status] + " · " + p.by : ""),
   );
   if (p.status) head.classList.add("lit-" + p.status);
   if (p.extra?.status === "issue") {
@@ -131,7 +134,8 @@ function singleHead(p) {
     head.classList.add("hasConjecture");
     hint(head, head.dataset.hint + "\nAlso: conjecture");
   }
-  head.append(glyph(p.shape, 29), el("span", "", p.id));
+  // The class has room only where the columns are wide. map.css leaves it out elsewhere, for all labels alike.
+  head.append(glyph(p.shape, 29), el("span", "", p.id), ...classTag(p.id));
   if (p.status) head.append(literatureTag());
   return head;
 }

@@ -397,7 +397,7 @@
   },
   {
    "code": "UNF",
-   "relation": "implies RW, assuming Theorem 0.1 of Stacking mice and the Martin–Steel theorem; then PA does not prove the converse if PA with RW is consistent",
+   "relation": "implies RW, assuming Theorem 0.1 of Stacking mice and the Martin–Steel theorem",
    "over": "PA",
    "how": "paper argument",
    "sources": [

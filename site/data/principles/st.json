@@ -20,7 +20,7 @@
  "statement_basis": "cited work read",
  "complexity": {
   "written": "Pi^0_1",
-  "text": "",
+  "text": "The sets $S_n$ and the numbers $M_n(x,y,\\ell)$ can be computed, so only the quantifier over $n$ is unbounded.",
   "lower": null,
   "source": []
  },

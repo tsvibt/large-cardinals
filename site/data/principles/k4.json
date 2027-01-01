@@ -50,7 +50,7 @@
  "statement_basis": "cited work read",
  "complexity": {
   "written": "Pi^0_1",
-  "text": "",
+  "text": "For given $k$ and $t$ there are finitely many digraphs and sets, so only the quantifiers over $k$ and $t$ are unbounded.",
   "lower": null,
   "source": []
  },

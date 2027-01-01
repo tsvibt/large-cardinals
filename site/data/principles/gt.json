@@ -13,7 +13,7 @@
  "statement_basis": "cited work read",
  "complexity": {
   "written": "Pi^0_2",
-  "text": "",
+  "text": "For given $n$ there are finitely many insertion rules and trees, so only the quantifiers over $k$, $p$ and $n$ are unbounded.",
   "lower": null,
   "source": []
  },
@@ -149,7 +149,7 @@
   },
   {
    "code": "DS",
-   "relation": "a variant on trees of height at most two with the root removed; it compares only the largest element of an entirely lower parent",
+   "relation": "a variant on trees of height at most two, with the root removed",
    "over": "",
    "how": null,
    "sources": [
@@ -159,7 +159,7 @@
   },
   {
    "code": "FB",
-   "relation": "assigns functions to all sets of tuples; the upper proof for GT codes greedy insertion as a decreasing assignment",
+   "relation": "assigns functions to all sets of tuples; greedy insertion can be coded as a decreasing assignment",
    "over": "",
    "how": null,
    "sources": [

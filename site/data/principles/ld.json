@@ -27,7 +27,7 @@
  "statement_basis": "cited work read",
  "complexity": {
   "written": "Pi^0_2",
-  "text": "",
+  "text": "The value of a term in $A_n$ can be computed, so only the quantifiers over $w$ and $n$ are unbounded.",
   "lower": null,
   "source": []
  },

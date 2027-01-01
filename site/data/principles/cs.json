@@ -24,7 +24,7 @@
  "statement_basis": "repository text",
  "complexity": {
   "written": "Pi^0_2",
-  "text": "",
+  "text": "For a given test and a given board all conditions are finite checks, so only the quantifiers over $r$, $t$, $n$, the test and the board are unbounded.",
   "lower": null,
   "source": []
  },
@@ -204,7 +204,7 @@
  "related": [
   {
    "code": "EC",
-   "relation": "a variant; CS and EC each imply the original return-map principles over PA, and no implication between CS and EC is claimed",
+   "relation": "a variant; both imply the original return-map principles over PA, and no implication between them is claimed",
    "over": "",
    "how": "paper argument",
    "sources": [

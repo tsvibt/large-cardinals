@@ -254,15 +254,15 @@ function rwTransfer(detail, refs) {
     { conditional: true, checked: "upper" },
   );
 }
-function subtleBounds(detail, refs, extra) {
+function subtleBounds(detail, refs, extra, read = "holds as written, for the upper bound from subtle and ineffable cardinals") {
   return paper(
     "usub",
     "tsub",
     "Finite subtlety · two arithmetic bounds",
     detail +
-      " The quantified axiom U proves the full principle. Σ₁ soundness of the recursive scheme T also suffices.",
+      " The quantified axiom U proves the full principle.",
     "Over ZFC the plain-score reduction gives Con(T). The draft enters Friedman’s proof at Lemma 5.3.",
-    "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the upper bound from subtle and ineffable cardinals. For the lower bound the verdict is: holds with repairs named. The repairs concern a side route through Bids and the step from Σ₁ soundness to Crossed Matchings, not the lower bound. The last step, from Lemma 5.3 to Con(T), is taken from Friedman’s published proof. Reversal to soundness and Cover ⇒ Exact remain open.",
+    "Read by two AI readers (Claude) in separate jobs; verdict: " + read + ". For the lower bound the verdict is: holds with repairs named. The repairs concern a side route through Bids and the step from Σ₁ soundness to Crossed Matchings, not the lower bound. The last step, from Lemma 5.3 to Con(T), is taken from Friedman’s published proof. Reversal to soundness and Cover ⇒ Exact remain open.",
     ["strength", ...refs],
     extra,
   );
@@ -332,7 +332,7 @@ export const principles = [
     [paper(
       "a2",
       "ah",
-      "PA equivalence with F",
+      "Draft equivalence with F",
       "Evaluation in a finite F table gives the coloring. The displayed prefix is Π⁰₃. A single palette must work for every finite list of constraints.",
       "The draft recovers a table by comparing translations on colors. The proposed Σ₁ reflection lower bound is inherited from F.",
       "Read by two AI readers (Claude) in separate jobs; verdict: holds with repairs named. The step from FC back to F does not yet show that the proof can be carried out in PA. The bounds are those of F. The alternative one-row inequality keeps a Π⁰₂ statement.",
@@ -351,7 +351,7 @@ export const principles = [
       "swclass",
       "Σ¹₁ strengthening over ZFC",
       "The draft uses one Vopěnka cardinal and the finite UNF filter argument. The system is coded by an existential set quantifier.",
-      "The proposed finite extraction gives UNF in ZFC. The plotted Π⁰₂ reflection consequence uses UNF’s separate draft lower argument.",
+      "The proposed finite extraction gives UNF in ZFC. The plotted Π⁰₂ reflection consequence uses the lower bound for UNF, which is checked by a second reader. The step from this system to UNF is a draft.",
       "Read by two AI readers (Claude) in separate jobs; verdict: holds with repairs named. One sentence of the upper argument is false as written, and a later note proves that step correctly. The bound for UNF itself has the verdict: holds as written. The converse from finite UNF remains open. No PA equivalence is asserted for the countable system.",
       ["jumpSystem", "unf", "squares", "quant"],
       { conditional: true },
@@ -368,7 +368,7 @@ export const principles = [
       "v",
       null,
       "Sufficient ceiling",
-      "A Vopěnka cardinal supplies the draft’s finite hierarchy of supercompactness measures inside its rank. The finite statements for Blocks and the stronger Cuts variant transfer out.",
+      "A Vopěnka cardinal supplies the finite hierarchy of supercompactness measures inside its rank. The finite statements for Blocks and the stronger Cuts variant transfer out.",
       "",
       "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, assuming a published theorem of Hamkins. One supercompact alone remains open. The proposed reuse of the UNF lower argument for Cuts has no established lower theorem.",
       ["blocks"],
@@ -383,7 +383,7 @@ export const principles = [
     "In a complex of finite sets of integers, relabel points and vertices preserving order, maxima and zero-based ranks. A local coloring has at most |F| lower witnesses at each face F controlling its image color from above. For each n find 2n+1 marks and an increasing copy fixing points below the middle. The marks, their copies and the designated initial segments of a return set T must form one face. Preserve all local colors on old faces and bound the number of low colors on marks. The copy enumerates T in Exact and a subsequence in Cover.",
     "rankBoard",
     [subtleBounds(
-      "At order n, one (n+1)-subtle cardinal suffices even for separated Rank Exact. Over PA the draft goes from Rank to Selectors to Bids to the original return maps.",
+      "At order n, one (n+1)-subtle cardinal suffices even for separated Rank Exact. Σ₁ soundness of the recursive scheme T also suffices. Over PA the draft goes from Rank to Selectors to Bids to the original return maps.",
       ["rankBoard", "bids", "returns", "games", "exceptions"],
       { checked: "upper" },
     )],
@@ -396,8 +396,10 @@ export const principles = [
     "Use a family of words and a local family for each increasing partial matching. A first test sets each local score by least nomination from lower words. A second test combines these scores to score the main family. Require regressive regularity on the marks. Copy the board, add an extra matching and recompute. Old scores must transport exactly. The extra matching equals the copying map in Exact and covers its range under the specified restrictions in Cover.",
     "crossed",
     [subtleBounds(
-      "For 2k+1 marks the proposed improvement uses (2k+1)-ineffability and indiscernibles for both scores. The finite subtlety levels supply the required instances.",
+      "For 2k+1 marks the proposed improvement uses (2k+1)-ineffability and indiscernibles for both scores. The finite subtlety levels supply the required instances. The bound from Σ₁ soundness of the recursive scheme T is a draft with a step that is not written out.",
       ["crossed"],
+      {},
+      "holds as written, for the upper bound from one (2k+1)-ineffable cardinal for each k. The bound from axiom U is a draft",
     )],
   ),
   principle(
@@ -580,7 +582,7 @@ export const principles = [
         "swclass",
         "Provability & Π₂ reflection",
         "One Vopěnka cardinal suffices for the finite jump systems.",
-        "The two-collapse draft proposes uniform Π⁰₂ reflection for ZFC with proper classes of strong and Woodin cardinals. The draft also gives reflection for infinitely many Woodins.",
+        "UNF gives uniform Π⁰₂ reflection for ZFC with proper classes of strong and Woodin cardinals. The same argument gives reflection for infinitely many Woodins.",
         "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for both bounds and for the small embeddings they use. The upper bound assumes a published theorem of Hamkins. The lower bound assumes one of Jensen, Schimmerling, Schindler and Steel. The supercompact alternative is unresolved.",
         ["unf", "squares", "jumps"],
         { checked: "both" },

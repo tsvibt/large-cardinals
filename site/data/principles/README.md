@@ -34,6 +34,10 @@ Such a comparison asks whether the statement says what the source says. It does 
 
 For some principles the sources that were read do not fix a full statement. A definition is missing, or a number is not given. Then `statement_status` is `not available in the sources`, `statement_md` is empty, and `statement_note` says in one line what is missing. Nothing was filled in by guessing.
 
+## The class of a statement
+
+`complexity.written` counts the unbounded quantifiers of the statement as it is written. `source` names a text that states the class. Where no text does, `text` says in one sentence how it was counted. The second reader compared the class with the statement. The sentences for A1, AR, BJ, CS, DS, E2, ETW, EW, FM, GT, HY, K4, KM, KS, KT, LD, LS, OT, PV, SH, ST, TD, WS and XM were added after that comparison, by Claude (claude-opus-5-6), from the statements. So were the shorter wordings of some lines under `related`.
+
 ## Statements with known errors
 
 Some statements from the literature are false as printed, or true for a trivial reason. The record then gives the printed statement and explains the error under `problems`. Some of these errors were found by AI readers and are not mentioned in the cited work. The newest is the one under US. That argument was found while the record was written, and the other pages of this repository do not contain it yet.

@@ -19,7 +19,7 @@
  "statement_basis": "cited work read",
  "complexity": {
   "written": "Pi^0_2",
-  "text": "",
+  "text": "For given $N$ only finitely many functions $C$ satisfy the bound, so only the quantifiers over $k$ and $N$ are unbounded.",
   "lower": null,
   "source": []
  },
