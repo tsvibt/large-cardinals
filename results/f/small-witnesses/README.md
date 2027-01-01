@@ -261,6 +261,8 @@ Theorem 2 uses one application of rule 2. Each of its estimates is exact in the 
 
 For the first four rows the last column holds because a row $x:a\to b\to c$ sends $c$ to $\infty$. For $B_2$ it holds because $B_2(v)=X(X_2(c))=X(d)=\infty$. Beyond the levels in the third column the formulas are not claimed. The six rows at level $a$ give the six steps $1\to2\to4\to8\to16\to32\to64$, and each step exactly doubles the distance from $0$. Doubling distances can therefore give nothing better **from these six steps**. This says nothing about other products of the five rows. To go on, one needs a row at level $a$ that sends $a$ to a level at or beyond $u$ and still has an ordinary second value, or a third step at base $b$ that starts at or beyond $v$. We looked for such a row among the products of the rows named in this section and found none that is forced without a comparison like $D(d)\ge X(c)$. This was a hand search and not a proof that none exists. The picture is no table: we do not know whether these actions extend to a full table, or even to a system of level actions closed under transport.
 
+Added 2027-01-01: a [later note](f-five-marks.md) gives such a system of level actions with exactly 66 ordinary levels, so order and transport alone cannot improve the bound 66 or answer the last question of §6 with yes; for tables both questions of §6 stay open (status there: the theorem is checked by a second reader of the same model, the remarks in its §5 are a draft).
+
 ## 6. What is not shown
 
 - No table for F(5) is given, of any size. None is known to us. Theorem 2 is only a lower bound, and nothing suggests that 66 is the true least number.

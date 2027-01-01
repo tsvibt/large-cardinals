@@ -26,7 +26,7 @@ The two bounds usually differ, and then the exact strength is unknown. A princip
 | [Principles](principles/README.md) with a page | 31: 29 of this project, 2 from the literature | most bounds are draft; some are checked by a second reader (an AI system) |
 | [Write-ups](results/README.md) and their scripts | 688 imported files in 15 topics | by file: 668 draft, 10 open, 7 checked by a second reader (an AI system), 2 refuted, 1 retracted. Some files marked draft hold single claims that are checked |
 | [Lean proofs](lean/README.md) | 3 packages, about two principles and close variants | Lean-checked. **The automatic build here succeeded for all three on 1 January 2027** |
-| [Claims reviewed in this repository](reviews/INDEX.md) | 98, each read by at least two AI readers (Claude models) | combined verdicts: 82 "holds as written", 16 "holds with repairs named". More reviews are being added; the linked table has the current count |
+| [Claims reviewed in this repository](reviews/INDEX.md) | 103, each read by at least two AI readers (Claude models) | combined verdicts: 88 "holds as written", 15 "holds with repairs named". More reviews are being added; the linked table has the current count |
 
 **Draft** means a written argument that nobody has independently checked. It may be wrong. "Holds as written" is the verdict of a report and not a status: some claims with that verdict stay draft, because they rest on other drafts. The status words are explained in [the results page](results/README.md#status-words).
 
