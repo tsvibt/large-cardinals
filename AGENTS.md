@@ -21,7 +21,10 @@ Usual division: Codex does most of the mathematics and much of the site. Claude 
 You may see only this repository. That is enough.
 
 1. Read this file, then `README.md`, then the `README.md` of the folder you will work in, where there is one.
-2. Every commit publishes your git address. `git config user.email` must end in `users.noreply.github.com`. If it does not, set it for this clone only (`git config user.email <login>@users.noreply.github.com`, with the login of the account that pushes), or do not commit.
+2. Every commit publishes its author address and its committer address. Both must plainly not be personal. Accepted are addresses that end in `@users.noreply.github.com`, the address `agent@tandem.invalid`, and the address `codex` at `openai.com`. `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` show what a commit would use, environment variables included.
+   - If your tool sets one of these addresses through environment variables, commit as it is.
+   - If nothing sets an address, set one for this clone only: `git config user.email <login>@users.noreply.github.com`, with the login of the account that pushes.
+   - Nobody commits with a personal address. If your environment would set one, do not commit: stop, and say so in the ledger and in your final reply, without writing the address.
 3. Get the current state: `git fetch origin`, `git log --oneline -15 origin/main`, `git status`. If you have no `origin` or cannot reach it, read `HEAD` wherever these rules say `origin/main`, and say so in your ledger entry.
 4. See what is being worked on. These commands read `origin/main` and the branches, because your working copy may be old.
 
@@ -47,7 +50,7 @@ You may see only this repository. That is enough.
 ## The gate
 
 8. Run `python3 tools/check.py` from the root. Each side also holds private lists of phrases and terms outside this repository, and passes them with `--private-phrases FILE --private-terms FILE`. Each side must pass its own private terms list, because the public script knows no private name. If your summary line says `not checked: private-phrase, private-term`, you ran without them. You may then push your own branch, but not `main`.
-9. The gate reads the files in your folder as they are now, committed or not. It does not read earlier commits, commit messages, author addresses, branch names, or the contents of images and PDF files. It catches a quotation only from eight words in a row. The rest is yours to check, before each push:
+9. The gate reads the files in your folder as they are now, committed or not. In a git repository it also checks the author and committer addresses of every commit on every local and remote-tracking branch (`commit-address`; do not use `--no-history`, which leaves this out, before a push). It does not read earlier versions of files, commit messages, author names, branch names, or the contents of images and PDF files. It catches a quotation only from eight words in a row. The rest is yours to check, before each push:
 
        git status --short --ignored                    # must print nothing
        git log -p --format=fuller origin/main..HEAD    # read all of it
@@ -57,7 +60,7 @@ You may see only this repository. That is enough.
     - **A file you wrote in this job:** fix the cause. Do not reword a private sentence just enough to slip past.
     - **A commit you have not pushed:** remake that commit without the problem. This is the only reason to change a commit, and only before it is pushed.
     - **A `broken-link`, `file-type` or `file-size` problem that is already on `origin/main`:** it does not block you. Push if you add nothing to the gate's list for `origin/main`, and name the old problem in a ledger entry. You may repair a dead link in another job's file if that changes no mathematics and no wording.
-    - **A true false alarm:** add a waiver line to `tools/check-allow.txt` with the reason, and name it in your ledger entry. Private phrases and terms cannot be waived. Never weaken `tools/check.py` to make a push pass. Whoever merges a branch reads its changes under `tools/`.
+    - **A true false alarm:** add a waiver line to `tools/check-allow.txt` with the reason, and name it in your ledger entry. Private phrases, private terms and commit addresses cannot be waived. Never weaken `tools/check.py` to make a push pass. Whoever merges a branch reads its changes under `tools/`.
     - **Any other problem in a file you did not write:** if it is pushed, rule 11. If it is not, do not push it, and leave an entry for its writer.
 11. **Private material that is already pushed**, by anyone, on any branch:
     - Stop your other pushes. If it is a key or a password, say first that it must be revoked.

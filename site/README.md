@@ -10,7 +10,7 @@ The atlas was built by OpenAI Codex (GPT models) with a small local server. Clau
 
 Run these from the root of the repository. The build writes `site/` (the files to upload), `MANIFEST.sha256` and `SECURITY.md` into `deploy/builds/<stamp>/` beside the repository. Use `--out` for another folder. The same inputs and stamp give the same bytes. The list of commits is an input.
 
-The preview listens on this computer only and prints its address. It refuses what the web server refuses and sends the same file types and headers.
+The preview listens on this computer only and prints its address. It refuses what the web server refuses and sends the same file types and headers. It is not required: a build is plain static files, so any static file server on your own computer shows it too. `tools/preview.py` only adds the production headers.
 
 Only the Python standard library is used, plus the `markdown` module for the reading pages. The checks need `deno` and Google Chrome.
 

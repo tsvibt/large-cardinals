@@ -9,6 +9,8 @@ The workflow [lean.yml](../.github/workflows/lean.yml) asks GitHub Actions, GitH
 - On a push to any branch, if a file under `lean/` or the workflow itself changed. Changes to `.md` files alone do not start it, because they cannot affect a build.
 - By hand, with "Run workflow" on the Actions page. The option `replay` adds a second check of every compiled module by `leanchecker`, a program that comes with Lean and runs each proof through the kernel again.
 
+**A very large push does not start it by itself.** When a workflow has path filters, as this one has, GitHub looks at only the first 300 changed files of a push. If none of those matches, the workflow does not start. The first push of this repository, with about 2,500 files, was such a case. After such a push, start the workflow by hand (`workflow_dispatch`). Later pushes that change `lean/` and have fewer than 300 changed files start it by themselves.
+
 It does not run on pull requests. A newer push to the same branch cancels the older build. Manual runs are cancelled only by newer manual runs on the same branch.
 
 ## The three jobs

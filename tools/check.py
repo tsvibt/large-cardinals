@@ -2,14 +2,16 @@
 """Privacy and hygiene gate for this repository. Run it before every push.
 
     python3 tools/check.py [--root DIR] [--private-phrases FILE]
-                           [--private-terms FILE] [--self-test]
+                           [--private-terms FILE] [--no-history] [--self-test]
 
 This repository is public. The script reads every file under the root, tracked
-by git or not (only .git/ is skipped), and prints one line per problem:
+by git or not (only .git/ is skipped), and the addresses in the git history. It
+prints one line per problem:
 
     path:line: rule: excerpt
 
-Line 0 means the problem is the file itself, not a line in it.
+Line 0 means the problem is the file itself, not a line in it. A problem in the
+history has "commit <short id>" in place of the path.
 Exit code: 0 nothing found, 1 problems found, 2 the script could not do its job.
 It uses the Python standard library only and changes no file.
 
@@ -27,6 +29,12 @@ Rules
   private-phrase  8 or more consecutive words that also occur in the
                   --private-phrases file
   waiver          a line of tools/check-allow.txt that is not a valid waiver
+  commit-address  an author or committer address, in any commit on any local or
+                  remote-tracking branch, that is not of an accepted kind (see
+                  ACCEPTED_ADDRESS below); only its domain is printed
+
+commit-address is checked when the root is a git repository. If it is not (a
+built site, say), one note says so. --no-history leaves the check out.
 
 The two private files never enter this repository. A writer who has them runs
 the script with them; without them private-term and private-phrase are not
@@ -39,8 +47,8 @@ names are quickly guessed back from either.
 
 Waivers, for true false alarms only: tools/check-allow.txt, one per line,
     rule<TAB>path<TAB>exact excerpt<TAB>reason
-with the excerpt copied exactly as this script prints it. private-term and
-private-phrase can never be waived.
+with the excerpt copied exactly as this script prints it. private-term,
+private-phrase and commit-address can never be waived.
 
 Format of the phrase file: plain text. Lines that start with "#!" are not text:
 "#! sha256 <hex>" adds one 8-word run by its hash (so that a text can be guarded
@@ -49,6 +57,8 @@ ends the message before it.
 
 Limits: images, fonts and PDF files are checked by name, size and type only;
 their contents are not read. Nothing shorter than 8 words is caught as a phrase.
+Of the git history only the addresses are read: not the earlier versions of files,
+the commit messages, the names of authors or the names of branches.
 
 Note for editors: this file is checked too, so patterns are written in a way
 that does not match themselves.
@@ -61,6 +71,7 @@ import html
 import os
 import re
 import stat
+import subprocess
 import sys
 import tempfile
 import unicodedata
@@ -81,6 +92,11 @@ RULES = ("local-path private-repo email credential file-name file-size symlink "
          "file-type broken-link private-term private-phrase").split()
 
 OWNER, PUBLIC_REPO = "tsvibt", "large-cardinals"
+
+# Author and committer addresses that are plainly not personal. The same list is
+# in AGENTS.md, under "First five minutes".
+ACCEPTED_ADDRESS = re.compile(r"[^@\s]+@users\.noreply\.github\.com|agent@tandem\.invalid"
+                              r"|codex@openai\.com", re.I)
 
 # ------------------------------------------------------------------ patterns
 
@@ -452,6 +468,38 @@ def check(root, phrases=None, terms=None):
     return kept, sorted(n for k, n in waivers.items() if k not in used), len(files), total
 
 
+# ------------------------------------------------------------------ history
+
+def git(root, *args, **env):
+    """Run git in the root and return what it prints. Variables that point git at
+    another repository or set an identity are dropped from the environment."""
+    clean = {k: v for k, v in os.environ.items()
+             if k != "EMAIL" and (not k.startswith("GIT_") or k.startswith("GIT_CONFIG"))}
+    p = subprocess.run(["git", "-C", root] + list(args), env=dict(clean, **env),
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if p.returncode:
+        raise ValueError("git %s failed: %s" % (args[0], tidy(p.stderr.decode("utf-8", "replace"))))
+    return p.stdout.decode("utf-8", "replace")
+
+
+def check_history(root):
+    """Return (findings, number of commits), or None if the root is not a git
+    repository. A worktree has a file named .git, not a folder."""
+    if not os.path.exists(os.path.join(root, ".git")):
+        return None
+    out = []
+    lines = git(root, "log", "--all", "--no-show-signature", "--format=%h%x00%ae%x00%ce").split("\n")[:-1]
+    for line in lines:
+        commit, author, committer = line.split("\0")
+        for field, address in (("author", author), ("committer", committer)):
+            if not ACCEPTED_ADDRESS.fullmatch(address):
+                # Never the whole address: this output may be copied into a public place.
+                domain = tidy(address.rpartition("@")[2]) if "@" in address else ""
+                out.append(("commit " + commit, 0, "commit-address", "%s address is not an accepted one (%s)"
+                            % (field, "domain " + domain if domain else "it has no domain")))
+    return out, len(lines)
+
+
 # ------------------------------------------------------------------ self-test
 
 def self_test():
@@ -541,6 +589,29 @@ def self_test():
     report(bool(run({"a.md": line + "y", ALLOW_FILE: w})), "a waiver does not silence a different excerpt")
     got = {f[2] for f in run({"a.md": quoted, ALLOW_FILE: "private-phrase\ta.md\t" + " ".join(words_of(quoted)) + "\tno"})}
     report(got == {"waiver", "private-phrase"}, "a private phrase cannot be waived")
+
+    with tempfile.TemporaryDirectory() as root:
+        report(check_history(root) is None, "a folder that is not a git repository has no history to check")
+        def commit(email, **env):
+            git(root, "-c", "user.name=x", "-c", "user.email=" + email, "-c", "commit.gpgsign=false",
+                "-c", "core.hooksPath=" + os.devnull, "commit", "-q", "--allow-empty", "-m", "x", **env)
+            return git(root, "log", "-1", "--format=%h").strip()
+        good, personal = "x" + at + "users.noreply.github.com", "some.one" + at + "mail.org"
+        git(root, "init", "-q", "--template=")
+        commit(good)
+        commit("agent" + at + "tandem.invalid")
+        commit("codex" + at + "openai.com")
+        report(check_history(root) == ([], 3), "commits with accepted addresses pass")
+        git(root, "checkout", "-q", "-b", "side")
+        both = commit(personal)
+        one = commit(good, GIT_COMMITTER_EMAIL=good + ".mail.org")
+        git(root, "checkout", "-q", "-")
+        got = check_history(root)[0]
+        report(sorted((f[0], f[2], f[3].split()[0]) for f in got) == sorted(
+            ("commit " + c, "commit-address", field)
+            for c, field in ((both, "author"), (both, "committer"), (one, "committer"))),
+            "commit-address is caught on another branch, with commit and field")
+        report("domain mail.org" in str(got) and "some.one" not in str(got), "only the domain of an address is printed")
     print("self-test: " + ("%d failed" % bad if bad else "all passed"))
     return 1 if bad else 0
 
@@ -553,6 +624,8 @@ def main():
     ap.add_argument("--root", default=here, help="folder to check (default: this repository)")
     ap.add_argument("--private-phrases", metavar="FILE", help="private text that must not be quoted")
     ap.add_argument("--private-terms", metavar="FILE", help="private words, one per line")
+    ap.add_argument("--no-history", action="store_true",
+                    help="do not check the author and committer addresses in the git history")
     ap.add_argument("--self-test", action="store_true", help="test the script itself")
     a = ap.parse_args()
     if a.self_test:
@@ -573,16 +646,23 @@ def main():
             if not terms:
                 raise ValueError("no terms in " + a.private_terms)
         findings, unused, n, size = check(a.root, phrases, terms)
+        history = None if a.no_history else check_history(a.root)
     except (OSError, ValueError) as e:
         print("check.py could not run: %s" % e, file=sys.stderr)
         return 2
 
+    if history:
+        findings += history[0]
+    elif not a.no_history:
+        print("note: history not checked, the root is not a git repository", file=sys.stderr)
     for f in findings:
         print("%s:%d: %s: %s" % f)
     for k in unused:
         print("note: %s line %d matches nothing any more; remove it" % (ALLOW_FILE, k), file=sys.stderr)
-    skipped = [r for r, x in (("private-phrase", phrases), ("private-term", terms)) if not x]
-    print("%d files, %.1f MB, %d problems%s" % (n, size / 1e6, len(findings),
+    skipped = [r for r, x in (("private-phrase", phrases), ("private-term", terms),
+                            ("commit-address", not a.no_history)) if not x]
+    print("%d files, %.1f MB, %s%d problems%s" % (n, size / 1e6,
+          "%d commits, " % history[1] if history else "", len(findings),
           "; not checked: " + ", ".join(skipped) if skipped else ""), file=sys.stderr)
     return 1 if findings else 0
 
