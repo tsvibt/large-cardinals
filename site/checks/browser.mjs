@@ -194,8 +194,8 @@ const tests = {
   touch36: "touch screens: nothing to press is under 36 px wide or high (advice only)",
 };
 // A miss is a line in the report. It makes the run fail only on the screens named here.
-// Nothing is enforced yet. Whoever repairs a test adds its screens, or "all". The first will be names at 360. touch36 stays advice.
-const enforced = {};
+// Whoever repairs a test adds its screens, or "all". touch36 stays advice.
+const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"] };
 const screens = [
   ...[360, 414, 768].map((width) => ({ name: String(width), width, touch: true })),
   ...[1024, 1280, 1440, 1920, 3440].map((width) => ({ name: String(width), width })),

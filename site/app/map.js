@@ -2,8 +2,8 @@
 // Written by OpenAI Codex (GPT model), 29-31 December 2026. Ported to a static site, and split by view, by Claude
 // (claude-opus-5-6).
 import {
-  $, badge, button, chart, content, describe, detail, div, el, hint, ids, labels, literatureTag, memberLink,
-  select, sourceName, stacked, state, title, toggleFamily,
+  $, arrowKinds, badge, button, chart, content, describe, detail, div, el, go, hint, ids, labels, literatureTag,
+  memberLink, prefs, select, sourceName, stacked, state, title, toggleFamily,
 } from "./core.js";
 import { modal } from "./dialogs.js";
 import { edgeButtons } from "./bar.js";
@@ -12,6 +12,7 @@ import { rail } from "./relations.js";
 import { statusLabels } from "../data/literature.js";
 import { arrange, consequence, families, secondary } from "./layout.js";
 import { glyph } from "./art.js";
+import { pageScale } from "./panels.js";
 
 function track(p, r, at, group) {
   const t = at(r.top), b = r.bottom ? at(r.bottom) : t;
@@ -148,6 +149,28 @@ function singleHead(p) {
   return head;
 }
 
+// On a narrow screen the arrows take room from the entries, so they are off until asked for.
+// map.css shows this switch only there. Wider maps always have the arrows.
+function arrowSwitch() {
+  const show = (on) => {
+    $("main").classList.toggle("railed", on);
+    b.setAttribute("aria-pressed", on);
+  };
+  const b = button("Arrows", () => {
+    const on = prefs.getItem("rail") !== "on";
+    prefs.setItem("rail", on ? "on" : "off");
+    show(on);
+    if (on && !state.activeArrows.length) go({ activeArrows: arrowKinds });
+    // The name column has just changed its width. Keep the selected entry in sight.
+    const current = chart.querySelector(".head.active");
+    const over = current ? current.getBoundingClientRect().right - chart.getBoundingClientRect().right : 0;
+    if (over > 0) chart.scrollLeft += over / pageScale() + 12;
+  }, "railSwitch");
+  b.prepend(el("b", "", "↳"));
+  show(prefs.getItem("rail") === "on");
+  $("#arrows").append(b);
+}
+
 export function map() {
   const { shown, lanes, pos } = arrange(state);
   let selectedGroup;
@@ -159,6 +182,7 @@ export function map() {
   const axis = div("axis"), body = div("body");
   const lines = [], bands = [];
   edgeButtons();
+  arrowSwitch();
   for (const [i, r] of shown.entries()) {
     const selected = state.id === r.id;
     const extra = secondary(r);

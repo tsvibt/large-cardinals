@@ -1,9 +1,10 @@
 /* The strength map: column widths, cardinal names, arrows at the left, principles and their bars.
    Written by OpenAI Codex (GPT model), 29-31 December 2026, as part of style.css. Split by Claude (claude-opus-5-6). */
 /* --step: height of a row. --lane: width of an entry column. --axis: width of the name column, with the arrows.
-   --rail: width of the arrows. */
+   --rail: width of the arrows. --narrowest: width an entry column keeps when the map has to scroll sideways. */
 :root {
   --step: 25px;
+  --narrowest: 56px;
   --lane: clamp(58px,calc(3.5vw / var(--zf, 1)),68px);
   --rail: 82px;
   --axis: clamp(302px,calc(17vw / var(--zf, 1)),320px);
@@ -37,7 +38,9 @@
 .plot {
   padding-block: 32px 8px;
   display: grid;
-  grid-template-columns: var(--axis) minmax(calc(var(--count) * 56px),calc(var(--count) * var(--lane)));
+  /* As wide as its columns. Were it only as wide as its frame, the name column would scroll away with it. */
+  min-width: calc(var(--axis) + var(--count) * var(--narrowest));
+  grid-template-columns: var(--axis) minmax(calc(var(--count) * var(--narrowest)),calc(var(--count) * var(--lane)));
   isolation: isolate;
 }
 .axis {
@@ -46,6 +49,15 @@
   z-index: 4;
   background: #171d24;
   box-shadow: 1px 0 var(--line);
+}
+/* The column also covers the space above and below the rows, where entry names would show through. */
+.axis::before {
+  content: "";
+  position: absolute;
+  inset: -50px 0 -8px;
+  z-index: -1;
+  background: inherit;
+  box-shadow: inherit;
 }
 .line {
   height: var(--step);
@@ -336,6 +348,11 @@
 @container atlas (max-width:775px) {
   .row {
     font-size: 11.5px;
+    line-height: 12px;
+  }
+  .rowname {
+    white-space: normal;
+    max-height: 24px;
   }
   .minor .row {
     font-size: 11px;
@@ -482,3 +499,75 @@
 }
 .issueMark, .head.hasIssue::after { background:#ff9689; }
 .head.hasIssue::after { content:"!"; }
+.railSwitch {
+  display: none;
+}
+/* Narrow screens: a slim name column with names on two lines. The arrows are off until the switch turns them on. */
+@container atlas (max-width:600px) {
+  header, main {
+    --step: 28px;
+    --rail: 0px;
+    --axis: 116px;
+    --narrowest: 54px;
+  }
+  main.railed {
+    --rail: 47px;
+    --axis: 163px;
+  }
+  main.mapping:not(.railed) :is(.rail,.edgeKey) {
+    display: none;
+  }
+  /* The controls share their lines, so that the map starts higher. */
+  main.mapping .bar {
+    justify-content: flex-start;
+  }
+  main.mapping #layers {
+    display: contents;
+  }
+  main.mapping #arrows:not(:empty) {
+    padding-block: 3px;
+  }
+  .railSwitch {
+    display: inline-flex;
+    order: -1; /* stays in place when the three kinds appear after it */
+    gap: 4px;
+    min-height: 28px;
+    padding: 0 9px;
+    font-size: 12px;
+    color: var(--secondary);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .railSwitch[aria-pressed=true] {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .line,
+  .axis:not(:has(.rail)) .line {
+    padding: 0 2px 0 calc(var(--rail) + 4px);
+  }
+  .row,
+  .minor .row {
+    position: relative;
+    font-size: 11px;
+    padding: 0 1px;
+    gap: 2px;
+  }
+  .minor .row {
+    padding-left: 5px;
+  }
+  .row:has(.marks) {
+    padding-right: 8px;
+  }
+  .foldone {
+    width: 25px;
+    height: 24px;
+    font-size: 10.5px;
+  }
+  .marks {
+    position: absolute;
+    right: 0;
+    flex-direction: column;
+    gap: 1px;
+  }
+}
