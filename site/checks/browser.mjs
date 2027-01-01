@@ -19,7 +19,7 @@ for (let i = 0; !target && i < 100; i++) {
 if (!target) throw Error("Chrome did not open its debugging port");
 const socket = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((done, fail) => (socket.onopen = done, socket.onerror = fail));
-let serial = 0, where = "start";
+let loads = 0, serial = 0, where = "start";
 const waiting = new Map(), listeners = {};
 const report = (kind, text) => problems.push({ where, kind, text: String(text).slice(0, 400) });
 socket.onmessage = ({ data }) => {
@@ -63,6 +63,7 @@ async function open(address) {
   const loaded = new Promise((done) => listeners["Page.loadEventFired"] = done);
   await send("Page.navigate", { url: base + address });
   await loaded;
+  loads++;
   await sleep(250);
 }
 async function picture(name) {
@@ -157,15 +158,15 @@ expect(await evaluate(`return !(await navigator.serviceWorker.getRegistrations()
 const loose = await evaluate(`return [...document.querySelectorAll("a[target=_blank]")].filter((a) => a.rel !== "noopener noreferrer").length`);
 expect(!loose, "links without rel");
 
-// The reading pages, and the main views in a narrow window.
-const { pages } = await (await fetch(base + "data/site.json")).json();
-const narrow = { "#map/F/bounds/down/plg/-/dra/all": "strength", "#literature/LT/bounds/down/plg/-/dra/all/all": "literature",
-  "#implications/e/from/down/plg/-/dra": "implications", "#origins/F/history": "origins" };
+// The reading pages and the source notes, with every formula, in a wide and a narrow window.
+const { pages, sources } = await (await fetch(base + "data/site.json")).json();
+const notes = Object.values(sources).flatMap((s) => s.page ?? []);
+const reading = [...pages.map((slug) => [`review/${slug}.html`, "review-" + slug]), ...notes.map((page) => [page, ""])]; // notes without pictures
 for (const width of [1440, 414]) {
   await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
   const size = width === 414 ? "narrow-" : "";
-  for (const slug of pages) {
-    await open(`review/${slug}.html`);
+  for (const [address, name] of reading) {
+    await open(address);
     const seen = await evaluate(`const page = document.documentElement, formulas = [...document.querySelectorAll(".formula")];
       const middle = formulas[Math.floor(formulas.length / 2)];
       return { text: document.querySelector("article").textContent.length, wide: page.scrollWidth - page.clientWidth, styled: document.querySelectorAll("article [style]").length,
@@ -174,17 +175,148 @@ for (const width of [1440, 414]) {
     expect(seen.wide <= 0, "reading page is wider than the window by " + seen.wide);
     expect(!seen.cut, seen.cut + " formulas cut or with a vertical scroll bar");
     expect(!seen.styled, "style attribute in a reading page");
-    await picture(size + "review-" + slug);
-    if (seen.middle) {
+    if (name) await picture(size + name);
+    if (name && seen.middle) {
       await evaluate(`scrollTo(0, ${seen.middle - 300})`);
-      await picture(size + "review-" + slug + "-formula");
+      await picture(size + name + "-formula");
     }
   }
-  if (!size) continue;
-  for (const [hash, name] of Object.entries(narrow)) {
-    await open(hash);
-    await picture(size + name);
+}
+
+// Every view on many screens, as a first visit with nothing remembered. The tests and what each one means:
+const tests = {
+  page: "the page is no wider than its window",
+  selected: "map, first load: the whole label of the selected entry is on screen",
+  names: "map, first load: at least one complete cardinal name is on screen",
+  namesRight: "map, scrolled to the far right: a complete cardinal name and the label of an entry are on screen",
+  overlap: "map, first load and scrolled right: no two cardinal names overlap",
+  touch24: "touch screens: nothing to press is under 24 px wide or high",
+  touch36: "touch screens: nothing to press is under 36 px wide or high (advice only)",
+};
+// A miss is a line in the report. It makes the run fail only on the screens named here.
+// Nothing is enforced yet. Whoever repairs a test adds its screens, or "all". The first will be names at 360. touch36 stays advice.
+const enforced = {};
+const screens = [
+  ...[360, 414, 768].map((width) => ({ name: String(width), width, touch: true })),
+  ...[1024, 1280, 1440, 1920, 3440].map((width) => ({ name: String(width), width })),
+  { name: "1440-zoom150", width: 1440, zoom: 150 },
+];
+const views = { strength: "", literature: "#literature/LT/bounds/down/plg/-/dra/all/all", implications: "#implications/e/from/down/plg/-/dra",
+  catalogue: "#implications/v/catalogue", origins: "#origins/F/history" };
+// What opens over or beside the map, looked at on touch screens only.
+const extras = {
+  "group list": ["dialog[open]", `document.querySelector(".groupHead").click()`],
+  "news": ["#news", `if (document.querySelector("#news").hidden) document.querySelector("#toggleNews").click()`],
+};
+
+// The functions below run in the page. A point counts as seen when the element there is the one asked for, so
+// anything hidden, scrolled away, cut off by a frame or covered by something else is not seen.
+const looking = `
+  const all = (s) => [...document.querySelectorAll(s)], wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const at = (e, x, y) => { const hit = document.elementFromPoint(x, y); return !!hit && (e === hit || e.contains(hit)); };
+  const seen = (e, r) => r.width > 0 && r.height > 0 && [r.left + 1, (r.left + r.right) / 2, r.right - 1].every((x) => [r.top + 2, r.bottom - 2].every((y) => at(e, x, y)));
+  const lines = (e) => { const range = document.createRange(); range.selectNodeContents(e); return [...range.getClientRects()]; };
+  const complete = (e) => e.scrollWidth <= e.clientWidth + 1 && lines(e).length > 0 && lines(e).every((r) => seen(e.closest("button, a") ?? e, r));
+  const label = (e) => { const r = e.getBoundingClientRect(), y = (r.top + r.bottom) / 2; return r.width > 0 && [r.left + 2, r.right - 2].every((x) => x >= 0 && x < innerWidth && at(e, x, y)); };
+  const look = () => {
+    const names = all(".rowname"), cells = names.map((e) => ({ name: e.textContent, top: Math.min(...lines(e).map((r) => r.top)), bottom: Math.max(...lines(e).map((r) => r.bottom)),
+      left: e.getBoundingClientRect().left, right: e.getBoundingClientRect().right }));
+    const overlaps = [];
+    cells.forEach((a, i) => cells.slice(i + 1).forEach((b) => {
+      if (Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1 && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1) overlaps.push(a.name + " / " + b.name);
+    }));
+    return { names: names.filter(complete).map((e) => e.textContent), rows: names.length, overlaps, labels: all(".head").filter(label).length, selected: all(".head.active").some(label) };
+  };`;
+// Things to press: controls, and whatever shows a hand. Links inside a sentence are left out, and parts of a control count as the control.
+const targets = (part) => `
+  const hand = (e) => getComputedStyle(e).cursor === "pointer", control = "button, a[href], select, input, summary, [role=button]";
+  const shown = document.querySelector(${JSON.stringify(part)}), small = {};
+  let count = 0;
+  for (const e of shown.querySelectorAll("*")) {
+    if (!(e.matches(control) || (hand(e) && !hand(e.parentElement) && !e.parentElement.closest(control)))) continue;
+    const r = e.getBoundingClientRect(), css = getComputedStyle(e);
+    if (!r.width || !r.height || css.visibility === "hidden" || e.disabled) continue;
+    if (e.matches("a") && css.display === "inline" && e.parentElement.matches("p, li, td, small")) continue;
+    count++;
+    const size = Math.min(r.width, r.height);
+    if (size >= 35.5) continue;
+    const kind = e.tagName.toLowerCase() + (e.id ? "#" + e.id : e.classList.length ? "." + [...e.classList].filter((c) => !/^(active|lit-|has)/.test(c)).join(".") : "");
+    const entry = small[kind] ??= { kind, under24: 0, under36: 0, size: Infinity };
+    entry[size < 23.5 ? "under24" : "under36"]++;
+    if (size < entry.size) Object.assign(entry, { size, box: Math.round(r.width) + " x " + Math.round(r.height), text: (e.getAttribute("aria-label") || e.textContent).replace(/\\s+/g, " ").trim().slice(0, 30) });
+  }
+  return { count, small: Object.values(small).sort((a, b) => a.size - b.size) };`;
+
+const results = [];
+function result(screen, view, test, good, text) {
+  const must = !!enforced[test] && (enforced[test].includes("all") || enforced[test].includes(screen.name));
+  results.push({ screen: screen.name, view, test, good: !!good, must, text: good ? "" : text });
+  if (!good && must) report("check", `${screen.name} px, ${view}: not true that ${tests[test]}: ${text}`);
+}
+async function touchTargets(screen, view, part = "body") {
+  const { count, small } = await evaluate(targets(part));
+  for (const [test, field] of [["touch24", "under24"], ["touch36", "under36"]]) {
+    const some = small.filter((e) => e[field]), total = some.reduce((n, e) => n + e[field], 0);
+    result(screen, view, test, !total, `${total} of ${count}: ` + some.map((e) => `${e[field]} ${e.kind} (smallest ${e.box}${e.text ? `, "${e.text}"` : ""})`).join("; "));
+  }
+}
+const origin = new URL(base).origin;
+for (const screen of screens) {
+  await send("Emulation.setDeviceMetricsOverride", { width: screen.width, height: 900, deviceScaleFactor: 1, mobile: !!screen.touch });
+  await send("Emulation.setTouchEmulationEnabled", { enabled: !!screen.touch, maxTouchPoints: 5 });
+  const visit = async (address, name) => {
+    await send("Page.navigate", { url: "about:blank" });
+    await send("Storage.clearDataForOrigin", { origin, storageTypes: "local_storage" });
+    await open(address);
+    if (screen.zoom) {
+      await evaluate(`localStorage.setItem("cardinals:zoom:" + location.pathname.replace(/index\\.html$/, ""), "${screen.zoom}")`);
+      await open(address);
+      expect(await evaluate(`return pageZoom() === ${screen.zoom / 100}`), "page zoom was not remembered");
+    }
+    where = `${name} at ${screen.name}`;
+  };
+  const width = async (view) => {
+    const over = await evaluate(`const d = document.documentElement; return Math.max(d.scrollWidth, document.body.scrollWidth) - Math.min(d.clientWidth, ${screen.width})`);
+    result(screen, view, "page", over <= 0, `wider by ${over} px`);
+  };
+  for (const [view, address] of Object.entries(views)) {
+    await visit(address, view);
+    if (screen.touch) expect(await evaluate(`return matchMedia("(pointer: coarse) and (hover: none)").matches && innerWidth >= ${screen.width}`), "touch emulation is off");
+    await width(view);
+    await picture(`w${screen.name}-${view}`);
+    if (view === "strength") {
+      const begin = await evaluate(looking + "return look();");
+      const right = await evaluate(looking + `let frame = document.querySelector(".head");
+        while (frame && !(frame.scrollWidth > frame.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(frame).overflowX))) frame = frame.parentElement;
+        if (frame) frame.scrollLeft = frame.scrollWidth;
+        await wait(150);
+        return { ...look(), moved: Math.round(frame?.scrollLeft ?? 0) };`);
+      const count = (s) => `${s.names.length} complete names of ${s.rows}`;
+      result(screen, view, "selected", begin.selected, "the selected entry is hidden, cut off or covered");
+      result(screen, view, "names", begin.names.length, count(begin));
+      result(screen, view, "namesRight", right.names.length && right.labels, `${count(right)}, ${right.labels} entry labels, after ${right.moved} px`);
+      const overlaps = [...new Set([...begin.overlaps, ...right.overlaps])];
+      result(screen, view, "overlap", begin.rows && !overlaps.length, begin.rows ? `${overlaps.length} pairs: ${overlaps.slice(0, 4).join("; ")}` : "no names found");
+      if (right.moved) await picture(`w${screen.name}-${view}-right`);
+    }
+    if (screen.touch) await touchTargets(screen, view);
+  }
+  if (screen.touch) {
+    for (const [name, [part, code]] of Object.entries(extras)) {
+      await visit("", name);
+      await evaluate(code);
+      await sleep(150);
+      await width(name);
+      await touchTargets(screen, name, part);
+      await picture(`w${screen.name}-${name.replace(" ", "-")}`);
+    }
+  }
+  if (![414, 1440].includes(screen.width)) {
+    for (const slug of pages) {
+      await visit(`review/${slug}.html`, "reading page " + slug);
+      await width("reading page " + slug);
+    }
   }
 }
 socket.close();
-console.log(JSON.stringify({ problems, loads: Object.keys(first).length + 2 + 2 * pages.length + Object.keys(narrow).length, addresses: visited.count, requests: [...requests].map((r) => r.replace(base, "")).sort(), keys: keys.sort(), pictures }));
+console.log(JSON.stringify({ problems, loads, addresses: visited.count, requests: [...requests].map((r) => r.replace(base, "")).sort(), keys: keys.sort(), pictures, tests, results }));
