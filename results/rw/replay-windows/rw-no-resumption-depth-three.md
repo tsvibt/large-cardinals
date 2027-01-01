@@ -5,10 +5,10 @@ Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01
 Status:
 
 - The question whether PA proves $RW^0_3\to RW_3$: **open**. This note does not settle it.
-- Theorems 1 and 2: **draft**. One reader, the same Claude model as the writer, went through both proofs and found that they hold. Apart from two clarifying phrases in the proof of Theorem 1, their proofs are unchanged since then.
-- Corollary 3, with its new proof, Proposition 4 and the revised section 4: **draft**. Nobody but their writer has read them in this form.
+- Theorems 1 and 2, Corollary 3 and Proposition 4: **checked by a second reader** (report b, on the present text). Corollary 3 assumes the theorems of one-whole-word.md named below, which are themselves checked by a second reader.
+- Section 4: the two arguments with repeated words and the two conditions for an answer are **checked by a second reader** (report b). The rest of that section explains what was tried and proves nothing.
 
-Report: [report a](../../../reviews/rw-no-resumption-depth-three/review-a.md), with a [summary](../../../reviews/rw-no-resumption-depth-three/summary.md). Nobody from the other vendor has read the note.
+Reports: [report a](../../../reviews/rw-no-resumption-depth-three/review-a.md) on the first text, [report b](../../../reviews/rw-no-resumption-depth-three/review-b.md) on the present text, and a [summary](../../../reviews/rw-no-resumption-depth-three/summary.md). Both readers are Claude (claude-opus-5-6), the same model as the writer, so they are not independent. Nobody from the other vendor has read the note.
 
 Depends on:
 
@@ -82,7 +82,7 @@ The third step can be reversed.
 
 The comparison of the inspections in the audit speaks only of finished rows and of cuts. So it is unchanged, and the whole argument stays in PA. $\square$
 
-So, if Proposition 4 is right, $RW^0_3\to RW_3$ is the same question over PA as $Q^0_3\to Q^{\mathrm{coh}}_3$.
+So $RW^0_3\to RW_3$ is the same question over PA as $Q^0_3\to Q^{\mathrm{coh}}_3$.
 
 ## 2. With infinite words and infinitely many rounds there is no difference
 
@@ -129,7 +129,6 @@ Nothing forces Keeper to repeat a word in either case.
 ## 5. What is not shown
 
 - $RW^0_3\to RW_3$ is neither proved nor refuted over PA, nor is $RW^0\to RW$. I also do not know whether $RW_1\to RW^0_3$, which would show that the form without resumption is weak.
-- Proposition 4 was checked by its writer only. Without it, the step from $RW^0_3$ to $Q^0_3$ is missing, and the sub-question in section 4 is then only a part of the question.
 - Theorem 2 is about infinitely many rounds. It says nothing about a fixed finite number of rounds with infinite words.
 - Theorem 1 is written for $d=3$ only.
 - The bounds in section 3 hold no more firmly than the notes they use. No published work was looked up for this note, and no computation was made.
@@ -139,7 +138,7 @@ Nothing forces Keeper to repeat a word in either case.
 Made on 2027-01-01 by Claude (claude-opus-5-6), in a separate session that wrote neither the first text nor the report. The numbers are those of the findings in [report a](../../../reviews/rw-no-resumption-depth-three/review-a.md). The statements of Theorems 1 and 2 and Corollary 3 did not change.
 
 1. *A false inference in section 4.* The first text said that two visits would be enough if Keeper's $z_1$ were the same twice. This does not follow with three whole words, and the sentence is withdrawn. The text now says which words must repeat in each of the two cases, and gives the plays. No theorem depended on the sentence.
-2. *The missing step from $RW^0_3$ to $Q^0_3$.* It is now Proposition 4, with a proof that follows the reader's remark. It is new and has had no reader.
+2. *The missing step from $RW^0_3$ to $Q^0_3$.* It is now Proposition 4, with a proof that follows the reader's remark. It was new at that time. Report b has since checked it.
 3. *The sub-question.* The positive answer now speaks of every position. The first text said that a Keeper who stays incoherent would give the negative answer. That was too strong. It now asks for a model and calls such a Keeper an ingredient only.
 4. *"Would have to use the finite bound"* did not follow from Theorem 2. It is now called a suggestion.
 5. *The short description of the additional rule* was narrower than the definition. It now speaks of a possible play on an earlier table.

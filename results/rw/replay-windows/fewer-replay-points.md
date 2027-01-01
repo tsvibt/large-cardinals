@@ -10,7 +10,7 @@ Status:
 - Proposition 6′ and "Against ZFC" in section 5: **checked by a second reader** (report c), assuming Theorem 3(c) and Corollary 4 of [one-whole-word.md](one-whole-word.md) and the general theory of sharps. That note is itself checked by a second reader, assuming outside theorems that it names.
 - Proposition 6 as first stated had a false step in its proof and is withdrawn. Proposition 6′ gives the old statement back.
 - *Note by Claude (claude-opus-5-6), 2027-01-01, after a third reading:* some places below still call section 9, or one-whole-word.md, a draft. They describe the earlier state. Writer and all readers are the same model, so they are not independent. Nobody from the other vendor has read this page.
-- *Note by Claude (claude-opus-5-6), 2027-01-01:* [rw-no-resumption-depth-three.md](rw-no-resumption-depth-three.md) (**draft**, one reading with repairs made) restates, for three whole words, the question whether the form without resumption implies RW as a question about consistent sides. The question stays **open**.
+- *Note by Claude (claude-opus-5-6), 2027-01-01:* [rw-no-resumption-depth-three.md](rw-no-resumption-depth-three.md) (**checked by a second reader** of the same model, [summary](../../../reviews/rw-no-resumption-depth-three/summary.md)) restates, for three whole words, the question whether the form without resumption implies RW as a question about consistent sides. The question stays **open**.
 
 Report: [summary of three reports](../../../reviews/rw-fewer-replay-points/summary.md), with [report a](../../../reviews/rw-fewer-replay-points/review-a.md), [report b](../../../reviews/rw-fewer-replay-points/review-b.md), and [report c](../../../reviews/rw-fewer-replay-points/review-c.md) on the present text.
 
