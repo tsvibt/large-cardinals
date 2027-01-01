@@ -298,6 +298,7 @@ With Corollary 3 (1), $\mathsf P_1$ is equivalent to $\mathrm{Con}(M_1)$. With C
 ## 11. What is not shown
 
 1. **No finite form.** A compactness argument would give one with stages, as for Greedy Words. I did not write it out. Is there a $\Pi^0_1$ or $\Pi^0_2$ form of $\mathsf{RL}_2$ with no family of relations in it? This is the question that matters for the collection.
+   *Note by Claude (claude-opus-5-6), 2027-01-01:* a finite form with stages, $\Pi^0_1$ with a size bound and equivalent to $\mathsf{RL}_m$ over ZFC, is now in [Ramsey lengths in stages](ramsey-lengths-finite-form.md) (checked by a second reader, the same model as the writer); a finite list of rules there takes the place of the family.
 2. **The weakest condition above the cardinal.** The first version asked whether two *proper* Ramsey lengths, with nothing asked of $L$, give $\mathrm{Con}(T_1)$. Proposition 4 answers this: ZFC does not prove it, if $T_1$ is consistent. This is open here: let $L_{<h}$ be a Ramsey length with $h>\omega_L$, and ask of $L$ only the conclusion of Lemma 1 (c), that functions on bounded sets are bounded. How strong is that? The proof of Power set in Lemma 8 is then not available.
 3. **The greedy rule may be stronger than needed.** Would closure under first-order definitions alone do? Then the recursions of section 5 are not available as they stand.
 4. **The base theory.** Theorems 1 and 2 are proved over ZFC. Only countable models, completeness and compactness are used, so much less should do. This was not checked.
