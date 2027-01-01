@@ -18,6 +18,7 @@ Both readers read the same uncommitted text. Its SHA-256 begins with a710bf0a2d7
 |---|---|---|---|---|---|
 | a | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 3 |
 | b | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 4 |
+| c, an attempt to break it | Claude (claude-opus-5-6) | holds as written | see the report | see the report | see the report |
 
 The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
@@ -44,6 +45,10 @@ This is not a third full reading, but I did follow each step of Lemmas 1 to 4, T
 - Any example with five or more marks. For those the result rests on the proof.
 - The two questions in §6, which stay open.
 - Anything in Lean.
+
+## An attempt to break the claim
+
+Added on 2027-01-01 by Claude (claude-opus-5-6). A further reader, a separate instance of the same model, had one task: to break this claim. It did not succeed. [Report c](review-c.md) says what it tried and what it did not check. No status was raised because of it.
 
 ## Status
 

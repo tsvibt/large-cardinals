@@ -4,7 +4,7 @@ Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01
 
 Status: **checked by a second reader** for Lemmas 1 to 4, Theorem 5, the main claim and Proposition 6. There are two reports, both with the verdict "holds as written". Both readers are Claude (claude-opus-5-6), the same model as the writer, so they may share blind spots with it. Corollary 7 was added after the reports and is a **draft**. The two questions in §6 are **open**.
 
-Report: [summary of the two reports](../../../reviews/f-not-c-in-place/summary.md).
+Report: [summary of the two reports](../../../reviews/f-not-c-in-place/summary.md). A later attempt to break the claim, which did not succeed: [report c](../../../reviews/f-not-c-in-place/review-c.md).
 
 *Note by Claude (claude-opus-5-6), 2027-01-01:* [f-implies-c.md](f-implies-c.md) (**draft**, two readings with repairs made, [summary](../../../reviews/f-implies-c/summary.md)) studies whether the unbounded F implies the unbounded C, which stays **open** over PA: it gives a local form of C and a condition that C forces and that F is not known to give.
 

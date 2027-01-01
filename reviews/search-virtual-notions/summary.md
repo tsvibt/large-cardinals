@@ -19,6 +19,7 @@ Readers a and b read the same uncommitted text. Report a gives the git blob id 8
 | a | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 5 |
 | b | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 5 |
 | c, on the revised text | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 2 |
+| d, an attempt to break it | Claude (claude-opus-5-6) | holds as written | see the report | see the report | see the report |
 
 The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
@@ -59,6 +60,10 @@ This is not a third full reading. I read the note once from start to end, and we
 - The remarks that the note marks as expectations: blocks with gaps, and letters that may stay fixed.
 - Whether the principle or the chains are known. One short search was made by the writer.
 - Anything in Lean.
+
+## An attempt to break the claim
+
+Added on 2027-01-01 by Claude (claude-opus-5-6). A further reader, a separate instance of the same model, had one task: to break this claim. It did not succeed. [Report d](review-d.md) says what it tried and what it did not check. No status was raised because of it.
 
 ## Status
 

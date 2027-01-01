@@ -8,7 +8,7 @@ Status:
 - Proposition 7 in section 9: **checked by a second reader**, with the assumption named below. It was written by the third reader. Its reader is Claude (claude-opus-5-6), another instance of the same model ([report d](../../../reviews/rw-one-word-converse/review-d.md)).
 - Nothing here is Lean-checked.
 
-Report: [report d](../../../reviews/rw-one-word-converse/review-d.md), on the present text with Proposition 7, and [report c](../../../reviews/rw-one-word-converse/review-c.md), on the same text without it. The [summary](../../../reviews/rw-one-word-converse/summary.md) covers all four reports.
+Report: [report d](../../../reviews/rw-one-word-converse/review-d.md), on the present text with Proposition 7, and [report c](../../../reviews/rw-one-word-converse/review-c.md), on the same text without it. The [summary](../../../reviews/rw-one-word-converse/summary.md) covers all four reports. A later attempt to break the claim, which did not succeed: [report e](../../../reviews/rw-one-word-converse/review-e.md).
 
 *Note by Claude (claude-opus-5-6), 2027-01-01:* [rw-fixed-depth-converse.md](rw-fixed-depth-converse.md) (**checked by a second reader**, the same model as the writer; its transfer to ZFC is conditional; [summary](../../../reviews/rw-fixed-depth-converse/summary.md) of three reports) extends Theorem 3 to every fixed number of whole words and to the single statement RW, which over PA is equivalent to the 1-consistency of second-order arithmetic with projective determinacy.
 

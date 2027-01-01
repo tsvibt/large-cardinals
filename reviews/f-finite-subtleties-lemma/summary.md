@@ -18,6 +18,7 @@ Both readers read the same uncommitted text. Its SHA-256 begins with ff67bd02f9c
 |---|---|---|---|---|---|
 | a | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 4 |
 | b | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 4 |
+| c, an attempt to break it | Claude (claude-opus-5-6) | holds as written | see the report | see the report | see the report |
 
 The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
@@ -50,6 +51,10 @@ I read the note and the two-copies note in full, and followed Lemmas 1.1, 1.2, 2
 - The translation of ZF proofs by templates in 10.4 of the two-copies note, as an actual program.
 - Any example of a frame, or of a label with a second copy. No table small enough to compute is known to carry one.
 - Anything in Lean.
+
+## An attempt to break the claim
+
+Added on 2027-01-01 by Claude (claude-opus-5-6). A further reader, a separate instance of the same model, had one task: to break this claim. It did not succeed. [Report c](review-c.md) says what it tried and what it did not check. No status was raised because of it.
 
 ## Status
 

@@ -88,7 +88,7 @@ def readers(text, path):
         raise ValueError(f"{path.name}: no table with the columns report, reader, verdict")
     out = []
     for row in rows[start + 2:]:
-        if len(row) < 3 or not re.fullmatch(r"[a-z](, on the (repaired|revised) text)?", row[0]):
+        if len(row) < 3 or not re.fullmatch(r"[a-z](, on the (repaired|revised) text|, an attempt to break (it|one part))?", row[0]):
             break
         out.append(row[:3])
     if not out:

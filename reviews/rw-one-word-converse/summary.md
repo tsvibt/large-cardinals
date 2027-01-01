@@ -24,6 +24,7 @@ Both readers read the same uncommitted text. Its SHA-256 begins with c3b34579716
 | b | Claude (claude-opus-5-6) | holds with repairs named | 0 | 2, in Theorem 3 and Theorem 4(c) | 2, one with an addition |
 | c, on the repaired text | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 1, and 1 addition |
 | d, on the repaired text | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 3 |
+| e, an attempt to break it | Claude (claude-opus-5-6) | holds as written | see the report | see the report | see the report |
 
 The counts are this job's. The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
@@ -62,6 +63,10 @@ Reader c read the whole repaired note first and the earlier reports after that. 
 ## The fourth reading
 
 Reader d began with Proposition 7 and then read the rest once. The proof goes up along a cut-free derivation and keeps a Σ¹₃ statement true. Reader d followed each axiom through the derivation, checked that this statement is Σ¹₃ without a choice principle, and checked every rule. It holds as written. The header did not say that Proposition 7 assumes Theorem 3(c) of the source note. It does now. Reader d agrees that every gap named in reports a and b is closed.
+
+## An attempt to break the claim
+
+Added on 2027-01-01 by Claude (claude-opus-5-6). A further reader, a separate instance of the same model, had one task: to break this claim. It did not succeed. [Report e](review-e.md) says what it tried and what it did not check. No status was raised because of it.
 
 ## Status
 

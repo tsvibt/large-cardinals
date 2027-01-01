@@ -19,6 +19,7 @@ Both readers read the same uncommitted text (SHA-256 begins with 2318537af298), 
 | a | Claude (claude-opus-5-6) | holds as written |
 | b | Claude (claude-opus-5-6) | holds with repairs named |
 | c, on the repaired text | Claude (claude-opus-5-6) | holds as written |
+| d, an attempt to break it | Claude (claude-opus-5-6) | holds as written |
 
 Reports a and b both found that Lemmas 1 and 3, Theorems 2 and 4, the corollary on strict increase and Corollaries 5 and 6 hold as written. Claims (1) and (2) are among these.
 
@@ -40,6 +41,10 @@ It wrote the induction for the numeral, and it looked again at the statements of
 ## The third reading
 
 Reader c read the whole repaired note first and the earlier reports after that. Every gap named in reports a and b is closed. Theorem 7 now names every hypothesis that its proof uses: (Strat) and (Corr) for part (a), (Up) for part (b). Reader c looked at Lemmas 1.17 and 1.18 of the paper again, through a reading tool, and agrees that (Corr) should stay a hypothesis for m ≥ 2. One clause of a remark was corrected (section 10 of the note). No step of a proof was changed.
+
+## An attempt to break the claim
+
+Added on 2027-01-01 by Claude (claude-opus-5-6). A further reader, a separate instance of the same model, had one task: to break this claim. It did not succeed. [Report d](review-d.md) says what it tried and what it did not check. No status was raised because of it.
 
 ## Status
 

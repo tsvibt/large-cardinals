@@ -9,7 +9,7 @@ Status:
 - Theorem 7: **checked by a second reader** (the same one), only as a conditional statement. (Strat), (Corr) and (Up) are its hypotheses. For $m\ge2$ none of them is proved here. Whether (Strat) and (Up) hold for $m\ge2$ is **open** here.
 - The remarks around Theorem 7 in section 6 are discussion and have no status of their own. Nothing here is Lean-checked.
 
-Report: [report c](../../../reviews/rw-fixed-depth-converse/review-c.md), on the present text. The [summary](../../../reviews/rw-fixed-depth-converse/summary.md) covers all three reports.
+Report: [report c](../../../reviews/rw-fixed-depth-converse/review-c.md), on the present text. The [summary](../../../reviews/rw-fixed-depth-converse/summary.md) covers all three reports. A later attempt to break the claim, which did not succeed: [report d](../../../reviews/rw-fixed-depth-converse/review-d.md).
 
 Depends on:
 

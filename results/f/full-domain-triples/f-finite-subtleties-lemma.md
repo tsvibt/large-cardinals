@@ -3,7 +3,7 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from the sources listed next. Small changes of wording on the same day by another job of the same model, after two reports (§8). Not peer reviewed.
 
 Status: **checked by a second reader** for §§1 to 5 (the lemma of U §12, Theorem 5.1), Theorem 6.1 and Lemma 6.2. Corollaries 6.3 to 6.5: **checked by a second reader, assuming the standard translation of ZFC proofs into ZF proofs**, which is cited and not proved here. There are two reports, both with the verdict "holds as written". Both readers are Claude (claude-opus-5-6), the same model as the writer, so they are not independent.
-Report: [summary](../../../reviews/f-finite-subtleties-lemma/summary.md), [report a](../../../reviews/f-finite-subtleties-lemma/review-a.md), [report b](../../../reviews/f-finite-subtleties-lemma/review-b.md)
+Report: [summary](../../../reviews/f-finite-subtleties-lemma/summary.md), [report a](../../../reviews/f-finite-subtleties-lemma/review-a.md), [report b](../../../reviews/f-finite-subtleties-lemma/review-b.md). A later attempt to break the claim, which did not succeed: [report c](../../../reviews/f-finite-subtleties-lemma/review-c.md).
 
 Depends on: [the two-copies lower bound for F as one proof in PA](two-copies-uniform-proof.md), called **U** below, §§1 to 11 (checked by a second reader of the same model). Corollaries 6.3 to 6.5 also use the standard translation of ZFC proofs into ZF proofs by way of the constructible sets, which is cited and not proved here.
 
