@@ -46,7 +46,7 @@ You may see only this repository. That is enough.
 
 ## The gate
 
-8. Run `python3 tools/check.py` from the root. Each side also holds private lists of phrases and terms outside this repository, and passes them with `--private-phrases FILE --private-terms FILE`. If your summary line says `not checked: private-phrase, private-term`, you ran without them. You may then push your own branch, but not `main`.
+8. Run `python3 tools/check.py` from the root. Each side also holds private lists of phrases and terms outside this repository, and passes them with `--private-phrases FILE --private-terms FILE`. Each side must pass its own private terms list, because the public script knows no private name. If your summary line says `not checked: private-phrase, private-term`, you ran without them. You may then push your own branch, but not `main`.
 9. The gate reads the files in your folder as they are now, committed or not. It does not read earlier commits, commit messages, author addresses, branch names, or the contents of images and PDF files. It catches a quotation only from eight words in a row. The rest is yours to check, before each push:
 
        git status --short --ignored                    # must print nothing

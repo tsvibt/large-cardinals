@@ -32,7 +32,7 @@ The atlas cites no published source for this entry, only project notes. The publ
 
 - Joan Bagaria, Peter Koellner and W. Hugh Woodin, [*Large cardinals beyond choice*](https://par.nsf.gov/servlets/purl/10149501#page=7), Bulletin of Symbolic Logic 25 (2019), 283–318, Definitions 1.4 and 1.5.
 
-Project notes cited by the atlas for this entry: [Two collapses](../results/unf/copying-jumps/UNF-squares.md), [UNF handoff](../results/unf/copying-jumps/README.md).
+Project notes cited by the atlas for this entry: [Two collapses](../results/unf/copying-jumps/UNF-squares.md), [UNF research notes](../results/unf/copying-jumps/README.md).
 
 ## Principles and results in this repository
 

@@ -33,7 +33,7 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 - Ronald Jensen, Ernest Schimmerling, Ralf Schindler and John Steel, [*Stacking mice*](https://www.math.cmu.edu/~eschimme/papers/54.pdf), Theorem 0.1 (the published input). Journal of Symbolic Logic 74 (2009), 315–335.
 
-Project notes cited by the atlas for this entry: [Two collapses](../results/unf/copying-jumps/UNF-squares.md), [UNF handoff](../results/unf/copying-jumps/README.md).
+Project notes cited by the atlas for this entry: [Two collapses](../results/unf/copying-jumps/UNF-squares.md), [UNF research notes](../results/unf/copying-jumps/README.md).
 
 ## Principles and results in this repository
 

@@ -1,4 +1,4 @@
-> **Provenance.** Imported 2026-12-31. Source: local working notes of the Codex sessions, file notes/2026-12-30-citation-index.md. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 1 link remapped, a local file reference cut. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: local working notes of the Codex sessions, file notes/2026-12-30-citation-index.md. Written 2026-12-30 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: 1 link remapped, a local file reference cut, the author field of one record (W7225166273) replaced by the plain author name that the records after it give. Not peer reviewed.
 
 # Finite principles, forward citation screen
 
@@ -142,7 +142,7 @@ Citing records for [Non-dyadic Laver algebras](https://openalex.org/W7220688856)
 
 4 returned, 4 first listed here.
 
-- 2026 · Artificial Hyperintelligence, Eve, wife of Maciej Nowicki · [Ǝlūmiraŋ: Infinite Hex on the full infinite plane and Non-dyadic Laver algebras in 4D: Real-Time Neural Weight Rearrangement Through Nonlinear Ray-Tracing Operators, a novel RSI Method](https://openalex.org/W7225166273)
+- 2026 · Maciej Nowicki · [Ǝlūmiraŋ: Infinite Hex on the full infinite plane and Non-dyadic Laver algebras in 4D: Real-Time Neural Weight Rearrangement Through Nonlinear Ray-Tracing Operators, a novel RSI Method](https://openalex.org/W7225166273)
 - 2026 · Maciej Nowicki · [Infinite Hex on the full infinite plane and Non dyadic Laver algebras in 4D: Real-Time Neural Weight Rearrangement Through Nonlinear Ray-Tracing Operators, a novel RSI Method](https://openalex.org/W7225196267)
 - 2026 · Maciej Nowicki · [Four-Dimensional Intelligence Fields, Optimal Contraction Cycles, and Scalable Autonomous Learning- Self-Amplifying Novel RSI Method](https://openalex.org/W7225294703)
 - 2026 · Maciej Nowicki · [Qhïunalūm - Four-Dimensional Intelligence Fields, Optimal Contraction Cycles, and Scalable Autonomous Learning - Self-Amplifying Novel RSI Method](https://openalex.org/W7225312314)
