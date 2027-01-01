@@ -1,0 +1,161 @@
+{
+ "code": "EW",
+ "name": "Every worm dies",
+ "kind": "literature",
+ "family": "EW",
+ "buttons": [
+  {
+   "code": "PH",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "KM",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "GS",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "HY",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "E2",
+   "reason": "variant"
+  },
+  {
+   "code": "ETW",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Words.** The *letters* are the natural numbers $0,1,2,\\ldots$ with their usual order. A *word* is a finite sequence of letters. It may be empty.\n\n**The step.** Let $w$ be a nonempty word and $t\\ge1$ an integer. Define the word $w\\langle t\\rangle$ as follows.\n\n1. If the first letter of $w$ is $0$, then $w\\langle t\\rangle$ is $w$ without its first letter.\n2. If the first letter of $w$ is $a+1$ for a letter $a$, write $w=(a+1)\\,u\\,v$, where $(a+1)\\,u$ is the longest initial block of $w$ in which every letter is at least $a+1$. The words $u$ and $v$ may be empty. Then\n\n    $$\n    w\\langle t\\rangle=(a\\,u)^{t+1}\\,v,\n    $$\n\n    which is $t+1$ copies of the word $a\\,u$ in a row, followed by $v$.\n\n**The sequence.** For a word $w$ put $w_0=w$. For $t\\ge1$, if $w_{t-1}$ is nonempty, put $w_t=w_{t-1}\\langle t\\rangle$. If $w_{t-1}$ is empty, the sequence stops.\n\n**Principle EW.** For every word $w$ there is $t\\ge0$ such that $w_t$ is defined and empty.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "worms"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "word",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "Peano arithmetic (PA)",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "1-consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "EW is equivalent to the 1-consistency of PA.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "remark": "The survey cited for this names the Worm principle but prints neither its rules nor a proof, and names no base theory.",
+   "at": "pa",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "PH",
+   "relation": "is placed by the literature at the same strength, the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "KM",
+   "relation": "is placed by the literature at the same strength, the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "GS",
+   "relation": "is placed by the literature at the same strength, the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "HY",
+   "relation": "is placed by the literature at the same strength, the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "E2",
+   "relation": "is EW for words with the letters 0 and 1 only",
+   "over": "",
+   "how": null,
+   "sources": [
+    "worms",
+    "wormsRev"
+   ]
+  },
+  {
+   "code": "ETW",
+   "relation": "adds a second copy of the natural numbers as letters, and a rule for the first new letter",
+   "over": "",
+   "how": null,
+   "sources": [
+    "worms",
+    "wormsRev"
+   ]
+  }
+ ],
+ "history_md": "The principle comes from Lev Beklemishev's analysis of PA by provability logic. That logic has one modality for each natural number, and a word stands for a sequence of modalities, called a worm. The principle is also called the Worm principle. A later paper by Fernández-Duque and four coauthors changes the set of letters. It gives the variants E2 and ETW.",
+ "repo_path": null,
+ "source_line": "L. Beklemishev's principle Every Worm Dies; stated here after D. Fernández-Duque, J. J. Joosten, F. Pakhomov, K. Papafilippou and A. Weiermann, Arithmetical and Hyperarithmetical Worm Battles, arXiv 2112.07473 (version 3, 2022), Definition 4 and the definition of EWD after Corollary 1, for the natural numbers as letters",
+ "reference": "worms",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

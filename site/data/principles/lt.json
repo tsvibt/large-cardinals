@@ -1,0 +1,367 @@
+{
+ "code": "LT",
+ "name": "Laver periods",
+ "kind": "literature",
+ "family": "LT",
+ "buttons": [
+  {
+   "code": "LD",
+   "reason": "equivalent over PRA",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "DD",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Laver tables.** For every integer $n\\ge1$ there is exactly one binary operation $*$ on the set $\\{1,2,\\ldots,2^n\\}$ such that, for all $a,b,c$ in this set,\n\n$$\n\\begin{aligned}\n&a*1=a+1\\ \\text{ if }a<2^n,\\qquad 2^n*1=1,\\\\\n&a*(b*c)=(a*b)*(a*c).\n\\end{aligned}\n$$\n\nThe set with this operation is the *Laver table of level $n$*, written $A_n$.\n\n**Periods.** *Row* $a$ of $A_n$ is the sequence $a*1,\\,a*2,\\,\\ldots,\\,a*2^n$. Its *period* $p_n(a)$ is the least integer $p\\ge1$ such that $a*b=a*c$ for all $b,c\\in\\{1,\\ldots,2^n\\}$ with $b\\equiv c\\pmod p$.\n\n**Principle LT.** For every integer $k\\ge0$ there is an integer $n\\ge1$ such that $p_n(1)\\ge2^k$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "huLT",
+  "principles/lt.md#statement",
+  "principles/lt.md#definitions",
+  "literature/finitary-literature.md#laver-tables"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": [
+   "principles/lt.md"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "Laver table",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "level",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "row",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "period",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "uniform $\\Sigma_1$ reflection",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "$T_H$, ZFC with all finite degrees of hugeness",
+   "in_statement": false,
+   "page": "definitions/finite-hugeness-scheme.md"
+  },
+  {
+   "term": "$n$-huge cardinal",
+   "in_statement": false,
+   "page": "definitions/n-huge.md"
+  },
+  {
+   "term": "I3",
+   "in_statement": false,
+   "page": "definitions/rank-into-rank.md"
+  },
+  {
+   "term": "WA₀",
+   "in_statement": false,
+   "page": "definitions/wholeness-axiom.md"
+  },
+  {
+   "term": "$n$-superstrong cardinals and sequential structural reflection",
+   "in_statement": false,
+   "page": "definitions/higher-superstrong-and-esr.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "Over PA, LT is equivalent to uniform $\\Sigma_1$ reflection for $T_H$, which is ZFC with a separate axiom, for each standard $n\\ge1$, that an $n$-huge cardinal exists. This is Theorem A of Hu's preprint.",
+   "base_theory": "PA",
+   "how": "proved in the literature",
+   "checked": "claimed in a manuscript",
+   "assumes": "",
+   "remark": "The source is a 2026 preprint, version 1. Its proof has not been checked here.",
+   "at": "hn",
+   "sources": [
+    "huLT",
+    "principles/lt.md",
+    "literature/finitary-literature.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "I3 proves LT. This is a theorem of Laver.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "remark": "The proof has not been checked again here.",
+   "at": "I3",
+   "sources": [
+    "biane",
+    "principles/lt.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "LT implies uniform $\\Sigma_1$ reflection for PA. The argument goes through DD.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6)",
+   "assumes": "Freund's published theorem that links reflection for fragments of PA to the totality of fast-growing functions.",
+   "at": "pa",
+   "sources": [
+    "results/delayed-deletion/statement/delayed-deletion.md",
+    "reviews/2026-12-31-claude-dd-laver-upper-pa-lower-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": false,
+   "claim": "Over PA, LT is equivalent to uniform $\\Sigma_1$ reflection for ZF with WA₀, and also for ZFC with WA₀. This is part of the same theorem of Hu.",
+   "base_theory": "PA",
+   "how": "proved in the literature",
+   "checked": "claimed in a manuscript",
+   "assumes": "",
+   "remark": "The same preprint, not checked here.",
+   "at": "wa0",
+   "sources": [
+    "huLT",
+    "principles/lt.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with the single axiom that for every $n\\ge1$ there is an $n$-huge cardinal proves LT. Dougherty and Jech already state this, in section 9 of their paper.",
+   "base_theory": null,
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The argument in this repository rests on Theorem A and section 17 of Hu's preprint.",
+   "at": "hall",
+   "sources": [
+    "results/laver/root-descent/large-cardinals-and-root-descent.md#1-a-common-benchmark",
+    "principles/lt.md",
+    "djLT"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": false,
+   "claim": "Over PA, LT is equivalent to uniform $\\Sigma_1$ reflection for ZFC with an $n$-superstrong cardinal for each standard $n\\ge1$. The same holds for ZFC with sequential $\\Pi_1$ exact structural reflection of each standard finite length.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Theorem A of Hu's preprint, and published results of Bagaria and Lücke.",
+   "at": "hs",
+   "sources": [
+    "results/laver/root-descent/large-cardinals-and-root-descent.md#1-a-common-benchmark"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "Assume LT. Then the first level at which the period of row 1 reaches $2^k$, as a function of $k$, eventually bounds the computations that $T_H$ proves to halt. This is part of Theorem B of Hu's preprint.",
+   "base_theory": "PA",
+   "how": "proved in the literature",
+   "checked": "claimed in a manuscript",
+   "assumes": "",
+   "remark": "The same preprint, not checked here.",
+   "at": null,
+   "sources": [
+    "huLT",
+    "principles/lt.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "The function that sends $m$ to the least $n$ with $p_n(1)=2^m$, which is defined for all $m$ if LT holds, grows faster than every primitive recursive function. Primitive recursive arithmetic does not prove LT.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "remark": "The proof has not been checked again here.",
+   "at": null,
+   "sources": [
+    "djLT",
+    "biane"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "Does DD imply LT over PA?",
+   "at": "hn",
+   "sources": [
+    "principles/dd.md",
+    "results/delayed-deletion/forests-and-tree-colors/README.md"
+   ]
+  },
+  {
+   "text": "Does square-root descent $D_2$ imply LT?",
+   "at": null,
+   "sources": [
+    "principles/root-descent.md",
+    "results/laver/root-descent/large-cardinals-and-root-descent.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "LD",
+   "relation": "equivalent to LT",
+   "over": "PRA",
+   "how": "proved in the literature",
+   "sources": [
+    "djLT",
+    "principles/lt.md"
+   ]
+  },
+  {
+   "code": "DD",
+   "relation": "follows from LT; the converse is open",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/delayed-deletion/statement/delayed-deletion.md",
+    "principles/dd.md"
+   ]
+  },
+  {
+   "code": "F",
+   "relation": "follows from LT, assuming a theorem of Hu's preprint",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "principles/f.md",
+    "reviews/2026-12-31-claude-f-variants-and-growth-summary.md"
+   ]
+  },
+  {
+   "code": "RW",
+   "relation": "follows from LT, assuming a theorem of Hu's preprint and the published Martin–Steel theorem",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "principles/rw.md",
+    "reviews/2026-12-31-claude-rw-below-laver-periods-summary.md"
+   ]
+  },
+  {
+   "code": "ND",
+   "relation": "first-row periods for tables of every size; one variant of it is equivalent to LT",
+   "over": "",
+   "how": null,
+   "sources": [
+    "literature/finitary-search.md#a-finite-variant-for-arbitrary-table-sizes",
+    "principles/lt.md"
+   ]
+  },
+  {
+   "code": "L2",
+   "relation": "compares the periods of rows 1 and 2 at the same level",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/l2.md"
+   ]
+  },
+  {
+   "code": "LF",
+   "relation": "asks about the periods of almost all rows instead of row 1",
+   "over": "",
+   "how": null,
+   "sources": [
+    "literature/finitary-literature.md#laver-tables"
+   ]
+  },
+  {
+   "code": null,
+   "relation": "follows from LT; the converse is open",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "principles/root-descent.md"
+   ],
+   "name": "Square-root descent",
+   "page": "principles/root-descent.md"
+  }
+ ],
+ "history_md": "LT comes from elementary embeddings of a rank $V_\\lambda$ into itself. One such embedding can be applied to another, and this application is left distributive. Its finite quotients are the Laver tables, so a question about embeddings becomes a question about how periods grow. Laver proved that the periods of row 1 are unbounded if such an embedding exists. This project uses LT as its benchmark: [delayed deletion](principles/dd.md), [filtering](principles/laver-filtering.md), [square-root descent](principles/root-descent.md) and the [period inequality](principles/l2.md) are measured against it.",
+ "repo_path": "principles/lt.md",
+ "source_line": "Boyang Hu, Classical Laver tables and the Wholeness Axiom, 2026, preprint, version 1, section 1, formula (1.1), with Theorems A and B (the calibration; the statement goes back to Laver)",
+ "reference": "huLT",
+ "review": [
+  {
+   "claim": "Assuming Theorem A of Hu's preprint and the published Martin–Steel theorem, PA proves that LT implies RW; and if ZFC with infinitely many Woodin cardinals is consistent, PA does not prove that RW implies LT.",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-rw-below-laver-periods-summary.md"
+  },
+  {
+   "claim": "PA proves that LT implies DD and, assuming a published theorem of Freund, that DD implies uniform $\\Sigma_1$ reflection for PA.",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-dd-laver-upper-pa-lower-summary.md"
+  },
+  {
+   "claim": "With the rewrite tested along the left edge, or everywhere, the tree form of DD is equivalent to LT over PA.",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-dd-equivalent-forms-summary.md"
+  },
+  {
+   "claim": "Assuming Theorem A of Hu's preprint, PA proves that LT implies Q and F, and PA proves neither converse if ZFC with one 2-huge cardinal is consistent.",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-variants-and-growth-summary.md"
+  },
+  {
+   "claim": "For every fixed $h$, LT proves the square-root descent statement $D_h$.",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-root-descent-bounds-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

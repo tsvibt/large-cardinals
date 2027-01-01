@@ -1,0 +1,92 @@
+{
+ "code": "HB",
+ "name": "Shift-closed finite bases",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Notation.** Let $\\mathbb Q$ be the set of rationals and $k\\ge1$. Two tuples $u,v$ of rationals of the same length are *order equivalent* if, for all $i,j$, $u_i<u_j$ holds exactly when $v_i<v_j$ holds. For $x\\in\\mathbb Q^k$ let $\\max x$ be its largest coordinate. A set $R\\subseteq\\mathbb Q^{2k}$ is *order invariant* if, whenever $u,v\\in\\mathbb Q^{2k}$ are order equivalent, $u\\in R$ holds exactly when $v\\in R$ holds.\n\n**Bases.** Let $R\\subseteq\\mathbb Q^{2k}$. For $x,y\\in\\mathbb Q^k$ say that $x$ *reduces* to $y$ if $\\max x>\\max y$ and $(x,y)\\in R$. Let $A,B\\subseteq\\mathbb Q^k$. The set $B$ is a *$\\le$-basis* for $A$ in $R$ if\n\n- no element of $B$ reduces to an element of $B$;\n- every $x\\in\\mathbb Q^k$ with $x_1\\le\\cdots\\le x_k$, all of whose coordinates occur as coordinates of elements of $A$, belongs to $B$ or reduces to an element of $B$.\n\n**Shift, height, sections.** Let $S\\subseteq\\mathbb Q^k$.\n\n- The *upper shift* $\\operatorname{ush}(S)$ is the set of all tuples obtained from elements of $S$ by adding $1$ to every nonnegative coordinate and leaving the negative coordinates unchanged.\n- If $S$ is finite, its *height* is the largest absolute value of a numerator or denominator of a coordinate of an element of $S$, written in lowest terms.\n- For $p,q\\in\\mathbb Q$ let $S_p|_{\\le q}$ be the set of all $x\\in\\mathbb Q^{k-1}$ with $(p,x)\\in S$ and all coordinates at most $q$.\n\n**Principle HB.** For every $k\\ge1$ and every order invariant $R\\subseteq\\mathbb Q^{2k}$ there are finite sets $B,C\\subseteq\\mathbb Q^k$, both of height at most $(8k)!$, such that\n\n1. $B$ is a $\\le$-basis for $\\{0,1,\\ldots,2k\\}^k$ in $R$;\n2. $C$ is a $\\le$-basis for $B$ in $R$;\n3. $B\\cup\\operatorname{ush}(C)\\subseteq C$;\n4. the sections of $C$ and of its upper shift satisfy\n\n    $$\n    C_{k+1/2}|_{\\le k}=\\operatorname{ush}(C)_k|_{\\le k}.\n    $$\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "fBasis",
+  "fBasisAgain",
+  "literature/finitary-literature.md#two-printed-statements-that-should-not-supply-an-arrow"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_1",
+  "text": "",
+  "lower": null,
+  "source": [
+   "fBasis"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "order invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "$\\le$-basis",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "upper shift",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "height",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "scheme of all finite degrees of hugeness",
+   "in_statement": false,
+   "page": "definitions/finite-hugeness-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [],
+ "problems": [
+  {
+   "text": "The printed statement fails for $R$ empty. Then no tuple reduces to another one, so condition 1 puts the zero tuple into $B$, and condition 3 puts it into $C$. By condition 3 again, $C$ contains the constant tuple $(j,\\ldots,j)$ for every natural number $j$. So $C$ is infinite, before the height or condition 4 is used. The companion form in the posting without the bound on the height fails for the same reason. A later posting repeats the condition. Asking that $C$ contain the upper shift of $B$ instead would be a different statement, and the author does not make that change.",
+   "kind": "counterexample to the printed text",
+   "sources": [
+    "literature/finitary-literature.md#two-printed-statements-that-should-not-supply-an-arrow",
+    "fBasis",
+    "fBasisAgain"
+   ]
+  }
+ ],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "US",
+   "relation": "an earlier finite statement by the same author with upper shifts; its announced target is the consistency of the stationary Ramsey scheme",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fReduce",
+    "literature/finitary-literature.md#shifts-kernels-and-invariant-choice"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman posted this statement to the FOM mailing list in February 2016 and repeated it in a summary five days later. He announced that it is equivalent, over $\\mathsf{EFA}$, to the consistency of ZFC with the scheme of huge cardinals of every finite degree. He also announced that without condition 4 it is equivalent to the consistency of the stationary Ramsey scheme. No proof is printed in the postings. A check in this repository found that the empty relation is a counterexample to the printed form. See [the notes on printed statements](literature/finitary-literature.md).\n",
+ "repo_path": null,
+ "source_line": "Harvey Friedman, Pi01 Incompleteness/SRP,HUGE, FOM posting 653, 8 February 2016, Definitions 1.4 to 1.8 and Proposition 4.2; repeated in FOM posting 656, 13 February 2016",
+ "reference": "fBasis",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "confirmed against the source",
+ "readings_not_displayed": [
+  "The restriction to numbers at most p is printed for sets of numbers only. For sets of tuples it is read as: all coordinates are at most p."
+ ]
+}

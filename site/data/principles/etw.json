@@ -1,0 +1,104 @@
+{
+ "code": "ETW",
+ "name": "Worms beyond ω",
+ "kind": "literature",
+ "family": "EW",
+ "buttons": [
+  {
+   "code": "EW",
+   "reason": "variant"
+  },
+  {
+   "code": "E2",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "[[differs]] **Words.** The *letters* are the natural numbers $0,1,2,\\ldots$ and further symbols $\\omega+n$, one for each natural number $n$. Write $\\omega$ for $\\omega+0$. The letters are ordered as follows: natural numbers as usual, every natural number below every $\\omega+n$, and $\\omega+m$ below $\\omega+n$ if $m<n$. Put $(\\omega+n)+1=\\omega+(n+1)$. So every letter other than $0$ and $\\omega$ is $a+1$ for exactly one letter $a$. A *word* is a finite sequence of letters. It may be empty.\n\n**The step.** Let $w$ be a nonempty word and $t\\ge1$ an integer. Define the word $w\\langle t\\rangle$ as follows.\n\n1. If the first letter of $w$ is $0$, then $w\\langle t\\rangle$ is $w$ without its first letter.\n2. If the first letter of $w$ is $a+1$ for a letter $a$, write $w=(a+1)\\,u\\,v$, where $(a+1)\\,u$ is the longest initial block of $w$ in which every letter is at least $a+1$. The words $u$ and $v$ may be empty. Then\n\n    $$\n    w\\langle t\\rangle=(a\\,u)^{t+1}\\,v,\n    $$\n\n    which is $t+1$ copies of the word $a\\,u$ in a row, followed by $v$.\n3. [[differs]] If the first letter of $w$ is $\\omega$, then $w\\langle t\\rangle$ is $w$ with its first letter replaced by the number $t$.\n\n**The sequence.** For a word $w$ put $w_0=w$. For $t\\ge1$, if $w_{t-1}$ is nonempty, put $w_t=w_{t-1}\\langle t\\rangle$. If $w_{t-1}$ is empty, the sequence stops.\n\n**Principle ETW.** For every word $w$ there is $t\\ge0$ such that $w_t$ is defined and empty.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "worms",
+  "wormsRev"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "word",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "ACA, arithmetical comprehension with full induction",
+   "in_statement": false,
+   "page": "definitions/README.md"
+  },
+  {
+   "term": "1-consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "EA, elementary arithmetic: arithmetic with exponentiation and induction for bounded formulas",
+   "in_statement": false,
+   "page": null
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "ETW is equivalent to the 1-consistency of PA(T), a theory of first-order arithmetic with a truth predicate. PA(T) is proof-theoretically equivalent to ACA, arithmetical comprehension with full induction.",
+   "base_theory": "EA",
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "at": "aca",
+   "sources": [
+    "wormsRev",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "EW",
+   "relation": "allows only the natural numbers as letters, and has no rule for $\\omega$",
+   "over": "",
+   "how": null,
+   "sources": [
+    "worms",
+    "wormsRev"
+   ]
+  },
+  {
+   "code": "E2",
+   "relation": "allows only the letters 0 and 1",
+   "over": "",
+   "how": null,
+   "sources": [
+    "worms",
+    "wormsRev"
+   ]
+  }
+ ],
+ "history_md": "Fernández-Duque and four coauthors extended Beklemishev's principle EW from natural numbers to ordinals as letters. ETW is the case of the ordinals below $\\omega+\\omega$. It goes with a provability logic that has a modality for each of these ordinals. The new letter $\\omega$ needs a rule of its own, because it has no predecessor.",
+ "repo_path": null,
+ "source_line": "D. Fernández-Duque, J. J. Joosten, F. Pakhomov, K. Papafilippou and A. Weiermann, Arithmetical and Hyperarithmetical Worm Battles, arXiv 2112.07473 (version 3, 2022), Definition 4 and Theorems 7 and 8",
+ "reference": "wormsRev",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "For a limit letter the source takes an increasing sequence that converges to it. As in its proofs, the t-th element of the sequence for the first limit is t."
+ ]
+}

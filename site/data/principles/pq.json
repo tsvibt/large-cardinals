@@ -1,0 +1,78 @@
+{
+ "code": "PQ",
+ "name": "Pointed continuations · Q",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "",
+ "statement_status": "not available in the sources",
+ "statement_note": "The cited manuscript (section 3.3, Definition 3.3.5) states the condition on sections with a relation $S$ that it does not define or connect with the given sequence of finite sets.",
+ "statement_source": [
+  "pointed",
+  "literature/finitary-search.md#a-live-lead-still-missing-a-precise-proof"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "The source says this of the statement as printed, and adds that a double exponential bound on numerators and denominators would make it $\\Pi^0_1$.",
+  "lower": null,
+  "source": [
+   "pointed"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "scheme of all finite degrees of hugeness",
+   "in_statement": false,
+   "page": "definitions/finite-hugeness-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "If the undefined relation in Definition 3.3.5 is made precise, is Proposition Q equivalent over EFA to the consistency of ZFC with a separate axiom for each finite degree of hugeness, as the source claims?",
+   "at": "hn",
+   "sources": [
+    "literature/finitary-search.md#a-live-lead-still-missing-a-precise-proof",
+    "pointed"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "IS",
+   "relation": "an older finite statement by the same author with the same announced target",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "sections",
+    "literature/finitary-search.md#a-live-lead-still-missing-a-precise-proof"
+   ]
+  },
+  {
+   "code": "IC",
+   "relation": "a later finite statement by the same author; its announced target is the consistency of the stationary Ramsey scheme",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fic24",
+    "literature/finitary-literature.md#shifts-kernels-and-invariant-choice"
+   ]
+  }
+ ],
+ "history_md": "Proposition Q stands in an abstract by Harvey Friedman dated 26 June 2023. It concerns finite lists of finite sets of rationals, and series of extensions of such a list of every finite length. The abstract claims that it is equivalent, over $\\mathsf{EFA}$, to the consistency of ZFC with a separate axiom for each finite degree of hugeness. The abstract itself says that, at that time, only its lead statements about infinite sets, at the lower level of the stationary Ramsey scheme, had a manuscript with a proof. The author's list of manuscripts says that two other propositions of this abstract, L and P, are to be removed. It leaves Q in place. The review in this repository asks for a precise definition before any strength is assigned. See [the notes on printed rules](literature/finitary-search.md).\n",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, Tangible Incompleteness Abstract, invariant maximality, manuscript of 26 June 2023, section 3.3, Proposition Q",
+ "reference": "pointed",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "could not be confirmed",
+ "readings_not_displayed": []
+}

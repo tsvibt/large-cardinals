@@ -1,0 +1,318 @@
+{
+ "code": "DD",
+ "name": "Delayed deletion",
+ "kind": "ours",
+ "family": "LT",
+ "buttons": [
+  {
+   "code": "LT",
+   "reason": "variant"
+  },
+  {
+   "code": "LD",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Masks.** Let $N\\ge1$ be an integer. A *mask of width* $N$ is a subset $A$ of $\\{0,1,\\ldots,N-1\\}$; the empty set and the whole set are allowed. It has an *enumeration*, the map $a:\\{0,\\ldots,N\\}\\to\\{0,\\ldots,N\\}$ defined as follows: $a(i)$ is the element of $A$ that has exactly $i$ smaller elements in $A$, and $a(i)=N$ if there is no such element. So $a(0)$ is the least element of $A$, if $A$ is not empty, and $a(N)=N$. Let $d(a)$ be the least element of $\\{0,\\ldots,N-1\\}$ that is not in $A$, and $d(a)=N$ if there is none.\n\n**Boards.** A *complete board* of width $N$ is a set $\\mathcal B$ of masks of width $N$ such that for all $A,B\\in\\mathcal B$, equal or not, with enumerations $a,b$, there is a mask $C\\in\\mathcal B$ whose enumeration $c$ satisfies\n\n$$\nc\\circ a=a\\circ b,\\qquad d(c)=a(d(b)).\n$$\n\nHere $(a\\circ b)(i)=a(b(i))$.\n\n**Principle DD.** For every integer $k\\ge0$ there are an integer $N\\ge1$, a complete board $\\mathcal B$ of width $N$, and a mask in $\\mathcal B$ whose enumeration $h$ satisfies\n\n$$\nd(h)=0\\qquad\\text{and}\\qquad h^k(0)<N,\n$$\n\nwhere $h^k$ is the $k$-fold iterate of $h$ and $h^0(0)=0$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/delayed-deletion/statement/delayed-deletion.md#2-the-algebra-behind-the-question",
+  "results/delayed-deletion/statement/delayed-deletion.md#1-the-problem-in-ordinary-language",
+  "principles/dd.md#statement",
+  "results/delayed-deletion/forests-and-tree-colors/README.md#dd-and-the-forest-theorem"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": [
+   "principles/dd.md",
+   "results/delayed-deletion/statement/delayed-deletion.md"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "mask",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "enumeration",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "complete board",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "uniform $\\Sigma_1$ reflection",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "$T_H$, ZFC with all finite degrees of hugeness",
+   "in_statement": false,
+   "page": "definitions/finite-hugeness-scheme.md"
+  },
+  {
+   "term": "almost $h$-huge cardinal",
+   "in_statement": false,
+   "page": "definitions/almost-huge.md"
+  },
+  {
+   "term": "$T_P$, stationary partitions",
+   "in_statement": false,
+   "page": "definitions/stationary-partitions.md"
+  },
+  {
+   "term": "strongly uplifting cardinal",
+   "in_statement": false,
+   "page": "definitions/strongly-uplifting.md"
+  },
+  {
+   "term": "I3",
+   "in_statement": false,
+   "page": "definitions/rank-into-rank.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "PA with LT proves DD.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6)",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "results/delayed-deletion/statement/delayed-deletion.md#2-the-algebra-behind-the-question",
+    "reviews/2026-12-31-claude-dd-laver-upper-pa-lower-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "Over PA, uniform $\\Sigma_1$ reflection for $T_H$ implies DD. Here $T_H$ is ZFC with a separate axiom, for each standard $n\\ge1$, that an $n$-huge cardinal exists.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Theorem A of a 2026 preprint by Hu, which has not been checked here.",
+   "at": "hn",
+   "sources": [
+    "results/delayed-deletion/statement/delayed-deletion.md",
+    "principles/dd.md",
+    "huLT"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "DD implies uniform $\\Sigma_1$ reflection for PA. So DD implies that PA is consistent.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6)",
+   "assumes": "Theorem 3.12 of a published paper by Freund.",
+   "at": "pa",
+   "sources": [
+    "results/delayed-deletion/statement/delayed-deletion.md",
+    "reviews/2026-12-31-claude-dd-laver-upper-pa-lower-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "DD implies uniform $\\Sigma_1$ reflection for $T_P$. Here $T_P$ is ZFC with an axiom for each standard $n\\ge2$: there are arbitrarily large regular uncountable $\\kappa$ such that every two-coloring of the increasing $n$-tuples from $\\kappa$ is constant on the $n$-tuples of some stationary subset of $\\kappa$.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "checked_by": "two readers, both Claude (claude-opus-5-6); the bound stays a draft",
+   "assumes": "The parts of Hu's preprint that the proof takes over. They have not been checked here.",
+   "at": "tp",
+   "sources": [
+    "results/delayed-deletion/lower-bound/delayed-deletion-large-cardinal-bound.md",
+    "reviews/2026-12-31-claude-dd-lower-stationary-partitions-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "DD implies uniform $\\Sigma_1$ reflection for ZFC with a proper class of strongly uplifting cardinals. The source proves this for the same principle written with increasing maps.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "checked_by": "two readers, both Claude (claude-opus-5-6); the bound stays a draft",
+   "assumes": "The parts of Hu's preprint that the proof takes over. They have not been checked here.",
+   "at": "uplift",
+   "sources": [
+    "results/delayed-deletion/commuting-squares/finite-squares.md",
+    "reviews/2026-12-31-claude-dd-lower-strongly-uplifting-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "For every $h\\ge1$, if there is an almost $h$-huge cardinal, then DD holds for $k=h+1$. The hypothesis grows with $k$, so this is no better bound for DD as a whole.",
+   "base_theory": null,
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "results/delayed-deletion/upper-bound-attempts/DD-generated-filters.md",
+    "principles/dd.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "I3 proves DD, since it proves LT.",
+   "base_theory": null,
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Laver's published theorem that I3 proves LT.",
+   "at": "I3",
+   "sources": [
+    "results/delayed-deletion/commuting-squares/finite-squares.md"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "Does DD imply LT over PA?",
+   "at": "hn",
+   "sources": [
+    "principles/dd.md",
+    "results/delayed-deletion/forests-and-tree-colors/README.md",
+    "results/delayed-deletion/orbits-and-extraction/README.md"
+   ]
+  },
+  {
+   "text": "Is DD strictly weaker than LT?",
+   "at": null,
+   "sources": [
+    "principles/dd.md",
+    "results/delayed-deletion/orbits-and-extraction/README.md"
+   ]
+  },
+  {
+   "text": "Does ZFC with one fixed finite order of hugeness, such as one 2-huge cardinal, prove DD?",
+   "at": "h2",
+   "sources": [
+    "principles/dd.md",
+    "results/delayed-deletion/orbits-and-extraction/README.md"
+   ]
+  },
+  {
+   "text": "What is the least width $N$ for $k=4$? For $k=0,1,2,3$ it is 1, 2, 3, 5; drafts give lower bounds for $k=4$.",
+   "at": null,
+   "sources": [
+    "principles/dd.md",
+    "results/delayed-deletion/statement/delayed-deletion.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "LT",
+   "relation": "implies DD; the converse is open",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/delayed-deletion/statement/delayed-deletion.md",
+    "principles/dd.md"
+   ]
+  },
+  {
+   "code": "LD",
+   "relation": "implies DD, through LT",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/delayed-deletion/statement/delayed-deletion.md",
+    "djLT"
+   ]
+  },
+  {
+   "code": null,
+   "relation": "an earlier question in which the records of Laver rows filter one another",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/laver-filtering.md",
+    "principles/dd.md"
+   ],
+   "name": "Simultaneous filtering",
+   "page": "principles/laver-filtering.md"
+  }
+ ],
+ "history_md": "DD weakens the [Laver period statement](principles/lt.md). Record the levels at which a row of a Laver table doubles its period. These records are masks, and they answer one another by the two equations of a complete board. DD keeps the two equations and drops the table. Behind them are two facts about elementary embeddings: $j(\\ell)\\circ j=j\\circ\\ell$, and the critical point of $j(\\ell)$ is $j$ of the critical point of $\\ell$. An earlier question, [simultaneous filtering](principles/laver-filtering.md), had several strings filter one another; what is new in DD is that every answer must itself serve as a filter.",
+ "repo_path": "principles/dd.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "The enlargement conjecture for DD is false at width 16, and already at width 12: some complete boards cannot be enlarged to carry Laver labels for the same starting mask.",
+   "verdict": "holds with repairs named",
+   "summary": "reviews/2026-12-31-claude-dd-enlargement-counterexample-summary.md"
+  },
+  {
+   "claim": "Over PA, DD is equivalent to its forest, tree-color and finite monoid forms. With the rewrite tested along the left edge, or everywhere, the tree form is equivalent to LT.",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-dd-equivalent-forms-summary.md"
+  },
+  {
+   "claim": "PA proves that LT implies DD and, assuming a published theorem of Freund, that DD implies uniform $\\Sigma_1$ reflection for PA.",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-dd-laver-upper-pa-lower-summary.md"
+  },
+  {
+   "claim": "Assuming the parts of Hu's preprint that the proof takes over, PA proves that DD implies uniform $\\Sigma_1$ reflection for $T_P$.",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-dd-lower-stationary-partitions-summary.md"
+  },
+  {
+   "claim": "Assuming the parts of Hu's preprint that the proof takes over, PA proves that DD, written with increasing maps, implies uniform $\\Sigma_1$ reflection for ZFC with a proper class of strongly uplifting cardinals.",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-dd-lower-strongly-uplifting-summary.md"
+  },
+  {
+   "claim": "The rank-transfer lemma, proposed as a step towards an upper bound for DD, is false.",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-dd-rank-transfer-counterexample-summary.md"
+  },
+  {
+   "claim": "Silver indiscernibles do not repair the upper bound for DD in the proposed form, assuming $0^\\#$.",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-dd-silver-repair-refuted-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

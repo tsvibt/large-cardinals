@@ -1,0 +1,97 @@
+{
+ "code": "LS",
+ "name": "Long finite sequences",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Words.** Let $k\\ge1$. A *word* of length $N$ over $\\{1,\\ldots,k\\}$ is a sequence $w=(w_1,\\ldots,w_N)$ with all $w_i\\in\\{1,\\ldots,k\\}$. A word $(u_1,\\ldots,u_p)$ is a *subsequence* of a word $(v_1,\\ldots,v_q)$ if there are indices $1\\le s_1<\\cdots<s_p\\le q$ with $u_t=v_{s_t}$ for $t=1,\\ldots,p$. For $1\\le i\\le N/2$ the $i$-th *block* of $w$ is the word $(w_i,w_{i+1},\\ldots,w_{2i})$.\n\n**Principle LS.** For every integer $k\\ge1$ there is an integer $N\\ge1$ such that for every word $w$ of length $N$ over $\\{1,\\ldots,k\\}$ there are integers $1\\le i<j\\le N/2$ for which the $i$-th block of $w$ is a subsequence of the $j$-th block of $w$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "fSeq",
+  "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "subsequence",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "block",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "primitive recursive function",
+   "in_statement": false,
+   "page": null
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC proves LS.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "at": "base",
+   "sources": [
+    "fSeq"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "Let $n(k)$ be the greatest length of a word over $\\{1,\\ldots,k\\}$ in which no block is a subsequence of a later block. For every primitive recursive function $f$ we have $n(k)>f(k)$ for all large $k$. This is a statement about growth; the pages of this atlas draw no consistency or reflection statement from it.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "fSeq",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "KT",
+   "relation": "compares trees in a sequence by embeddings, in place of blocks of one word",
+   "over": "",
+   "how": null,
+   "sources": [
+    "fTrees",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  }
+ ],
+ "history_md": "LS is from Harvey Friedman's *Long finite sequences*, written in 1998 and published in the Journal of Combinatorial Theory A 95 (2001). It follows from a special case of Higman's lemma, which says that in every infinite sequence of words over a finite alphabet some word is a subsequence of a later one. With $n(k)$ the greatest length of a word without such $i<j$, the paper proves $n(1)=3$ and $n(2)=11$ and gives a very large lower bound for $n(3)$.\n",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, Long finite sequences, Journal of Combinatorial Theory A 95 (2001), section 1, Theorem 1.2",
+ "reference": "fSeq",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "confirmed against the source",
+ "readings_not_displayed": []
+}

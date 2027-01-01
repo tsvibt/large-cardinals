@@ -1,0 +1,220 @@
+{
+ "code": "IC",
+ "name": "Invariant free choice",
+ "kind": "literature",
+ "family": "IC",
+ "buttons": [
+  {
+   "code": "FR",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "K4",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "SR",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "IM",
+   "reason": "variant"
+  },
+  {
+   "code": "KG",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "UK",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  }
+ ],
+ "statement_md": "**Setting.** Let $k,n\\ge1$ and let $J$ be the set of all rational numbers $q$ with $0\\le q\\le k$. Two tuples $u,v\\in J^{2n}$ are *order equivalent* if, for all $i,j\\le2n$, $u_i<u_j$ holds exactly when $v_i<v_j$ holds. A relation $R$ on $J^n$ is read as a set of $2n$-tuples. It is *order invariant* if, for all order equivalent $u,v\\in J^{2n}$, $u\\in R$ holds exactly when $v\\in R$ holds.\n\n**Free choice functions.** Let $R$ be a reflexive symmetric relation on $J^n$. A *free choice function* for $R$ is a function $f$ from a set $\\operatorname{dom}(f)\\subseteq J^n$ to $J^n$ such that $x\\mathrel R f(x)$ for every $x\\in\\operatorname{dom}(f)$, and no two distinct values of $f$ are related by $R$.\n\n**Shift invariance.** Let $J_0$ consist of the rational numbers $q$ with $0\\le q<1$ and the integers $1,\\ldots,k-1$. For $u\\in J_0^{2n}$ let $u'$ be the tuple obtained from $u$ by replacing each coordinate $i\\in\\{1,\\ldots,k-1\\}$ by $i+1$ and leaving all other coordinates as they are. The function $f$ is *lower shift invariant* if, for every $u\\in J_0^{2n}$, $u$ is in the graph of $f$ exactly when $u'$ is in the graph of $f$. Here the graph is the set of all $2n$-tuples $(x,f(x))$ with $x\\in\\operatorname{dom}(f)$.\n\n**Generated numbers.** Let $f_1,\\ldots,f_n$ be the coordinate functions of $f$, so that $f(x)=(f_1(x),\\ldots,f_n(x))$. Consider terms built from the constants $0,1,\\ldots,k$ by applying $f_1,\\ldots,f_n$, each to $n$ terms. A term has a value if every application of a function in it is to a tuple in $\\operatorname{dom}(f)$. For $m\\ge1$ let $G_m(f)$ be the set of values of all terms that have a value and in which the symbols $f_1,\\ldots,f_n$ occur at most $m$ times in total.\n\n**Principle IC.** For all integers $k,n,m\\ge1$ and every reflexive symmetric order invariant relation $R$ on $J^n$ there is a lower shift invariant free choice function $f$ for $R$ with\n\n$$\n\\operatorname{dom}(f)=G_m(f)^n.\n$$\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "fic24"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": {
+   "class": "Pi^0_1",
+   "over": "EFA",
+   "source": [
+    "fic24"
+   ]
+  },
+  "source": [
+   "fic24"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "order invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "free choice function",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "lower shift invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "generated numbers",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "stationary Ramsey scheme (SRP)",
+   "in_statement": false,
+   "page": "definitions/stationary-ramsey-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "IC is equivalent to the consistency of SRP.",
+   "base_theory": "PRA",
+   "how": "proved in the literature",
+   "checked": "claimed in a manuscript",
+   "assumes": "The manuscript takes the equivalence of the consistency of SRP with the infinite choice statement and with its restricted form from two separate chapters on derivations and reversals. The author lists this chapter as being superseded.",
+   "at": "srp",
+   "sources": [
+    "fic24",
+    "literature/finitary-literature.md#shifts-kernels-and-invariant-choice",
+    "fIndex"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with the single axiom that for every $k$ some limit ordinal has the stationary Ramsey property for $k$-element sets proves IC.",
+   "base_theory": "ZFC",
+   "how": "proved in the literature",
+   "checked": "claimed in a manuscript",
+   "assumes": "The same two chapters.",
+   "at": null,
+   "sources": [
+    "fic24"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "text": "Definition 1.4 of the manuscript prints an intersection of the rational numbers $q$ with $0\\le q<1$ and the integers $1,\\ldots,k-1$. That set is empty, and shift invariance would then ask nothing. The proof of Theorem 2.2 in the same manuscript uses the union. The statement given here uses the union.",
+   "kind": "corrected",
+   "sources": [
+    "fic24"
+   ]
+  }
+ ],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "FR",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "valleys",
+    "fic24"
+   ]
+  },
+  {
+   "code": "K4",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "towers",
+    "fic24"
+   ]
+  },
+  {
+   "code": "SR",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "richness",
+    "fic24"
+   ]
+  },
+  {
+   "code": "IM",
+   "relation": "adds the midpoint function to the terms and bounds their depth instead of the number of occurrences",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "fic23",
+    "fic24"
+   ]
+  },
+  {
+   "code": "KG",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fGames",
+    "fic24"
+   ]
+  },
+  {
+   "code": "UK",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fKernel",
+    "fic24"
+   ]
+  },
+  {
+   "code": "US",
+   "relation": "was announced at the same strength, but with its printed definition it has an elementary proof",
+   "over": "",
+   "how": null,
+   "sources": [
+    "fReduce",
+    "fic24"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman wrote IC in a manuscript of August 2024. It is a finite form of a statement about choice functions on all rational tuples with coordinates between 0 and $k$. It changes the earlier form IM of December 2023: the midpoint function is dropped, and the terms are bounded by the number of function symbols.",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, Finite Invariant Choice, chapter draft, 8 August 2024, sections 1 to 3, the $\\Pi^0_2$ form of invariant choice, and Theorem 3.5",
+ "reference": "fic24",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The domain of the function is defined from the function itself. It is written here as a condition on the domain."
+ ]
+}

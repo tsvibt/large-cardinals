@@ -1,0 +1,788 @@
+{
+ "code": "F",
+ "name": "Full-domain triples",
+ "kind": "ours",
+ "family": "F",
+ "buttons": [
+  {
+   "code": "FC",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "draft"
+  },
+  {
+   "code": "PF",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader"
+  },
+  {
+   "code": "Q",
+   "reason": "variant"
+  },
+  {
+   "code": "P",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Tables.** Let $A$ be a finite set with an element $e$ and a binary operation $*$ such that, for all $x,y,z\\in A$,\n\n$$\n\\begin{aligned}\ne*x&=x,\\qquad x*e=e,\\\\\nx*(y*z)&=(x*y)*(x*z).\n\\end{aligned}\n$$\n\nWrite $x\\preceq y$ if $x*(x*(x*y))=e$. Assume that $\\preceq$ is a total preorder on $A$: it is reflexive and transitive, and $x\\preceq y$ or $y\\preceq x$ for all $x,y\\in A$.\n\nCall $x$ and $y$ equivalent if $x\\preceq y$ and $y\\preceq x$. The *levels* of $A$ are the equivalence classes, ordered by $\\preceq$. Let $\\delta(x)$ be the level of $x$ and put $\\infty=\\delta(e)$. This is the highest level, because $x*e=e$ gives $x\\preceq e$ for every $x$.\n\n**Principle F.** For every integer $k\\ge1$ there are such a table $(A,e,*)$ and levels $m_1<\\cdots<m_k<\\infty$ of it, called *marks*, such that the following two conditions hold.\n\n1. For all marks $a<b<c$ there is $x\\in A$ with\n\n    $$\n    \\delta(x)=a,\\quad \\delta(x*x)=b,\\quad \\delta(x*(x*x))=c.\n    $$\n\n2. For all marks $a<b<c<d$ there is $x\\in A$ that satisfies the three equations of 1 and, in addition, $\\delta(x*y)<d$ for every $y\\in A$ with $\\delta(y)<c$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "principles/f.md",
+  "results/f/full-domain-triples/README.md#the-finite-question",
+  "results/f/full-domain-triples/reports/F-upper-bound-audit.md#the-precise-finite-statements",
+  "lean/cardinals/Cardinals/Triples/Basic.lean"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": [
+   "principles/f.md",
+   "results/f/full-domain-triples/README.md#the-finite-question"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "total preorder",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "level",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "mark",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "Peano arithmetic (PA)",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "ZF and ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "reflection, consistency, soundness",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "almost 2-huge cardinal",
+   "in_statement": false,
+   "page": "definitions/almost-2-huge.md"
+  },
+  {
+   "term": "2-huge cardinal, H(2)",
+   "in_statement": false,
+   "page": "definitions/n-huge.md"
+  },
+  {
+   "term": "huge cardinal",
+   "in_statement": false,
+   "page": "definitions/huge.md"
+  },
+  {
+   "term": "almost huge cardinal",
+   "in_statement": false,
+   "page": "definitions/almost-huge.md"
+  },
+  {
+   "term": "rank condition B",
+   "in_statement": false,
+   "page": "definitions/rank-condition-b.md"
+  },
+  {
+   "term": "diagonal Mahlo iteration",
+   "in_statement": false,
+   "page": "definitions/diagonal-mahlo.md"
+  },
+  {
+   "term": "Mahlo cardinal",
+   "in_statement": false,
+   "page": "definitions/mahlo.md"
+  },
+  {
+   "term": "extendible cardinal",
+   "in_statement": false,
+   "page": "definitions/extendible.md"
+  },
+  {
+   "term": "$m$-subtle cardinal",
+   "in_statement": false,
+   "page": "definitions/n-ineffable-and-n-subtle.md"
+  },
+  {
+   "term": "iterated ineffability",
+   "in_statement": false,
+   "page": "definitions/iterated-ineffability.md"
+  },
+  {
+   "term": "$T^+$",
+   "in_statement": false,
+   "page": "definitions/t-plus.md"
+  },
+  {
+   "term": "super almost huge cardinal",
+   "in_statement": false,
+   "page": "definitions/super-almost-huge.md"
+  },
+  {
+   "term": "superhuge cardinal",
+   "in_statement": false,
+   "page": "definitions/superhuge.md"
+  },
+  {
+   "term": "exact structural reflection",
+   "in_statement": false,
+   "page": "definitions/higher-superstrong-and-esr.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with one almost 2-huge cardinal proves F.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, Claude (claude-opus-5-6) and Claude (claude-fable-5-2)",
+   "assumes": "The tree construction in the upper referee report, which is itself checked by a second reader.",
+   "at": "a2",
+   "sources": [
+    "results/f/exact-structural-reflection/F-almost-2-huge-upper.md",
+    "results/f/full-domain-triples/reports/F-upper-bound-audit.md",
+    "reviews/2026-12-31-claude-f-upper-almost-2-huge-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with the rank condition B proves F. In consistency strength B lies below an almost 2-huge cardinal and above a huge cardinal.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, Claude (claude-opus-5-6) and Claude (claude-fable-5-2); the place of B: two readers, both Claude (claude-opus-5-6)",
+   "assumes": "The tree construction in the upper referee report, which is itself checked by a second reader.",
+   "at": "rankB",
+   "sources": [
+    "results/f/exact-structural-reflection/F-almost-2-huge-upper.md",
+    "definitions/rank-condition-b.md",
+    "reviews/2026-12-31-claude-f-upper-almost-2-huge-summary.md",
+    "reviews/2026-12-31-claude-f-upper-strength-order-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with H(2) proves F, where H(2) asserts one normal measure of 2-huge type.",
+   "base_theory": "ZFC",
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "",
+   "at": "h2",
+   "lean": {
+    "file": "lean/cardinals/Cardinals/Triples/TwoHuge.lean",
+    "name": "zfc_H2_implies_F",
+    "line": 40
+   },
+   "sources": [
+    "lean/cardinals/Cardinals/Triples/TwoHuge.lean",
+    "lean/cardinals/TRIPLES.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with one 2-huge cardinal proves Q, and so F.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6)",
+   "assumes": "",
+   "at": "h2",
+   "sources": [
+    "results/f/full-domain-triples/reports/F-upper-bound-audit.md",
+    "reviews/2026-12-31-claude-f-tree-algebra-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with the hypothesis D proves F. D is a statement about elementary maps between ranks, and lies below B in consistency strength.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The tree construction in the upper referee report, which is itself checked by a second reader.",
+   "at": null,
+   "sources": [
+    "results/f/variable-prefixes/README.md",
+    "reviews/2026-12-31-claude-f-upper-rank-embeddings-summary.md",
+    "reviews/2026-12-31-claude-f-upper-strength-order-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "Uniform $\\Sigma_1$ reflection for $S$ implies F. Here $S$ is ZFC with one axiom for each standard $n$, which gives $n$ inaccessible cardinals with enough elementary maps between ranks for every triple of them.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The tree construction in the upper referee report, which is itself checked by a second reader.",
+   "at": null,
+   "sources": [
+    "results/f/variable-prefixes/README.md",
+    "reviews/2026-12-31-claude-f-upper-rank-embeddings-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "Uniform $\\Sigma_1$ reflection for $J$ implies F. Here $J$ is ZFC with one axiom for each standard $n$, which gives $n$ inaccessible cardinals with one elementary map between ranks for each triple of them, together with bounds at these cardinals that all the maps respect.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The tree construction in the upper referee report, which is itself checked by a second reader.",
+   "at": null,
+   "sources": [
+    "results/f/variable-prefixes/single-maps.md",
+    "reviews/2026-12-31-claude-f-upper-rank-embeddings-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "F implies $\\Sigma_1$ reflection for ZFC with an unbounded diagonal Mahlo iteration. So F implies that this theory is consistent.",
+   "base_theory": "PA",
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "",
+   "remark": "The named theorem is the first sentence. The second follows from it by a general Lean lemma. Lean states reflection through partial truth of codes. That this agrees inside PA, for all codes at once, with the statement in words is a routine step that is not in Lean.",
+   "at": "diag",
+   "lean": {
+    "file": "lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean",
+    "name": "f_implies_diagonalReflection",
+    "line": 115
+   },
+   "sources": [
+    "lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean",
+    "lean/cardinals/MAHLO.md",
+    "reviews/2026-12-31-claude-f-lean-statements-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "F implies uniform $\\Sigma_1$ reflection for ZFC with an almost huge cardinal.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Earlier drafts: the finite interpretation of two nested models, the forcing arguments, and the translation of proofs into PA. The arguments also use constructions from a preprint by Hu.",
+   "at": "ah",
+   "sources": [
+    "results/f/exact-structural-reflection/F-almost-huge.md",
+    "reviews/2026-12-31-claude-f-lower-almost-huge-summary.md",
+    "results/f/full-domain-triples/reports/F-lower-bound-audit.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "F implies uniform $\\Sigma_1$ reflection for $T_*$. This is ZFC with one added sentence about elementary maps between ranks that preserve truth in a higher rank and respect given families of predicates.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Earlier drafts: the finite interpretation of two nested models, the forcing arguments, and the translation of proofs into PA. The arguments also use constructions from a preprint by Hu.",
+   "at": null,
+   "sources": [
+    "results/f/columns-and-reflection/F-truth-above-the-image.md",
+    "reviews/2026-12-31-claude-f-lower-t-star-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "F implies uniform $\\Sigma_1$ reflection for $T^+$, a theory which gives a proper class of super almost huge cardinals.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Earlier drafts: the finite interpretation of two nested models, the forcing arguments, and the translation of proofs into PA. The arguments also use constructions from a preprint by Hu.",
+   "at": "tplus",
+   "sources": [
+    "results/f/columns-and-reflection/F-full-rank.md",
+    "definitions/t-plus.md",
+    "reviews/2026-12-31-claude-f-lower-t-plus-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "F implies uniform $\\Sigma_1$ reflection for at least one of two theories, without saying which: ZFC with a proper class of superhuge cardinals, or $T_*$ with the failure of the HOD Hypothesis.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The draft bound for $T_*$. The step from that bound to this one is checked by a second reader.",
+   "at": null,
+   "sources": [
+    "results/f/hod-and-hugeness/README.md",
+    "reviews/2026-12-31-claude-f-hod-hugeness-dichotomy-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "F implies uniform $\\Sigma_1$ reflection for ZFC with a proper class of extendible cardinals and a transitive set model of a certain choiceless theory with determinacy.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Earlier drafts: the finite interpretation of two nested models, the forcing arguments, and the translation of proofs into PA. The arguments also use constructions from a preprint by Hu. It also uses a manuscript of the Berkeley Inner Model Theory Group that was not verified here.",
+   "at": null,
+   "sources": [
+    "results/f/canonical-model/README.md",
+    "reviews/2026-12-31-claude-f-canonical-model-converse-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "F implies uniform $\\Sigma_1$ reflection for ZFC with an almost huge tower and an extendible cardinal above its height.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Earlier drafts: the finite interpretation of two nested models, the forcing arguments, and the translation of proofs into PA. The arguments also use constructions from a preprint by Hu.",
+   "at": null,
+   "sources": [
+    "results/f/exact-structural-reflection/F-almost-huge-with-extendibles.md",
+    "reviews/2026-12-31-claude-f-lower-extendible-above-almost-huge-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "For each fixed $m\\ge1$, F implies uniform $\\Sigma_1$ reflection for a theory $T_m$ of exact structural reflection at one pair of inaccessible cardinals. The theories $T_m$ increase in reflection strength with $m$, if the stronger theories are consistent.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Earlier drafts: the finite interpretation of two nested models, the forcing arguments, and the translation of proofs into PA. The arguments also use constructions from a preprint by Hu.",
+   "at": null,
+   "sources": [
+    "results/f/exact-structural-reflection/README.md",
+    "results/f/exact-structural-reflection/F-exact-structural-reflection.md",
+    "reviews/2026-12-31-claude-f-lower-exact-structural-reflection-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "F implies uniform $\\Sigma_1$ reflection for ZFC with an extendible cardinal.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Earlier drafts: the finite interpretation of two nested models, the forcing arguments, and the translation of proofs into PA. The arguments also use constructions from a preprint by Hu.",
+   "at": "e",
+   "sources": [
+    "results/f/exact-structural-reflection/F-bounded-embedding.md",
+    "reviews/2026-12-31-claude-f-lower-bounded-embedding-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "F implies uniform $\\Sigma_1$ reflection for ZFC with the iterated ineffability axioms, one axiom for each standard number of blocks.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Earlier drafts: the finite interpretation of two nested models, and the draft on all finite degrees of subtlety.",
+   "at": "iiter",
+   "sources": [
+    "results/f/full-domain-triples/drafts/F-iterated-ineffability.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "F implies uniform $\\Sigma_1$ reflection for ZFC with the axiom that above every ordinal there is a cardinal that is $m$-subtle for every positive integer $m$. The referee report also argues this for a stronger theory of the same kind.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The finite interpretation of two nested models, an earlier draft.",
+   "at": null,
+   "sources": [
+    "results/f/full-domain-triples/reports/F-lower-bound-audit.md",
+    "results/f/full-domain-triples/drafts/F-all-finite-subtleties.md",
+    "reviews/2026-12-31-claude-f-lower-finite-subtlety-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "F implies $\\Sigma_1$ soundness of ZFC with arbitrarily large Mahlo cardinals.",
+   "base_theory": "Lean's own logic, not PA",
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "",
+   "at": "pcma",
+   "lean": {
+    "file": "lean/cardinals/Cardinals/Triples/ConstructLower.lean",
+    "name": "mahlo_reflection_of_triples",
+    "line": 64
+   },
+   "sources": [
+    "lean/cardinals/Cardinals/Triples/ConstructLower.lean",
+    "lean/cardinals/MAHLO.md",
+    "reviews/2026-12-31-claude-f-q-lean-other-statements-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "F implies $\\Sigma_1$ soundness of ZFC.",
+   "base_theory": "Lean's own logic, not PA",
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "",
+   "at": "base",
+   "lean": {
+    "file": "lean/cardinals/Cardinals/Triples/ConstructLower.lean",
+    "name": "zfc_reflection_of_triples",
+    "line": 74
+   },
+   "sources": [
+    "lean/cardinals/Cardinals/Triples/ConstructLower.lean",
+    "lean/cardinals/MAHLO.md",
+    "reviews/2026-12-31-claude-f-q-lean-other-statements-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "F implies uniform $\\Sigma_1$ reflection for ZF.",
+   "base_theory": "PA",
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "",
+   "remark": "Lean states reflection through partial truth of codes. That this agrees inside PA, for all codes at once, with the statement in words is a routine step that is not in Lean.",
+   "at": "base",
+   "lean": {
+    "file": "lean/cardinals/Cardinals/Triples/InnerLower.lean",
+    "name": "f_implies_zf_reflection",
+    "line": 49
+   },
+   "sources": [
+    "lean/cardinals/Cardinals/Triples/InnerLower.lean",
+    "reviews/2026-12-31-claude-f-lean-statements-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "F implies that ZF is consistent. So ZFC alone does not prove F, if ZFC is consistent.",
+   "base_theory": "PA",
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "",
+   "remark": "The first sentence is the Lean theorem. The second follows from it by the second incompleteness theorem and the equiconsistency of ZF and ZFC, outside Lean.",
+   "at": "base",
+   "lean": {
+    "file": "lean/cardinals/Cardinals/Triples/InnerConsistency.lean",
+    "name": "f_implies_con_zf",
+    "line": 82
+   },
+   "sources": [
+    "lean/cardinals/Cardinals/Triples/InnerConsistency.lean",
+    "principles/f.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "F implies uniform $\\Sigma_1$ reflection for PA with $C$, where $C$ is the one-column principle, a finite statement about tables used in the lower bound proof. So PA with $C$ does not prove F, if PA with $C$ is consistent.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6)",
+   "assumes": "The coding templates in the lower referee report, which is a draft.",
+   "at": null,
+   "sources": [
+    "results/f/columns-and-reflection/F-C-separation.md",
+    "lean/cardinals/ONE-COLUMN.md",
+    "reviews/2026-12-31-claude-f-one-column-separation-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "F implies the one-column principle $C$, a finite statement about tables used in the lower bound proof.",
+   "base_theory": "PA",
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "",
+   "at": null,
+   "lean": {
+    "file": "lean/cardinals/Cardinals/Triples/OneColumn.lean",
+    "name": "f_implies_c",
+    "line": 140
+   },
+   "sources": [
+    "lean/cardinals/Cardinals/Triples/OneColumn.lean",
+    "lean/cardinals/ONE-COLUMN.md",
+    "reviews/2026-12-31-claude-f-q-lean-other-statements-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "No primitive recursive function bounds the size of the smallest tables for $k$ marks. So primitive recursive arithmetic does not prove F.",
+   "base_theory": null,
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6)",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "results/f/full-domain-triples/drafts/huge-P-variants.md",
+    "reviews/2026-12-31-claude-f-variants-and-growth-summary.md"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "text": "It was hoped that in the related algebras whose preorder uses $x*(x*y)=e$ a bound on the number of generators would bound the number of levels. This is false: two generators besides $e$ can give any number of levels from four on. F itself is not refuted by this.",
+   "kind": "refuted",
+   "sources": [
+    "results/f/square-counterexample/README.md",
+    "reviews/2026-12-31-claude-square-generators-counterexample-summary.md"
+   ]
+  }
+ ],
+ "open_questions": [
+  {
+   "text": "Does ZFC with one huge cardinal prove F?",
+   "at": "h",
+   "sources": [
+    "results/f/huge-one-extension/README.md",
+    "results/f/rank-and-extensions/README.md"
+   ]
+  },
+  {
+   "text": "Does F imply $\\Sigma_1$ reflection for ZFC with one huge cardinal, over PA?",
+   "at": "h",
+   "sources": [
+    "results/f/hod-and-hugeness/README.md"
+   ]
+  },
+  {
+   "text": "Does F imply Q?",
+   "at": null,
+   "sources": [
+    "principles/q.md",
+    "results/f/full-domain-triples/drafts/huge-P-variants.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "FC",
+   "relation": "equivalent to F; the proof of the direction from FC to F has a gap about the base theory, with a repair proposed",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/program/quantifier-tradeoffs/F.md",
+    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
+   ]
+  },
+  {
+   "code": "PF",
+   "relation": "equivalent to F",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/f/partial-functions/README.md#the-equivalence",
+    "reviews/2026-12-31-claude-pf-equivalence-alone-summary.md"
+   ]
+  },
+  {
+   "code": "Q",
+   "relation": "implies F, already over $I\\Sigma_1$",
+   "over": "PA",
+   "how": "Lean-checked",
+   "sources": [
+    "lean/cardinals/Cardinals/Triples/Statements.lean",
+    "principles/q.md"
+   ]
+  },
+  {
+   "code": "P",
+   "relation": "F without condition 2; it has a finite construction",
+   "over": "",
+   "how": "paper argument",
+   "sources": [
+    "principles/p.md",
+    "results/f/full-domain-triples/drafts/huge-P-variants.md"
+   ]
+  },
+  {
+   "code": "LT",
+   "relation": "implies F, assuming Theorem A of a preprint by Hu, which is not checked here; under the same assumption PA does not prove the converse, if ZFC with H(2) is consistent",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/f/full-domain-triples/reports/F-upper-bound-audit.md#lt-comparison-and-limits",
+    "reviews/2026-12-31-claude-f-variants-and-growth-summary.md"
+   ]
+  }
+ ],
+ "history_md": "F strengthens [P](principles/p.md), which follows the critical point of a huge embedding through two images and records only the levels visited. P turned out to have a direct finite construction, in which a row, that is a map $y\\mapsto x*y$, may stop acting just after its middle mark. Condition 2 was added so that the same row must act on the whole interval below $c$. The model for it is a 2-huge embedding, whose critical point runs through four marks: cut off at the fourth mark, the row stops at $c$ and still acts below $c$.",
+ "repo_path": "principles/f.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "The canonical model bound for F, and the failure of its converse",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-canonical-model-converse-summary.md"
+  },
+  {
+   "claim": "F, Expression Colors and Partial Functions are equivalent over PA",
+   "verdict": "holds with repairs named",
+   "summary": "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
+  },
+  {
+   "claim": "F gives soundness for superhuge cardinals, or for a theory in which the HOD Hypothesis fails",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-hod-hugeness-dichotomy-summary.md"
+  },
+  {
+   "claim": "Do the Lean theorems about F say what the prose says?",
+   "verdict": "holds with repairs named",
+   "summary": "reviews/2026-12-31-claude-f-lean-statements-summary.md"
+  },
+  {
+   "claim": "F implies reflection for ZFC with an almost huge cardinal",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-lower-almost-huge-summary.md"
+  },
+  {
+   "claim": "F implies reflection for ZFC with an extendible cardinal",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-lower-bounded-embedding-summary.md"
+  },
+  {
+   "claim": "F implies reflection for the super A₂ theories and for exact structural reflection at a fixed pair",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-lower-exact-structural-reflection-summary.md"
+  },
+  {
+   "claim": "F implies reflection for ZFC with an extendible cardinal above an almost huge one",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-lower-extendible-above-almost-huge-summary.md"
+  },
+  {
+   "claim": "F implies reflection for ZFC with cardinals subtle in every finite degree",
+   "verdict": "holds with repairs named",
+   "summary": "reviews/2026-12-31-claude-f-lower-finite-subtlety-summary.md"
+  },
+  {
+   "claim": "A full rank embedding from F, and reflection for T⁺",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-lower-t-plus-summary.md"
+  },
+  {
+   "claim": "F and truth above the first image, reflection for $T_*$",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-lower-t-star-summary.md"
+  },
+  {
+   "claim": "Lower bound for F, part 1, from the tables to columns, records and arithmetic",
+   "verdict": "holds with repairs named",
+   "summary": "reviews/2026-12-31-claude-f-lower-two-copies-columns-summary.md"
+  },
+  {
+   "claim": "Lower bound for F, part 2, from records to ZF and the comparison of two cutoffs",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-lower-two-copies-sets-summary.md"
+  },
+  {
+   "claim": "The one-column principle C does not give F back",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-one-column-separation-summary.md"
+  },
+  {
+   "claim": "Four other forms of F: square roots, words, categories, one row per quadruple",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-other-equivalent-forms-summary.md"
+  },
+  {
+   "claim": "Do the other Lean theorems about F and Q say what the prose says?",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-q-lean-other-statements-summary.md"
+  },
+  {
+   "claim": "The tree algebra behind the upper bounds of F, and Q and F from one 2-huge cardinal",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-tree-algebra-summary.md"
+  },
+  {
+   "claim": "F from one almost 2-huge cardinal, and from the rank condition B",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-upper-almost-2-huge-summary.md"
+  },
+  {
+   "claim": "F from weaker rank embeddings (the hypotheses D, S and J)",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-upper-rank-embeddings-summary.md"
+  },
+  {
+   "claim": "Where the sufficient hypotheses for F lie among the large cardinals",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-upper-strength-order-summary.md"
+  },
+  {
+   "claim": "The order of the variants of F, the growth of their tables, and the comparison with the Laver period statement",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-f-variants-and-growth-summary.md"
+  },
+  {
+   "claim": "Two generators give square algebras with arbitrarily many levels",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-square-generators-counterexample-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

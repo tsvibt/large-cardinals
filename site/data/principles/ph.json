@@ -1,0 +1,163 @@
+{
+ "code": "PH",
+ "name": "Paris–Harrington",
+ "kind": "literature",
+ "family": null,
+ "buttons": [
+  {
+   "code": "KM",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "GS",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "HY",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "EW",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  }
+ ],
+ "statement_md": "**Subsets.** For a set $X$ of natural numbers and an integer $d\\ge1$, let $[X]^d$ be the set of all subsets of $X$ with exactly $d$ elements. For a finite set $H$ let $|H|$ be its number of elements.\n\n**Principle PH.** For all integers $d,r,m\\ge1$ there is an integer $N\\ge1$ such that for every function $C\\colon[\\{0,\\ldots,N-1\\}]^d\\to\\{1,\\ldots,r\\}$ there is a set $H\\subseteq\\{0,\\ldots,N-1\\}$ with these three properties.\n\n1. $C$ takes the same value at all members of $[H]^d$.\n2. $|H|\\ge m$.\n3. $|H|\\ge\\min H$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "phPaper",
+  "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": [
+   "phPaper"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "$[X]^d$",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "1-consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "PH is equivalent to the 1-consistency of PA. Here 1-consistency of PA says that every $\\Sigma^0_1$ sentence provable in PA is true.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "remark": "The cited survey states this as known, without printing a proof, and for the form with $|H|>\\min H$. That form and the one here follow from each other by moving the points up by one and giving the sets that contain $0$ a color of their own.",
+   "at": "pa",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish",
+    "reviews/2026-12-31-claude-citation-check-c.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "PA does not prove PH.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "remark": "The cited page quotes this from the 1977 paper of Paris and Harrington.",
+   "at": "pa",
+   "sources": [
+    "phPaper",
+    "reviews/2026-12-31-claude-citation-check-c.md"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "KM",
+   "relation": "also equivalent to the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "GS",
+   "relation": "also equivalent to the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "HY",
+   "relation": "also equivalent to the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "EW",
+   "relation": "also equivalent to the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "KS",
+   "relation": "pairs only, with colors below the smaller endpoint and no bound on the size of the set in terms of its least element; the color may still depend on the smaller endpoint",
+   "over": "",
+   "how": null,
+   "sources": [
+    "kojman",
+    "literature/finitary-audit.md#what-shelah-contributes"
+   ]
+  }
+ ],
+ "history_md": "PH comes from the 1977 paper of J. Paris and L. Harrington, *A mathematical incompleteness in Peano arithmetic*. Without condition 3 it is the finite Ramsey theorem. Condition 3 compares the size of $H$ with its own least element. Some texts ask for $|H|>\\min H$, and some color the subsets of an interval that starts at a given number.\n",
+ "repo_path": null,
+ "source_line": "J. Paris and L. Harrington, A mathematical incompleteness in Peano arithmetic, 1977; wording from Anton Freund, Proof lengths for instances of the Paris–Harrington principle, arXiv 1601.08185, p. 1",
+ "reference": "phPaper",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

@@ -1,0 +1,133 @@
+{
+ "code": "A1",
+ "name": "Three powers only",
+ "kind": "literature",
+ "family": "AP",
+ "buttons": [
+  {
+   "code": "AP",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Setting.** Let $k,n\\ge1$ be integers and put $X=\\{1,\\ldots,n\\}^k$. For $x\\in X$ let $\\max(x)$ be the largest coordinate of $x$. Two vectors $u,v$ of positive integers with the same length $p$ have the same *order type* if, for all $1\\le i,j\\le p$, $u_i<u_j$ holds exactly when $v_i<v_j$ holds.\n\nLet $R\\subseteq X\\times X$, and read the elements of $X\\times X$ as vectors of length $2k$ with coordinates in $\\{1,\\ldots,n\\}$.\n\n- $R$ is *strictly dominating* if $(x,y)\\in R$ always implies $\\max(x)<\\max(y)$.\n- $R$ is *order invariant* if, for any two vectors in $X\\times X$ of the same order type, either both belong to $R$ or neither does.\n\nFor $B\\subseteq X$ put $R[B]=\\{y\\in X:(x,y)\\in R\\text{ for some }x\\in B\\}$. Put $R^1[B]=R[B]$ and $R^{i+1}[B]=R[R^i[B]]$ for $i\\ge1$. So $y\\in R^i[B]$ means that $y$ is the end of a path of $i$ steps in $R$ that starts in $B$.\n\nPut $t=(8k)!$ and $b=t+1$. For $A\\subseteq X$ let $A^-$ be the set of all $x\\in A$ such that no coordinate of $x$ is equal to $t$.\n\n**Principle A1.** For all integers $k,n\\ge1$ and every strictly dominating, order invariant $R\\subseteq X\\times X$ there is a set $A\\subseteq X$ with these two properties.\n\n1. $A\\cap R[A]=\\emptyset$.\n2. [[differs]] Every $y\\in R^3[X\\setminus A]$ whose coordinates all belong to $\\{1,b,b^2\\}$ belongs to $R^4[A^-]$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "fPaths",
+  "literature/finitary-literature.md#finite-equations-around-mahlo-cardinals"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_1",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "order type",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "order invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "strictly dominating",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "Over PRA, A1 is equivalent to the consistency of PA.",
+   "base_theory": "PRA",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": "pa",
+   "sources": [
+    "fPaths",
+    "literature/finitary-literature.md#finite-equations-around-mahlo-cardinals",
+    "reviews/2026-12-31-claude-citation-check-c.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ACA proves A1.",
+   "base_theory": null,
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "fPaths"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "PA does not prove A1.",
+   "base_theory": null,
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "fPaths"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "text": "Three days after the posting the author announced a formatted manuscript of it, dated 30 November 2005, in which he says he corrected a good number of typos and small errors. He does not say that a theorem failed. That manuscript was not compared here. The statement is the one printed in the posting.",
+   "kind": "corrected",
+   "sources": [
+    "fFix",
+    "reviews/2026-12-31-claude-citation-check-c.md"
+   ]
+  }
+ ],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "AP",
+   "relation": "the same with all powers of $b$ tested; the source presents A1 as a weakening of AP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fPaths"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman stated A1 in section 3 of posting 258 to the FOM list, 27 November 2005, as one of several ways to lower the strength of AP. Two neighbors there test the first $k$ powers of $b$ and the first $(8k)!$ powers of $b$. The first of these is announced at the same level as A1, the second at a higher level below ZFC. The posting gives no proofs.",
+ "repo_path": null,
+ "source_line": "Harvey Friedman, posting 258 to the FOM list, 27 November 2005, Proposition A1 (section 3)",
+ "reference": "fPaths",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The source defines order invariance for one length and uses it for another. It is stated here for the length that is used.",
+  "Powers start with exponent 0, as in the source."
+ ]
+}

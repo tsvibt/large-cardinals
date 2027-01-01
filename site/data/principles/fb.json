@@ -1,0 +1,174 @@
+{
+ "code": "FB",
+ "name": "Few regressive values",
+ "kind": "literature",
+ "family": "FB",
+ "buttons": [
+  {
+   "code": "FD",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Function assignments.** Let $\\mathbb N=\\{0,1,2,\\ldots\\}$ and $[n]=\\{0,\\ldots,n-1\\}$. Let $k\\ge1$, and let $[n]^k$ be the set of all $k$-tuples from $[n]$. For $x\\in\\mathbb N^k$ let $|x|$ be the largest coordinate of $x$ and $\\min x$ the smallest. A *function assignment* for $[n]^k$ is a map $U$ that assigns to every subset $A$ of $[n]^k$ a function $U(A)\\colon A\\to A$.\n\n**Decreasing assignments.** The assignment $U$ is *#-decreasing* if for every $A\\subseteq[n]^k$ and every $x\\in[n]^k$ at least one of these holds, where $B=A\\cup\\{x\\}$.\n\n- $U(A)(y)=U(B)(y)$ for every $y\\in A$.\n- There is $y\\in A$ with $|y|>|x|$ and $|U(A)(y)|>|U(B)(y)|$.\n\n**Regressive values.** Let $A\\subseteq[n]^k$, let $f\\colon A\\to A$, and let $E\\subseteq[n]$ with $E^k\\subseteq A$. A *regressive value* of $f$ on $E^k$ is a tuple $z\\in A$ such that, for some $x\\in E^k$, $f(x)=z$ and $|z|<\\min x$. Each such tuple $z$ is counted once.\n\n**Principle FB.** For all integers $k,p\\ge1$ there is an integer $m$ such that for every $n\\ge m$ and every #-decreasing function assignment $U$ for $[n]^k$ there are a set $A\\subseteq[n]^k$ and a set $E\\subseteq[n]$ with exactly $p$ elements such that $E^k\\subseteq A$ and $U(A)$ has at most $k^k$ regressive values on $E^k$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "ffBD",
+  "literature/finitary-literature.md#friedmans-finite-function-assignments"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_3",
+  "text": "An $m$ that works for $n=m$ works for every $n\\ge m$, by restricting the assignment to $[m]^k$, so the statement is equivalent to a $\\Pi^0_2$ one.",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "function assignment",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "#-decreasing",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "regressive value",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "1-consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "$k$-subtle cardinal",
+   "in_statement": false,
+   "page": "definitions/n-ineffable-and-n-subtle.md"
+  },
+  {
+   "term": "all degrees of subtlety in one axiom",
+   "in_statement": false,
+   "page": "definitions/all-subtle-degrees.md"
+  },
+  {
+   "term": "finite subtlety scheme",
+   "in_statement": false,
+   "page": "definitions/finite-subtlety-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with the single axiom \"for every positive integer $k$ there is a $k$-subtle cardinal\" proves FB.",
+   "base_theory": "ZFC",
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "at": "usub",
+   "sources": [
+    "ffUp",
+    "literature/finitary-literature.md#friedmans-finite-function-assignments"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "FB implies the consistency of ZFC with a separate axiom \"there is a $k$-subtle cardinal\" for each standard positive integer $k$.",
+   "base_theory": "ZFC",
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "at": "tsub",
+   "sources": [
+    "ffLo",
+    "literature/finitary-literature.md#friedmans-finite-function-assignments"
+   ]
+  },
+  {
+   "status": "conjectured",
+   "side": "exact",
+   "main": false,
+   "claim": "Friedman conjectures that FB is equivalent to the 1-consistency of ZFC with a separate axiom \"there is a $k$-subtle cardinal\" for each standard positive integer $k$. Here 1-consistency says that every $\\Sigma^0_1$ sentence provable in the theory is true.",
+   "base_theory": null,
+   "how": "announced in the literature",
+   "checked": null,
+   "assumes": "",
+   "at": "tsub",
+   "sources": [
+    "ffBD",
+    "literature/finitary-literature.md#friedmans-finite-function-assignments"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "FD",
+   "relation": "contains FB as the case in which both orders compare the largest coordinates",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "ffBD"
+   ]
+  },
+  {
+   "code": "GT",
+   "relation": "a rule that builds one tree; its greedy insertion can be coded as a decreasing assignment",
+   "over": "",
+   "how": null,
+   "sources": [
+    "treeRule",
+    "treeUpper",
+    "literature/finitary-search.md#the-tree-result-worth-checking-first"
+   ]
+  },
+  {
+   "code": "WS",
+   "relation": "replaces arbitrary updates by a minimum over labels already given",
+   "over": "",
+   "how": null,
+   "sources": [
+    "graphSel",
+    "literature/finitary-audit.md#the-clearest-missing-finite-example"
+   ]
+  },
+  {
+   "code": "DS",
+   "relation": "follows from the lexicographic form of the same proposition, with the finite Ramsey theorem",
+   "over": "",
+   "how": "paper argument",
+   "sources": [
+    "literature/finite-stars.md#upper-bound-in-one-step"
+   ]
+  }
+ ],
+ "history_md": "FB is Proposition B of Harvey Friedman's 1998 Annals paper, in the form that compares largest coordinates. The same proposition has a second form, in which the values $U(A)(y)$ and the tuples $x,y$ are compared lexicographically. FB is the finite form of Proposition A of that paper, which speaks about assignments for all finite subsets of $\\mathbb N^k$; the finite form follows by a compactness argument. In the upper proof, subtle cardinals supply indiscernibles for completions of finite function systems.\n",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, Finite functions and the necessary use of large cardinals, Annals of Mathematics, 1998, Proposition B (p. 808)",
+ "reference": "ffBD",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The source writes “n much larger than k, p” and explains it as: there is m such that the claim holds for all n at least m. That form is kept."
+ ]
+}

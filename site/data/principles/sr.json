@@ -1,0 +1,227 @@
+{
+ "code": "SR",
+ "name": "Stable richness · two samples",
+ "kind": "literature",
+ "family": null,
+ "buttons": [
+  {
+   "code": "FR",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "K4",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "IC",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "IM",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "KG",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "UK",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  }
+ ],
+ "statement_md": "Two $m$-tuples $u,v$ of integers are *order equivalent* if, for all $i,j\\le m$, $u_i<u_j$ holds exactly when $v_i<v_j$ holds.\n\n**Setting.** Let $k,n\\ge1$ and $D=\\{0,\\ldots,kn\\}^k$. The *marks* are $n,2n,\\ldots,kn$. A relation $R\\subseteq D\\times D$ is *order invariant* if, when its members are read as $2k$-tuples, every $2k$-tuple from $\\{0,\\ldots,kn\\}$ that is order equivalent to a member of $R$ is in $R$. For $A\\subseteq D$ let $U(A)$ be the set of all $y\\in D$ for which some $x\\in A$ satisfies $x\\mathrel R y$ and $\\max x<\\max y$.\n\n**Stable sets.** A set $A\\subseteq D$ is *stable* if for every integer $q$ with $0\\le q<n$\n\n$$\n\\begin{aligned}\n&(q,n,2n,\\ldots,(k-1)n)\\in A\\\\\n&\\iff(q,2n,3n,\\ldots,kn)\\in A.\n\\end{aligned}\n$$\n\n**Comparison over the marks.** Two $m$-tuples $u,v$ from $\\{0,\\ldots,kn\\}$ are *order equivalent over the marks* if the $(m+k)$-tuples $(u,n,2n,\\ldots,kn)$ and $(v,n,2n,\\ldots,kn)$ are order equivalent. Two sets $X,Y$ of $m$-tuples are order equivalent over the marks if every member of $X$ is order equivalent over the marks to a member of $Y$, and every member of $Y$ to a member of $X$.\n\n**Principle SR.** For every integer $k\\ge1$ there is $N$ such that for every integer $n\\ge N$ and every order invariant $R\\subseteq D\\times D$ there is a nonempty stable set $A\\subseteq D$ for which $A\\cap U(A)=\\varnothing$ and the two sets of $3k$-tuples\n\n$$\n\\begin{aligned}\n&A\\times A\\times D,\\\\\n&A\\times A\\times(A\\cup U(A))\n\\end{aligned}\n$$\n\nare order equivalent over the marks.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "richness"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_3",
+  "text": "The source adds the explicit cutoff $n\\ge(8k)!!$ and calls SR with this cutoff explicitly $\\Pi^0_1$; it does not define the double exclamation mark.",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "marks",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "order invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "stable",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "order equivalent over the marks",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "stationary Ramsey scheme (SRP)",
+   "in_statement": false,
+   "page": "definitions/stationary-ramsey-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "SR, with the explicit cutoff of the source for how large $n$ must be, is equivalent to the consistency of SRP.",
+   "base_theory": "EFA",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "remark": "The source sketches a proof of SR from large cardinals and gives no argument for the other direction.",
+   "at": "srp",
+   "sources": [
+    "richness",
+    "literature/finitary-literature.md#shifts-kernels-and-invariant-choice",
+    "literature/finitary-search.md#four-other-finite-tests"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with the single axiom that for every $k$ some limit ordinal has the stationary Ramsey property for $k$-element sets proves SR.",
+   "base_theory": "ZFC",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "remark": "The source gives a proof sketch.",
+   "at": null,
+   "sources": [
+    "richness"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "Is SR with one sample from $A$ in place of two, comparing $A\\times D$ with $A\\times(A\\cup U(A))$, still equivalent to the consistency of SRP over EFA?",
+   "at": "srp",
+   "sources": [
+    "literature/finitary-search.md#four-other-finite-tests"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "FR",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "valleys",
+    "richness"
+   ]
+  },
+  {
+   "code": "K4",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "towers",
+    "richness"
+   ]
+  },
+  {
+   "code": "IC",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fic24",
+    "richness"
+   ]
+  },
+  {
+   "code": "IM",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fic23",
+    "richness"
+   ]
+  },
+  {
+   "code": "KG",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fGames",
+    "richness"
+   ]
+  },
+  {
+   "code": "UK",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fKernel",
+    "richness"
+   ]
+  },
+  {
+   "code": "US",
+   "relation": "was announced at the same strength, but with its printed definition it has an elementary proof",
+   "over": "",
+   "how": null,
+   "sources": [
+    "fReduce",
+    "richness"
+   ]
+  },
+  {
+   "code": "U3",
+   "relation": "is the version printed nine days later, with other marks and another comparison; it does not ask for a nonempty set and is trivial as printed",
+   "over": "",
+   "how": "paper argument",
+   "sources": [
+    "fuis",
+    "literature/finitary-search.md#four-other-finite-tests"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman wrote this statement in a manuscript of April 2018. It starts from an equation that says that a set and its upper image under a relation are disjoint and together fill the whole space; that equation has exactly one solution. SR weakens the equation to a comparison of order types and then asks in addition for stability.",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, Explicitly $\\Pi^0_1$ Status 4/20/18, manuscript, 20 April 2018, section 3, Stable Richness and Theorem 3.1",
+ "reference": "richness",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The source gives an explicit cutoff with a double exclamation mark that it does not define. The statement says “for all sufficiently large n” instead.",
+  "Order equivalence of sets over the marks is not defined in the source. The definition given is the one that its proof sketch verifies."
+ ]
+}

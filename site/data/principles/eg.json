@@ -1,0 +1,106 @@
+{
+ "code": "EG",
+ "name": "Extreme greedy towers",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Notation.** Let $\\mathbb Q$ be the set of rationals and $k\\ge3$. Two tuples $u,v$ of rationals of the same length are *order equivalent* if, for all $i,j$, $u_i<u_j$ holds exactly when $v_i<v_j$ holds. Write $x<y$ if $\\max x<\\max y$, where $\\max x$ is the largest coordinate of $x$. For $A\\subseteq\\mathbb Q^k$ let $\\operatorname{fld}(A)$ be the set of all rationals that occur as a coordinate of an element of $A$. The *upper shift* $\\operatorname{us}$ adds $1$ to every nonnegative rational and fixes every negative one. It acts on tuples coordinate by coordinate, and on sets element by element.\n\n**Graphs.** A *simple graph* $G$ on $\\mathbb Q^k$ has vertex set $\\mathbb Q^k$, and its edges form a symmetric set of ordered pairs of distinct vertices. It is *order invariant* if, whenever the $2k$-tuples $(x,y)$ and $(z,w)$ are order equivalent, $(x,y)$ is an edge exactly when $(z,w)$ is an edge.\n\n**Greedy towers.** A *greedy tower* for $G$ is a sequence of finite sets $A_1\\subseteq\\cdots\\subseteq A_n\\subseteq\\mathbb Q^k$ with this property. For every $i$ with $1\\le i<n$ and every $x\\in(\\operatorname{fld}(A_i)\\cup\\{0\\})^k$ whose first coordinate is strictly larger than each of its other coordinates, $x\\in A_{i+1}$ holds exactly when $(x,y)$ is an edge of $G$ for every $y\\in A_i$ with $y<x$.\n\n**Sections.** For $A\\subseteq\\mathbb Q^k$ and $q\\in\\mathbb Q$, the *1-section* of $A$ at $q$ is the set of all $p\\in\\mathbb Q$ such that $(q,\\ldots,q,p)\\in A$, with $k-1$ entries $q$.\n\n**Principle EG.** For all integers $k,n\\ge3$, every simple order invariant graph $G$ on $\\mathbb Q^k$ has a greedy tower $A_1,\\ldots,A_n$ such that, for every $i$ with $1\\le i<n$:\n\n1. $\\operatorname{us}(A_i)\\subseteq A_{i+1}$;\n2. the 1-section of $A_i$ at $k+\\frac{1}{2}$ is the set of all $p\\in\\operatorname{us}(\\operatorname{fld}(A_i))$ with $p\\le k$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "greedy",
+  "literature/finitary-search.md#other-quick-checks"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": [
+   "greedy"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "upper shift",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "simple graph",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "order invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "greedy tower",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "1-section",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "scheme of all finite degrees of hugeness",
+   "in_statement": false,
+   "page": "definitions/finite-hugeness-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [],
+ "problems": [
+  {
+   "text": "The printed statement holds for a trivial reason: take every $A_i$ empty. The only tuple formed from $0$ alone is constant, and its first coordinate is not strictly larger than the others, so the rule for greedy towers asks nothing. Both sides of condition 2 are empty, and all inclusions hold. So the announced equivalence does not fit this statement. This concerns the posting of 27 December 2009 alone; a posting three days later replaces it.",
+   "kind": "counterexample to the printed text",
+   "sources": [
+    "literature/finitary-search.md#other-quick-checks",
+    "greedy",
+    "superseded"
+   ]
+  }
+ ],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "LC",
+   "relation": "an earlier posting with the same announced target; it tests tuples with distinct entries",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "chains",
+    "literature/finitary-search.md#other-quick-checks"
+   ]
+  },
+  {
+   "code": "DC",
+   "relation": "a later posting with the same announced target; it asks for one sequence instead of a tower of sets",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "downClique",
+    "literature/finitary-search.md#other-quick-checks"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman posted this statement to the FOM mailing list on 27 December 2009, as a simplification of his earlier statements with the same target. He announced that it is equivalent, over $\\mathsf{EFA}$, to the consistency of ZFC with a separate axiom \"there is an $n$-huge cardinal\" for each standard positive integer $n$. The posting says that the ideas still have to be checked with care. On 30 December 2009 he replaced it by a restatement with directed graphs and with a different condition on sections. A check in this repository found that empty sets satisfy the first version. See [the notes on printed rules](literature/finitary-search.md).\n",
+ "repo_path": null,
+ "source_line": "Harvey Friedman, Greedy Sets and Huge Cardinals 1, FOM posting 379, 27 December 2009, section 3, Proposition 3.1",
+ "reference": "greedy",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "confirmed against the source",
+ "readings_not_displayed": [
+  "The field of a set of tuples is not defined in the posting. The definition of an earlier posting of the series is used."
+ ]
+}

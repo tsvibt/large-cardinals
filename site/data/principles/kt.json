@@ -1,0 +1,128 @@
+{
+ "code": "KT",
+ "name": "Finite Kruskal",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Trees.** A *finite tree* is a finite nonempty set $T$ with a partial order $\\le$ that has a least element, the root, and in which for every $x\\in T$ the set $\\{z\\in T: z\\le x\\}$ is linearly ordered by $\\le$. For $x,y\\in T$ let $x\\wedge y$ be the greatest $z\\in T$ with $z\\le x$ and $z\\le y$. It exists, because the set of all such $z$ is finite, linearly ordered and contains the root.\n\n**Embeddings.** Let $S$ and $T$ be finite trees. An *embedding* of $S$ into $T$ is an injective map $h\\colon S\\to T$ such that\n\n$$\nh(x\\wedge y)=h(x)\\wedge h(y)\\quad\\text{for all }x,y\\in S.\n$$\n\n**Principle KT.** For every integer $c\\ge0$ there is an integer $n\\ge1$ such that for every sequence $T_1,\\ldots,T_n$ of finite trees in which $T_i$ has at most $c+i$ elements for each $i$, there are $i<j$ in $\\{1,\\ldots,n\\}$ and an embedding of $T_i$ into $T_j$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "fTrees",
+  "bekl",
+  "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "finite tree",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "embedding",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "1-consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "$\\mathsf{ATR}_0$",
+   "in_statement": false,
+   "page": null
+  },
+  {
+   "term": "$\\Pi^1_2$-TI",
+   "in_statement": false,
+   "page": null
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC proves KT.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "at": "base",
+   "sources": [
+    "fTrees",
+    "bekl"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "The system $\\Pi^1_2$-TI of second order arithmetic, with full induction, proves KT.",
+   "base_theory": null,
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "remark": "The cited slide states this without a proof.",
+   "at": null,
+   "sources": [
+    "fTrees"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "KT implies the 1-consistency of $\\mathsf{ATR}_0$, the system of second order arithmetic with arithmetical transfinite recursion. Here 1-consistency says that every $\\Sigma^0_1$ sentence provable in the system is true. No equivalence is claimed.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "remark": "The cited survey reports this as a theorem of Friedman and does not print the proof.",
+   "at": "atr",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish",
+    "reviews/2026-12-31-claude-citation-check-c.md"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "LS",
+   "relation": "compares blocks of one word by the subsequence relation, in place of trees",
+   "over": "",
+   "how": null,
+   "sources": [
+    "fSeq",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  }
+ ],
+ "history_md": "KT is Harvey Friedman's finite form of Kruskal's tree theorem. Kruskal's theorem says that in every infinite sequence of finite trees some tree embeds into a later one. The bound $c+i$ on the sizes leaves finitely many candidates at each step, so the finite form follows from the infinite one by finite branching. L. D. Beklemishev's survey of 2010 reports that the small Veblen ordinal gives a sharp bound for the strength of the theorem and, through a fast growing function with that index, for its finite form. The function TREE uses labelled trees and another bound on the sizes.\n",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, Concrete incompleteness from EFA through large cardinals, lecture slides, Amsterdam, 10 May 2010, slide 21 (FKT)",
+ "reference": "fTrees",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The source does not spell out that the elements below a given one are linearly ordered. This is the usual meaning of tree."
+ ]
+}

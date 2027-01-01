@@ -1,0 +1,190 @@
+{
+ "code": "IX",
+ "name": "Induced copies avoiding one integer",
+ "kind": "literature",
+ "family": null,
+ "buttons": [
+  {
+   "code": "FE",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "AP",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "BR",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  }
+ ],
+ "statement_md": "**Setting.** Let $k,n\\ge1$ be integers and put $X=\\{1,\\ldots,n\\}^k$. For $x\\in X$ let $\\max(x)$ be the largest coordinate of $x$. Two vectors $u,v$ of positive integers with the same length $p$ have the same *order type* if, for all $1\\le i,j\\le p$, $u_i<u_j$ holds exactly when $v_i<v_j$ holds.\n\nA *digraph* $G$ on $X$ is given by its set of edges $E\\subseteq X\\times X$, where $(x,x)\\notin E$ for every $x$. Read the elements of $X\\times X$ as vectors of length $2k$ with coordinates in $\\{1,\\ldots,n\\}$.\n\n- $G$ is an *upgraph* if $(x,y)\\in E$ always implies $\\max(x)<\\max(y)$.\n- $G$ is *order invariant* if, for any two vectors in $X\\times X$ of the same order type, either both belong to $E$ or neither does.\n- A set $A\\subseteq X$ is *independent* if there is no edge $(x,y)\\in E$ with $x,y\\in A$.\n\nFor $A\\subseteq X$ put $G[A]=\\{y\\in X:(x,y)\\in E\\text{ for some }x\\in A\\}$.\n\nTwo sets $S,S'\\subseteq X$ are *$G$-isomorphic* if there is a bijection $h:S\\to S'$ such that, for all $x,y\\in S$, $(x,y)\\in E$ holds exactly when $(h(x),h(y))\\in E$ holds.\n\nFor an integer $b\\ge2$, a *vector power* of $b$ is a vector whose coordinates all belong to $\\{b^i:i\\ge0\\}$.\n\n**Principle IX.** Let $k,n,r\\ge1$ be integers and put $b=(8kr)!$. Every order invariant upgraph $G$ on $X$ has an independent set $A$ such that for every $S\\subseteq X\\setminus A$ with at most $r$ elements there is a set $S'\\subseteq G[A]$ with these three properties.\n\n1. $S$ and $S'$ are $G$-isomorphic.\n2. $S$ and $S'$ contain the same vector powers of $b$.\n3. No element of $S'$ has a coordinate equal to $b-1$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "copies",
+  "literature/finitary-search.md#a-copy-that-avoids-one-number"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_1",
+  "text": "",
+  "lower": null,
+  "source": [
+   "copies"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "order type",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "upgraph",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "order invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "independent",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "vector power",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "strongly n-Mahlo cardinal",
+   "in_statement": false,
+   "page": "definitions/mahlo.md"
+  },
+  {
+   "term": "MAH",
+   "in_statement": false,
+   "page": "definitions/mahlo.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "Over ACA, IX is equivalent to the consistency of MAH. Here MAH is ZFC with one axiom for each standard $n\\ge1$, saying that there is a strongly $n$-Mahlo cardinal.",
+   "base_theory": "ACA",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": "mahScheme",
+   "sources": [
+    "copies",
+    "literature/finitary-search.md#a-copy-that-avoids-one-number",
+    "reviews/2026-12-31-claude-citation-check-d.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "EFA with the consistency of MAH proves IX.",
+   "base_theory": "EFA",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": "mahScheme",
+   "sources": [
+    "copies"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with the single axiom that for every $n$ there is a strongly $n$-Mahlo cardinal proves IX.",
+   "base_theory": "RCA0",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "copies"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "No consistent fragment of MAH that derives Zermelo set theory proves IX. In particular ZFC does not prove IX, if ZFC is consistent.",
+   "base_theory": "RCA0",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "copies"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "FE",
+   "relation": "also announced to be equivalent to the consistency of MAH",
+   "over": "ACA",
+   "how": "announced in the literature",
+   "sources": [
+    "fEq",
+    "literature/finitary-literature.md#finite-equations-around-mahlo-cardinals"
+   ]
+  },
+  {
+   "code": "AP",
+   "relation": "also announced to be equivalent to the consistency of MAH",
+   "over": "ACA",
+   "how": "announced in the literature",
+   "sources": [
+    "fPaths",
+    "literature/finitary-literature.md#finite-equations-around-mahlo-cardinals"
+   ]
+  },
+  {
+   "code": "BR",
+   "relation": "also announced to be equivalent to the consistency of MAH",
+   "over": "ACA",
+   "how": "announced in the literature",
+   "sources": [
+    "fBrt",
+    "literature/finitary-literature.md#finite-equations-around-mahlo-cardinals"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman stated IX as Proposition C in a four-page abstract of 30 January 2006. Three sister statements there change the powers, the excluded number or the form of the exclusion, and the same theorems are announced for all four. Without property 3 the statement is a simple consequence of a known theorem on finite directed graphs without cycles: some independent $A$ has $X\\setminus A\\subseteq G[A]$, and then every $S$ can be its own copy. The abstract contains no proof of the announced strength.",
+ "repo_path": null,
+ "source_line": "Harvey Friedman, Π⁰₁ Incompleteness: finite graph theory 1, abstract, 30 January 2006, Proposition C (page 3)",
+ "reference": "copies",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "confirmed against the source",
+ "readings_not_displayed": [
+  "“With the same vector powers” is read as: the two sets contain exactly the same vectors all of whose coordinates are powers of the base.",
+  "Powers start with exponent 0."
+ ]
+}

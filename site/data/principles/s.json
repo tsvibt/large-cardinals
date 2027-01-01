@@ -1,0 +1,219 @@
+{
+ "code": "S",
+ "name": "One public game",
+ "kind": "ours",
+ "family": "RW",
+ "buttons": [
+  {
+   "code": "RW",
+   "reason": "variant"
+  },
+  {
+   "code": "3Q",
+   "reason": "variant"
+  },
+  {
+   "code": "ET",
+   "reason": "variant"
+  },
+  {
+   "code": "FP",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Words.** Let $N\\ge1$. A *word* is a sequence $w=(w_1,\\dots,w_N)$ of $N$ bits.\n\n**Boards.** Let $d\\ge0$. A *board* is a function $G$ that assigns a word $G(x,y,z_1,\\dots,z_d)$ to every $d+2$ words, such that for every $t\\le N$ the first $t$ bits of the value depend only on the first $t$ bits of each argument.\n\n**Plays.** A *play* is made by two sides, A and B. First comes the *bit part*: A writes the word $x$ and B writes the word $y$, one bit at a time, in the order $x_1,y_1,x_2,y_2,\\dots,x_N,y_N$. Then the sides write the words $z_1,\\dots,z_d$ in this order, one whole word per move. A writes $z_i$ for odd $i$ and B writes $z_i$ for even $i$. All earlier moves are visible. The *output* of the play is the word $G(x,y,z_1,\\dots,z_d)$. A *bit strategy* for a side gives each bit that this side writes in the bit part as a function of the bits written before it.\n\n**The contest.** Fix $k\\ge1$, $d\\ge0$, $N>k$ and a board $G$. There are two players, Keeper and Challenger, and everything is public. At the beginning Keeper chooses one of the sides A and B and a bit strategy for that side. Both are permanent for the whole contest. Put $t_0=k$. Then the rounds $j=1,\\dots,k$ are played. Round $j$ has three steps.\n\n1. Challenger does one of two things.\n\n    - Challenger chooses any bit part in which Keeper's side follows the chosen bit strategy.\n    - Challenger chooses a play from an earlier round and an $i$ with $1\\le i\\le d$. The bit part of that play and its words $z_1,\\dots,z_{i-1}$ are kept. Its later words are discarded.\n\n    Then the words $z_i$ that are still missing are written in order. Keeper writes those of Keeper's side, and Challenger writes those of the other side. All earlier plays remain available in later rounds.\n\n2. The output of this play is recorded as the *row* $r_j$.\n\n3. Keeper chooses an integer $t_j$ with $t_{j-1}<t_j\\le N$. For every $i<j$, the row $r_i$ must have a 1 at some position in $(t_{j-1},t_j]$ if Keeper's side is A, and no 1 at a position in $(t_{j-1},t_j]$ if Keeper's side is B. The new row $r_j$ is not tested in round $j$.\n\nKeeper wins if all $k$ rounds are completed and the condition of step 3 holds in each of them. Otherwise Challenger wins.\n\n**Principle S.** For all $d\\ge0$ and $k\\ge1$ there is $N>k$ such that, for every board $G$, Keeper has a winning strategy in this contest. The number $N$ depends only on $d$ and $k$. The strategy may depend on $G$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/rw/replay-windows/one-game-investigation.md#1-the-finite-statement",
+  "principles/s.md"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "For given numbers and a given board the contest is finite, so only the quantifiers on d, k and N are unbounded.",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "word",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "board",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "bit strategy",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "row",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "Borel determinacy",
+   "in_statement": false,
+   "page": null
+  },
+  {
+   "term": "projective determinacy",
+   "in_statement": false,
+   "page": null
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC proves S, as one sentence for all $d$ and $k$.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "Martin's published theorem that Borel games are determined.",
+   "at": "base",
+   "sources": [
+    "results/rw/replay-windows/one-game-investigation.md",
+    "reviews/2026-12-31-claude-s-zfc-proof-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "If ZFC is consistent, then PA with S does not prove the consistency of ZFC.",
+   "base_theory": null,
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "The proof of S in ZFC, which uses Martin's published theorem that Borel games are determined, and Gödel's second incompleteness theorem.",
+   "at": null,
+   "sources": [
+    "results/rw/replay-windows/one-game-investigation.md",
+    "reviews/2026-12-31-claude-s-zfc-proof-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "For each fixed $d$ let $\\mathrm{S}_d$ be S for this $d$ and all $k$. Full second-order arithmetic with determinacy for projective sets defined without real parameters proves $\\mathrm{S}_d$.",
+   "base_theory": null,
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "results/rw/replay-windows/replay-windows-audit.md#61-upper-bound-without-arbitrary-real-parameters",
+    "reviews/2026-12-31-claude-s-zfc-proof-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "Let $L$ be the theory of numbers and sets of numbers with elementary arithmetic and coding axioms, set induction, bounded comprehension with set parameters, and, for all formulas without set parameters, full comprehension and determinacy of bit games. Number parameters are allowed. PA with one axiom $\\mathrm{S}_d$ for each standard $d$ proves every $\\Pi^0_2$ sentence that $L$ proves. This is a claim about the scheme. The source draws no consistency of ZFC from it.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "results/rw/replay-windows/replay-windows-audit.md#63-several-fixed-games-can-be-combined-without-asking-new-questions",
+    "reviews/2026-12-31-claude-rw-fixed-depths-projective-determinacy-summary.md"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "What is the best upper bound for S below ZFC?",
+   "at": "base",
+   "sources": [
+    "results/rw/replay-windows/one-game-investigation.md",
+    "principles/s.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "RW",
+   "relation": "S with a new start, a new side and a new bit strategy for every output",
+   "over": "",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/replay-windows/one-game-investigation.md",
+    "principles/rw.md"
+   ]
+  },
+  {
+   "code": "3Q",
+   "relation": "equivalent over PA to RW, of which S is a restriction",
+   "over": "",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/three-questions/QUESTIONS.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  },
+  {
+   "code": "ET",
+   "relation": "equivalent over PA to RW, of which S is a restriction",
+   "over": "",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/conflicting-trees/README.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  },
+  {
+   "code": "FP",
+   "relation": "equivalent over PA to RW, of which S is a restriction",
+   "over": "",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/finite-pile/README.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  }
+ ],
+ "history_md": "S restricts [RW](principles/rw.md): only the first start may be played. The first draft of RW already mentioned this restriction, and a later [audit](results/rw/replay-windows/replay-windows-audit.md) proposed it as a cleaner question. Then a [proof in ZFC](results/rw/replay-windows/one-game-investigation.md) was found. S now serves as a control: it shows that replay and a common schedule of inspections alone do not give RW its proposed strength.",
+ "repo_path": "principles/s.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "One public game is provable in ZFC",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-s-zfc-proof-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

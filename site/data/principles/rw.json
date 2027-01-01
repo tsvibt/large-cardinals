@@ -1,0 +1,461 @@
+{
+ "code": "RW",
+ "name": "Replay Windows",
+ "kind": "ours",
+ "family": "RW",
+ "buttons": [
+  {
+   "code": "3Q",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader"
+  },
+  {
+   "code": "ET",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader"
+  },
+  {
+   "code": "FP",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader"
+  },
+  {
+   "code": "S",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Words.** Let $N\\ge1$. A *word* is a sequence $w=(w_1,\\dots,w_N)$ of $N$ bits. The word $0^N$ has all its bits equal to 0.\n\n**Boards.** Let $d\\ge0$. A *board* is a function $F$ that assigns a word $F(s,x,y,z_1,\\dots,z_d)$ to every $d+3$ words, such that for every $t\\le N$ the first $t$ bits of the value depend only on the first $t$ bits of each argument.\n\n**Plays.** A *play* from a word $s$ is made by two sides, A and B. First comes the *bit part*: A writes the word $x$ and B writes the word $y$, one bit at a time, in the order $x_1,y_1,x_2,y_2,\\dots,x_N,y_N$. Then the sides write the words $z_1,\\dots,z_d$ in this order, one whole word per move. A writes $z_i$ for odd $i$ and B writes $z_i$ for even $i$. All earlier moves are visible. The *output* of the play is the word $F(s,x,y,z_1,\\dots,z_d)$. A *bit strategy* for a side gives each bit that this side writes in the bit part as a function of the bits written before it.\n\n**The contest.** Fix $k\\ge1$, $d\\ge0$, $N>k$ and a board $F$. There are two players, Keeper and Challenger, and everything is public. A *start* is an occurrence of a word. Two occurrences of the same word are two different starts. As soon as a start is created, Keeper assigns to it one of the sides A and B and a bit strategy for that side. Both are permanent for this start. At the beginning there is one start, with the word $0^N$, and Keeper makes its assignment. Put $t_0=k$. Then the rounds $j=1,\\dots,k$ are played. Round $j$ has three steps.\n\n1. Challenger does one of two things.\n\n    - Challenger chooses an existing start and any bit part in which the side assigned to this start follows the assigned bit strategy.\n    - Challenger chooses a play from an earlier round and an $i$ with $1\\le i\\le d$. The start of that play, its bit part and its words $z_1,\\dots,z_{i-1}$ are kept. Its later words are discarded.\n\n    Then the words $z_i$ that are still missing are written in order. Keeper writes those of the side assigned to the start of the play, and Challenger writes those of the other side. All earlier plays remain available in later rounds.\n\n2. The output of this play is recorded as the *row* $r_j$. The row is *live* if the side assigned to the start of the play is A, and *quiet* if it is B. The word $r_j$ also becomes a new start, and Keeper makes the assignment for it. This assignment need not agree with the label live or quiet.\n\n3. Keeper chooses an integer $t_j$ with $t_{j-1}<t_j\\le N$. For every $i<j$, the row $r_i$ must have a 1 at some position in $(t_{j-1},t_j]$ if it is live, and no 1 at a position in $(t_{j-1},t_j]$ if it is quiet. The new row $r_j$ is not tested in round $j$.\n\nKeeper wins if all $k$ rounds are completed and the condition of step 3 holds in each of them. Otherwise Challenger wins.\n\n**Principle RW.** For every $k\\ge1$ there is $N>k$ such that, for $d=k$ and for every board $F$, Keeper has a winning strategy in this contest. The number $N$ depends only on $k$. The strategy may depend on $F$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/rw/replay-windows/README.md#the-finite-question",
+  "results/rw/replay-windows/replay-windows.md#1-the-finite-question",
+  "principles/rw.md",
+  "lean/replay-windows/Replay/Game.lean"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "For given numbers and a given board, who wins is decided by a finite search, so only the quantifiers on k and N are unbounded.",
+  "lower": null,
+  "source": [
+   "reviews/2026-12-31-claude-unf-weak-vopenka-and-rw-summary.md",
+   "results/rw/replay-windows/README.md"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "word",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "board",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "bit strategy",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "start",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "live row, quiet row",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "Woodin cardinal",
+   "in_statement": false,
+   "page": "definitions/woodin.md"
+  },
+  {
+   "term": "infinitely many Woodin cardinals",
+   "in_statement": false,
+   "page": "definitions/infinitely-many-woodins.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "projective determinacy",
+   "in_statement": false,
+   "page": null
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with infinitely many Woodin cardinals proves RW.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "The published theorem of Martin and Steel that infinitely many Woodin cardinals imply projective determinacy.",
+   "at": "ww",
+   "sources": [
+    "results/rw/replay-windows/replay-windows.md",
+    "results/rw/replay-windows/README.md",
+    "reviews/2026-12-31-claude-rw-upper-woodin-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "If Mathlib's universe of sets has infinitely many Woodin cardinals, then RW holds for the ordinary natural numbers.",
+   "base_theory": null,
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "Infinitely many sets satisfy the predicate IsWoodin of an outside Lean package. A short paper argument in this repository shows that every Woodin cardinal in the usual sense satisfies it.",
+   "at": "ww",
+   "lean": {
+    "file": "lean/replay-windows/steel/ReplaySteel.lean",
+    "name": "ReplaySteel.RW_of_infinitely_many_Woodins",
+    "line": 37
+   },
+   "sources": [
+    "lean/replay-windows/steel/README.md",
+    "reviews/2026-12-31-claude-rw-lean-statements-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "Projective determinacy implies RW for the ordinary natural numbers.",
+   "base_theory": null,
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "",
+   "at": null,
+   "lean": {
+    "file": "lean/replay-windows/Replay/Upper.lean",
+    "name": "Replay.RW_of_PD",
+    "line": 220
+   },
+   "sources": [
+    "lean/replay-windows/README.md",
+    "principles/rw.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "In every model of ZFC that has a strictly increasing sequence of Woodin cardinals, indexed by its own natural numbers, RW holds for the natural numbers and the boards of that model.",
+   "base_theory": null,
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "",
+   "remark": "The theorem uses a separate Lean definition of the contest inside a model. No Lean theorem compares it with the definition used in the other rows.",
+   "at": "ww",
+   "lean": {
+    "file": "lean/replay-windows/steel/ReplaySteel/Boards.lean",
+    "name": "ReplaySteel.Internal.Finite.diagonal",
+    "line": 60
+   },
+   "sources": [
+    "lean/replay-windows/steel/README.md",
+    "reviews/2026-12-31-claude-rw-lean-statements-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "PA with RW proves the consistency of ZFC with one Woodin cardinal.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The theorem of Koellner and Woodin (Large Cardinals from Determinacy, Theorem 7.10) in a coded form, provable in second-order arithmetic with determinacy, that covers every axiom code at once. The text does not write this form down or prove it.",
+   "at": "w",
+   "sources": [
+    "results/rw/replay-windows/replay-windows.md",
+    "results/rw/replay-windows/README.md",
+    "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "Under the hypothesis KW, PA derives a closed sentence coding the consistency of ZFC with one Woodin cardinal from a closed sentence coding RW. Woodin cardinals are expressed here by elementary embeddings of rank segments.",
+   "base_theory": "PA",
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "The hypothesis KW: a fixed two-sorted theory of numbers and sets with determinacy derives a coded form of the theorem of Koellner and Woodin. It is not proved, and the published theorem is not stated in this form. That the two closed sentences agree with other codings is checked only over the ordinary natural numbers.",
+   "at": "w",
+   "lean": {
+    "file": "lean/replay-windows/Replay/WLower.lean",
+    "name": "Replay.Refutation.Hilbert.W.lower",
+    "line": 49
+   },
+   "sources": [
+    "lean/replay-windows/ONE-WOODIN.md",
+    "reviews/2026-12-31-claude-rw-lean-statements-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "Let $T$ be the two-sorted theory of numbers and sets of numbers with comprehension, induction and determinacy of bit games for all formulas. From one closed sentence coding RW, PA derives every sentence $\\forall a\\,\\exists b\\,D(a,b)$ that $T$ proves, where $D$ has only bounded quantifiers.",
+   "base_theory": "PA",
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "",
+   "remark": "That the closed sentence agrees with RW is checked only over the ordinary natural numbers.",
+   "at": null,
+   "lean": {
+    "file": "lean/replay-windows/Replay/RelayLower.lean",
+    "name": "Replay.Host.PA.feedback_transfer",
+    "line": 150
+   },
+   "sources": [
+    "lean/replay-windows/README.md",
+    "principles/rw.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "RW implies that the same theory $T$ is consistent.",
+   "base_theory": null,
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "",
+   "at": null,
+   "lean": {
+    "file": "lean/replay-windows/Replay/Reflection.lean",
+    "name": "Replay.replay_consistent",
+    "line": 84
+   },
+   "sources": [
+    "lean/replay-windows/README.md",
+    "principles/rw.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "RW implies that every sentence $\\forall a\\,\\exists b\\,D(a,b)$ proved by the same theory $T$ is true, where $D$ has only bounded quantifiers.",
+   "base_theory": null,
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "",
+   "at": null,
+   "lean": {
+    "file": "lean/replay-windows/Replay/Reflection.lean",
+    "name": "Replay.replay_reflection",
+    "line": 112
+   },
+   "sources": [
+    "lean/replay-windows/README.md",
+    "principles/rw.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "For a fixed number $d$ let $\\mathrm{RW}_d$ say that for every $k\\ge1$ there is $N>k$ such that Keeper wins the contest with $d$ whole words on every board. PA with one axiom $\\mathrm{RW}_d$ for each standard $d$ proves the same $\\Pi^0_2$ sentences as full second-order arithmetic with the scheme of projective determinacy, real parameters allowed. Over PA, RW implies each $\\mathrm{RW}_d$. This gives no matching upper bound for the single sentence RW.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "results/rw/replay-windows/replay-windows.md",
+    "reviews/2026-12-31-claude-rw-fixed-depths-projective-determinacy-summary.md",
+    "results/rw/replay-windows/numerical-finitization.md"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "text": "The proof of the lower bound, the consistency of ZFC with one Woodin cardinal, uses a theorem of Koellner and Woodin in a coded form that the text neither writes down nor proves. The bound therefore stays a draft. No error was found.",
+   "kind": "gap in the cited proof",
+   "sources": [
+    "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md",
+    "principles/rw.md"
+   ]
+  }
+ ],
+ "open_questions": [
+  {
+   "text": "Can the upper bound for RW, which is ZFC with infinitely many Woodin cardinals, be lowered?",
+   "at": "ww",
+   "sources": [
+    "results/rw/replay-windows/research-status.md"
+   ]
+  },
+  {
+   "text": "Does RW yield uniform reflection for full second-order arithmetic with projective determinacy?",
+   "at": null,
+   "sources": [
+    "results/rw/replay-windows/research-status.md"
+   ]
+  },
+  {
+   "text": "Can a formal derivation of the arithmetic sentence RW from ZFC with infinitely many Woodin cardinals be completed in Lean?",
+   "at": "ww",
+   "sources": [
+    "lean/replay-windows/steel/README.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "3Q",
+   "relation": "equivalent to RW; a game about three yes-or-no questions on a binary matrix",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/three-questions/QUESTIONS.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  },
+  {
+   "code": "ET",
+   "relation": "equivalent to RW; a statement about largest families of finite trees, without players",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/conflicting-trees/README.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  },
+  {
+   "code": "FP",
+   "relation": "equivalent to RW; a game with one pile and one four-coloring",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/finite-pile/README.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  },
+  {
+   "code": "S",
+   "relation": "RW with only the first start and one bit strategy; provable in ZFC",
+   "over": "",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/replay-windows/one-game-investigation.md",
+    "reviews/2026-12-31-claude-s-zfc-proof-summary.md"
+   ]
+  },
+  {
+   "code": null,
+   "relation": "equivalent to RW; there are no starts, and Challenger brings a new board in every round",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/replay-windows/replay-windows-audit.md",
+    "reviews/2026-12-31-claude-rw-below-laver-periods-summary.md",
+    "lean/replay-windows/Replay/Simulation.lean"
+   ],
+   "name": "Registration form of Replay Windows",
+   "page": "principles/rw.md"
+  },
+  {
+   "code": "LT",
+   "relation": "implies RW, assuming Theorem A of Hu's preprint and the Martin–Steel theorem; then PA does not prove the converse if ZFC with infinitely many Woodin cardinals is consistent",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/replay-windows/replay-windows-audit.md",
+    "reviews/2026-12-31-claude-rw-below-laver-periods-summary.md"
+   ]
+  },
+  {
+   "code": "UNF",
+   "relation": "implies RW, assuming Theorem 0.1 of Stacking mice and the Martin–Steel theorem; then PA does not prove the converse if PA with RW is consistent",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/unf/copying-jumps/UNF-squares.md",
+    "reviews/2026-12-31-claude-unf-weak-vopenka-and-rw-summary.md"
+   ]
+  }
+ ],
+ "history_md": "The starting point was the notion of a Woodin cardinal. Two earlier finite games modelled on it turned out to be provable in ZFC, and nine further attempts are kept in the [precursor archive](results/rw/replay-windows/precursors/README.md), among them [Boolean matrix copies](principles/bm.md) and a game on trees. In the tree game, success on single plays did not give correctness on all plays. RW therefore lets Challenger return to a position that was really reached, and uses one schedule of inspections for all rows. The link to Woodin cardinals goes through projective determinacy: if the words are infinite, each bit part is a game with a projective winning condition. RW is not a finite version of the definition of a Woodin cardinal.",
+ "repo_path": "principles/rw.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "RW from infinitely many Woodin cardinals",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-rw-upper-woodin-summary.md"
+  },
+  {
+   "claim": "RW implies the consistency of ZFC with one Woodin cardinal",
+   "verdict": "holds with repairs named",
+   "summary": "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md"
+  },
+  {
+   "claim": "RW equals its registration form over PA, and lies strictly below LT",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-rw-below-laver-periods-summary.md"
+  },
+  {
+   "claim": "Three Questions, Extremal Trees and Finite Pile are each equivalent to RW over PA",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+  },
+  {
+   "claim": "All fixed depths of RW together, and projective determinacy",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-rw-fixed-depths-projective-determinacy-summary.md"
+  },
+  {
+   "claim": "Do the Lean theorems about RW say what the prose says?",
+   "verdict": "holds with repairs named",
+   "summary": "reviews/2026-12-31-claude-rw-lean-statements-summary.md"
+  },
+  {
+   "claim": "UNF, the weak Vopěnka principle for definable classes, and RW",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-unf-weak-vopenka-and-rw-summary.md"
+  },
+  {
+   "claim": "The pile game with the scale chosen last, and the refuted version that scores at once",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-scale-last-and-immediate-scoring-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "A start is read as an occurrence with a permanent assignment.",
+  "The assignment made to the new start in the last round has no effect."
+ ]
+}

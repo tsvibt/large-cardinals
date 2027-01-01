@@ -1,0 +1,102 @@
+{
+ "code": "ST",
+ "name": "Sierpiński support",
+ "kind": "literature",
+ "family": "ST",
+ "buttons": [
+  {
+   "code": "FM",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Laver tables.** For every integer $n\\ge0$ there is exactly one binary operation $*$ on the set $\\{1,2,\\ldots,2^n\\}$ such that, for all $a,b,c$ in this set,\n\n$$\n\\begin{aligned}\n&a*1=a+1\\ \\text{ if }a<2^n,\\qquad 2^n*1=1,\\\\\n&a*(b*c)=(a*b)*(a*c).\n\\end{aligned}\n$$\n\nThe set with this operation is the *Laver table of level $n$*, written $A_n$.\n\n**Products of words.** Fix $n\\ge0$ and a finite alphabet with at least $2^{n+1}$ letters. Let $W_n$ be the set of nonempty words of length at most $2^n$ over it, and write $|u|$ for the length of $u$. There is exactly one binary operation $\\circ$ on $W_n$ such that, for all $u,v\\in W_n$ and every letter $b$,\n\n$$\n\\begin{aligned}\n&u\\circ v=v &&\\text{if }|u|=2^n,\\\\\n&u\\circ b=ub &&\\text{if }|u|<2^n,\\\\\n&u\\circ(vb)=(u\\circ v)\\circ(ub) &&\\text{if }|u|,|v|<2^n.\n\\end{aligned}\n$$\n\nHere $ub$ is the word $u$ followed by the letter $b$. The length of $u\\circ v$ is $|u|*|v|$, computed in $A_n$, and every letter of $u\\circ v$ occurs in $u$ or in $v$.\n\n**Origin of a letter.** Let $x,y\\in\\{1,\\ldots,2^n\\}$ and $1\\le\\ell\\le x*y$. Take $x+y$ different letters $a_1,\\ldots,a_x,b_1,\\ldots,b_y$ and form the product $(a_1\\cdots a_x)\\circ(b_1\\cdots b_y)$. Put $M_n(x,y,\\ell)=-i$ if its $\\ell$-th letter is $a_i$, and $M_n(x,y,\\ell)=i$ if its $\\ell$-th letter is $b_i$.\n\n**The sets $S_n$.** For $u\\ge1$ let $(u)_n$ be the element of $\\{1,\\ldots,2^n\\}$ that is congruent to $u$ modulo $2^n$. Let $S_0=\\{(1,1)\\}$. Let $S_{n+1}$ be the set of pairs $(u,v)$ with $u,v\\in\\{1,\\ldots,2^{n+1}\\}$ such that $((u)_n,(v)_n)\\in S_n$ and, in addition, $u\\le2^n$ or $v>2^n$.\n\n**Principle ST.** For all integers $n\\ge0$, all $x,y\\in\\{1,\\ldots,2^n\\}$ and all $\\ell$ with $1\\le\\ell\\le x*y$, the number $m=M_n(x,y,\\ell)$ satisfies:\n\n- if $m>0$, then $(x*m,\\ell)\\in S_n$;\n- if $m<0$, then $(-m,\\ell)\\in S_n$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "multiLT",
+  "matrixLT",
+  "literature/finitary-literature.md#laver-tables"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_1",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "Laver table",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "level",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "product of words",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "the sets $S_n$",
+   "in_statement": true,
+   "page": null
+  }
+ ],
+ "bounds": [],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "Is ST true? No exception was found in a finite check of all cases for levels 0 through 8.",
+   "at": null,
+   "sources": [
+    "multiLT",
+    "literature/finitary-literature.md#laver-tables"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "FM",
+   "relation": "asks about the absolute values of certain entries of the same function $M_n$",
+   "over": "",
+   "how": null,
+   "sources": [
+    "literature/finitary-literature.md#laver-tables",
+    "multiLT"
+   ]
+  },
+  {
+   "code": "LT",
+   "relation": "concerns the tables that give the lengths of the products",
+   "over": "",
+   "how": null,
+   "sources": [
+    "literature/finitary-literature.md#laver-tables"
+   ]
+  },
+  {
+   "code": "LD",
+   "relation": "tests the products of a single generator, without following letters",
+   "over": "",
+   "how": null,
+   "sources": [
+    "literature/finitary-literature.md#laver-tables"
+   ]
+  }
+ ],
+ "history_md": "Van Name extended the Laver tables from one generator to several. Products are then words, and each letter of a product comes from a definite place in one of the two factors. He saw in computed tables that the places with a letter from the right factor lie inside a Sierpiński triangle, and could not prove it. ST is his conjecture that this always holds, together with the matching claim for letters from the left factor.",
+ "repo_path": null,
+ "source_line": "Joseph Van Name, Generalizations of Laver tables, 2018, arXiv 1812.02761, Conjecture 10.9 with Definitions 6.2 and 10.8",
+ "reference": "multiLT",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The printed definition does not give the range of the two arguments. The range from 1 to the last element is added here."
+ ]
+}

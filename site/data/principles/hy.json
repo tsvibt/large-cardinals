@@ -1,0 +1,155 @@
+{
+ "code": "HY",
+ "name": "Kirby–Paris hydra",
+ "kind": "literature",
+ "family": null,
+ "buttons": [
+  {
+   "code": "PH",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "KM",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "GS",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "EW",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  }
+ ],
+ "statement_md": "**Trees.** A *hydra* is a finite rooted tree. Every node other than the root has a *parent*, the next node on the path to the root. A node $u$ is *above* a node $v$ if $u\\ne v$ and $v$ lies on the path from $u$ to the root. A *head* is a node that is not the root and is not the parent of any node.\n\n**Moves.** Let $T$ be a hydra, $x$ a head of $T$ and $n\\ge1$. Let $y$ be the parent of $x$. The result of *move $n$ at $x$* is the following hydra.\n\n1. Delete $x$.\n2. If $y$ is the root, do nothing more.\n3. If $y$ is not the root, let $z$ be the parent of $y$. Let $S$ be the subtree that consists of $y$ and all nodes above $y$ that are left after $x$ is deleted. Keep $S$, and add $n$ new disjoint copies of $S$. The node of each copy that corresponds to $y$ gets the parent $z$.\n\n**Battles.** A *battle* from $T$ with $N$ moves is a sequence $T_0,T_1,\\ldots,T_N$ of hydras with $T_0=T$ such that, for each $n$ with $1\\le n\\le N$, $T_n$ is the result of move $n$ at some head of $T_{n-1}$. The head may be chosen freely at each move. No move is possible when only the root is left.\n\n**Principle HY.** For every hydra $T$ there is a number $N$ such that no battle from $T$ has more than $N$ moves.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "site/data/literature.js",
+  "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+ ],
+ "statement_basis": "site entry only",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "hydra",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "head",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "battle",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "Peano arithmetic (PA)",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "1-consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "HY is equivalent to the 1-consistency of PA.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "remark": "The survey cited for this names the hydra game but prints neither its rules nor a proof, and names no base theory. That it means the rules stated here is a reading.",
+   "at": "pa",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "PH",
+   "relation": "is placed by the literature at the same strength, the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "KM",
+   "relation": "is placed by the literature at the same strength, the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "GS",
+   "relation": "is placed by the literature at the same strength, the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "EW",
+   "relation": "is placed by the literature at the same strength, the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "BD",
+   "relation": "is a principle on braids; the proof that $\\mathrm I\\Sigma_1$ does not prove BD uses a similar process, in which removing one crossing usually adds new ones",
+   "over": "",
+   "how": null,
+   "sources": [
+    "braids"
+   ]
+  }
+ ],
+ "history_md": "Laurence Kirby and Jeff Paris introduced the game in 1982 and proved that PA does not prove that it always ends. In the form above the number of new copies is the number of the move. Each hydra then has only finitely many possible next hydras, so a bound for all battles exists exactly when every battle ends. The linked report by Hamano and Okada prints the game in another form, in which the number of copies is chosen freely at each move. That form has no such bound.",
+ "repo_path": null,
+ "source_line": "L. Kirby and J. Paris, Accessible independence results for Peano arithmetic, Bull. London Math. Soc. 14 (1982). The linked report, M. Hamano and M. Okada, RIMS Kokyuroku 912 (1995), 64-81, Definition 3, has another rule for the number of copies",
+ "reference": "hydra",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The cited work lets the player choose the number of new copies. That this number is the number of the move, and that one bound holds for all battles, is taken from the notes in this repository. It was not found in the cited work."
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "code": "FP",
+ "name": "Finite pile",
+ "kind": "ours",
+ "family": "RW",
+ "buttons": [
+  {
+   "code": "RW",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader"
+  },
+  {
+   "code": "3Q",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader"
+  },
+  {
+   "code": "ET",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader"
+  },
+  {
+   "code": "S",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Coloring.** Let $d,k\\ge1$ and $N\\ge2$. Put $A=\\{0,1,\\dots,2^N-1\\}$. Let $c\\colon A^d\\to\\{1,2,3,4\\}$ be a coloring of the sequences of length $d$ over $A$. Write $ua$ for a finite sequence $u$ over $A$ followed by the element $a$.\n\n**The game.** There are two players, Builder and Challenger. Both know $c$ and see all moves. The *pile* is a finite set of sequences over $A$ of length at most $d$. At the beginning it contains only the empty sequence. The game has $k$ turns, and it stops earlier if the pile becomes empty. In each turn Challenger removes a sequence $u$ of its choice from the pile.\n\n- If $u$ has length $d$, then $u$ is *recorded*.\n- If $u$ has length less than $d$, then Builder chooses a nonempty set $S\\subseteq A$, and all sequences $ua$ with $a\\in S$ are put into the pile.\n\n**Winning.** Builder wins if at the end there is an integer $t$ with $1\\le t<N$ and these two properties.\n\n1. Let $S$ be a set that Builder chose, let $0\\le i<t$, and let $C$ be a residue class modulo $2^i$ that contains an element of $S$. Then $C$ is the union of two residue classes modulo $2^{i+1}$. If $t-i$ is even, both of them contain an element of $S$. If $t-i$ is odd, exactly one of them does.\n2. For every recorded sequence $x$, the number of colors $c(y)$ of the sequences $y\\in A^d$ with $y_i\\equiv x_i\\pmod{2^t}$ for all $i\\le d$ has the same parity as $t$.\n\n**Principle FP.** For all $d,k\\ge1$ there is $N\\ge2$ such that, for every coloring $c\\colon A^d\\to\\{1,2,3,4\\}$, Builder has a winning strategy in this game. The number $N$ depends only on $d$ and $k$. The number $t$ may depend on the course of the game.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/rw/finite-pile/README.md#statement",
+  "principles/fp.md"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": [
+   "results/rw/finite-pile/README.md#equivalence-over-pa"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "pile",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "recorded sequence",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "residue class",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "Woodin cardinal",
+   "in_statement": false,
+   "page": "definitions/woodin.md"
+  },
+  {
+   "term": "infinitely many Woodin cardinals",
+   "in_statement": false,
+   "page": "definitions/infinitely-many-woodins.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with infinitely many Woodin cardinals proves FP.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "The published theorem of Martin and Steel that infinitely many Woodin cardinals imply projective determinacy. Also the equivalence of FP with RW over PA, which is checked by a second reader.",
+   "at": "ww",
+   "sources": [
+    "results/rw/replay-windows/replay-windows.md",
+    "reviews/2026-12-31-claude-three-questions-upper-woodin-summary.md",
+    "results/rw/finite-pile/README.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "PA with FP proves the consistency of ZFC with one Woodin cardinal.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The equivalence of FP with RW over PA, which is checked by a second reader. The theorem of Koellner and Woodin (Large Cardinals from Determinacy, Theorem 7.10) in a coded form, provable in second-order arithmetic with determinacy, that covers every axiom code at once. The text does not write this form down or prove it.",
+   "at": "w",
+   "sources": [
+    "results/rw/replay-windows/replay-windows.md",
+    "results/rw/finite-pile/README.md",
+    "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "text": "The proof of the lower bound, the consistency of ZFC with one Woodin cardinal, is taken over from RW. It uses a theorem of Koellner and Woodin in a coded form that the text neither writes down nor proves. The bound therefore stays a draft. No error was found.",
+   "kind": "gap in the cited proof",
+   "sources": [
+    "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md",
+    "principles/rw.md"
+   ]
+  },
+  {
+   "text": "A nearby version is false: the game on all natural numbers in which every full sequence that enters the pile is tested in condition 2, whether or not Challenger removes it. It fails already for sequences of length 2 and two turns. FP itself is not affected.",
+   "kind": "refuted",
+   "sources": [
+    "results/rw/choose-scale-last/README.md#where-simplification-stops",
+    "reviews/2026-12-31-claude-scale-last-and-immediate-scoring-summary.md"
+   ]
+  }
+ ],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "RW",
+   "relation": "equivalent to FP",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/finite-pile/README.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  },
+  {
+   "code": "3Q",
+   "relation": "equivalent to FP, since both are equivalent to RW",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/three-questions/QUESTIONS.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  },
+  {
+   "code": "ET",
+   "relation": "equivalent to FP, since both are equivalent to RW; a statement about largest families of finite trees, without players",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/conflicting-trees/README.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  },
+  {
+   "code": "S",
+   "relation": "a restricted form of RW that ZFC proves",
+   "over": "",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/replay-windows/one-game-investigation.md",
+    "reviews/2026-12-31-claude-s-zfc-proof-summary.md"
+   ]
+  }
+ ],
+ "history_md": "FP comes from [RW](principles/rw.md) in three steps. First the boards were replaced by one [four-coloring of binary matrices](results/rw/three-questions/MATRIX.md). Then the choice of $t$ was moved to the end, in games with [one coloring of the integers](results/program/quantifier-tradeoffs/RW.md) and with [the scale chosen last](results/rw/choose-scale-last/README.md). These games need computable colorings in order to stay within arithmetic. FP puts one finite bound $N$ before all colorings instead, so no computability is needed. The tie to Woodin cardinals comes only through RW.",
+ "repo_path": "principles/fp.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "Three Questions, Extremal Trees and Finite Pile are each equivalent to RW over PA",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+  },
+  {
+   "claim": "Three Questions, Extremal Trees and Finite Pile from infinitely many Woodin cardinals",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-three-questions-upper-woodin-summary.md"
+  },
+  {
+   "claim": "The pile game with the scale chosen last, and the refuted version that scores at once",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-scale-last-and-immediate-scoring-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

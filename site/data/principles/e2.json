@@ -1,0 +1,102 @@
+{
+ "code": "E2",
+ "name": "Binary worms",
+ "kind": "literature",
+ "family": "EW",
+ "buttons": [
+  {
+   "code": "EW",
+   "reason": "variant"
+  },
+  {
+   "code": "ETW",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "[[differs]] **Words.** The *letters* are the numbers $0$ and $1$ with their usual order. A *word* is a finite sequence of letters. It may be empty.\n\n**The step.** Let $w$ be a nonempty word and $t\\ge1$ an integer. Define the word $w\\langle t\\rangle$ as follows.\n\n1. If the first letter of $w$ is $0$, then $w\\langle t\\rangle$ is $w$ without its first letter.\n2. If the first letter of $w$ is $a+1$ for a letter $a$, write $w=(a+1)\\,u\\,v$, where $(a+1)\\,u$ is the longest initial block of $w$ in which every letter is at least $a+1$. The words $u$ and $v$ may be empty. Then\n\n    $$\n    w\\langle t\\rangle=(a\\,u)^{t+1}\\,v,\n    $$\n\n    which is $t+1$ copies of the word $a\\,u$ in a row, followed by $v$.\n\n**The sequence.** For a word $w$ put $w_0=w$. For $t\\ge1$, if $w_{t-1}$ is nonempty, put $w_t=w_{t-1}\\langle t\\rangle$. If $w_{t-1}$ is empty, the sequence stops.\n\n**Principle E2.** For every word $w$ there is $t\\ge0$ such that $w_t$ is defined and empty.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "worms",
+  "wormsRev"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "word",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "IΣ₁, arithmetic with induction for Σ₁ formulas",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "1-consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "EA, elementary arithmetic: arithmetic with exponentiation and induction for bounded formulas",
+   "in_statement": false,
+   "page": null
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "E2 is equivalent to the 1-consistency of $\\mathrm I\\Sigma_1$, arithmetic with induction for $\\Sigma_1$ formulas.",
+   "base_theory": "EA",
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "at": "is1",
+   "sources": [
+    "wormsRev",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "EW",
+   "relation": "allows all natural numbers as letters, with the same rule",
+   "over": "",
+   "how": null,
+   "sources": [
+    "worms",
+    "wormsRev"
+   ]
+  },
+  {
+   "code": "ETW",
+   "relation": "allows a second copy of the natural numbers as letters, and adds a rule for the first new letter",
+   "over": "",
+   "how": null,
+   "sources": [
+    "worms",
+    "wormsRev"
+   ]
+  }
+ ],
+ "history_md": "Fernández-Duque and four coauthors restricted the letters of Beklemishev's principle EW. For each fixed $n\\ge1$ they compare the principle for the $n+1$ letters $0,\\ldots,n$ with the 1-consistency of arithmetic with induction for $\\Sigma_n$ formulas. E2 is the case $n=1$. The proof compares worms with fast growing functions.",
+ "repo_path": null,
+ "source_line": "D. Fernández-Duque, J. J. Joosten, F. Pakhomov, K. Papafilippou and A. Weiermann, Arithmetical and Hyperarithmetical Worm Battles, arXiv 2112.07473 (version 3, 2022), Definition 4 and Theorem 9 with n = 1",
+ "reference": "wormsRev",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

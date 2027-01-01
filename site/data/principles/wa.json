@@ -1,0 +1,87 @@
+{
+ "code": "WA",
+ "name": "Wild anticipation",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Setting.** Let $k,n,s\\ge1$ be integers. For integers $a\\le b$ let $[a,b]$ be the set of integers $i$ with $a\\le i\\le b$. Two tuples $u,v$ of integers of the same length are *order equivalent* if, for all $i,j$, $u_i<u_j$ holds exactly when $v_i<v_j$ holds. A relation $R\\subseteq[1,s]^{2k+1}$ is *order invariant* if, whenever $u,v\\in[1,s]^{2k+1}$ are order equivalent, $u\\in R$ holds exactly when $v\\in R$ holds. For $x,y\\in[1,s]^k$ and an integer $v$, write $R(x,y,v)$ if $(x,y,v)\\in R$. In particular $R(x,y,s+1)$ is false. Let $\\min x$ and $\\max x$ be the smallest and the largest coordinate of $x$.\n\n**The game.** Alice and Bob move in turn, Alice first, and each makes $n$ moves. Bob builds a partial function $f$ from $[1,s]^k$ to $[1,s+1]$, which is empty at the start. Let $g$ be his function after his last move.\n\n- Alice plays some $x\\in[1,s]^k$. Each coordinate of $x$ must be a factorial $m!$ with $m\\ge1$, or an integer that occurs in Bob's function $f$ at that time, as a coordinate of an argument or as a value.\n- Bob replaces $f$ by a partial function $f'$ from $[1,s]^k$ to $[1,s+1]$ that extends $f$ and has at most one argument that $f$ does not have. He does this in one of two ways.\n\n    *Accept $x$:* $f'(x)$ is defined, $f'(x)>\\min x$, and $f'$ has no new argument other than $x$. Bob promises that there will be no $y$ in the domain of $g$ with $\\max y<\\max x$ and $R(x,y,g(y))$.\n\n    *Reject $x$:* there is $y$ in the domain of $f'$ with $\\max y<\\max x$, $f'(y)>\\min y$ and $R(x,y,f'(y))$, and $f'$ has no new argument other than $y$. Bob promises that $x$ will not be in the domain of $g$.\n\n**The winning condition.** For $r\\in[1,s]$ let $h_r$ be the partial function of one variable\n\n$$\nh_r(t)=g(r!,\\ldots,r!,t),\n$$\n\nwith $k-1$ entries $r!$, and let $D_r$ be the set of all $x$ in the domain of $g$ whose coordinates $x_i$ all satisfy $(8kn)!\\le x_i<r!$. Bob wins if he has kept all his promises and if, for every $r\\in[1,s]$ and all $t_1,\\ldots,t_k$ in the domain of $h_r$,\n\n$$\n\\begin{aligned}\n&(t_1,\\ldots,t_k)\\in D_r\\\\\n&\\quad\\Longrightarrow\\ (h_r(t_1),\\ldots,h_r(t_k))\\in D_r.\n\\end{aligned}\n$$\n\n**Principle WA.** For all integers $k,n,s\\ge1$ and every order invariant relation $R\\subseteq[1,s]^{2k+1}$, Bob has a winning strategy in this game.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "wild",
+  "literature/finitary-search.md#a-one-move-obstruction-at-the-rank-into-rank-level"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_1",
+  "text": "",
+  "lower": null,
+  "source": [
+   "wild"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "order invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "accept",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "reject",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "rank-into-rank axioms I3 and I2",
+   "in_statement": false,
+   "page": "definitions/rank-into-rank.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [],
+ "problems": [
+  {
+   "text": "Bob loses a game with one move. Take $k=n=1$, $s=9!$ and $R$ empty. Alice plays $8!$. Bob cannot reject, because rejecting needs a related tuple. So he accepts and defines $g(8!)>8!$, and $8!$ is the only argument of $g$. At $r=9$ no coordinate is fixed, so $h_9=g$ and $D_9=\\{8!\\}$. The winning condition then requires $g(8!)=8!$. So the statement given here, which is the printed one, is false, and the announced strength does not apply to it. The printed definition of the map condition contains a stray letter for the function; this reads it as the function being defined.",
+   "kind": "counterexample to the printed text",
+   "sources": [
+    "literature/finitary-search.md#a-one-move-obstruction-at-the-rank-into-rank-level",
+    "wild"
+   ]
+  }
+ ],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "IS",
+   "relation": "comes from the same series of postings; it was announced at the lower level of the finite degrees of hugeness",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "sections",
+    "literature/finitary-search.md#checking-the-highest-claims-against-their-rules"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman posted this game to the FOM mailing list in September 2009, as the third of three games with the same rules and different winning conditions. He announced that the statement is provable in the class theory NBG with the axiom of choice and I2, and not in any consistent fragment of ZFC with I3. He also announced that, provably in $\\mathsf{ACA}$, the consistency of the first theory implies the statement, and the statement implies the consistency of the second. The posting gives no proof. A check in this repository found that the winning condition as printed fails in a game with one move. See [the notes on printed rules](literature/finitary-search.md).\n",
+ "repo_path": null,
+ "source_line": "Harvey Friedman, Anticipation Function Games/Largest Cardinals/simplified, FOM posting 364, 6 September 2009, section 3",
+ "reference": "wild",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The source does not say which coordinate of the cross section stays free. The last one is taken, as in a later posting of the series.",
+  "“Make n alternating moves” is read as n moves for each player.",
+  "“Bob wins” is read as: Bob has a winning strategy."
+ ]
+}

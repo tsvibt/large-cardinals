@@ -1,0 +1,89 @@
+{
+ "code": "TC",
+ "name": "Touching independent vertices",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "",
+ "statement_status": "not available in the sources",
+ "statement_note": "The bound on the heights of the chosen vertices is printed as a question mark, described only as some convenient double exponential, in the abstract of Finite Invariant Constructions; the full chapter was not found.",
+ "statement_source": [
+  "fic25"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": null,
+  "text": "The source calls the statement explicitly $\\Pi^0_1$, for a height bound that it does not specify.",
+  "lower": null,
+  "source": [
+   "fic25"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "stationary Ramsey scheme (SRP)",
+   "in_statement": false,
+   "page": "definitions/stationary-ramsey-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "EFA with the consistency of SRP proves TC.",
+   "base_theory": "EFA",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "The height bound in TC, which the source leaves open.",
+   "at": null,
+   "sources": [
+    "fic25",
+    "literature/finitary-literature.md#shifts-kernels-and-invariant-choice"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "TC implies the consistency of SRP.",
+   "base_theory": "PRA",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "The height bound in TC, which the source leaves open.",
+   "at": null,
+   "sources": [
+    "fic25",
+    "literature/finitary-literature.md#shifts-kernels-and-invariant-choice"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "IC",
+   "relation": "asks for a choice function on the numbers it generates, where TC asks for a finite list of chosen vertices",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fic25",
+    "fic24"
+   ]
+  }
+ ],
+ "history_md": "The statement is announced in the abstract of a planned book chapter by Harvey Friedman. It concerns order invariant graphs on tuples of rational numbers and the upper shift. The abstract says that without the shift it can be proved by standard methods.",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, Finite Invariant Constructions, draft of the abstract and contents of a book chapter, dated 4 March 2024",
+ "reference": "fic25",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "could not be confirmed",
+ "readings_not_displayed": []
+}

@@ -1,0 +1,229 @@
+{
+ "code": "UK",
+ "name": "Upper shift kernels",
+ "kind": "literature",
+ "family": null,
+ "buttons": [
+  {
+   "code": "FR",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "K4",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "SR",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "IC",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "IM",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "KG",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  }
+ ],
+ "statement_md": "Two $m$-tuples $u,v$ of rational numbers are *order equivalent* if, for all $i,j\\le m$, $u_i<u_j$ holds exactly when $v_i<v_j$ holds. The *upper shift* $\\operatorname{ush}(x)$ of a tuple $x$ of rational numbers is obtained by adding $1$ to every coordinate that is at least $0$ and leaving the negative coordinates as they are. The *norm* $|q|$ of a rational number $q$ is the least integer $s$ such that $q$ is a quotient of two integers of absolute value at most $s$. The norm $|x|$ of a tuple $x$ is the largest norm of its coordinates.\n\n**Digraphs.** Let $A$ be a set of rational numbers and $k\\ge1$. A *downward $A,k$-digraph* is a set $E\\subseteq A^k\\times A^k$ of edges such that\n\n- $\\max x>\\max y$ for every edge $(x,y)\\in E$;\n- $E$ is order invariant: when edges are read as $2k$-tuples, every $2k$-tuple from $A$ that is order equivalent to an edge is an edge.\n\n**Kernels up to a norm.** Let $n\\ge1$. An *$n$-kernel* of $E$ is a set $S\\subseteq A^k$ such that\n\n- there is no edge $(x,y)\\in E$ with $x,y\\in S$;\n- for every $x\\in A^k\\setminus S$ with $|x|\\le n$ there is $y\\in S$ with $(x,y)\\in E$ and $|y|\\le|x|^k+k$.\n\n**Principle UK.** For all integers $n>k>1$ there is a finite set $A$ of rational numbers with $0\\in A$ such that every downward $A,k$-digraph has an $n$-kernel $S$ with $\\operatorname{ush}(x)\\in S$ for every $x\\in S$ with $|x|\\le n$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "fKernel"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "The source adds that the norms of the elements of $A$ can be bounded explicitly in $n$ and $k$, and calls the theorem with this bound explicitly $\\Pi^0_1$.",
+  "lower": {
+   "class": "Pi^0_1",
+   "over": "ACA_0",
+   "source": [
+    "fKernel"
+   ]
+  },
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "upper shift",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "norm",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "downward digraph",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "n-kernel",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "stationary Ramsey scheme (SRP)",
+   "in_statement": false,
+   "page": "definitions/stationary-ramsey-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "The consistency of SRP implies UK, also with a bound on the norms of the elements of $A$.",
+   "base_theory": "ACA_0",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "remark": "The draft sketches the proof of the infinite form and says in a few lines how to pass to the finite form.",
+   "at": "srp",
+   "sources": [
+    "fKernel",
+    "literature/finitary-literature.md#shifts-kernels-and-invariant-choice"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "UK implies the consistency of SRP.",
+   "base_theory": "ACA_0",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "The reversal for the infinite form, which the draft announces for later. The draft only sketches the passage from UK to the infinite form by compactness.",
+   "at": "srp",
+   "sources": [
+    "fKernel",
+    "literature/finitary-literature.md#shifts-kernels-and-invariant-choice"
+   ]
+  },
+  {
+   "status": "conjectured",
+   "side": "exact",
+   "main": false,
+   "claim": "UK is equivalent to the consistency of SRP already over EFA.",
+   "base_theory": "EFA",
+   "how": "announced in the literature",
+   "checked": null,
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "fKernel",
+    "literature/finitary-literature.md#shifts-kernels-and-invariant-choice"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "FR",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "valleys",
+    "fKernel"
+   ]
+  },
+  {
+   "code": "K4",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "towers",
+    "fKernel"
+   ]
+  },
+  {
+   "code": "SR",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "richness",
+    "fKernel"
+   ]
+  },
+  {
+   "code": "IC",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fic24",
+    "fKernel"
+   ]
+  },
+  {
+   "code": "IM",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fic23",
+    "fKernel"
+   ]
+  },
+  {
+   "code": "KG",
+   "relation": "also asks that kernels persist under the upper shift, along a chain of finite sets instead of in one set $A$",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fGames",
+    "fKernel"
+   ]
+  },
+  {
+   "code": "US",
+   "relation": "was announced at the same strength, but with its printed definition it has an elementary proof",
+   "over": "",
+   "how": null,
+   "sources": [
+    "fReduce",
+    "fKernel"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman wrote this statement in a draft of October 2010. The infinite form says that one set $A$ of rational numbers containing 0 works for all downward digraphs at once: each has a kernel that contains its own upper shift. UK keeps the obligations only up to a norm, so that a finite set $A$ can be enough.",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, The Upper Shift Kernel Theorems, draft, 9 October 2010, section 2, Finite Upper Shift Kernel Theorem",
+ "reference": "fKernel",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The source adds a bound on the norms of the elements of the finite set. Its exponent can be read in two ways, so the bound is left out.",
+  "One letter in the second condition of the source does not occur elsewhere. It is read as the name of the vertex set."
+ ]
+}

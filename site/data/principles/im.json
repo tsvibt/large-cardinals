@@ -1,0 +1,216 @@
+{
+ "code": "IM",
+ "name": "Choice with midpoint",
+ "kind": "literature",
+ "family": "IC",
+ "buttons": [
+  {
+   "code": "FR",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "K4",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "SR",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "IC",
+   "reason": "variant"
+  },
+  {
+   "code": "KG",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "UK",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  }
+ ],
+ "statement_md": "**Setting.** Let $k,n\\ge1$ and let $J$ be the set of all rational numbers $q$ with $0\\le q\\le k$. Two tuples $u,v\\in J^{2n}$ are *order equivalent* if, for all $i,j\\le2n$, $u_i<u_j$ holds exactly when $v_i<v_j$ holds. A relation $R$ on $J^n$ is read as a set of $2n$-tuples. It is *order invariant* if, for all order equivalent $u,v\\in J^{2n}$, $u\\in R$ holds exactly when $v\\in R$ holds.\n\n**Free choice functions.** Let $R$ be a reflexive symmetric relation on $J^n$. A *free choice function* for $R$ is a function $f$ from a set $\\operatorname{dom}(f)\\subseteq J^n$ to $J^n$ such that $x\\mathrel R f(x)$ for every $x\\in\\operatorname{dom}(f)$, and no two distinct values of $f$ are related by $R$.\n\n**Shift invariance.** Let $J_0$ consist of the rational numbers $q$ with $0\\le q<1$ and the integers $1,\\ldots,k-1$. For $u\\in J_0^{2n}$ let $u'$ be the tuple obtained from $u$ by replacing each coordinate $i\\in\\{1,\\ldots,k-1\\}$ by $i+1$ and leaving all other coordinates as they are. The function $f$ is *lower shift invariant* if, for every $u\\in J_0^{2n}$, $u$ is in the graph of $f$ exactly when $u'$ is in the graph of $f$. Here the graph is the set of all $2n$-tuples $(x,f(x))$ with $x\\in\\operatorname{dom}(f)$.\n\n[[differs]] **Generated numbers.** Let $f_1,\\ldots,f_n$ be the coordinate functions of $f$, so that $f(x)=(f_1(x),\\ldots,f_n(x))$. Consider terms built from the constants $0,1,\\ldots,k$ by applying $f_1,\\ldots,f_n$, each to $n$ terms, and the midpoint function $(p,q)\\mapsto(p+q)/2$, to two terms. A term has a value if every application of a function $f_i$ in it is to a tuple in $\\operatorname{dom}(f)$. A constant has depth $0$, and applying a function to terms gives a term whose depth is one more than the largest depth of those terms. For $m\\ge1$ let $G_m(f)$ be the set of values of all terms that have a value and have depth at most $m$.\n\n**Principle IM.** For all integers $k,n,m\\ge1$ and every reflexive symmetric order invariant relation $R$ on $J^n$ there is a lower shift invariant free choice function $f$ for $R$ with\n\n$$\n\\operatorname{dom}(f)=G_m(f)^n.\n$$\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "fic23"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": {
+   "class": "Pi^0_1",
+   "over": "PRA",
+   "source": [
+    "fic23"
+   ]
+  },
+  "source": [
+   "fic23"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "order invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "free choice function",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "lower shift invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "generated numbers",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "depth",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "stationary Ramsey scheme (SRP)",
+   "in_statement": false,
+   "page": "definitions/stationary-ramsey-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "IM is equivalent to the consistency of SRP.",
+   "base_theory": "PRA",
+   "how": "proved in the literature",
+   "checked": "claimed in a manuscript",
+   "assumes": "The manuscript takes the equivalence of the consistency of SRP with invariant maximality, a statement about infinite sets, from two separate manuscripts on derivations and reversals.",
+   "at": "srp",
+   "sources": [
+    "fic23",
+    "literature/finitary-literature.md#shifts-kernels-and-invariant-choice"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with the single axiom that for every $k$ some limit ordinal has the stationary Ramsey property for $k$-element sets proves IM.",
+   "base_theory": "ZFC",
+   "how": "proved in the literature",
+   "checked": "claimed in a manuscript",
+   "assumes": "The same two manuscripts.",
+   "at": null,
+   "sources": [
+    "fic23"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "FR",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "valleys",
+    "fic23"
+   ]
+  },
+  {
+   "code": "K4",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "towers",
+    "fic23"
+   ]
+  },
+  {
+   "code": "SR",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "richness",
+    "fic23"
+   ]
+  },
+  {
+   "code": "IC",
+   "relation": "drops the midpoint function and bounds the number of occurrences of the function symbols instead of the depth",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "fic24",
+    "fic23"
+   ]
+  },
+  {
+   "code": "KG",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fGames",
+    "fic23"
+   ]
+  },
+  {
+   "code": "UK",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fKernel",
+    "fic23"
+   ]
+  },
+  {
+   "code": "US",
+   "relation": "was announced at the same strength, but with its printed definition it has an elementary proof",
+   "over": "",
+   "how": null,
+   "sources": [
+    "fReduce",
+    "fic23"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman wrote IM in a manuscript of December 2023. It is a finite form of a statement about choice functions on all rational tuples with coordinates between 0 and $k$. Closure under midpoints makes the generated set dense in the limit, which the argument for the lower bound uses. A manuscript of August 2024 gives the form IC without midpoints.",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, Finite Tangible Incompleteness, manuscript, 13 December 2023, section 3, the $\\Pi^0_2$ form of invariant choice, and Theorem 4.5",
+ "reference": "fic23",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The abstract of the source leaves out the midpoint function. The statement follows the body of the text."
+ ]
+}

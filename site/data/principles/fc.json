@@ -1,0 +1,220 @@
+{
+ "code": "FC",
+ "name": "Expression colors",
+ "kind": "ours",
+ "family": "F",
+ "buttons": [
+  {
+   "code": "F",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "draft"
+  },
+  {
+   "code": "PF",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "draft"
+  },
+  {
+   "code": "Q",
+   "reason": "variant"
+  },
+  {
+   "code": "P",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Expressions.** Let $k\\ge1$. Let $T_k$ be the set of all expressions that are built with one binary operation, written as juxtaposition, from a constant $e$ and one letter $q_I$ for each four-element subset $I$ of $\\{1,\\dots,k\\}$.\n\n**Conditions on a coloring.** Let $N\\ge1$. The *colors* are the numbers $0,1,\\dots,N$, and $N$ is the last color. Let $0\\le m_1<\\cdots<m_k<N$ be colors, called *marks*. A map $C$ gives a color to each expression. Consider these conditions, for all $x,y,z\\in T_k$ and all $I$.\n\n1. $C(t)=C(u)$ whenever $u$ arises from $t\\in T_k$ by replacing one occurrence of a subexpression as follows: $ex$ by $x$, or $xe$ by $e$, or $x(yz)$ by $(xy)(xz)$.\n2. If $C(y)=N$, then $C(xy)=N$.\n3. $C(x(x(xy)))=N$ if and only if $C(x)\\le C(y)$.\n4. Let $I=\\{i_1<i_2<i_3<i_4\\}$, write $q$ for the letter $q_I$, and put $a=m_{i_1}$, $b=m_{i_2}$, $c=m_{i_3}$, $d=m_{i_4}$. Then\n\n    $$\n    C(q)=a,\\quad C(qq)=b,\\quad C(q(qq))=c,\n    $$\n\n    and if $C(y)<c$, then $C(qy)<d$.\n\n**Principle FC.** For every integer $k\\ge1$ there are a number $N$ and marks $m_1<\\cdots<m_k<N$ such that, for every finite set $S$ of instances of conditions 1 to 4, some map $C$ from the finitely many expressions that occur in $S$ to $\\{0,\\dots,N\\}$ satisfies every instance in $S$.\n\nHere $N$ and the marks depend on $k$ only, not on $S$. Because there are finitely many colors, compactness gives an equivalent form: for every $k\\ge1$ there are $N$, marks $m_1<\\cdots<m_k<N$, and one map $C:T_k\\to\\{0,\\dots,N\\}$ that satisfies all instances of conditions 1 to 4.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/program/quantifier-tradeoffs/F.md#the-question",
+  "principles/fc.md"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_3",
+  "text": "The lower class comes from the draft equivalence with F, whose proof has a gap about the base theory PA.",
+  "lower": {
+   "class": "Pi^0_2",
+   "over": "PA",
+   "source": [
+    "results/program/quantifier-tradeoffs/F.md",
+    "principles/fc.md",
+    "principles/f.md"
+   ]
+  },
+  "source": [
+   "principles/fc.md",
+   "results/program/quantifier-tradeoffs/F.md#the-question"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "expression",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "color",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "mark",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "Peano arithmetic (PA)",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "ZF and ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "reflection, consistency, soundness",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "almost 2-huge cardinal",
+   "in_statement": false,
+   "page": "definitions/almost-2-huge.md"
+  },
+  {
+   "term": "almost huge cardinal",
+   "in_statement": false,
+   "page": "definitions/almost-huge.md"
+  },
+  {
+   "term": "huge cardinal",
+   "in_statement": false,
+   "page": "definitions/huge.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with one almost 2-huge cardinal proves FC. The proof goes through F.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The bound for F, which is checked by a second reader, and the step from F to FC, a draft.",
+   "at": "a2",
+   "sources": [
+    "results/f/exact-structural-reflection/F-almost-2-huge-upper.md",
+    "results/program/quantifier-tradeoffs/F.md",
+    "principles/fc.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "FC implies uniform $\\Sigma_1$ reflection for ZFC with an almost huge cardinal. The proof goes through F.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The equivalence of F and FC, a draft. Its direction from FC to F, used here, has a gap about the base theory PA; a repair is proposed. The bound for F itself rests on earlier drafts.",
+   "at": "ah",
+   "sources": [
+    "results/f/exact-structural-reflection/F-almost-huge.md",
+    "results/program/quantifier-tradeoffs/F.md",
+    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "text": "The proof that FC implies F shows a table to be finite by an induction about all algebras at once. The theory $\\mathsf{ACA}_0$, in which the proof is placed, does not have that induction, so the text does not yet justify the base theory PA. Two readers give the same repair, and nothing was found against the equivalence in a theory with full induction such as ZFC.",
+   "kind": "gap in the cited proof",
+   "sources": [
+    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md",
+    "results/program/quantifier-tradeoffs/F.md"
+   ]
+  }
+ ],
+ "open_questions": [
+  {
+   "text": "Does ZFC with one huge cardinal prove FC?",
+   "at": "h",
+   "sources": [
+    "principles/fc.md"
+   ]
+  },
+  {
+   "text": "Can the proof that FC implies F be carried out in PA as it is written?",
+   "at": null,
+   "sources": [
+    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "F",
+   "relation": "equivalent to FC; the direction from FC to F has the gap named above",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/program/quantifier-tradeoffs/F.md",
+    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
+   ]
+  },
+  {
+   "code": "PF",
+   "relation": "equivalent to F, and so to FC with the same gap",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/f/partial-functions/README.md#the-equivalence",
+    "results/program/quantifier-tradeoffs/F.md"
+   ]
+  },
+  {
+   "code": "Q",
+   "relation": "implies F, and F implies FC",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "lean/cardinals/Cardinals/Triples/Statements.lean",
+    "results/program/quantifier-tradeoffs/F.md"
+   ]
+  },
+  {
+   "code": "P",
+   "relation": "follows from F; it has a finite construction",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "principles/p.md",
+    "principles/f.md"
+   ]
+  }
+ ],
+ "history_md": "FC is a reformulation of [F](principles/f.md). It came from a search for simpler statements that allow more quantifiers. It mentions no finite table, and it needs one more quantifier than F.",
+ "repo_path": "principles/fc.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "F, Expression Colors and Partial Functions are equivalent over PA",
+   "verdict": "holds with repairs named",
+   "summary": "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "confirmed against the source",
+ "readings_not_displayed": [
+  "The source asks for a coloring of all expressions and then gives an arithmetic form. The principle is stated in the arithmetic form, because the bounds are about it.",
+  "“One letter per quadruple” is read as one letter for each set of four marks."
+ ]
+}

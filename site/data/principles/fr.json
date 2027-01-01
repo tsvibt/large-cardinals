@@ -1,0 +1,210 @@
+{
+ "code": "FR",
+ "name": "Free reductions · low coordinates",
+ "kind": "literature",
+ "family": null,
+ "buttons": [
+  {
+   "code": "K4",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "SR",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "IC",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "IM",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "KG",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "UK",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  }
+ ],
+ "statement_md": "Let $T(1)=2$ and $T(j+1)=2^{T(j)}$, so that $T(j)$ is a tower of $j$ twos. For a tuple $x$ of integers, $\\max x$ and $\\min x$ are its largest and smallest coordinate.\n\n**Free reductions.** Let $k,t\\ge1$ and let $R$ be any binary relation on $\\{1,\\ldots,t\\}^k$. Call $y$ a *strict reduction* of $x$ if $x\\mathrel R y$ and $\\max y<\\max x$. A *free reduction* for $R$ is a function $f:A^k\\to B^k$, where $A,B\\subseteq\\{1,\\ldots,t\\}$, such that\n\n1. for every $x\\in A^k$, either $f(x)=x$ or $f(x)$ is a strict reduction of $x$;\n2. no value of $f$ is a strict reduction of a value of $f$.\n\nA *valley* of $f$ is an integer $v$ that is a coordinate of $f(x)$ for some $x\\in A^k$ with $v<\\min x$.\n\n**Principle FR.** For all integers $k,r,p\\ge1$, every integer $t>T(8krp)$ and every binary relation $R$ on $\\{1,\\ldots,t\\}^k$ there are sets $A_0,\\ldots,A_{p+1}\\subseteq\\{1,\\ldots,t\\}$ and free reductions for $R$\n\n$$\nf_i:A_i^k\\to A_{i+1}^k\\qquad(0\\le i\\le p)\n$$\n\nsuch that $|A_0|=r$, the function $f_{i+1}$ extends $f_i$ for every $i<p$, and $f_0$ has at most $k^k$ valleys.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "valleys"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_1",
+  "text": "",
+  "lower": null,
+  "source": [
+   "valleys"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "free reduction",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "strict reduction",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "valley",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "stationary Ramsey scheme (SRP)",
+   "in_statement": false,
+   "page": "definitions/stationary-ramsey-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "FR is equivalent to the consistency of SRP.",
+   "base_theory": "SEFA",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": "srp",
+   "sources": [
+    "valleys",
+    "literature/finitary-literature.md#shifts-kernels-and-invariant-choice",
+    "literature/finitary-search.md#four-other-finite-tests"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with the single axiom that for every $k$ some limit ordinal has the stationary Ramsey property for $k$-element sets proves FR.",
+   "base_theory": "ZFC",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "valleys"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "K4",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "towers",
+    "valleys"
+   ]
+  },
+  {
+   "code": "SR",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "richness",
+    "valleys"
+   ]
+  },
+  {
+   "code": "IC",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fic24",
+    "valleys"
+   ]
+  },
+  {
+   "code": "IM",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fic23",
+    "valleys"
+   ]
+  },
+  {
+   "code": "KG",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fGames",
+    "valleys"
+   ]
+  },
+  {
+   "code": "UK",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fKernel",
+    "valleys"
+   ]
+  },
+  {
+   "code": "US",
+   "relation": "was announced at the same strength, but with its printed definition it has an elementary proof",
+   "over": "",
+   "how": null,
+   "sources": [
+    "fReduce",
+    "valleys"
+   ]
+  },
+  {
+   "code": "RW",
+   "relation": "is a comparison only: FR asks that a compatible chain of maps exists, and has no opponent who picks the next query",
+   "over": "",
+   "how": "paper argument",
+   "sources": [
+    "literature/finitary-search.md#four-other-finite-tests"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman posted this statement to the Foundations of Mathematics list in March 2010, in a series on free reductions. The posting corrects and simplifies an earlier one of the same month. It gives an infinite form for relations on tuples of natural numbers and then this finite form with an explicit bound.",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, New Free Reduction Theory 5, FOM posting 402, 19 March 2010, Proposition 2.5 and Theorem 2.7",
+ "reference": "valleys",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

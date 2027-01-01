@@ -1,0 +1,141 @@
+{
+ "code": "BR",
+ "name": "Boolean relations · sections",
+ "kind": "literature",
+ "family": null,
+ "buttons": [
+  {
+   "code": "FE",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "AP",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "IX",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  }
+ ],
+ "statement_md": "**Transformations.** Let $\\mathbb N=\\{0,1,2,\\ldots\\}$ and let $k\\ge1$ be an integer. A *piecewise linear transformation over* $\\mathbb N$ is a function $T:\\mathbb N^k\\to\\mathbb N$ for which there is a partition of $\\mathbb N^k$ into finitely many pieces such that:\n\n- each piece is the set of all $x\\in\\mathbb N^k$ that satisfy finitely many inequalities of the form\n\n    $$\n    a_0+\\sum_{i=1}^k a_ix_i\\le c_0+\\sum_{i=1}^k c_ix_i,\\qquad a_i,c_i\\in\\mathbb N;\n    $$\n\n- on each piece $T$ agrees with a function $x\\mapsto d_0+\\sum_{i=1}^k d_ix_i$ with $d_0,\\ldots,d_k\\in\\mathbb N$.\n\n**Images.** Let $B\\subseteq\\mathbb N$ be finite and not empty. Put\n\n$$\nT'B=\\{T(y):y\\in B^k,\\ T(y)>\\max(y)\\}.\n$$\n\nFor a finite sequence $x=(x_1,\\ldots,x_p)$ of natural numbers, where $p=0$ is allowed, put\n\n$$\nT_xB=\\begin{cases}\n\\{T(x,y):y\\in B^{k-p}\\}&\\text{if }p<k,\\\\\n\\{T(x_1,\\ldots,x_k)\\}&\\text{if }p\\ge k.\n\\end{cases}\n$$\n\nHere $(x,y)$ is the sequence $x$ followed by $y$. For $A\\subseteq\\mathbb N$ let $A^*$ be the set of all finite sequences of elements of $A$, including the empty one.\n\n**Principle BR.** For every $k\\ge1$ and every piecewise linear transformation $T:\\mathbb N^k\\to\\mathbb N$ over $\\mathbb N$ there is an integer $r\\ge1$ such that the following holds. For every finite set $A$ whose elements all have the form $(m!)!$ with an integer $m\\ge r$, there is a finite nonempty set $B\\subseteq\\mathbb N$ with these two properties.\n\n1. The sets $A$, $B$ and $T'B$ are pairwise disjoint.\n2. For every $x\\in A^*$ the least element of $T_xB$ belongs to $A\\cup B\\cup T'B$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "fBrt",
+  "literature/finitary-literature.md#finite-equations-around-mahlo-cardinals"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_4",
+  "text": "The posting says that a triple exponential expression in the size of $T$ can replace the words “sufficiently large” and bound the numbers used, and that this gives explicit $\\Pi^0_1$ forms with the same announced strength.",
+  "lower": {
+   "class": "Pi^0_1",
+   "over": "ACA",
+   "source": [
+    "fBrt"
+   ]
+  },
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "piecewise linear transformation over N",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "k-Mahlo cardinal",
+   "in_statement": false,
+   "page": "definitions/mahlo.md"
+  },
+  {
+   "term": "MAH",
+   "in_statement": false,
+   "page": "definitions/mahlo.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "Over ACA, BR is equivalent to the consistency of MAH. Here MAH is ZFC with one axiom for each standard $k\\ge1$, saying that there is a $k$-Mahlo cardinal.",
+   "base_theory": "ACA",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": "mahScheme",
+   "sources": [
+    "fBrt",
+    "literature/finitary-literature.md#finite-equations-around-mahlo-cardinals",
+    "reviews/2026-12-31-claude-citation-check-c.md"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "If $A$ is always the set of all $(m!)!$ with $r\\le m\\le r!$, for one sufficiently large $r$, is the resulting statement at about the level of the consistency of second order arithmetic, as the last section of the posting suggests, or equivalent to the consistency of MAH, as its theorem says?",
+   "at": null,
+   "sources": [
+    "fBrt",
+    "reviews/2026-12-31-claude-citation-check-c.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "FE",
+   "relation": "also announced to be equivalent to the consistency of MAH",
+   "over": "ACA",
+   "how": "announced in the literature",
+   "sources": [
+    "fEq",
+    "literature/finitary-literature.md#finite-equations-around-mahlo-cardinals"
+   ]
+  },
+  {
+   "code": "AP",
+   "relation": "also announced to be equivalent to the consistency of MAH",
+   "over": "ACA",
+   "how": "announced in the literature",
+   "sources": [
+    "fPaths",
+    "literature/finitary-literature.md#finite-equations-around-mahlo-cardinals"
+   ]
+  },
+  {
+   "code": "IX",
+   "relation": "also announced to be equivalent to the consistency of MAH",
+   "over": "ACA",
+   "how": "announced in the literature",
+   "sources": [
+    "copies",
+    "literature/finitary-search.md#a-copy-that-avoids-one-number"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman stated BR as Proposition 1 in posting 145 to the FOM list, 4 April 2002, one of a series of postings on Boolean relation theory. The posting speaks of “double factorials” without defining them. They are read here as $(m!)!$, because the posting counts repeated factorial signs as repeated factorials. It says that the statement becomes provable in EFA if $A$ is left out of the union, and it suggests that special choices of $A$ give many lower levels of strength. The announced equivalence is for this statement and does not cover the whole of Boolean relation theory.",
+ "repo_path": null,
+ "source_line": "Harvey Friedman, posting 145 to the FOM list, 4 April 2002, Proposition 1",
+ "reference": "fBrt",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The source does not define “double factorial”. It is read as the factorial applied twice.",
+  "“Sufficiently large” is read as depending on the system of inequalities alone."
+ ]
+}

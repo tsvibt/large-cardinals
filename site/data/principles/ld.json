@@ -1,0 +1,187 @@
+{
+ "code": "LD",
+ "name": "No vanishing LD word",
+ "kind": "literature",
+ "family": "LT",
+ "buttons": [
+  {
+   "code": "LT",
+   "reason": "equivalent over PRA",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "DD",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Laver tables.** For every integer $n\\ge1$ there is exactly one binary operation $*$ on the set $\\{1,2,\\ldots,2^n\\}$ such that, for all $a,b,c$ in this set,\n\n$$\n\\begin{aligned}\n&a*1=a+1\\ \\text{ if }a<2^n,\\qquad 2^n*1=1,\\\\\n&a*(b*c)=(a*b)*(a*c).\n\\end{aligned}\n$$\n\nThe set with this operation is the *Laver table of level $n$*, written $A_n$.\n\n**Terms.** The *terms* are the expressions obtained as follows: $1$ is a term, and if $u$ and $v$ are terms, then $(u*v)$ is a term. The *value* of a term in $A_n$ is the element of $\\{1,\\ldots,2^n\\}$ obtained by reading $1$ as the element $1$ and $*$ as the operation of $A_n$.\n\n**Principle LD.** For every term $w$ there is an integer $n\\ge1$ such that the value of $w$ in $A_n$ is different from $2^n$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "djLT",
+  "principles/lt.md#equivalent-descriptions",
+  "principles/lt.md#definitions",
+  "literature/finitary-literature.md#laver-tables"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "Laver table",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "level",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "term",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "value",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "I3",
+   "in_statement": false,
+   "page": "definitions/rank-into-rank.md"
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "$T_H$, ZFC with all finite degrees of hugeness",
+   "in_statement": false,
+   "page": "definitions/finite-hugeness-scheme.md"
+  },
+  {
+   "term": "uniform $\\Sigma_1$ reflection",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "$n$-huge cardinal",
+   "in_statement": false,
+   "page": "definitions/n-huge.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "I3 proves LD. This is a theorem of Laver.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "remark": "The proof has not been checked again here.",
+   "at": "I3",
+   "sources": [
+    "djLT",
+    "biane"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "If for every $n\\ge1$ there is an $n$-huge cardinal, then LD holds. Dougherty and Jech state this in section 9 and indicate how the proof for I3 has to be changed.",
+   "base_theory": null,
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": "hall",
+   "sources": [
+    "djLT"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "Primitive recursive arithmetic does not prove LD. This is Theorem 9.1 of Dougherty and Jech, together with Theorem 4.4.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "The consistency of primitive recursive arithmetic.",
+   "remark": "The proof has not been checked again here.",
+   "at": null,
+   "sources": [
+    "djLT"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "Over PA, LD is equivalent to uniform $\\Sigma_1$ reflection for $T_H$, which is ZFC with a separate axiom, for each standard $n\\ge1$, that an $n$-huge cardinal exists. This follows from the equivalence of LD with LT and Theorem A of Hu's preprint.",
+   "base_theory": "PA",
+   "how": "proved in the literature",
+   "checked": "claimed in a manuscript",
+   "assumes": "Theorem A of a 2026 preprint by Hu, which has not been checked here.",
+   "at": null,
+   "sources": [
+    "huLT",
+    "djLT",
+    "principles/lt.md"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "LT",
+   "relation": "equivalent to LD. Both are also equivalent to LD for the terms $u_0=1$, $u_{i+1}=1*u_i$ alone",
+   "over": "PRA",
+   "how": "proved in the literature",
+   "sources": [
+    "djLT",
+    "principles/lt.md",
+    "literature/finitary-literature.md#laver-tables"
+   ]
+  },
+  {
+   "code": "DD",
+   "relation": "follows from LD, through LT",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/delayed-deletion/statement/delayed-deletion.md",
+    "djLT"
+   ]
+  },
+  {
+   "code": "ST",
+   "relation": "follows single letters through the multiplication of words",
+   "over": "",
+   "how": null,
+   "sources": [
+    "literature/finitary-literature.md#laver-tables"
+   ]
+  }
+ ],
+ "history_md": "Dougherty and Jech compared several forms of the question whether the algebra generated by $1$ in the limit of the Laver tables is free. LD is one of these forms. It tests every term at once, while LT looks only at the first row. Since the two are equivalent, LD is not a second, independent example.",
+ "repo_path": null,
+ "source_line": "Randall Dougherty and Thomas Jech, Finite left-distributive algebras and embedding algebras, 1997, Theorem 4.4, condition (vi)",
+ "reference": "djLT",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

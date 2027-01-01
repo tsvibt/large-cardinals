@@ -1,0 +1,102 @@
+{
+ "code": "CD",
+ "name": "Bounded descent in Cᵢ terms",
+ "kind": "ours",
+ "family": null,
+ "buttons": [],
+ "statement_md": "",
+ "statement_status": "not available in the sources",
+ "statement_note": "Missing: the definition of the standard terms of the basic $C_i$ system and of the comparison of two terms. They are defined only in Taranovsky, Ordinal notation, section 8.1, and the repository does not restate them.",
+ "statement_source": [
+  "literature/finitary-search.md",
+  "principles/cd.md",
+  "site/data/catalog.js"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": null,
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "measurable cardinal",
+   "in_statement": false,
+   "page": "definitions/measurable.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "An inner model with a measurable cardinal suffices for CD. So a measurable cardinal suffices.",
+   "base_theory": null,
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The claim of Taranovsky, Ordinal notation, section 8.3, that the system of terms is well-founded if there is an inner model with a measurable cardinal. It was not verified here.",
+   "at": "m",
+   "sources": [
+    "literature/finitary-search.md",
+    "principles/cd.md",
+    "site/data/catalog.js"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "Does CD prove the consistency of any strong theory?",
+   "at": null,
+   "sources": [
+    "literature/finitary-search.md",
+    "principles/cd.md"
+   ]
+  },
+  {
+   "text": "Is the upper bound by a measurable cardinal sharp?",
+   "at": "m",
+   "sources": [
+    "principles/cd.md",
+    "site/data/catalog.js"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "GS",
+   "relation": "offered by the atlas for comparison: also about how long something finite can keep going down",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/cd.md",
+    "site/data/details.js"
+   ]
+  },
+  {
+   "code": "BD",
+   "relation": "offered by the atlas for comparison: also about how long something finite can keep going down",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/cd.md",
+    "site/data/details.js"
+   ]
+  }
+ ],
+ "history_md": "CD comes from a claim in the literature that uses a measurable cardinal. Taranovsky's text on ordinal notation claims that its $C_i$ system is well-founded if there is an inner model with a measurable cardinal. Well-foundedness is a statement about infinite lists. The project made it finite by limiting the length of the code of each term by its place in the list. The [source](literature/finitary-search.md) recommends CD only as a source of finite tests with an upper bound.",
+ "repo_path": "principles/cd.md",
+ "source_line": "",
+ "reference": null,
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "could not be confirmed",
+ "readings_not_displayed": []
+}

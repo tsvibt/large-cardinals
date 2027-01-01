@@ -1,0 +1,194 @@
+{
+ "code": "PF",
+ "name": "Partial functions",
+ "kind": "ours",
+ "family": "F",
+ "buttons": [
+  {
+   "code": "F",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader"
+  },
+  {
+   "code": "FC",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "draft"
+  },
+  {
+   "code": "Q",
+   "reason": "variant"
+  },
+  {
+   "code": "P",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Lists of partial functions.** For a natural number $m$ write $[m]=\\{0,1,\\dots,m-1\\}$, so $[0]=\\varnothing$. Let $N$ be a natural number, and let $f_0,\\dots,f_{N-1}$ be partial functions from $[N]$ to $[N]$. Assume that the domain of each $f_i$ is $[m]$ for some $m$ with $0\\le m\\le N$.\n\nThe composition $f\\circ g$ is defined at $x$ exactly when $g(x)$ and $f(g(x))$ are defined, and then its value is $f(g(x))$. Two partial functions are equal if they have the same domain and the same values. Assume that, for all $i,j\\in[N]$,\n\n$$\nf_i\\circ f_j=\n\\begin{cases}\nf_{f_i(j)}\\circ f_i&\\text{if }f_i(j)\\text{ is defined},\\\\\nf_i&\\text{otherwise}.\n\\end{cases}\n$$\n\n**Principle PF.** For every integer $k\\ge1$ there are a number $N$, such a list $f_0,\\dots,f_{N-1}$, and indices $m_1<\\cdots<m_k$ in $[N]$, called *marks*, such that the following two conditions hold.\n\n1. For every mark $a$, the domain of $f_a$ is $[a]$, and every value of $f_a$ is less than $a$.\n2. For all marks $a<b<c<d$ there is an index $i$ with $a<i<b$ such that the domain of $f_i$ is $[c]$, every value of $f_i$ is less than $d$, and\n\n    $$\n    f_i(a)=b,\\qquad f_i(b)=c.\n    $$\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/f/partial-functions/README.md#the-question",
+  "principles/pf.md"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": [
+   "results/f/partial-functions/README.md#scope-and-context"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "partial function",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "mark",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "Peano arithmetic (PA)",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "ZF and ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "reflection, consistency, soundness",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "almost 2-huge cardinal",
+   "in_statement": false,
+   "page": "definitions/almost-2-huge.md"
+  },
+  {
+   "term": "almost huge cardinal",
+   "in_statement": false,
+   "page": "definitions/almost-huge.md"
+  },
+  {
+   "term": "huge cardinal",
+   "in_statement": false,
+   "page": "definitions/huge.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with one almost 2-huge cardinal proves PF. The proof goes through F.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The bound for F and the step from F to PF, which are each checked by a second reader.",
+   "at": "a2",
+   "sources": [
+    "results/f/exact-structural-reflection/F-almost-2-huge-upper.md",
+    "results/f/partial-functions/README.md",
+    "principles/pf.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "PF implies uniform $\\Sigma_1$ reflection for ZFC with an almost huge cardinal. The proof goes through F.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Earlier drafts: the finite interpretation of two nested models, the forcing arguments, and the translation of proofs into PA. The arguments also use constructions from a preprint by Hu.",
+   "at": "ah",
+   "sources": [
+    "results/f/exact-structural-reflection/F-almost-huge.md",
+    "results/f/partial-functions/README.md",
+    "principles/pf.md"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "Does ZFC with one huge cardinal prove PF?",
+   "at": "h",
+   "sources": [
+    "principles/pf.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "F",
+   "relation": "equivalent to PF: F for $k$ marks gives PF for $k$ marks, and PF for $k+1$ marks gives F for $k$ marks",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/f/partial-functions/README.md#the-equivalence",
+    "reviews/2026-12-31-claude-pf-equivalence-alone-summary.md"
+   ]
+  },
+  {
+   "code": "FC",
+   "relation": "equivalent to F, and so to PF; the direction from FC has a gap about the base theory",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/program/quantifier-tradeoffs/F.md",
+    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
+   ]
+  },
+  {
+   "code": "Q",
+   "relation": "implies F, and F implies PF",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "lean/cardinals/Cardinals/Triples/Statements.lean",
+    "results/f/partial-functions/README.md"
+   ]
+  },
+  {
+   "code": "P",
+   "relation": "follows from F; it has a finite construction",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "principles/p.md",
+    "principles/f.md"
+   ]
+  }
+ ],
+ "history_md": "PF is a reformulation of [F](principles/f.md). Each element $x\\ne e$ of a table for F becomes the map $y\\mapsto x*y$, and the outputs equal to $e$ are erased. The law for compositions reflects how the application of one elementary embedding to another interacts with composition. Without this law there are elementary examples for every number of marks.",
+ "repo_path": "principles/pf.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "F, Expression Colors and Partial Functions are equivalent over PA",
+   "verdict": "holds with repairs named",
+   "summary": "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
+  },
+  {
+   "claim": "Partial Functions is equivalent to F over PA, judged on its own",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-pf-equivalence-alone-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "confirmed against the source",
+ "readings_not_displayed": [
+  "The source states the exact domain only for one kind of function. Its proof uses exact domains for the functions at the marks too, and they are written that way."
+ ]
+}

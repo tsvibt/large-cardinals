@@ -1,0 +1,211 @@
+{
+ "code": "P",
+ "name": "Bare triples",
+ "kind": "ours",
+ "family": "F",
+ "buttons": [
+  {
+   "code": "F",
+   "reason": "variant"
+  },
+  {
+   "code": "FC",
+   "reason": "variant"
+  },
+  {
+   "code": "PF",
+   "reason": "variant"
+  },
+  {
+   "code": "Q",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Tables.** Let $A$ be a finite set with an element $e$ and a binary operation $*$ such that, for all $x,y,z\\in A$,\n\n$$\n\\begin{aligned}\ne*x&=x,\\qquad x*e=e,\\\\\nx*(y*z)&=(x*y)*(x*z).\n\\end{aligned}\n$$\n\nWrite $x\\preceq y$ if $x*(x*(x*y))=e$. Assume that $\\preceq$ is a total preorder on $A$: it is reflexive and transitive, and $x\\preceq y$ or $y\\preceq x$ for all $x,y\\in A$.\n\nCall $x$ and $y$ equivalent if $x\\preceq y$ and $y\\preceq x$. The *levels* of $A$ are the equivalence classes, ordered by $\\preceq$. Let $\\delta(x)$ be the level of $x$ and put $\\infty=\\delta(e)$. This is the highest level, because $x*e=e$ gives $x\\preceq e$ for every $x$.\n\n[[differs]] **Principle P.** For every integer $k\\ge1$ there are such a table $(A,e,*)$ and levels $m_1<\\cdots<m_k<\\infty$ of it, called *marks*, such that the following condition holds.\n\n1. For all marks $a<b<c$ there is $x\\in A$ with\n\n    $$\n    \\delta(x)=a,\\quad \\delta(x*x)=b,\\quad \\delta(x*(x*x))=c.\n    $$\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md#1-the-precise-statement",
+  "results/huge/overlapping-triples/2026-12-26-fixed-huge-candidates/README.md#1-the-question-on-its-own",
+  "principles/p.md"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": [
+   "principles/p.md",
+   "results/huge/overlapping-triples/2026-12-26-fixed-huge-candidates/README.md#1-the-question-on-its-own"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "total preorder",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "level",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "mark",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "Peano arithmetic (PA)",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "ZF and ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "huge cardinal",
+   "in_statement": false,
+   "page": "definitions/huge.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "P holds, by finite induction with a primitive recursive construction of the tables. The least number $w(k)$ of levels below $\\infty$ in a table with $k$ marks satisfies $w(2)=2$ and $w(k+1)=1+2^{w(k)-1}$ for $k\\ge2$.",
+   "base_theory": null,
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6)",
+   "assumes": "The parts it uses of four earlier notes, which are drafts: the action laws, the composition of labels, the doubling step and the generator argument.",
+   "at": "pa",
+   "sources": [
+    "results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md",
+    "results/huge/overlapping-triples/2026-12-26-huge-elementary-8/endpoints.md",
+    "results/huge/overlapping-triples/2026-12-26-huge-elementary-8/lift.md",
+    "reviews/2026-12-31-claude-p-elementary-construction-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "Primitive recursive arithmetic proves P, and so does PA. So P does not imply the consistency of PA over PA, if PA is consistent.",
+   "base_theory": "primitive recursive arithmetic",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The parts it uses of four earlier notes, which are drafts: the action laws, the composition of labels, the doubling step and the generator argument.",
+   "remark": "The formalization is only outlined.",
+   "at": "pa",
+   "sources": [
+    "results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md#6-strength-and-bounds-on-the-computation",
+    "principles/p.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with one huge cardinal proves P. The finite construction replaces this bound.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The construction of algebras in an earlier note on generated filters, a draft.",
+   "at": "h",
+   "sources": [
+    "results/huge/overlapping-triples/2026-12-26-fixed-huge-candidates/README.md#2-why-one-huge-cardinal-is-a-natural-source"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "text": "A comparison of chain lengths, proposed in a note on lower bounds for P, does not hold in every table for P. The counterexamples are finite tables.",
+   "kind": "refuted",
+   "sources": [
+    "results/huge/overlapping-triples/2026-12-26-huge-elementary-6/README.md",
+    "results/huge/overlapping-triples/2026-12-26-huge-lower-5/README.md",
+    "reviews/2026-12-31-claude-p-chain-comparisons-refuted-summary.md"
+   ]
+  },
+  {
+   "text": "The revised comparison in the next such note, a squared-logarithm bound, fails too. The counterexample has six marks and the fewest levels possible.",
+   "kind": "refuted",
+   "sources": [
+    "results/huge/overlapping-triples/2026-12-26-huge-elementary-7/README.md",
+    "results/huge/overlapping-triples/2026-12-26-huge-lower-6/overlap.md",
+    "reviews/2026-12-31-claude-p-chain-comparisons-refuted-summary.md"
+   ]
+  }
+ ],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "F",
+   "relation": "P with condition 2 added, so F implies P",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "principles/f.md",
+    "results/f/full-domain-triples/drafts/huge-P-variants.md"
+   ]
+  },
+  {
+   "code": "FC",
+   "relation": "equivalent to F, which implies P; its direction to F has a gap about the base theory",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/program/quantifier-tradeoffs/F.md",
+    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
+   ]
+  },
+  {
+   "code": "PF",
+   "relation": "equivalent to F, which implies P",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/f/partial-functions/README.md#the-equivalence"
+   ]
+  },
+  {
+   "code": "Q",
+   "relation": "the same question for four marks at a time, with $x*(x*(x*(x*y)))=e$ in the preorder; it implies P",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/f/full-domain-triples/drafts/huge-P-variants.md",
+    "reviews/2026-12-31-claude-f-variants-and-growth-summary.md"
+   ]
+  }
+ ],
+ "history_md": "P was extracted from a huge embedding $j$. Its critical point $\\kappa$ moves to $\\lambda=j(\\kappa)$ and then to $j(\\lambda)$, and the application of one embedding to another gives a left-distributive operation. P keeps only the levels visited. It was proposed as a principle for huge cardinals, and a later note gave an elementary construction. So P is no longer a candidate for large cardinal strength, and it serves as a comparison for [F](principles/f.md).",
+ "repo_path": "principles/p.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "Two proposed comparisons of chain lengths for P are false",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-p-chain-comparisons-refuted-summary.md"
+  },
+  {
+   "claim": "P, the huge triple principle, has an elementary construction",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-p-elementary-construction-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

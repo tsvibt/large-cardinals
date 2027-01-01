@@ -1,0 +1,159 @@
+{
+ "code": "GS",
+ "name": "Goodstein termination",
+ "kind": "literature",
+ "family": null,
+ "buttons": [
+  {
+   "code": "PH",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "KM",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "HY",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  },
+  {
+   "code": "EW",
+   "reason": "same strength",
+   "how": "proved in the literature",
+   "checked": "published"
+  }
+ ],
+ "statement_md": "**Changing the base.** Let $b\\ge2$. Every integer $m\\ge1$ can be written in exactly one way as\n\n$$\nm=b^{n_1}k_1+\\cdots+b^{n_r}k_r\n$$\n\nwith $r\\ge1$, integers $n_1>\\cdots>n_r\\ge0$ and $1\\le k_i<b$ for all $i$. Define $S_b(m)$ for all integers $m\\ge0$ by recursion on $m$. Put $S_b(0)=0$. For $m\\ge1$, written as above, put\n\n$$\nS_b(m)=(b+1)^{S_b(n_1)}k_1+\\cdots+(b+1)^{S_b(n_r)}k_r.\n$$\n\nSo $m$ is written in base $b$, the exponents and their exponents are also written in base $b$, and then every $b$ is replaced by $b+1$.\n\n**The sequence.** For an integer $m\\ge0$ define $m_0,m_1,m_2,\\ldots$ by $m_0=m$ and, for $i\\ge0$,\n\n$$\nm_{i+1}=\n\\begin{cases}\nS_{i+2}(m_i)-1&\\text{if }m_i>0,\\\\\n0&\\text{if }m_i=0.\n\\end{cases}\n$$\n\n**Principle GS.** For every integer $m\\ge0$ there is $i\\ge0$ with $m_i=0$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "good"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": [
+   "good"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "base change $S_b$",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "Peano arithmetic (PA)",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "1-consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "GS is equivalent to the 1-consistency of PA.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "remark": "The survey cited for this states it without a proof and names no base theory.",
+   "at": "pa",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "GS implies that PA is consistent. So PA does not prove GS, if PA is consistent.",
+   "base_theory": "PA",
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "at": "pa",
+   "sources": [
+    "good"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "PH",
+   "relation": "is placed by the literature at the same strength, the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "KM",
+   "relation": "is placed by the literature at the same strength, the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "HY",
+   "relation": "is placed by the literature at the same strength, the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "EW",
+   "relation": "is placed by the literature at the same strength, the 1-consistency of PA",
+   "over": "",
+   "how": "proved in the literature",
+   "sources": [
+    "bekl",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "CD",
+   "relation": "is offered by the atlas for comparison: also about how long something finite can keep going down",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/cd.md",
+    "site/data/details.js"
+   ]
+  }
+ ],
+ "history_md": "Reuben Goodstein proved in 1944 that all sequences of this kind terminate, also when the bases are given by any non-decreasing function. That general theorem is not a statement of first-order arithmetic. GS is the special case in which the base goes up by one at each step. Laurence Kirby and Jeff Paris proved in 1982 that PA does not prove it. Replacing the base by $\\omega$ turns the sequence into a decreasing sequence of ordinals below $\\varepsilon_0$.",
+ "repo_path": null,
+ "source_line": "R. L. Goodstein, 1944; L. Kirby and J. Paris, 1982; stated here after M. Rathjen, Goodstein's theorem revisited, arXiv 1405.4484 (2014), Definitions 2.1 and 2.4, for special Goodstein sequences",
+ "reference": "good",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

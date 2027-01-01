@@ -1,0 +1,107 @@
+{
+ "code": "DC",
+ "name": "Extreme greedy down cliques",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Notation.** Let $\\mathbb Q$ be the set of rationals, $k\\ge1$ and $V=\\mathbb Q^k\\cup\\mathbb Q^{k+1}$. For $x,y\\in V$ write $x<y$ if $\\max x<\\max y$, where $\\max x$ is the largest coordinate of $x$. For a tuple $x$ and a rational $q$, let $x+q$ be the tuple obtained by adding $q$ to every coordinate. Let $(q,x)$ be the tuple with first coordinate $q$ followed by the coordinates of $x$.\n\n**Digraphs.** A *digraph* $G$ on $V$ has vertex set $V$, and its edges are an arbitrary set of ordered pairs of vertices. It is *order invariant* if whether $(x,y)$ is an edge depends only on the lengths of $x$ and $y$ and on the order type of the combined tuple $(x,y)$, that is, on which of its coordinates are smaller than which.\n\n**Down cliques.** A set $A\\subseteq V$ is a *down clique* in $G$ if $(x,y)$ is not an edge of $G$ for any $x,y\\in A\\cap\\mathbb Q^k$ with $y<x$.\n\n**Subsequences.** Let $w=(w_1,\\ldots,w_N)$ be a tuple. Each list of positions $p_1<\\cdots<p_k\\le N$ gives the subsequence $(w_{p_1},\\ldots,w_{p_k})$ of length $k$. List these subsequences in the order in which $p$ comes before $p'$ if $p_i<p'_i$ at the largest $i$ with $p_i\\ne p'_i$. Different lists of positions count separately, also if they give the same tuple. The *$m$-th subsequence* of length $k$ of $w$ is the $m$-th in this list, counted from 1.\n\n**$G$-sequences.** A *$G$-sequence* of length $n\\ge1$ is a sequence $x[1],\\ldots,x[n]$ of elements of $V$ with these properties.\n\n1. $x[1]$ and $x[2]$ are the zero tuple of $\\mathbb Q^k$, as far as they exist.\n2. Let $m\\ge1$ with $3m\\le n-2$, and let $y$ be the $m$-th subsequence of length $k$ of the tuple obtained by writing $x[1],\\ldots,x[3m-1]$ one after the other. Then:\n\n    - $x[3m]=y$, or $x[3m]<y$ and $(y,x[3m])$ is not an edge of $G$;\n    - if $x[3m]\\in\\mathbb Q^k$ and all its coordinates lie between $0$ and $k$, inclusive, then $x[3m+1]=x[3m]+1$ and $x[3m+2]=(k+\\frac{1}{2},\\,x[3m]+1)$;\n    - if $x[3m]=(k+\\frac{1}{2},z)$ with $z\\in\\mathbb Q^k$, then $x[3m+1]=z-1$.\n\n3. The set $\\{x[2],\\ldots,x[n]\\}$ is a down clique in $G$.\n\n**Principle DC.** For every $k\\ge1$, every order invariant digraph $G$ on $\\mathbb Q^k\\cup\\mathbb Q^{k+1}$ has a $G$-sequence of length $n$ for every $n\\ge1$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "downClique",
+  "literature/finitary-search.md#other-quick-checks"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": [
+   "downClique"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "digraph",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "order invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "down clique",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "$m$-th subsequence",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "$G$-sequence",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "scheme of all finite degrees of hugeness",
+   "in_statement": false,
+   "page": "definitions/finite-hugeness-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [],
+ "problems": [
+  {
+   "text": "The printed statement fails for $k=n=5$. Let $(x,y)$ be an edge of $G$ whenever $x\\ne y$. For $m=1$ the subsequence $y$ is the zero tuple. No smaller tuple is allowed for $x[3]$, because all of them are joined to $y$. So $x[3]$ is the zero tuple, and $x[4]$ is the tuple with all coordinates $1$. Now $x[2]<x[4]$ and $(x[4],x[2])$ is an edge, so property 3 fails. Since here $n=k$, the two companion forms in the posting that ask only for length $k$ fail too.",
+   "kind": "counterexample to the printed text",
+   "sources": [
+    "literature/finitary-search.md#other-quick-checks",
+    "downClique"
+   ]
+  }
+ ],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "EG",
+   "relation": "an earlier posting with the same announced target; it asks for a tower of finite sets instead of one sequence",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "greedy",
+    "literature/finitary-search.md#other-quick-checks"
+   ]
+  },
+  {
+   "code": "OT",
+   "relation": "posted on the same day; it asks for a similar finite sequence with an open thread, without fixing the length",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fThread",
+    "literature/finitary-literature.md#two-printed-statements-that-should-not-supply-an-arrow"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman posted this statement to the FOM mailing list on 1 January 2010, in place of a definition he had posted two days earlier. He announced that it is equivalent, over $\\mathsf{EFA}$, to the consistency of ZFC with a separate axiom \"there is an $n$-huge cardinal\" for each standard positive integer $n$. The posting says that the ideas still have to be checked with care, and prints no proof. A check in this repository found a counterexample with five terms. See [the notes on printed rules](literature/finitary-search.md).\n",
+ "repo_path": null,
+ "source_line": "Harvey Friedman, Shifts and Extreme Greedy Clique Sequences, FOM posting 385, 1 January 2010, Theorem 1",
+ "reference": "downClique",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "confirmed against the source",
+ "readings_not_displayed": [
+  "Order invariance for tuples of two lengths together is not defined in the posting. It is read as depending on the two lengths and the order type.",
+  "The source compares lists of positions in “reverse lexicographic order”. This is read as comparing at the last place where they differ.",
+  "The order of tuples by their largest coordinates is taken from another posting of the series."
+ ]
+}

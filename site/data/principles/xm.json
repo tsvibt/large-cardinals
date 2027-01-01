@@ -1,0 +1,264 @@
+{
+ "code": "XM",
+ "name": "Crossed matchings",
+ "kind": "ours",
+ "family": "EC",
+ "buttons": [
+  {
+   "code": "EC",
+   "reason": "variant"
+  },
+  {
+   "code": "CS",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Words.** Let $X$ be a finite linearly ordered set, whose elements are called letters, and let $r\\ge1$. A word is a sequence $u=(u_1,\\ldots,u_r)$ of letters. Its height is $h(u)=\\max_iu_i$, and $\\min u$ is its least letter. A set $E$ of words is *closed* if $(u_{i_1},\\ldots,u_{i_r})\\in E$ for all $u\\in E$ and all $i_1,\\ldots,i_r\\in\\{1,\\ldots,r\\}$, repetitions allowed. A *matching* on $X$ is a strictly increasing partial map from $X$ to $X$. It may be empty.\n\n**Boards.** A *board* on $X$ consists of a closed set $D$ of words and a finite list of pairs $(m,E_m)$, where $m$ is a matching on $X$ and $E_m\\supseteq D$ is a closed set of words. The empty matching occurs in the list. The same matching may occur several times, with different sets.\n\n**Tests.** A *test* is a Boolean combination of formulas $y<z$, $y=z$ and $m(y)=z$, where $y,z$ are variables for letters. If $m(y)$ is undefined, $m(y)=z$ is false. Let $t\\ge1$. A *first test* $\\Phi$ has variables for the letters of words $u,v_1,\\ldots,v_t$ and for $t$ further letters. A *second test* $\\Psi$ has variables for the letters of $u,v_1,\\ldots,v_t$ and for $2t+1$ further letters.\n\n**Scores.** Both scores are defined by recursion on the height of $u$.\n\n- For each pair $(m,E_m)$ of the list and $u\\in E_m$, let $f_m(u)$ be the least element of the set that contains $h(u)$ and the first letter of $v_1$ for all $v_1,\\ldots,v_t\\in E_m$ of height less than $h(u)$ such that $\\Phi$ holds for $m$, $u$, the $v_i$ and the letters $f_m(v_i)$.\n- For $u\\in D$, let $g(u)$ be the least element of the set that contains $h(u)$ and the first letter of $v_1$ for all $v_1,\\ldots,v_t\\in D$ of height less than $h(u)$ and all pairs $(m,E_m)$ of the list such that every $p$ in the domain of $m$ satisfies $p<u_1$, and $\\Psi$ holds for $m$, $u$, the $v_i$ and the letters $g(v_i)$, $f_m(u)$ and $f_m(v_i)$.\n\n**Principle XM.** It has two versions, *Cover* and *Exact*. Each says: for all integers $k,r,t\\ge1$, every first test $\\Phi$ and every second test $\\Psi$ there are a board on a finite linearly ordered set $X$, a set $H\\subseteq X$ of $2k+1$ letters with middle element $a$, a finite linearly ordered set $Y$ that contains $X$ with its order, a strictly increasing map $x:X\\to Y$, a matching $y$ on $Y$ and a closed set $E_y$ of words over $Y$, with these properties.\n\n1. Every word with letters in $H$ belongs to $D$. Call two such words $u,v$ of the same type if $u_i<u_j$ is equivalent to $v_i<v_j$ for all $i,j$. For each type, either $g(u)\\ge\\min u$ for all words $u$ of this type with letters in $H$, or there is one letter $c$ with $g(u)=c<\\min u$ for all of them.\n2. $x(p)=p$ for all $p\\in X$ with $p<a$, and $x(a)>\\max X$.\n3. Let $L$ be the set of letters that occur in words of $D$. Then $E_y$ contains every word with letters in $L\\cup x[L]$.\n4. For a word $u$ put $xu=(x(u_1),\\ldots,x(u_r))$. Form the board on $Y$ with the set $\\{xu:u\\in D\\}$ and with the list that consists of $(y,E_y)$ and, for each pair $(m,E_m)$ of the old list, the matching with graph $\\{(x(p),x(q)):m(p)=q\\}$ together with the set $\\{xu:u\\in E_m\\}$. Let $g'$ be its second score for the same tests $\\Phi,\\Psi$. Then\n\n    $$\n    g'(xu)=x(g(u))\\qquad(u\\in D).\n    $$\n\n5. In the version *Cover*, $y$ is defined at $a$ and only at elements $z<x(a)$, $y(p)=p$ for all $p\\in X$ with $p<a$, and every $x(p)$ with $p\\in X$ is a value of $y$. In the version *Exact*, $y=x$, with domain exactly $X$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/supercompact/exact-and-cover/crossed-matchings.md#the-finite-questions",
+  "principles/xm.md"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "matching",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "board",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "first test and second test",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "$n$-ineffable cardinal",
+   "in_statement": false,
+   "page": "definitions/n-ineffable-and-n-subtle.md"
+  },
+  {
+   "term": "$n$-subtle cardinal",
+   "in_statement": false,
+   "page": "definitions/n-ineffable-and-n-subtle.md"
+  },
+  {
+   "term": "finite subtlety scheme",
+   "in_statement": false,
+   "page": "definitions/finite-subtlety-scheme.md"
+  },
+  {
+   "term": "all subtle degrees in one axiom",
+   "in_statement": false,
+   "page": "definitions/all-subtle-degrees.md"
+  },
+  {
+   "term": "measurable cardinal",
+   "in_statement": false,
+   "page": "definitions/measurable.md"
+  },
+  {
+   "term": "supercompact cardinal",
+   "in_statement": false,
+   "page": "definitions/supercompact.md"
+  },
+  {
+   "term": "strongly compact cardinal",
+   "in_statement": false,
+   "page": "definitions/strongly-compact.md"
+  },
+  {
+   "term": "reflection, consistency and soundness",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "For each $k\\ge1$, ZFC with one $(2k+1)$-ineffable cardinal proves all instances of XM with $2k+1$ marks, in both versions.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "Published theorems of Baumgartner and of Erdős and Rado.",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/Strength.md#crossed-matchings",
+    "reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md",
+    "principles/xm.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with the single axiom that for every positive integer $d$ there is a $d$-subtle cardinal proves both versions of XM.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Published theorems of Baumgartner and of Erdős and Rado.",
+   "at": "usub",
+   "sources": [
+    "site/data/catalog.js",
+    "principles/xm.md",
+    "results/supercompact/exact-and-cover/Strength.md#crossed-matchings"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "Let $T$ be ZFC with a separate axiom for each standard $d\\ge1$ saying that there is a $d$-subtle cardinal. If every $\\Sigma^0_1$ sentence proved by $T$ is true, then both versions of XM hold.",
+   "base_theory": null,
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Published theorems of Baumgartner and of Erdős and Rado. The source does not write out this step; the readers name a short repair.",
+   "at": null,
+   "sources": [
+    "site/data/catalog.js",
+    "principles/xm.md",
+    "reviews/2026-12-31-claude-ec-xm-friedman-lower-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with one measurable cardinal proves both versions of XM. This bound is replaced by the one from ineffable cardinals.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "",
+   "at": "m",
+   "sources": [
+    "results/supercompact/exact-and-cover/crossed-matchings.md#decisive-weaker-upper-bound-for-the-version-above"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "Let $\\kappa$ be uncountable. A fine $\\kappa$-complete ultrafilter on $P_\\kappa(2^\\kappa)$ suffices for the version Cover, and a normal one suffices for the version Exact. These first bounds are replaced by the later ones.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/crossed-matchings.md#upper-bounds"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "Let $T$ be ZFC with a separate axiom for each standard $d\\ge1$ saying that there is a $d$-subtle cardinal. Each of the two versions of XM implies the consistency of $T$.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The part of Friedman's published proof (Finite functions and the necessary use of large cardinals, 1998) after its Lemma 5.3, which the source did not verify in full.",
+   "at": "tsub",
+   "sources": [
+    "results/supercompact/exact-and-cover/crossed-matchings.md#controls-and-lower-bound",
+    "reviews/2026-12-31-claude-ec-xm-friedman-lower-summary.md",
+    "principles/xm.md"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "kind": "gap in the cited proof",
+   "sources": [
+    "reviews/2026-12-31-claude-ec-xm-friedman-lower-summary.md",
+    "results/supercompact/exact-and-cover/Strength.md#crossed-matchings"
+   ],
+   "text": "The step from $\\Sigma_1$ soundness of the finite subtlety scheme to XM is not written out in the source, which stops at one ineffable cardinal for each number of marks. The readers name a short repair. The lower bound is not affected."
+  }
+ ],
+ "open_questions": [
+  {
+   "text": "Does the version Cover imply the version Exact over PA?",
+   "at": null,
+   "sources": [
+    "principles/xm.md",
+    "results/supercompact/exact-and-cover/crossed-matchings.md"
+   ]
+  },
+  {
+   "text": "Does the condition on the copied board add any consistency strength to the scoring rule alone?",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/crossed-matchings.md",
+    "principles/xm.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "EC",
+   "relation": "the main principle of this family, on complexes of sets with ranks",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/ec.md",
+    "results/supercompact/exact-and-cover/Rank-Exact-Cover.md"
+   ]
+  },
+  {
+   "code": "CS",
+   "relation": "another variant in this family, in which one block is copied onto many",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/cs.md",
+    "results/supercompact/exact-and-cover/common-source.md"
+   ]
+  }
+ ],
+ "history_md": "XM was written to find finite forms of strongly compact cardinals (Cover) and supercompact cardinals (Exact), in the same family as [EC](principles/ec.md). In both versions the map that copies the board is itself present on the copied board. The scoring rule by least value comes from Friedman's work on finite functions. The [source](results/supercompact/exact-and-cover/crossed-matchings.md) later found that one measurable cardinal suffices, so the two first upper bounds give no evidence of the intended strength.",
+ "repo_path": "principles/xm.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "The lower bound shared by Exact, Cover and Crossed Matchings",
+   "verdict": "holds with repairs named",
+   "summary": "reviews/2026-12-31-claude-ec-xm-friedman-lower-summary.md"
+  },
+  {
+   "claim": "Exact, Cover and Crossed Matchings from finite degrees of subtlety",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "confirmed against the source",
+ "readings_not_displayed": [
+  "“Fixes the members below a point” is read as: the matching is defined there and is the identity."
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "code": "BD",
+ "name": "Descending positive braids",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Braids.** Let $B_3$ be the group with generators $\\sigma_1,\\sigma_2$ and the single relation $\\sigma_1\\sigma_2\\sigma_1=\\sigma_2\\sigma_1\\sigma_2$. Its elements are called braids. A *braid word* is a finite word in $\\sigma_1,\\sigma_1^{-1},\\sigma_2,\\sigma_2^{-1}$, and it represents an element of $B_3$. Let $B_3^+$ be the set of all braids that are represented by a word in $\\sigma_1,\\sigma_2$ only. The empty word is allowed, so $1\\in B_3^+$.\n\n**Order.** For $b,c\\in B_3$ write $b<c$ if $b^{-1}c$ is represented by a braid word of one of these two kinds:\n\n- a word in which $\\sigma_2$ occurs and $\\sigma_2^{-1}$ does not occur;\n- a word in which $\\sigma_1$ occurs and none of $\\sigma_1^{-1},\\sigma_2,\\sigma_2^{-1}$ occurs.\n\nThis is a linear order on $B_3$.\n\n**Complexity.** Put $\\Delta=\\sigma_1\\sigma_2\\sigma_1$. For $b\\in B_3^+$ let $\\|b\\|$ be the least integer $\\ell\\ge0$ for which there is $c\\in B_3^+$ with $bc=\\Delta^\\ell$. Such an $\\ell$ always exists.\n\n**Principle BD.** For every integer $k\\ge0$ there is an integer $m\\ge1$ such that there are no $b_0,b_1,\\ldots,b_m\\in B_3^+$ with\n\n$$\n\\begin{aligned}\n&b_0>b_1>\\cdots>b_m,\\\\\n&\\|b_t\\|\\le k+t^2\\quad\\text{for }0\\le t\\le m.\n\\end{aligned}\n$$\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "braids"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "The class uses that the order and the complexity of positive braids can be computed.",
+  "lower": null,
+  "source": [
+   "braids"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "positive braid",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "order of braids",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "complexity of a braid",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "IΣ₁, arithmetic with induction for Σ₁ formulas",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC proves BD. The proof uses that the order is a well-order on positive braids, and that for each number $\\ell$ only finitely many $b\\in B_3^+$ have $\\|b\\|\\le\\ell$.",
+   "base_theory": "ZFC",
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "at": "base",
+   "sources": [
+    "braids",
+    "site/data/literature.js"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "$\\mathrm I\\Sigma_1$, arithmetic with induction for $\\Sigma_1$ formulas, does not prove BD. No consistency statement is derived from BD in the sources.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "at": "is1",
+   "sources": [
+    "braidPub",
+    "braids",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "HY",
+   "relation": "is named by the cited paper as a close relative of its descending sequences of braids",
+   "over": "",
+   "how": null,
+   "sources": [
+    "braids"
+   ]
+  },
+  {
+   "code": "GS",
+   "relation": "is named by the cited paper as a close relative of its descending sequences of braids",
+   "over": "",
+   "how": null,
+   "sources": [
+    "braids"
+   ]
+  },
+  {
+   "code": "EW",
+   "relation": "is named by the cited paper as a close relative of its descending sequences of braids",
+   "over": "",
+   "how": null,
+   "sources": [
+    "braids"
+   ]
+  },
+  {
+   "code": "CD",
+   "relation": "is offered by the atlas for comparison: also about how long something finite can keep going down",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/cd.md",
+    "site/data/details.js"
+   ]
+  }
+ ],
+ "history_md": "Lorenzo Carlucci, Patrick Dehornoy and Andreas Weiermann studied finite forms of the fact that Dehornoy's order is a well-order on positive braids. They allow complexity $k+f(t)$ at step $t$ for a function $f$. For constant $f$ the principle is provable in $\\mathrm I\\Sigma_1$. For $f(t)=t^2$, which is BD, it is not. Their proof uses special descending sequences in which step $t$ removes one crossing and usually adds $t$ new ones.",
+ "repo_path": null,
+ "source_line": "L. Carlucci, P. Dehornoy and A. Weiermann, Unprovability results involving braids, Proc. London Math. Soc. 102 (2011), 159-192; arXiv 0711.3785, Definitions 1.4, 3.1 and 3.4 and Theorem 3.7",
+ "reference": "braids",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "That a list has at least two terms is an addition that changes nothing."
+ ]
+}

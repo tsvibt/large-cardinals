@@ -1,0 +1,221 @@
+{
+ "code": "SH",
+ "name": "Shared Team Prices",
+ "kind": "ours",
+ "family": "PV",
+ "buttons": [
+  {
+   "code": "PV",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Boards.** Let $P$ be a finite linearly ordered set with least element $0$, and let $V\\subseteq P$ with $0\\in V$. The elements of $P$ are called points, and those of $V$ *active* points. Let $K$ be a set of nonempty subsets of $V$, called *faces*, such that every nonempty subset of a face is a face, $\\{v\\}$ is a face for every $v\\in V$, and $F\\cup\\{0\\}$ is a face for every face $F$. The height of a face is $h(F)=\\max F$. Let $n\\ge2$ be an integer, let $H$ be a face with $2n+1$ elements, and let $a$ be the middle element of $H$.\n\n**Players and tokens.** A *player* at a face $F$ is a pair $z=(v,d)$ of points with $v<h(F)$ and $d<\\min(a,h(F))$. Its tokens are the pairs $(z,i)$ with $i\\in P$ and $i\\le d$, and $z$ is the *owner* of these tokens.\n\n**Labelings.** A *labeling* assigns to every face $F$ the following.\n\n- A price $c(F)\\in V$ with $c(F)\\le h(F)$.\n- For every active $q<c(F)$ a *team*: a set $B_{F,q}$ of players at $F$ and an injective map $\\iota_{F,q}$ from $B_{F,q}$ to the active points below $a$. The point $\\iota_{F,q}(z)$ is the *index* of $z$ in the team.\n- If $c(F)<h(F)$, a set $Z_F$ of players at $F$ that contains every player $(v,d)$ at $F$ with $F\\cup\\{v,d\\}\\in K$, and for every $z\\in Z_F$ a token $t_F(z)$ whose owner is a player at $F$.\n\n**Records.** A *record* of a face $G$ in a labeling is one of these three kinds of sequence:\n\n- $(G,c(G))$;\n- $(G,c(G),q,z,\\iota_{G,q}(z))$ with $q<c(G)$ active and $z\\in B_{G,q}$;\n- $(G,c(G),z,t_G(z))$ with $c(G)<h(G)$ and $z\\in Z_G$.\n\n[[differs]] **Queries.** A *query* $(F,s,z,t)$ consists of a face $F$, an active point $s<h(F)$, a player $z$ at $F$ and a token $t$ whose owner is any player at $F$, either $z$ or another one.\n\n**Offers.** Take a query $(F,s,z,t)$ and a list of $m$ records of faces of height less than $h(F)$, where $0\\le m\\le|F|$ and repetitions are allowed. Write out the points $0$, $a$, the elements of $F$ in increasing order, $s$, the points that make up $z$ and $t$, and then the points that make up the records, each face in increasing order. The *pattern* consists of the numbers $|F|$ and $m$, the kind of each record, the size of the face of each record, and the order with ties of the points written out. An *offer rule* is a set of patterns. Given an offer rule and a labeling, the token $t$ *is offered to* $z$ at $F$ for the price $s$ if $(F,s,z,t)$ is a query and some such list of records gives a pattern in the rule.\n\n**Principle SH.** For every integer $n\\ge2$ there are $P,V,K,H$ as above such that for every offer rule there is a labeling with these properties.\n\n1. For every face $F$, every active $q<c(F)$ and every active $s\\le q$ there is a player $z\\in B_{F,q}$ with $\\iota_{F,q}(z)\\le s$ such that no token owned by a member of $B_{F,q}$ is offered to $z$ at $F$ for the price $s$.\n2. For every face $F$ with $c(F)<h(F)$ and all $z,z'\\in Z_F$, equal or not, there is an active $s\\le c(F)$ such that at $F$ for the price $s$ the token $t_F(z)$ is offered to $z$ and the token $t_F(z')$ is offered to $z'$.\n3. For every $d$ with $1\\le d\\le2n+1$, the sets $F\\subseteq H$ with $|F|=d$ and $a\\in F$ give at most $d$ different values $c(F)$ with $c(F)<\\min F$.\n4. Let $F\\subseteq H$ be nonempty with $\\min F\\ge a$, and let $q\\in H$ with $a\\le q<c(F)$. Then every index $\\iota_{F,q}(z)$ is less than $\\min H$. If $(v,d)\\in B_{F,q}$, $v\\in H$ and $v>a$, then $v\\in F\\cup\\{q\\}$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/supercompact/exact-and-cover/team-prices.md#the-question",
+  "principles/sh.md"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "active point",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "team",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "token",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "offer rule",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "labeling",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "finite degrees of compactness",
+   "in_statement": false,
+   "page": "definitions/finite-degree-compactness.md"
+  },
+  {
+   "term": "fine and normal ultrafilters",
+   "in_statement": false,
+   "page": "definitions/supercompact.md"
+  },
+  {
+   "term": "supercompact cardinal",
+   "in_statement": false,
+   "page": "definitions/supercompact.md"
+  },
+  {
+   "term": "$n$-subtle cardinal",
+   "in_statement": false,
+   "page": "definitions/n-ineffable-and-n-subtle.md"
+  },
+  {
+   "term": "finite subtlety scheme",
+   "in_statement": false,
+   "page": "definitions/finite-subtlety-scheme.md"
+  },
+  {
+   "term": "reflection, consistency and soundness",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "Take ZFC and add for each standard $m\\ge1$ the axiom that some regular uncountable $\\kappa$ has a normal fine $\\kappa$-complete ultrafilter on $P_\\kappa(\\beth_m(\\kappa))$, where $\\beth_0(\\kappa)=\\kappa$ and $\\beth_{m+1}(\\kappa)$ is the size of the power set of $\\beth_m(\\kappa)$. If every $\\Sigma^0_1$ sentence proved by this theory is true, then SH holds. A sufficiently large fixed finite part of ZFC can replace ZFC here.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "Textbook theorems only (Erdős and Rado, normal measures, ultrapowers).",
+   "at": "ds",
+   "sources": [
+    "results/supercompact/exact-and-cover/Weaker-bounds.md#1-a-strict-proof-theoretic-improvement-for-both-full-team-prices-principles",
+    "reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md",
+    "principles/sh.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with one supercompact cardinal proves SH. This bound is improved by the one from the separate finite degrees.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "",
+   "at": "s",
+   "sources": [
+    "results/supercompact/exact-and-cover/team-prices.md#one-cardinal-upper-arguments",
+    "principles/sh.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "Let $T$ be ZFC with a separate axiom for each standard $d\\ge1$ saying that there is a $d$-subtle cardinal. SH implies the consistency of $T$.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The part of Friedman's published proof (Finite functions and the necessary use of large cardinals, 1998) after its Lemma 5.3, which the source did not verify in full.",
+   "at": "tsub",
+   "sources": [
+    "results/supercompact/exact-and-cover/team-prices.md#lower-bound-from-the-plain-fragment",
+    "results/supercompact/exact-and-cover/Strength.md#6-consequences-and-logical-accounting",
+    "principles/sh.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "SH implies the statement of Lemma 5.3 in Friedman's paper Finite functions and the necessary use of large cardinals (1998).",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "Textbook theorems only (finite Ramsey theorem).",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/team-prices.md#lower-bound-from-the-plain-fragment",
+    "reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md",
+    "principles/sh.md"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "Does ZFC with one strongly compact cardinal prove SH?",
+   "at": "sc",
+   "sources": [
+    "results/supercompact/exact-and-cover/Weaker-bounds.md",
+    "principles/sh.md"
+   ]
+  },
+  {
+   "text": "Does ZFC with a $d$-subtle cardinal for every positive integer $d$ prove SH?",
+   "at": "usub",
+   "sources": [
+    "results/supercompact/exact-and-cover/Strength.md#team-prices",
+    "principles/sh.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "PV",
+   "relation": "follows from SH",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/supercompact/exact-and-cover/Weaker-bounds.md#5-which-comparisons-survive",
+    "reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md"
+   ]
+  },
+  {
+   "code": "EC",
+   "relation": "an earlier principle of the same investigation, with a copying map in place of offers",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/sh.md",
+    "site/data/catalog.js"
+   ]
+  }
+ ],
+ "history_md": "SH strengthens [PV](principles/pv.md) and comes from a large cardinal by way of an infinite characterization. On unrestricted infinite boards, the possibility to choose tokens that agree in pairs [characterizes](results/supercompact/exact-and-cover/team-prices.md#why-the-hypotheses-are-different) supercompact cardinals when tokens of others are allowed. Normality of the ultrafilter fixes the owner of a player's token. The direct precursor is [bids on overlapping groups](results/supercompact/exact-and-cover/Overlapping-groups.md).",
+ "repo_path": "principles/sh.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "Private and Shared Team Prices from finite degrees of compactness",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The index of a team member is a label of its own, not the second coordinate of the player.",
+  "Points may be named without being active, and every active point is a face with one element.",
+  "The source says that an offer rule accepts order patterns. It is written here as an arbitrary set of patterns.",
+  "A player at a face can only be offered tokens owned by players at the same face."
+ ]
+}

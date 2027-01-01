@@ -1,0 +1,67 @@
+{
+ "code": "U3",
+ "name": "Upper image stability · FUIS/3",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "",
+ "statement_status": "not available in the sources",
+ "statement_note": "The notes in this repository do not say for which $n$ the statement is asserted. The full wording is in the cited manuscript, section 4, FUIS/3.",
+ "statement_source": [
+  "fuis",
+  "literature/finitary-search.md#two-samples-in-a-finite-approximation"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": null,
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "stationary Ramsey scheme",
+   "in_statement": false,
+   "page": "definitions/stationary-ramsey-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [],
+ "problems": [
+  {
+   "text": "The printed statement holds for a trivial reason: take $S$ empty. The empty set is stable, and both products with $S^2$ are empty. So the announced equivalence does not fit this statement. The version of 20 April 2018 asks for a nonempty set, and it also uses other marks and another comparison, so the two claims have to be kept apart.",
+   "kind": "counterexample to the printed text",
+   "sources": [
+    "literature/finitary-search.md#two-samples-in-a-finite-approximation",
+    "fuis",
+    "richness"
+   ]
+  }
+ ],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "SR",
+   "relation": "the version of nine days earlier, which requires a nonempty set and has other marks and another comparison",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "richness",
+    "literature/finitary-search.md#two-samples-in-a-finite-approximation"
+   ]
+  }
+ ],
+ "history_md": "The statement is called FUIS/3 in a survey manuscript by Harvey Friedman of 29 April 2018. There it follows a version with a simpler comparison, FUIS/2, which is said to be provable in $\\mathsf{EFA}$. For FUIS/3 he announced an equivalence, over $\\mathsf{EFA}$, to the consistency of the stationary Ramsey scheme. A manuscript of 20 April 2018 has a related statement that asks for a nonempty set. A check in this repository found that the empty set satisfies the later version. See [the notes on both versions](literature/finitary-search.md).\n",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, Concrete Mathematical Incompleteness, Highlights 4/29/18, manuscript of 29 April 2018, section 4, FUIS/3",
+ "reference": "fuis",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "could not be confirmed",
+ "readings_not_displayed": []
+}

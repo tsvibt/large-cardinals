@@ -1,0 +1,224 @@
+{
+ "code": "LP+",
+ "name": "Leftmost Paths · two grids plus",
+ "kind": "ours",
+ "family": null,
+ "buttons": [],
+ "statement_md": "Fix integers $d\\ge1$ and $N>k\\ge1$. There are two sides, A and B.\n\n**Plays.** A *play* is a sequence of bits $x_1,y_1,x_2,y_2,\\ldots,x_N,y_N$. Side A writes the $x_t$ and side B the $y_t$. A *bit strategy* for A gives each $x_t$ as a function of $y_1,\\ldots,y_{t-1}$. A bit strategy for B gives each $y_t$ as a function of $x_1,\\ldots,x_t$. A play is *consistent* with a bit strategy if the bits of that side are those given by the strategy.\n\n**Entries.** An *entry* belongs to one of the sides and assigns to every play a set of *paths*. A path is a subset of $\\{1,\\ldots,N\\}$, and its elements are called its marks. For every play the empty set is a path, and if $Q$ is a path and $t\\le N$, then $Q\\cap\\{1,\\ldots,t\\}$ is a path. Whether a nonempty set with greatest element $t$ is a path depends only on $x_1,y_1,\\ldots,x_t,y_t$.\n\n**Boards.** A *board* is a list of entries in this order.\n\n1. There are $d$ grids, one after the other. In each grid the entries are the pairs $(i,j)$ with $0\\le i,j<N$, in lexicographic order. The entry $(i,j)$ belongs to A if $j$ is even and to B if $j$ is odd. Every mark of its paths is greater than $\\max(i,j)$.\n2. Then comes one further entry of A, without this restriction on marks.\n3. The last entry belongs to B. On every play its paths are the sets $\\{1,\\ldots,t\\}$ with $0\\le t\\le N$.\n\n**Candidates.** A *candidate* on a play is a pair of an entry and a path of this entry on that play. It belongs to the side of its entry. Let $0\\le p\\le N$. A candidate $(E,Q)$ *precedes* a candidate $(E',Q')$ at $p$ if $E$ comes before $E'$ on the board, or if $E=E'$, the sets $Q\\cap\\{1,\\ldots,p\\}$ and $Q'\\cap\\{1,\\ldots,p\\}$ are different, and the least number that belongs to exactly one of them belongs to $Q$.\n\n**The game.** Challenger gives a board. Then Keeper chooses one of the two sides and one bit strategy for it. Both stay fixed. Put $p_0=k$. There are $k$ rounds. In round $s$, with $1\\le s\\le k$, Challenger does one of the following.\n\n- Challenger gives a play that is consistent with Keeper's bit strategy. Keeper names a candidate of the chosen side on this play. It is recorded as *live*.\n- Challenger picks a live candidate recorded in an earlier round and names a candidate of either side, on the same play, that precedes it at $p_{s-1}$. The named candidate is recorded as *quiet*.\n\nThen Keeper chooses $p_s$ with $p_{s-1}<p_s\\le N$ such that for every candidate recorded in a round before round $s$, with path $Q$:\n\n$$\n\\begin{aligned}\n|Q\\cap\\{1,\\ldots,p_s\\}|&>p_{s-1}&&\\text{if it is live},\\\\\nQ\\cap\\{p_{s-1}+1,\\ldots,p_s\\}&=\\varnothing&&\\text{if it is quiet}.\n\\end{aligned}\n$$\n\nKeeper loses if there is no such $p_s$, and wins if all $k$ rounds are completed.\n\n**Principle $L_d^+$**, for an integer $d\\ge1$. For every $k\\ge1$ there is $N>k$ such that Keeper has a winning strategy in this game.\n\n**Principle LP+** is $L_2^+$, the case of two grids.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/measurable/grid-and-path-windows/One-board-leftmost-paths.md#1-finite-question",
+  "principles/lp-plus.md"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": [
+   "results/measurable/grid-and-path-windows/One-board-leftmost-paths.md#1-finite-question",
+   "principles/lp-plus.md"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "entry",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "candidate",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "live and quiet",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "measurable cardinal",
+   "in_statement": false,
+   "page": "definitions/measurable.md"
+  },
+  {
+   "term": "Ramsey cardinal",
+   "in_statement": false,
+   "page": "definitions/ramsey.md"
+  },
+  {
+   "term": "two measurable cardinals with a Ramsey cardinal above",
+   "in_statement": false,
+   "page": "definitions/two-measurables-and-a-ramsey.md"
+  },
+  {
+   "term": "reflection, consistency and soundness",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with two measurable cardinals and a Ramsey cardinal above both proves LP+.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "Two published theorems of Martin on determinacy, and section 9 of an earlier draft on a grid game.",
+   "at": "twoMR",
+   "sources": [
+    "results/measurable/grid-and-path-windows/One-board-leftmost-paths.md#2-why-the-upper-argument-works",
+    "reviews/2026-12-31-claude-lp-measurable-bounds-summary.md",
+    "principles/lp-plus.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with three measurable cardinals proves LP+.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "A published theorem of Martin on determinacy, and parts of an earlier draft on a grid game.",
+   "at": null,
+   "sources": [
+    "results/measurable/grid-and-path-windows/One-board-leftmost-paths.md#2-why-the-upper-argument-works",
+    "reviews/2026-12-31-claude-lp-measurable-bounds-summary.md",
+    "principles/lp-plus.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "For each fixed $d\\ge1$, ZFC with $d$ measurable cardinals and a Ramsey cardinal above them proves $L_d^+$, and so does ZFC with $d+1$ measurable cardinals.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "Two published theorems of Martin on determinacy, and section 9 of an earlier draft on a grid game.",
+   "at": null,
+   "sources": [
+    "results/measurable/grid-and-path-windows/One-board-leftmost-paths.md#2-why-the-upper-argument-works",
+    "reviews/2026-12-31-claude-lp-measurable-bounds-summary.md",
+    "principles/lp-plus.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "LP+ implies uniform $\\Sigma^0_1$ reflection for ZFC with one measurable cardinal: every $\\Sigma^0_1$ sentence proved by this theory is true.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "Parts of an earlier draft on a grid game (Grid-measurable-reflection.md, sections 3 to 7).",
+   "at": "m",
+   "sources": [
+    "results/measurable/grid-and-path-windows/One-board-leftmost-paths.md#3-one-board-for-the-lower-bound",
+    "reviews/2026-12-31-claude-lp-measurable-bounds-summary.md",
+    "principles/lp-plus.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "For each fixed $d\\ge0$, $L_{d+1}^+$ implies uniform $\\Sigma^0_1$ reflection for ZFC with at least $d$ measurable cardinals.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "Parts of an earlier draft on a grid game (Grid-measurable-reflection.md, sections 3 to 7).",
+   "at": null,
+   "sources": [
+    "results/measurable/grid-and-path-windows/One-board-leftmost-paths.md#result-and-qualifications",
+    "reviews/2026-12-31-claude-lp-measurable-bounds-summary.md",
+    "principles/lp-plus.md"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "Does LP+ become weaker when only the further entry of A after the grids is removed?",
+   "at": null,
+   "sources": [
+    "results/measurable/grid-and-path-windows/One-board-leftmost-paths.md#8-assessment",
+    "principles/lp-plus.md"
+   ]
+  },
+  {
+   "text": "Does the older grid game, restricted to one board, also have a lower bound by a measurable cardinal?",
+   "at": "m",
+   "sources": [
+    "results/measurable/grid-and-path-windows/One-board-leftmost-paths.md#7-relation-to-the-original-rules",
+    "principles/lp-plus.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "RW",
+   "relation": "a related game about windows of positions; the grid game that LP+ varies is related to it",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/rw.md",
+    "principles/lp-plus.md"
+   ]
+  },
+  {
+   "code": null,
+   "relation": "its version with a fixed level $d\\ge1$ is equivalent to $L_d$, which is $L_d^+$ without the further entry of A",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "principles/arrows.md",
+    "reviews/2026-12-31-claude-arrows-measurable-bounds-summary.md"
+   ],
+   "name": "A Family of Arrows",
+   "page": "principles/arrows.md"
+  }
+ ],
+ "history_md": "LP+ comes from measurable cardinals, by way of infinite games. In an infinite play an entry succeeds if its tree of paths has an infinite branch, and the owner of the first successful entry wins. Theorems of Martin give the determinacy of these games from measurable cardinals, and each further grid is paid for with one more measurable cardinal. LP+ varies an [earlier grid game](results/measurable/grid-and-path-windows/Grid-measurable-reflection.md#1-the-game), in which new boards can arrive during play. In LP+ there is one board and one commitment, and a path that precedes the named one can be attacked.",
+ "repo_path": "principles/lp-plus.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "Leftmost Paths and measurable cardinals, lower and upper bounds",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-lp-measurable-bounds-summary.md"
+  },
+  {
+   "claim": "A Family of Arrows is equivalent to Leftmost Paths and has measurable bounds",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-arrows-measurable-bounds-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "confirmed against the source",
+ "readings_not_displayed": [
+  "“Keeper wins” is read as: Keeper has a winning strategy.",
+  "The conditions on a new cut apply only to records of strictly earlier rounds."
+ ]
+}

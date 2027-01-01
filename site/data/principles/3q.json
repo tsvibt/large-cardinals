@@ -1,0 +1,199 @@
+{
+ "code": "3Q",
+ "name": "Three Questions",
+ "kind": "ours",
+ "family": "RW",
+ "buttons": [
+  {
+   "code": "RW",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader"
+  },
+  {
+   "code": "ET",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader"
+  },
+  {
+   "code": "FP",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader"
+  },
+  {
+   "code": "S",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Matrices.** Let $k,n\\ge1$ and let $M$ be the set of all matrices with $k$ rows, $2n$ columns and entries in $\\{0,1\\}$. Rows and columns are numbered from 1. For $X\\in M$ and $1\\le t\\le 2n$ let $C_t(X)$ be the set of all $Y\\in M$ whose first $t$ columns are equal to those of $X$. A function $f\\colon M\\to\\{0,1\\}$ is *settled at $t$ by $X$* if $f$ is constant on $C_t(X)$.\n\n**The game.** Fix three functions $f_1,f_2,f_3\\colon M\\to\\{0,1\\}$. There are two players, the Chooser and the Opponent. Both know the functions and see all moves. First the Chooser takes one of the sides Odd and Even for the whole game, and the Opponent gets the other side. Then they make $k$ plays, one after the other.\n\nIn each play they fill an empty $k\\times2n$ matrix, row after row from the top, and each row from left to right. Odd writes the entries in the odd columns and Even writes the entries in the even columns.\n\nBefore a row is filled, look at the finite sequence of the complete rows above it in the current matrix. This sequence is empty for the first row.\n\n- If this sequence occurs here for the first time in the game, the Chooser announces a *row strategy* for the next row. It is a function that gives each entry of the Chooser in this row from the entries to the left of it in the same row. The choice of the row strategy may depend on everything that has happened in the game so far.\n- If the same sequence has occurred before, in an earlier play, the Chooser must use the row strategy that was announced for it then. In particular the first rows of all plays use the same row strategy.\n\nThe Opponent chooses its entries freely.\n\n**Winning.** Let $X_1,\\dots,X_k$ be the matrices of the $k$ plays. The Chooser wins if there is a column $t\\in\\{1,\\dots,2n\\}$ with these two properties.\n\n1. $t$ is odd if the Chooser took Odd, and even if the Chooser took Even.\n2. For every $p\\in\\{1,\\dots,k\\}$, the number of $i\\in\\{1,2,3\\}$ for which $f_i$ is settled at $t$ by $X_p$ has the same parity as $t$.\n\n**Principle 3Q.** For every $k\\ge1$ there is $n\\ge1$ such that, for all $f_1,f_2,f_3\\colon M\\to\\{0,1\\}$, the Chooser has a winning strategy in this game.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/rw/three-questions/STATEMENTS.md#common-rules",
+  "results/rw/three-questions/QUESTIONS.md#a-finite-question",
+  "principles/3q.md"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "For given k, n and functions the game is finite, so only the quantifiers on k and n are unbounded.",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "settled",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "row strategy",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "Woodin cardinal",
+   "in_statement": false,
+   "page": "definitions/woodin.md"
+  },
+  {
+   "term": "infinitely many Woodin cardinals",
+   "in_statement": false,
+   "page": "definitions/infinitely-many-woodins.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with infinitely many Woodin cardinals proves 3Q.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "The published theorem of Martin and Steel that infinitely many Woodin cardinals imply projective determinacy.",
+   "at": "ww",
+   "sources": [
+    "results/rw/three-questions/WOODINS.md",
+    "reviews/2026-12-31-claude-three-questions-upper-woodin-summary.md",
+    "results/rw/replay-windows/replay-windows.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "PA with 3Q proves the consistency of ZFC with one Woodin cardinal.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The equivalence of 3Q with RW over PA, which is checked by a second reader. The theorem of Koellner and Woodin (Large Cardinals from Determinacy, Theorem 7.10) in a coded form, provable in second-order arithmetic with determinacy, that covers every axiom code at once. The text does not write this form down or prove it.",
+   "at": "w",
+   "sources": [
+    "results/rw/replay-windows/replay-windows.md",
+    "results/rw/three-questions/QUESTIONS.md",
+    "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "text": "The proof of the lower bound, the consistency of ZFC with one Woodin cardinal, is taken over from RW. It uses a theorem of Koellner and Woodin in a coded form that the text neither writes down nor proves. The bound therefore stays a draft. No error was found.",
+   "kind": "gap in the cited proof",
+   "sources": [
+    "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md",
+    "principles/rw.md"
+   ]
+  }
+ ],
+ "open_questions": [
+  {
+   "text": "Consider the version of 3Q in which the Chooser does not announce row strategies and only has to repeat its bit whenever the history of bits in the matrix repeats. Does this version still imply RW over PA?",
+   "at": null,
+   "sources": [
+    "results/rw/three-questions/PRECISION.md",
+    "results/rw/three-questions/QUESTIONS.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "RW",
+   "relation": "equivalent to 3Q",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/three-questions/QUESTIONS.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  },
+  {
+   "code": "ET",
+   "relation": "equivalent to 3Q, since both are equivalent to RW",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/conflicting-trees/README.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  },
+  {
+   "code": "FP",
+   "relation": "equivalent to 3Q, since both are equivalent to RW",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/finite-pile/README.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  },
+  {
+   "code": "S",
+   "relation": "a restricted form of RW that ZFC proves",
+   "over": "",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/replay-windows/one-game-investigation.md",
+    "reviews/2026-12-31-claude-s-zfc-proof-summary.md"
+   ]
+  }
+ ],
+ "history_md": "3Q is a new form of [RW](principles/rw.md). It was found through a game with one [four-coloring of binary matrices](results/rw/three-questions/MATRIX.md): if $h$ colors are still possible after $t$ columns, then $4-h$ questions are settled, and this keeps the parity. The write-up also gives a direct motive from [Woodin cardinals](results/rw/three-questions/WOODINS.md). Let each row be infinitely long. A draft argues that determinacy of these games, for every number of rows, is equivalent to projective determinacy.",
+ "repo_path": "principles/3q.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "Three Questions, Extremal Trees and Finite Pile are each equivalent to RW over PA",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+  },
+  {
+   "claim": "Three Questions, Extremal Trees and Finite Pile from infinitely many Woodin cardinals",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-three-questions-upper-woodin-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

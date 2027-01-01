@@ -1,0 +1,156 @@
+{
+ "code": "BM",
+ "name": "Boolean matrix copies",
+ "kind": "ours",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Points and matrices.** Let $X$ be a nonempty finite set with a strict linear order $<$, and let $0$ be its least element. The elements of $X$ are called *points*. A *matrix* is a subset $A$ of $X\\times X$. Write $A(x,y)=1$ if $(x,y)\\in A$ and $A(x,y)=0$ otherwise. The *row* of $A$ at $x$ is the function $y\\mapsto A(x,y)$. For a point $t$ let $[0,t]$ be the set of all points $y\\le t$. Use these matrices and operations:\n\n- $O=\\{(x,y):x<y\\}$, and $D_x=\\{(x,x)\\}$ for each point $x$;\n- the complement $\\overline A=(X\\times X)\\setminus A$, the intersection $A\\cap B$, and the transpose $A^{\\mathsf T}=\\{(x,y):(y,x)\\in A\\}$.\n\n**Boards.** Let $n\\ge1$. A *board of depth $n$* consists of a set $X$ and an order $<$ as above, a matrix $G$ that is symmetric and contains no pair $(x,x)$, and the following functions. They must be defined wherever the rules below use them.\n\n- A function $P$ that assigns a matrix $P(A,B)$ to two matrices $A,B$. It is called the stored product.\n- A function $v$ that assigns a point $v(A,x,t)$ to a matrix $A$ and two points $x,t$.\n- A function that assigns a point $k_R$ to a matrix $R$.\n- Functions that assign to a matrix $R$ and a point $t$ a matrix $E_{R,t}$ and a map $H_{R,t}$ from matrices to matrices.\n\nThe values depend only on the arguments as sets and points. So they are the same whenever the same matrix occurs again, in the same round or in a later one.\n\n**Rounds.** Put $I_0=\\{0\\}$ and $\\mathcal A_0=\\{O,G\\}$. For $0\\le r<n$ write $I=I_r$ and $\\mathcal A=\\mathcal A_r$. The sets $I_{r+1}$ and $\\mathcal A_{r+1}$ consist of the elements of $I$ and $\\mathcal A$ together with the points and matrices that the following rules *add*. For each $r<n$ all conditions in the rules must hold.\n\n1. *Calculation.*\n\n    - Add $D_x$ for every $x\\in I$. Add $\\overline A$, $A\\cap B$, $A^{\\mathsf T}$ and $P(A,B)$ for all $A,B\\in\\mathcal A$.\n    - For all $A,B\\in\\mathcal A$ and $x,y\\in I$ it is required that $P(A,B)(x,y)=1$ if and only if there is $z\\in X$ with $A(x,z)=B(z,y)=1$. If there is such a $z$, add the least one.\n    - For every nonempty $A\\in\\mathcal A$ add both coordinates of the lexicographically first pair in $A$.\n    - For all $A\\in\\mathcal A$ and $x\\in I$ such that $A(x,y)=1$ for some $y$, add the least such $y$.\n\n2. *Repetition of a row.* For all $A\\in\\mathcal A$ and $x,t\\in I$ put $v=v(A,x,t)$. It is required that $v>t$ and that $G(v,y)=A(x,y)$ for all $y\\in[0,t]$. Add $v$.\n\n3. *Copies.* For every $R\\in\\mathcal A$ it is required that $k_R>0$. Add $k_R$. For every $R\\in\\mathcal A$ and $t\\in I$ write $k=k_R$, $E=E_{R,t}$ and $H=H_{R,t}$. Add $E$, and add $H(A)$ for all $A\\in\\mathcal A$. The following is required.\n\n    - For every $x\\in I\\cup\\{k\\}$ there is exactly one $y\\in X$ with $E(x,y)=1$. Call it $e(x)$ and add it.\n    - On $I\\cup\\{k\\}$ the function $e$ is strictly increasing, $e(x)=x$ for all $x<k$, and $e(k)>k$ and $e(k)>t$.\n    - $H(R)$ and $R$ have the same elements in $[0,t]\\times[0,t]$, and $H(O)=O$.\n    - $H(D_x)=D_{e(x)}$ for all $x\\in I$ with $D_x\\in\\mathcal A$ and $e(x)\\in I$.\n    - $H(\\overline A)=\\overline{H(A)}$ for all $A\\in\\mathcal A$ with $\\overline A,H(A)\\in\\mathcal A$, and $H(A^{\\mathsf T})=H(A)^{\\mathsf T}$ for all $A\\in\\mathcal A$ with $A^{\\mathsf T},H(A)\\in\\mathcal A$.\n    - For all $A,B\\in\\mathcal A$ with $H(A),H(B)\\in\\mathcal A$: if $A\\cap B\\in\\mathcal A$, then $H(A\\cap B)=H(A)\\cap H(B)$. If $P(A,B)\\in\\mathcal A$, then $H(P(A,B))=P(H(A),H(B))$.\n\n**Principle BM.** For every $n\\ge1$ there is a board of depth $n$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/rw/replay-windows/precursors/woodin-matrix-copies.md#1-the-finite-question",
+  "principles/bm.md",
+  "results/rw/replay-windows/precursors/check-woodin-matrix.py"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "A draft argues that one may add the bound $|X|\\le b_{n+1}$, where $b_0=4$ and $b_{i+1}=100(b_i+1)^6$; with this bound the statement is $\\Pi^0_1$.",
+  "lower": {
+   "class": "Pi^0_1",
+   "over": "PA",
+   "source": [
+    "results/rw/replay-windows/precursors/woodin-matrix-copies.md#8-arithmetic-calibration"
+   ]
+  },
+  "source": []
+ },
+ "nature": "model-fragment construction",
+ "defined_terms": [
+  {
+   "term": "matrix",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "board of depth n",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "stored product",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "Woodin cardinal",
+   "in_statement": false,
+   "page": "definitions/woodin.md"
+  },
+  {
+   "term": "semi-weak Vopěnka principle for classes",
+   "in_statement": false,
+   "page": "definitions/ord-is-woodin.md"
+  },
+  {
+   "term": "Gödel–Bernays set theory with global choice",
+   "in_statement": false,
+   "page": null
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with one Woodin cardinal proves BM.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "",
+   "at": "w",
+   "sources": [
+    "results/rw/replay-windows/precursors/woodin-matrix-copies.md#4-why-the-copies-exist",
+    "principles/bm.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "PA proves that BM is equivalent to the consistency of Gödel–Bernays set theory with global choice and the semi-weak Vopěnka principle for classes. This does not give the consistency of ZFC with a Woodin cardinal.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Wilson's published theorem that the semi-weak Vopěnka principle for classes is equivalent to the statement that the class of all ordinals is Woodin.",
+   "at": null,
+   "sources": [
+    "results/rw/replay-windows/precursors/woodin-matrix-copies.md#8-arithmetic-calibration",
+    "principles/bm.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "BM implies the consistency of ZFC. So ZFC does not prove BM if ZFC is consistent.",
+   "base_theory": null,
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The equivalence of BM with the consistency of the class theory above, which is a draft.",
+   "at": null,
+   "sources": [
+    "results/rw/replay-windows/precursors/woodin-matrix-copies.md#9-deletions-comparisons-and-what-remains-open"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "What is the strength of BM if rule 2 is required only for the rows of the matrices $E_{R,t}$ and their Boolean combinations?",
+   "at": null,
+   "sources": [
+    "results/rw/replay-windows/precursors/woodin-matrix-copies.md#9-deletions-comparisons-and-what-remains-open",
+    "principles/bm.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "RW",
+   "relation": "a later principle of the same investigation; no reduction between it and BM is claimed in either direction",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/bm.md",
+    "results/rw/replay-windows/precursors/README.md"
+   ]
+  }
+ ],
+ "history_md": "The source is the description of Woodin cardinals by predicates: for a given predicate, one critical point works up to every height below the cardinal. The construction writes predicates as Boolean matrices. For each matrix $R$ there is one point $k_R$, and it must work for every $t$. The experiment asked whether an ordinary algebra could carry this strength through its maps to itself. The project later [stopped this line](results/rw/replay-windows/precursors/README.md), because the graph has to supply representatives for predicates and their products, which comes too close to building a piece of a model of set theory. BM was not refuted.",
+ "repo_path": "principles/bm.md",
+ "source_line": "",
+ "reference": null,
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "An equation for a copy is tested when the value and the images of the arguments are already present at the start of the round.",
+  "The source gives a bound on the size and calls it redundant. It is not part of the statement here, because that needs an argument."
+ ]
+}

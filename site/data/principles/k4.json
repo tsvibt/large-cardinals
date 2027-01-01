@@ -1,0 +1,194 @@
+{
+ "code": "K4",
+ "name": "Four nested independent sets",
+ "kind": "literature",
+ "family": null,
+ "buttons": [
+  {
+   "code": "FR",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "SR",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "IC",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "IM",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "KG",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "UK",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  }
+ ],
+ "statement_md": "Let $T(1)=2$ and $T(j+1)=2^{T(j)}$, so that $T(j)$ is a tower of $j$ twos. For a set $S$ of $k$-tuples of integers let $\\operatorname{fld}(S)$ be the set of all integers that are a coordinate of a member of $S$.\n\n**Graphs.** Let $k,t\\ge1$ and $V=\\{0,\\ldots,t\\}^k$. A *positive regressive digraph* on $V$ is a set $E\\subseteq V\\times V$ of edges such that every edge $(x,y)\\in E$ satisfies $\\min x>0$ and $\\max x>\\max y$. A set $S\\subseteq V$ is *independent* if there is no edge $(x,y)\\in E$ with $x,y\\in S$.\n\n**Principle K4.** For every integer $k\\ge1$, every integer $t>T(8k)$ and every positive regressive digraph $E$ on $V=\\{0,\\ldots,t\\}^k$ there are independent sets $S_1\\subseteq S_2\\subseteq S_3\\subseteq S_4\\subseteq V$ with these three properties.\n\n1. The set $\\operatorname{fld}(S_1)$ has exactly $k$ positive elements.\n2. For $i=1,2,3$ and every $x\\in\\operatorname{fld}(S_i)^k\\setminus S_i$ there is $y\\in S_{i+1}$ with $(x,y)\\in E$.\n3. For all integers $0\\le x<y_1<\\cdots<y_k\\le t$: if\n\n    $$\n    \\begin{aligned}\n    (y_1,\\ldots,y_k)&\\in S_1,\\\\\n    (x,y_1,\\ldots,y_{k-1})&\\in S_2,\n    \\end{aligned}\n    $$\n\n    then $(x,y_2,\\ldots,y_k)\\in S_2$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "towers"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_1",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "positive regressive digraph",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "independent",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "stationary Ramsey scheme (SRP)",
+   "in_statement": false,
+   "page": "definitions/stationary-ramsey-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "K4 is equivalent to the consistency of SRP.",
+   "base_theory": "SEFA",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": "srp",
+   "sources": [
+    "towers",
+    "literature/finitary-literature.md#shifts-kernels-and-invariant-choice",
+    "literature/finitary-search.md#four-other-finite-tests"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with the single axiom that for every $k$ some limit ordinal has the stationary Ramsey property for $k$-element sets proves K4.",
+   "base_theory": "ZFC",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "towers"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "FR",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "valleys",
+    "towers"
+   ]
+  },
+  {
+   "code": "SR",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "richness",
+    "towers"
+   ]
+  },
+  {
+   "code": "IC",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fic24",
+    "towers"
+   ]
+  },
+  {
+   "code": "IM",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fic23",
+    "towers"
+   ]
+  },
+  {
+   "code": "KG",
+   "relation": "also asks for nested finite stages with obligations between them, and uses a shift where K4 has condition 3",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fGames",
+    "towers"
+   ]
+  },
+  {
+   "code": "UK",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fKernel",
+    "towers"
+   ]
+  },
+  {
+   "code": "US",
+   "relation": "was announced at the same strength, but with its printed definition it has an elementary proof",
+   "over": "",
+   "how": null,
+   "sources": [
+    "fReduce",
+    "towers"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman posted this statement to the Foundations of Mathematics list in April 2010, in a series on towers of kernels in directed graphs. The posting states it in two forms with the same bound, one with an upper shift property of the first two sets and one with the increasing property. K4 is the second form, which needs no shift.",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, Kernel Tower Theory 3, FOM posting 409, 5 April 2010, Proposition 6.1 (increasing property) and Theorem 6.5",
+ "reference": "towers",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

@@ -1,0 +1,168 @@
+{
+ "code": "BJ",
+ "name": "Blocks of copying jumps",
+ "kind": "ours",
+ "family": "UNF",
+ "buttons": [
+  {
+   "code": "UNF",
+   "reason": "variant"
+  },
+  {
+   "code": "JI",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Jumps.** Let $X$ be a finite set with a strict linear order $<$; its elements are called *points*. A *jump* on $X$ is a strictly increasing map $f$ from an initial segment $\\{x\\in X:x\\le A_f\\}$ to $X$, where $A_f\\in X$, with this property: $f$ moves some point, and the least point $c_f$ with $f(c_f)\\ne c_f$ satisfies $f(c_f)>A_f$. Put $B_f=f(A_f)$.\n\n**Systems of jumps.** A *finite system of jumps* on $X$ is a finite set $J$ of labels together with a jump for each label. The jump of the label $f$ is also written $f$, and different labels may have the same jump. For all labels $f,g$ with $B_g<A_f$, and for no other pairs, a label $f*g$ in $J$ is given. These products satisfy four laws, for all labels $f,g,g',r$.\n\n1. If $B_g<A_f$ and $h=f*g$, then\n\n    $$\n    \\begin{aligned}\n    &c_h=f(c_g),\\quad A_h=f(A_g),\\quad B_h=f(B_g),\\\\\n    &h(f(x))=f(g(x))\\quad\\text{for all points }x\\le A_g.\n    \\end{aligned}\n    $$\n\n2. If $B_g<A_f$, $B_{g'}<A_f$ and $f*g=f*g'$, then $g=g'$.\n3. If $B_g<c_f$, then $f*g=g$.\n4. If $B_r<A_g$ and $B_g<A_f$, then $f*(g*r)=(f*g)*(f*r)$.\n\n**Playing blocks.** Let $h\\ge1$ and let a finite system of jumps on $X$ be given. A *list* is a sequence $S=(S[0],\\dots,S[h])$ of points with $S[0]<\\cdots<S[h]$. If $f$ is a label with $S[h]<A_f$, then the image of $S$ under $f$ is the list $(f(S[0]),\\dots,f(S[h]))$.\n\nA *play of $h$ blocks* consists of a first list $S$, whose entry $S[0]$ is the least point of $X$, and of labels $f_{p,r}$ for $1\\le p\\le h$ and $0\\le r\\le h$. The labels $f_{p,0},f_{p,1},\\dots,f_{p,h}$ form block $p$. The labels are used one after the other, block $1$ first and block $h$ last, and in each block in the order $r=0,1,\\dots,h$. The *current list* is $S$ at the start. After the use of a label it is replaced by its image under this label. When $f=f_{p,r}$ is used and $S$ is the current list, the following must hold.\n\n- $A_f>S[h]$, and $A_f>A_g$ and $A_f>B_g$ for every label $g$ used earlier in the play.\n- If $r=0$ and $p=1$, then $c_f=S[0]$.\n- If $r=0$ and $p\\ge2$, then $c_f=A_g$ for $g=f_{p-1,0}$, the first label of the preceding block.\n- If $r\\ge1$, then $c_f=S[r]$.\n\n**Principle BJ.** For every integer $h\\ge1$ there are a finite linearly ordered set $X$ and a finite system of jumps on $X$ that has a play of $h$ blocks.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/supercompact/exact-and-cover/Block-jumps.md#1-the-rule",
+  "principles/bj.md"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "jump",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "system of jumps",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "list",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "play of $h$ blocks",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "ZF and ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "Vopěnka cardinal",
+   "in_statement": false,
+   "page": "definitions/vopenka.md"
+  },
+  {
+   "term": "supercompact cardinal",
+   "in_statement": false,
+   "page": "definitions/supercompact.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with the axiom that for every $n\\ge1$ some uncountable cardinal $\\kappa$ satisfies $H_n(\\kappa)$ proves BJ. Here $H_1(\\kappa)$ says that $\\kappa$ is supercompact. $H_{n+1}(\\kappa)$ says that for each $\\theta>\\kappa$ there are $\\lambda$, a normal fine $\\kappa$-complete ultrafilter $U$ on $P_\\kappa\\lambda$ and an ordinal $\\eta>\\theta$ with $|V_{\\eta+\\omega}|\\le\\lambda$ such that $\\eta\\in j_U(\\{\\alpha<\\kappa:H_n(\\alpha)\\})$, where $j_U$ is the ultrapower embedding given by $U$.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6)",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/Block-jumps.md#2-a-sufficient-hypothesis-stated-in-terms-of-supercompactness-measures",
+    "reviews/2026-12-31-claude-bj-upper-vopenka-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with one Vopěnka cardinal proves BJ. The proof goes through the hypothesis above, which holds in the rank at that cardinal.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6)",
+   "assumes": "A published theorem of Hamkins (arXiv 1606.03778, Theorem 8).",
+   "at": "v",
+   "sources": [
+    "results/supercompact/exact-and-cover/Block-jumps.md#2-a-sufficient-hypothesis-stated-in-terms-of-supercompactness-measures",
+    "reviews/2026-12-31-claude-bj-upper-vopenka-summary.md"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "Does ZFC with one supercompact cardinal prove BJ?",
+   "at": "s",
+   "sources": [
+    "results/supercompact/exact-and-cover/Block-jumps.md#3-cuts-and-the-link-to-the-lower-bound-project",
+    "principles/bj.md"
+   ]
+  },
+  {
+   "text": "Is there any lower bound for the strength of BJ?",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/Block-jumps.md#3-cuts-and-the-link-to-the-lower-bound-project",
+    "principles/bj.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "UNF",
+   "relation": "uses the same copying laws and asks for unique roots and a jump at every earlier point; BJ is not claimed to imply it",
+   "over": "",
+   "how": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/Block-jumps.md",
+    "principles/bj.md"
+   ]
+  },
+  {
+   "code": "JI",
+   "relation": "uses the same copying laws for one infinite system on the natural numbers; the sources do not compare it with BJ",
+   "over": "",
+   "how": null,
+   "sources": [
+    "results/program/quantifier-tradeoffs/Jumps.md"
+   ]
+  },
+  {
+   "code": "EC",
+   "relation": "the principle to which BJ was written as an algebraic alternative; no implication is claimed",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/bj.md",
+    "results/supercompact/exact-and-cover/Block-jumps.md"
+   ]
+  }
+ ],
+ "history_md": "BJ uses the copying jumps of [UNF](principles/unf.md). It drops the demand for unique roots and asks only for selected jumps in a fixed order. It was written as an algebraic alternative to [Exact and Cover](principles/ec.md), because it allows no arbitrary test. The model is a run of supercompactness embeddings, each taken inside the target of the one before.",
+ "repo_path": "principles/bj.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "Blocks of copying jumps, upper bounds",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-bj-upper-vopenka-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The source says that domains end above “all earlier designated endpoints”. It does not say whether the endpoints of the images are meant as well. Both kinds are included here. With the domains alone the principle would be weaker, and the two upper bounds would still hold for it."
+ ]
+}

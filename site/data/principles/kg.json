@@ -1,0 +1,236 @@
+{
+ "code": "KG",
+ "name": "Kernels in finite games",
+ "kind": "literature",
+ "family": null,
+ "buttons": [
+  {
+   "code": "FR",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "K4",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "SR",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "IC",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "IM",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "UK",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  }
+ ],
+ "statement_md": "Two $m$-tuples $u,v$ of rational numbers are *order equivalent* if, for all $i,j\\le m$, $u_i<u_j$ holds exactly when $v_i<v_j$ holds. The *upper shift* $\\operatorname{ush}(x)$ of a tuple $x$ of rational numbers is obtained by adding $1$ to every coordinate that is at least $0$ and leaving the negative coordinates as they are.\n\n**Games.** Let $k\\ge1$. A relation $R\\subseteq\\mathbb Q^k\\times\\mathbb Q^k$ is *downward* if $x\\mathrel R y$ implies $\\max x>\\max y$. It is *order invariant* if, when its members are read as $2k$-tuples, every $2k$-tuple of rational numbers that is order equivalent to a member of $R$ is in $R$. For a finite set $A\\subseteq\\mathbb Q^k$ consider this game. The first player plays any element of $A$. Then the players alternate, and each must answer the last move $x$ with some $y\\in A$ such that $x\\mathrel R y$. A player who cannot move loses. If $R$ is downward, every play is finite.\n\n**Winning sets.** The *winning set* $W(A)$ is the set of winning moves of this game. It is the unique set $W\\subseteq A$ such that, for every $x\\in A$,\n\n$$\nx\\in W\\iff\\text{no }y\\in W\\text{ has }x\\mathrel R y.\n$$\n\n**Principle KG.** For all integers $k,r\\ge1$ and every downward order invariant relation $R\\subseteq\\mathbb Q^k\\times\\mathbb Q^k$ there are finite sets $A_1,\\ldots,A_r\\subseteq\\mathbb Q^k$ such that for every $i$ with $1\\le i<r$\n\n1. every $k$-tuple whose coordinates are all $0$ or coordinates of members of $A_i$ is in $A_{i+1}$;\n2. for every $x\\in W(A_i)$, both $x$ and $\\operatorname{ush}(x)$ are in $W(A_{i+1})$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "fGames"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": {
+   "class": "Pi^0_1",
+   "over": "EFA",
+   "source": [
+    "fGames"
+   ]
+  },
+  "source": [
+   "fGames"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "order invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "downward",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "upper shift",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "winning set",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "stationary Ramsey scheme (SRP)",
+   "in_statement": false,
+   "page": "definitions/stationary-ramsey-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "KG is equivalent to the consistency of SRP.",
+   "base_theory": "EFA",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": "srp",
+   "sources": [
+    "fGames",
+    "literature/finitary-literature.md#shifts-kernels-and-invariant-choice"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": false,
+   "claim": "KG stays equivalent to the consistency of SRP if $k$ is fixed at any particular sufficiently large value, and also if instead $r$ is fixed at any particular sufficiently large value.",
+   "base_theory": "EFA",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": "srp",
+   "sources": [
+    "fGames"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with the single axiom that for every $k$ some limit ordinal has the stationary Ramsey property for $k$-element sets proves KG.",
+   "base_theory": "ZFC",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "fGames"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "text": "The posting says that every downward game on $\\mathbb Q^k$ terminates. This is false on the whole space, since maxima can decrease forever through the rational numbers. KG uses only games on finite sets, and these do terminate.",
+   "kind": "counterexample to the printed text",
+   "sources": [
+    "fGames",
+    "literature/finitary-literature.md#shifts-kernels-and-invariant-choice"
+   ]
+  }
+ ],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "FR",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "valleys",
+    "fGames"
+   ]
+  },
+  {
+   "code": "K4",
+   "relation": "also asks for nested finite stages with obligations between them, on tuples of natural numbers and without a shift",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "towers",
+    "fGames"
+   ]
+  },
+  {
+   "code": "SR",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "richness",
+    "fGames"
+   ]
+  },
+  {
+   "code": "IC",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fic24",
+    "fGames"
+   ]
+  },
+  {
+   "code": "IM",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fic23",
+    "fGames"
+   ]
+  },
+  {
+   "code": "UK",
+   "relation": "is reported at the same strength, the consistency of SRP",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fKernel",
+    "fGames"
+   ]
+  },
+  {
+   "code": "US",
+   "relation": "was announced at the same strength, but with its printed definition it has an elementary proof",
+   "over": "",
+   "how": null,
+   "sources": [
+    "fReduce",
+    "fGames"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman posted this statement to the Foundations of Mathematics list in June 2010, as the fifth in a series on finite games. The winning set of a game that always ends is the kernel of its graph: an independent set that every other vertex can enter in one step. The posting also gives an infinite form and a form with an explicit bound on the numbers used.",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, Finite Games and Incompleteness 5, FOM posting 433, 27 June 2010, Proposition 5.1 and Theorem 5.3",
+ "reference": "fGames",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The source does not exclude empty sets, and neither does the statement."
+ ]
+}

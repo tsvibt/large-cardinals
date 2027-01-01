@@ -1,0 +1,140 @@
+{
+ "code": "L2",
+ "name": "Periods of rows one and two",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Laver tables.** For every integer $n\\ge1$ there is exactly one binary operation $*$ on the set $\\{1,2,\\ldots,2^n\\}$ such that, for all $a,b,c$ in this set,\n\n$$\n\\begin{aligned}\n&a*1=a+1\\ \\text{ if }a<2^n,\\qquad 2^n*1=1,\\\\\n&a*(b*c)=(a*b)*(a*c).\n\\end{aligned}\n$$\n\nThe set with this operation is the *Laver table of level $n$*, written $A_n$.\n\n**Periods.** *Row* $a$ of $A_n$ is the sequence $a*1,\\,a*2,\\,\\ldots,\\,a*2^n$. Its *period* $p_n(a)$ is the least integer $p\\ge1$ such that $a*b=a*c$ for all $b,c\\in\\{1,\\ldots,2^n\\}$ with $b\\equiv c\\pmod p$.\n\n**Principle L2.** For every integer $n\\ge1$,\n\n$$\np_n(1)\\le p_n(2).\n$$\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "periodOrder",
+  "principles/l2.md#statement",
+  "results/laver/period-inequality-machine/laver_pair.md#the-finite-statement-and-the-reduction",
+  "principles/lt.md#definitions"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_1",
+  "text": "",
+  "lower": null,
+  "source": [
+   "principles/l2.md"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "Laver table",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "level",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "row",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "period",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "$n$-huge cardinal",
+   "in_statement": false,
+   "page": "definitions/n-huge.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "If for every natural number $n$ there is an $n$-huge cardinal, then L2 holds. The author of the question calls this a known consequence. No proof and no reference is given there.",
+   "base_theory": null,
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "remark": "No proof of it was found in the sources read here.",
+   "at": "hall",
+   "sources": [
+    "periodOrder"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "Is there a proof of L2 without large cardinals?",
+   "at": null,
+   "sources": [
+    "periodOrder",
+    "principles/l2.md"
+   ]
+  },
+  {
+   "text": "Is L2 independent of ZFC? No lower bound on its strength is known here.",
+   "at": null,
+   "sources": [
+    "results/laver/period-inequality-machine/laver_pair.md",
+    "principles/l2.md"
+   ]
+  },
+  {
+   "text": "Does L2 imply the consistency of ZFC over PA? This would suffice for independence, if L2 is true and ZFC is consistent.",
+   "at": null,
+   "sources": [
+    "results/laver/period-inequality-machine/laver_pair.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "LT",
+   "relation": "does not follow from L2 over PA, if L2 is true; the argument is a draft and uses Hu's preprint",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/laver/period-inequality-machine/laver_pair.md",
+    "principles/l2.md"
+   ]
+  },
+  {
+   "code": "ND",
+   "relation": "asks about the period of row 1 for tables of every size",
+   "over": "",
+   "how": null,
+   "sources": [
+    "literature/finitary-search.md#a-finite-variant-for-arbitrary-table-sizes"
+   ]
+  }
+ ],
+ "history_md": "Volynkin asked on MathOverflow in December 2026 whether any unprovability result is known for this inequality. The question says that it follows from the existence of $n$-huge cardinals for every $n$. L2 varies the [Laver period statement](principles/lt.md): it compares two rows at the same level, where LT follows one row through all levels. This project took it up while looking for short universal laws that a small machine can search. A draft gives a Turing machine with 66 states that, started on a blank tape, halts exactly if L2 fails.",
+ "repo_path": "principles/l2.md",
+ "source_line": "Dmitriy Volynkin, Are there any unprovability results for inequality between Laver table periods?, 2026, question 519793 on MathOverflow",
+ "reference": "periodOrder",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

@@ -1,0 +1,100 @@
+{
+ "code": "IS",
+ "name": "Internal upper shift",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Notation.** Let $\\mathbb Q$ be the set of rationals and $k\\ge1$. Two tuples $u,v$ of rationals of the same length are *order equivalent* if, for all $i,j$, $u_i<u_j$ holds exactly when $v_i<v_j$ holds. For $x\\in\\mathbb Q^k$ let $\\max x$ be its largest coordinate.\n\n**Relations.** A relation $R\\subseteq\\mathbb Q^k\\times\\mathbb Q^k$ is regarded as a subset of $\\mathbb Q^{2k}$. It is *order invariant* if, whenever $u,v\\in\\mathbb Q^{2k}$ are order equivalent, $u\\in R$ holds exactly when $v\\in R$ holds. It is *strictly dominating* if $R(x,y)$ implies $\\max x<\\max y$. For $A\\subseteq\\mathbb Q^k$ let $R[A]$ be the set of all $y\\in\\mathbb Q^k$ such that $R(x,y)$ for some $x\\in A$.\n\n**Sets.** Let $A\\subseteq\\mathbb Q^k$.\n\n- $\\operatorname{fld}(A)$ is the set of all coordinates of elements of $A$.\n- $\\operatorname{cube}(A,0)=B^k$, where $B=\\operatorname{fld}(A)\\cup\\{0\\}$. This is the least $k$-dimensional cube that contains $A$ and has $0$ in its side.\n- $\\operatorname{us}(A)$, the *upper shift* of $A$, is the set of all tuples obtained from elements of $A$ by adding $1$ to every nonnegative coordinate and leaving the negative coordinates unchanged.\n- For $x\\in\\mathbb Q$, the *lower cross section* of $A$ at $x$ is\n\n    $$\n    \\begin{aligned}\n    \\operatorname{LCS}(A,x)=\\{y\\in\\mathbb Q^{k-1}:\\ &\\max y\\le x,\\\\\n    &(x,y)\\in A\\}.\n    \\end{aligned}\n    $$\n\n**Principle IS.** For every $k\\ge1$ and every strictly dominating, order invariant $R\\subseteq\\mathbb Q^k\\times\\mathbb Q^k$ there are finite sets $A_1\\subseteq A_2\\subseteq\\cdots\\subseteq A_k\\subseteq\\mathbb Q^k$ such that, for every $i$ with $1\\le i\\le k-2$:\n\n1. for every $x\\in\\mathbb Q^k$ with $x_1\\le x_2\\le\\cdots\\le x_k$, $x\\in A_i$ holds exactly when $x\\in\\operatorname{cube}(A_i,0)$ and $x\\notin R[A_{i+1}]$;\n2. $\\operatorname{us}(A_i)\\subseteq A_{i+1}$;\n3. for every $x\\in\\operatorname{fld}(A_i)$ there is $y\\in\\operatorname{fld}(A_{i+1})$ with\n\n    $$\n    \\begin{aligned}\n    &\\operatorname{LCS}(\\operatorname{us}(A_{i+2}),x)\\\\\n    &\\qquad=\\operatorname{LCS}(A_{i+2},y).\n    \\end{aligned}\n    $$\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "sections",
+  "sectionsFix",
+  "literature/finitary-search.md#the-posted-correction-still-fails"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "A second printed form bounds all numerators and denominators by $(8k)!$ and is then $\\Pi^0_1$.",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "order invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "strictly dominating",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "upper shift",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "lower cross section",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "scheme of all finite degrees of hugeness",
+   "in_statement": false,
+   "page": "definitions/finite-hugeness-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [],
+ "problems": [
+  {
+   "text": "The corrected statement fails for $k=5$ and $R$ empty. Condition 1 then puts into $A_i$, for $i=1,2,3$, every nondecreasing tuple over $\\operatorname{fld}(A_i)\\cup\\{0\\}$, so all constant tuples. In particular $0\\in\\operatorname{fld}(A_1)$. Apply condition 3 with $i=1$ and $x=0$. No element of $\\operatorname{us}(A_3)$ has first coordinate $0$, so the left side is empty. For every $y\\in\\operatorname{fld}(A_2)$ the constant tuple with value $y$ lies in $A_3$, so the right side is not empty. The same argument refutes the form with bounded numerators and denominators. So the statement given here, which is the printed one with the author's correction, is false.",
+   "kind": "counterexample to the printed text",
+   "sources": [
+    "literature/finitary-search.md#the-posted-correction-still-fails",
+    "sections",
+    "sectionsFix"
+   ]
+  }
+ ],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "WA",
+   "relation": "comes from the same series of postings; it was announced at the higher level of rank-into-rank axioms",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "wild",
+    "literature/finitary-search.md#checking-the-highest-claims-against-their-rules"
+   ]
+  },
+  {
+   "code": "LC",
+   "relation": "a later posting with the same announced target; it tests tuples with distinct entries",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "chains",
+    "literature/finitary-search.md#other-quick-checks"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman posted this statement to the FOM mailing list in October 2009, as a finite form of a statement about infinite sets of rational tuples. The first posting tested only tuples with distinct coordinates. On 6 October 2009 he replaced them by nondecreasing tuples, and this is the form given here. The first posting announces that the statement, as first printed, is equivalent, over $\\mathsf{WKL}_0$, to the consistency of ZFC with a separate axiom \"there is a $k$-huge cardinal\" for each standard positive integer $k$. No proof is printed in the postings. A check in this repository found a counterexample to the corrected form. See [the notes on printed rules](literature/finitary-search.md).\n",
+ "repo_path": null,
+ "source_line": "Harvey Friedman, Upper Shift Fixed Points and Large Cardinals, FOM posting 367, 3 October 2009, section 4, with the correction in FOM posting 368, 6 October 2009",
+ "reference": "sections",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The image of a set under a relation is not defined in the posting. The usual definition is used, which the author prints elsewhere."
+ ]
+}

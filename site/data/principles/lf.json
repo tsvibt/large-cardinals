@@ -1,0 +1,88 @@
+{
+ "code": "LF",
+ "name": "Where does the period mass go?",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Laver tables.** For every integer $n\\ge1$ there is exactly one binary operation $*$ on the set $\\{1,2,\\ldots,2^n\\}$ such that, for all $a,b,c$ in this set,\n\n$$\n\\begin{aligned}\n&a*1=a+1\\ \\text{ if }a<2^n,\\qquad 2^n*1=1,\\\\\n&a*(b*c)=(a*b)*(a*c).\n\\end{aligned}\n$$\n\nThe set with this operation is the *Laver table of level $n$*, written $A_n$.\n\n**Periods.** *Row* $a$ of $A_n$ is the sequence $a*1,\\,a*2,\\,\\ldots,\\,a*2^n$. Its *period* $p_n(a)$ is the least integer $p\\ge1$ such that $a*b=a*c$ for all $b,c\\in\\{1,\\ldots,2^n\\}$ with $b\\equiv c\\pmod p$.\n\n**Frequencies.** Every period is a power of two. For $0\\le k\\le n$ let $N_k(n)$ be the number of $a\\in\\{1,\\ldots,2^n\\}$ with $p_n(a)=2^k$, and let $\\omega_k(n)=N_k(n)/2^n$. For every $k\\ge0$ the limit $\\omega_k=\\lim_{n\\to\\infty}\\omega_k(n)$ exists.\n\n**Principle LF.** The limits add up to one:\n\n$$\n\\sum_{k=0}^{\\infty}\\omega_k=1.\n$$\n\nIn terms of finite counts this says: for every integer $d\\ge1$ there are integers $K\\ge0$ and $n_0\\ge1$ such that, for every $n\\ge n_0$, at most $2^n/d$ of the elements $a\\in\\{1,\\ldots,2^n\\}$ have $p_n(a)>2^K$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "biane",
+  "literature/finitary-literature.md#laver-tables"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_3",
+  "text": "The class is counted for the form with finite counts.",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "Laver table",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "level",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "row",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "period",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "frequency",
+   "in_statement": true,
+   "page": null
+  }
+ ],
+ "bounds": [],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "Is $\\sum_k\\omega_k=1$? Biane gives a heuristic reason for it: few rows should double their period at each step.",
+   "at": null,
+   "sources": [
+    "biane",
+    "literature/finitary-literature.md#laver-tables"
+   ]
+  },
+  {
+   "text": "Is $\\omega_k>0$ for some $k$? Biane's proof that the limits exist does not exclude that all of them are zero.",
+   "at": null,
+   "sources": [
+    "biane"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "LT",
+   "relation": "fixes row 1 and lets the level grow, where LF looks at all rows of one level",
+   "over": "",
+   "how": null,
+   "sources": [
+    "literature/finitary-literature.md#laver-tables",
+    "principles/lt.md"
+   ]
+  }
+ ],
+ "history_md": "Biane asked what the Laver tables look like from far away. He proved that the share of rows with a given period converges as the level grows, and that the shares for periods 1 and 2 tend to zero. He gives heuristic and numerical reasons for the limits to add up to one, so that they would define a probability distribution, and calls the description of this distribution an open question. The form with finite counts is a restatement made by this project.",
+ "repo_path": null,
+ "source_line": "Philippe Biane, Laver tables and combinatorics, 2019, Séminaire Lotharingien de Combinatoire 80, section 8",
+ "reference": "biane",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

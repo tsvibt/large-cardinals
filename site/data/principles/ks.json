@@ -1,0 +1,113 @@
+{
+ "code": "KS",
+ "name": "Regressive pairs",
+ "kind": "literature",
+ "family": "KM",
+ "buttons": [
+  {
+   "code": "KM",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Colorings.** For a set $X$ of natural numbers and an integer $d\\ge1$, let $[X]^d$ be the set of all subsets of $X$ with exactly $d$ elements. Let $\\mathbb N=\\{0,1,2,\\ldots\\}$. For a nonempty finite set $x$ of natural numbers let $\\min x$ be its least element. Let $C\\colon[X]^d\\to\\mathbb N$. A set $H\\subseteq X$ is *min-homogeneous* for $C$ if $C(x)=C(y)$ for all $x,y\\in[H]^d$ with $\\min x=\\min y$.\n\n[[differs]] **Principle KS.** For every integer $k\\ge1$ there is an integer $N\\ge1$ such that for every function $C\\colon[\\{1,\\ldots,N\\}]^2\\to\\mathbb N$ with $C(x)<\\min x$ for all $x$ there is a set $H\\subseteq\\{1,\\ldots,N\\}$ with exactly $k$ elements that is min-homogeneous for $C$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "kojman",
+  "literature/finitary-audit.md#what-shelah-contributes"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "min-homogeneous",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "$[X]^d$",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "primitive recursive function",
+   "in_statement": false,
+   "page": null
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC proves KS.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "at": "base",
+   "sources": [
+    "kojman",
+    "literature/finitary-audit.md#what-shelah-contributes"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "Let $\\nu(k)$ be the least $N$ that works for $k$. For every primitive recursive function $f$ we have $\\nu(k)>f(k)$ for all large $k$. This is a statement about growth; no consistency or reflection statement is derived from KS in the sources used here.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "kojman",
+    "literature/finitary-audit.md#what-shelah-contributes"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "KM",
+   "relation": "all arities, with colors up to and including the minimum",
+   "over": "",
+   "how": null,
+   "sources": [
+    "ram3",
+    "literature/finitary-audit.md#what-shelah-contributes"
+   ]
+  },
+  {
+   "code": "PH",
+   "relation": "homogeneous sets that are large compared with their least element, for all arities",
+   "over": "",
+   "how": null,
+   "sources": [
+    "phPaper",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  }
+ ],
+ "history_md": "The theorem and its growth rate are due to A. Kanamori and K. McAloon (1987), who proved the growth with methods of mathematical logic. M. Kojman and S. Shelah gave an elementary proof in *Regressive Ramsey numbers are Ackermannian*, Journal of Combinatorial Theory A 86 (1999). The unprovability in PA that they cite is for the statement with all arities. Kojman, Lee, Omri and Weiermann later studied how the growth changes when fewer colors are allowed.\n",
+ "repo_path": null,
+ "source_line": "Menachem Kojman and Saharon Shelah, Regressive Ramsey numbers are Ackermannian, 1999, Definition 1 and Theorem 2, parts (1) and (3), for pairs",
+ "reference": "kojman",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "confirmed against the source",
+ "readings_not_displayed": []
+}

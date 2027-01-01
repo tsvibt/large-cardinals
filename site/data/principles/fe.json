@@ -1,0 +1,187 @@
+{
+ "code": "FE",
+ "name": "Logarithmic set equation",
+ "kind": "literature",
+ "family": null,
+ "buttons": [
+  {
+   "code": "AP",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "BR",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  },
+  {
+   "code": "IX",
+   "reason": "same strength",
+   "how": "announced in the literature",
+   "checked": "announced"
+  }
+ ],
+ "statement_md": "**Setting.** Let $k,n\\ge1$ be integers and put $X=\\{1,\\ldots,n\\}^k$. For $x\\in X$ let $\\max(x)$ be the largest coordinate of $x$. Two vectors $u,v$ of positive integers with the same length $p$ have the same *order type* if, for all $1\\le i,j\\le p$, $u_i<u_j$ holds exactly when $v_i<v_j$ holds.\n\nLet $R\\subseteq X^3\\times X$, and read the elements of $X^3\\times X$ as vectors of length $4k$ with coordinates in $\\{1,\\ldots,n\\}$.\n\n- $R$ is *strictly dominating* if $(x_1,x_2,x_3,y)\\in R$ always implies $\\max(x_i)<\\max(y)$ for $i=1,2,3$.\n- $R$ is *order invariant* if, for any two vectors in $X^3\\times X$ of the same order type, either both belong to $R$ or neither does.\n\nFor $B\\subseteq X$ put\n\n$$\n\\begin{aligned}\nR\\langle B\\rangle=\\{y\\in X:{}&(x_1,x_2,x_3,y)\\in R\\\\\n&\\text{for some }x_1,x_2,x_3\\in B\\}.\n\\end{aligned}\n$$\n\nFor an integer $b\\ge2$ and $B\\subseteq X$ let $L_b(B)$ be the set of all vectors $(\\lfloor\\log_b x_1\\rfloor,\\ldots,\\lfloor\\log_b x_k\\rfloor)$ with $(x_1,\\ldots,x_k)\\in B$.\n\n**Principle FE.** For all integers $k,n\\ge1$ and $t\\ge(8k)!$ and every strictly dominating, order invariant $R\\subseteq X^3\\times X$ there is a set $A\\subseteq X$ with these two properties.\n\n1. $A\\cap R\\langle A\\rangle=\\emptyset$.\n2. With $A^-=A\\setminus\\{(t,\\ldots,t)\\}$, where $(t,\\ldots,t)$ has length $k$,\n\n    $$\n    L_{t+1}\\bigl(R\\langle R\\langle A^-\\rangle\\rangle\\bigr)=L_{t+1}\\bigl(R\\langle X\\setminus A\\rangle\\bigr).\n    $$\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "fEq",
+  "literature/finitary-literature.md#finite-equations-around-mahlo-cardinals"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_1",
+  "text": "",
+  "lower": null,
+  "source": [
+   "fEq"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "order type",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "order invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "strictly dominating",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "strongly n-Mahlo cardinal",
+   "in_statement": false,
+   "page": "definitions/mahlo.md"
+  },
+  {
+   "term": "MAH",
+   "in_statement": false,
+   "page": "definitions/mahlo.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": true,
+   "claim": "Over ACA, FE is equivalent to the consistency of MAH. Here MAH is ZFC with one axiom for each standard $n\\ge1$, saying that there is a strongly $n$-Mahlo cardinal.",
+   "base_theory": "ACA",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": "mahScheme",
+   "sources": [
+    "fEq",
+    "literature/finitary-literature.md#finite-equations-around-mahlo-cardinals",
+    "reviews/2026-12-31-claude-citation-check-c.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "EFA with the consistency of MAH proves FE.",
+   "base_theory": "EFA",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": "mahScheme",
+   "sources": [
+    "fEq"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with the single axiom that for every $n$ there is a strongly $n$-Mahlo cardinal proves FE.",
+   "base_theory": "RCA0",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "fEq"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "No consistent fragment of MAH that derives Zermelo set theory proves FE. In particular ZFC does not prove FE, if ZFC is consistent.",
+   "base_theory": "RCA0",
+   "how": "announced in the literature",
+   "checked": "announced",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "fEq"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "How far can the bound $(8k)!$ on $t$ be lowered so that FE keeps its announced strength over ACA?",
+   "at": null,
+   "sources": [
+    "fEq"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "AP",
+   "relation": "also announced to be equivalent to the consistency of MAH",
+   "over": "ACA",
+   "how": "announced in the literature",
+   "sources": [
+    "fPaths",
+    "literature/finitary-literature.md#finite-equations-around-mahlo-cardinals"
+   ]
+  },
+  {
+   "code": "BR",
+   "relation": "also announced to be equivalent to the consistency of MAH",
+   "over": "ACA",
+   "how": "announced in the literature",
+   "sources": [
+    "fBrt",
+    "literature/finitary-literature.md#finite-equations-around-mahlo-cardinals"
+   ]
+  },
+  {
+   "code": "IX",
+   "relation": "also announced to be equivalent to the consistency of MAH",
+   "over": "ACA",
+   "how": "announced in the literature",
+   "sources": [
+    "copies",
+    "literature/finitary-search.md#a-copy-that-avoids-one-number"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman stated FE as Proposition A in an abstract of 4 December 2005. He starts from the comparison of $L_{t+1}(R\\langle A\\setminus\\{(t,\\ldots,t)\\}\\rangle)$ with $L_{t+1}(X\\setminus A)$, which he says EFA can handle, and applies the image operation once more on both sides. The abstract also says that the same strength is kept if one removes from $A$ every vector that has $t$ as a coordinate. It lists three weaker forms, in which $n$ is tied to $t$. It contains no proofs.",
+ "repo_path": null,
+ "source_line": "Harvey Friedman, Π⁰₁ Incompleteness: finite set equations, abstract, 4 December 2005, Proposition A (section 1)",
+ "reference": "fEq",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "confirmed against the source",
+ "readings_not_displayed": [
+  "The source states strict domination for inputs of another length than it uses. It is read for the whole input."
+ ]
+}

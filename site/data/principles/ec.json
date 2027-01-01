@@ -1,0 +1,346 @@
+{
+ "code": "EC",
+ "name": "Rank Exact and Cover",
+ "kind": "ours",
+ "family": "EC",
+ "buttons": [
+  {
+   "code": "XM",
+   "reason": "variant"
+  },
+  {
+   "code": "CS",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Points.** Let $P=\\{0,\\ldots,N-1\\}$. Its elements are called points. For a nonempty set $S\\subseteq P$ and $p\\in S$ let $\\rho_S(p)$ be the number of elements of $S$ smaller than $p$. For $p\\notin S$ the rank $\\rho_S(p)$ is undefined.\n\n**Complexes.** A *complex* on $P$ is a finite set $K$ of nonempty finite sets, called *faces*. The elements of a face are called *vertices*. Every vertex is a nonempty subset of $P$, and every nonempty subset of a face is a face. A point $p$ is identified with the vertex $\\{p\\}$. The height of a face is $h(F)=\\max\\bigcup F$.\n\n**Relabelings.** A *relabeling* $e$ consists of a strictly increasing map $p\\mapsto e(p)$ from a set $D\\subseteq P$ of points to points, and an injective map $S\\mapsto eS$ from a set $W$ of nonempty subsets of $P$ to nonempty subsets of $P$, such that\n\n- $0\\in D$ and $e(0)=0$;\n- for $S\\in W$, $\\max S\\in D$ and $e(\\max S)=\\max(eS)$;\n- for $S\\in W$ and $p\\in D$, $p\\in S$ if and only if $e(p)\\in eS$. If $p\\in S$, then $\\rho_S(p)\\in D$ and $e(\\rho_S(p))=\\rho_{eS}(e(p))$.\n\nFor $F\\subseteq W$ write $eF=\\{eS:S\\in F\\}$.\n\n**Local colorings.** A map $c:K\\to P$ is a *local coloring* if for every face $F$ there are faces $G_1,\\ldots,G_m$ with $0\\le m\\le|F|$ and $h(G_i)<h(F)$ for all $i$, such that the following holds. Let $e$ be any relabeling with $F,G_1,\\ldots,G_m\\subseteq W$ for which $eF$ and all $eG_i$ are faces, and for which $c(G_i)\\in D$ and $e(c(G_i))=c(eG_i)$ for all $i$. Then $c(F)\\in D$ and $c(eF)\\le e(c(F))$.\n\n**Principle EC.** It has two versions, *Cover* and *Exact*. *Cover* says: for every integer $n\\ge2$ there are $N$, a complex $K$ on $P$, a set $H\\subseteq P$ with $2n+1$ elements, a set $T\\subseteq P$ and elements $x_0<x_1<\\cdots<x_b$ of $T$, where $a$ is the middle and $b$ the last element of $H$, such that $x_i=i$ for all $i<a$, $x_a\\ge|T|$, and the following three conditions hold. For $S\\subseteq\\{0,\\ldots,b\\}$ write $x[S]=\\{x_i:i\\in S\\}$.\n\n1. The points $p$ and $x_p$ for $p\\in H$, taken as vertices, and the vertices $T\\cap\\{0,\\ldots,x_p\\}$ for $p\\in H$ with $p\\ge a$, together form one face of $K$.\n2. For every face $F$ with $h(F)\\le b$ the set $xF=\\{x[S]:S\\in F\\}$ is a face. Every local coloring $c$ satisfies $c(F)\\le b$ and\n\n    $$\n    c(xF)=x_{c(F)}.\n    $$\n\n3. For every local coloring $c$ and every $d$ with $1\\le d\\le2n+1$, the sets $A\\subseteq H$ with $|A|=d$ and $a\\in A$ give at most $d$ different values $c(A)$ with $c(A)<\\min A$.\n\n*Exact* says: for every integer $n\\ge2$ there are such $N,K,H,T$ and $x_0<\\cdots<x_b$ that satisfy all these requirements and, in addition, $T=\\{x_0,\\ldots,x_b\\}$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/supercompact/exact-and-cover/Rank-Exact-Cover.md#1-complete-statement",
+  "principles/ec.md"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": [
+   "results/supercompact/exact-and-cover/Rank-Exact-Cover.md#1-complete-statement",
+   "principles/ec.md"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "relabeling",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "local coloring",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "complex",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "$n$-subtle cardinal",
+   "in_statement": false,
+   "page": "definitions/n-ineffable-and-n-subtle.md"
+  },
+  {
+   "term": "finite subtlety scheme",
+   "in_statement": false,
+   "page": "definitions/finite-subtlety-scheme.md"
+  },
+  {
+   "term": "all subtle degrees in one axiom",
+   "in_statement": false,
+   "page": "definitions/all-subtle-degrees.md"
+  },
+  {
+   "term": "supercompact cardinal",
+   "in_statement": false,
+   "page": "definitions/supercompact.md"
+  },
+  {
+   "term": "strongly compact cardinal",
+   "in_statement": false,
+   "page": "definitions/strongly-compact.md"
+  },
+  {
+   "term": "measurable cardinal",
+   "in_statement": false,
+   "page": "definitions/measurable.md"
+  },
+  {
+   "term": "reflection, consistency and soundness",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with the single axiom that for every positive integer $d$ there is a $d$-subtle cardinal proves both versions of EC. For each $n\\ge2$, one $(n+1)$-subtle cardinal suffices for the instance $n$.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "Published theorems of Baumgartner and of Erdős and Rado.",
+   "at": "usub",
+   "sources": [
+    "results/supercompact/exact-and-cover/Strength.md",
+    "reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md",
+    "principles/ec.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "Let $T$ be ZFC with a separate axiom for each standard $d\\ge1$ saying that there is a $d$-subtle cardinal. If every $\\Sigma^0_1$ sentence proved by $T$ is true, then both versions of EC hold.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "Published theorems of Baumgartner and of Erdős and Rado.",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/Strength.md#6-consequences-and-logical-accounting",
+    "reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md",
+    "principles/ec.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "Let $T$ be ZFC with a separate axiom for each standard $d\\ge1$ saying that there is a $d$-subtle cardinal. Over PA, if every $\\Sigma^0_1$ sentence proved by $T$ is true, then both versions of EC hold.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Published theorems of Baumgartner and of Erdős and Rado.",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/Strength.md#6-consequences-and-logical-accounting",
+    "reviews/2026-12-31-claude-ec-xm-friedman-lower-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "One $(n+1)$-subtle cardinal suffices for the instance $n$ of Exact even if every vertex $S$ must be separated, which means that the elements of $S$ below $|S|$ form an initial segment of the points.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "Published theorems of Baumgartner and of Erdős and Rado.",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/Strength.md",
+    "reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with one supercompact cardinal proves the version Exact. This older bound is replaced by the bounds from subtle cardinals.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "",
+   "at": "s",
+   "sources": [
+    "results/supercompact/exact-and-cover/Rank-Exact-Cover.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with one strongly compact cardinal proves the version Cover. This older bound is replaced by the bounds from subtle cardinals.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "",
+   "at": "sc",
+   "sources": [
+    "results/supercompact/exact-and-cover/Rank-Exact-Cover.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "If ZFC with a measurable cardinal is consistent, then ZFC does not prove that EC implies the consistency of ZFC with a measurable cardinal. This holds for both versions.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "ZFC with a measurable cardinal is consistent.",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/Strength.md#6-consequences-and-logical-accounting",
+    "principles/ec.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "Let $T$ be ZFC with a separate axiom for each standard $d\\ge1$ saying that there is a $d$-subtle cardinal. Each of the two versions of EC implies the consistency of $T$.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The part of Friedman's published proof (Finite functions and the necessary use of large cardinals, 1998) after its Lemma 5.3, which the source did not verify in full. Also earlier drafts that lead from EC to the statement of that lemma.",
+   "at": "tsub",
+   "sources": [
+    "results/supercompact/exact-and-cover/Strength.md#6-consequences-and-logical-accounting",
+    "reviews/2026-12-31-claude-ec-xm-friedman-lower-summary.md",
+    "principles/ec.md"
+   ]
+  },
+  {
+   "status": "conjectured",
+   "side": "exact",
+   "main": false,
+   "claim": "Let $T$ be ZFC with a separate axiom for each standard $d\\ge1$ saying that there is a $d$-subtle cardinal. Both versions of EC have the same strength, plausibly that of the statement that every $\\Sigma^0_1$ sentence proved by $T$ is true. The source gives this as a guess and leaves a proof of that statement from EC open.",
+   "base_theory": null,
+   "how": null,
+   "checked": null,
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/Strength.md",
+    "principles/ec.md"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "kind": "gap in the cited proof",
+   "sources": [
+    "reviews/2026-12-31-claude-ec-xm-friedman-lower-summary.md",
+    "principles/ec.md#review-notes",
+    "results/supercompact/exact-and-cover/One-rank-expression.md"
+   ],
+   "text": "One route from EC to its original form passes through a shorter form called Bids. In the step from Bids to the original form the test for a missing rank never succeeds. The readers found a one-line repair. The lower bound has another route that avoids this step."
+  }
+ ],
+ "open_questions": [
+  {
+   "text": "Does the version Cover imply the version Exact over PA?",
+   "at": null,
+   "sources": [
+    "principles/ec.md",
+    "results/supercompact/exact-and-cover/Strength.md"
+   ]
+  },
+  {
+   "text": "Do the original return-map principles, from which EC was simplified, imply EC over PA?",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/README.md",
+    "results/supercompact/exact-and-cover/Rank-Exact-Cover.md"
+   ]
+  },
+  {
+   "text": "Does EC imply over PA its form in which every vertex is separated?",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/One-rank-expression.md#2-what-has-been-proved"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "XM",
+   "relation": "a variant in which the copying map takes part in the scoring",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/xm.md",
+    "results/supercompact/exact-and-cover/crossed-matchings.md"
+   ]
+  },
+  {
+   "code": "CS",
+   "relation": "a variant in which many copies replace the condition on marks; no implication between CS and EC is claimed",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/cs.md",
+    "results/supercompact/exact-and-cover/common-source.md"
+   ]
+  },
+  {
+   "code": "PV",
+   "relation": "drops the copy and uses offers to players",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/pv.md",
+    "results/supercompact/exact-and-cover/team-prices.md"
+   ]
+  },
+  {
+   "code": "SH",
+   "relation": "drops the copy and uses offers to players, who may receive tokens of others",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/sh.md",
+    "results/supercompact/exact-and-cover/team-prices.md"
+   ]
+  },
+  {
+   "code": "BJ",
+   "relation": "a different proposal from the same investigation, with designated jumps in blocks",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/bj.md",
+    "results/supercompact/exact-and-cover/Block-jumps.md"
+   ]
+  }
+ ],
+ "history_md": "EC was made from large cardinals. An embedding for a strongly compact cardinal gives a small set that covers the images of the points. An embedding for a supercompact cardinal gives exactly the set of these images. The versions Cover and Exact copy this difference, and the set $T$ leads back from the copy. The first form used [return maps](results/supercompact/exact-and-cover/Return-maps.md), with a scoring rule by least value taken from Friedman's work on finite functions. The form with ranks [simplifies it](results/supercompact/exact-and-cover/Rank-Exact-Cover.md) and has no free maps.",
+ "repo_path": "principles/ec.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "The lower bound shared by Exact, Cover and Crossed Matchings",
+   "verdict": "holds with repairs named",
+   "summary": "reviews/2026-12-31-claude-ec-xm-friedman-lower-summary.md"
+  },
+  {
+   "claim": "Exact, Cover and Crossed Matchings from finite degrees of subtlety",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "That the face assigned by a local coloring lies in the domain of the relabeling is part of the conclusion, not a hypothesis."
+ ]
+}

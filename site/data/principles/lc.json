@@ -1,0 +1,114 @@
+{
+ "code": "LC",
+ "name": "Lower chains on distinct tuples",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Notation.** Let $\\mathbb Q$ be the set of rationals and $k\\ge3$. Two tuples $u,v$ of rationals of the same length are *order equivalent* if, for all $i,j$, $u_i<u_j$ holds exactly when $v_i<v_j$ holds. Write $x<y$ if $\\max x<\\max y$, where $\\max x$ is the largest coordinate of $x$. Let $\\mathbb Q^k_{\\ne}$ be the set of all $x\\in\\mathbb Q^k$ whose coordinates are pairwise distinct. For $A\\subseteq\\mathbb Q^k$ let $\\operatorname{fld}(A)$ be the set of all rationals that occur as a coordinate of an element of $A$. The *upper shift* $\\operatorname{us}$ adds $1$ to every nonnegative rational and fixes every negative one. It acts on tuples coordinate by coordinate, and on sets element by element.\n\n**Relations.** A relation $R\\subseteq\\mathbb Q^k_{\\ne}\\times\\mathbb Q^k$ is *order invariant* if, for all $x,y\\in\\mathbb Q^k_{\\ne}$ and $z,w\\in\\mathbb Q^k$ such that the $2k$-tuples $(x,z)$ and $(y,w)$ are order equivalent, $R(x,z)$ holds exactly when $R(y,w)$ holds.\n\n**Pairs.** Let $A,B\\subseteq\\mathbb Q^k$. The pair $A,B$ is a *$\\{0\\}$-maximal lower chain pair* for $R$ if\n\n- $A\\subseteq B$;\n- for all $x\\in B\\cap\\mathbb Q^k_{\\ne}$ and $y\\in B$ with $y<x$, $R(x,y)$ holds;\n- for every $x\\in(\\operatorname{fld}(A)\\cup\\{0\\})^k\\cap\\mathbb Q^k_{\\ne}$ there is $y\\in B$ with $y<x$ such that $R(x,y)$ fails.\n\n**Lower sections.** For $C\\subseteq\\mathbb Q^k$ and $u\\in\\mathbb Q^{k-1}$, the *lower section* of $C$ at $u$ is\n\n$$\n\\begin{aligned}\nC_u=\\{q\\in\\mathbb Q:\\ &q<\\max u,\\\\\n&(u_1,\\ldots,u_{k-1},q)\\in C\\}.\n\\end{aligned}\n$$\n\n**Triples.** A triple $A,B,C$ of subsets of $\\mathbb Q^k$ is *strongly closed* under the upper shift if\n\n- $\\operatorname{us}(A)\\subseteq B$ and $\\operatorname{us}(B)\\subseteq C$;\n- for every $u\\in\\operatorname{fld}(A)^{k-1}$ there is $v\\in\\operatorname{fld}(B)^{k-1}$ with $\\operatorname{us}(C_u)=C_v$.\n\n**Principle LC.** For all integers $k,n\\ge3$ and every order invariant $R\\subseteq\\mathbb Q^k_{\\ne}\\times\\mathbb Q^k$ there are finite sets $A_1,\\ldots,A_n\\subseteq\\mathbb Q^k$ such that, for every $i$ with $1\\le i\\le n-2$, both $A_i,A_{i+1}$ and $A_{i+1},A_{i+2}$ are $\\{0\\}$-maximal lower chain pairs for $R$, and the triple $A_i,A_{i+1},A_{i+2}$ is strongly closed under the upper shift.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "chains",
+  "literature/finitary-search.md#other-quick-checks"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": [
+   "chains"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "order invariant",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "upper shift",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "lower chain pair",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "lower section",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "strongly closed",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "scheme of all finite degrees of hugeness",
+   "in_statement": false,
+   "page": "definitions/finite-hugeness-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [],
+ "problems": [
+  {
+   "text": "The printed statement holds for a trivial reason: take every $A_i$ empty. Since $k\\ge3$, no tuple with distinct coordinates can be formed from $0$ alone, so the third condition on pairs asks nothing. There are no coordinates at which a lower section is tested, and the upper shift of the empty set is empty. So the announced equivalence does not fit this statement. The same holds for the two companion forms in the posting, Proposition 6.7 (with a bound on numerators and denominators) and Proposition 6.10 (for integers).",
+   "kind": "counterexample to the printed text",
+   "sources": [
+    "literature/finitary-search.md#other-quick-checks",
+    "chains"
+   ]
+  },
+  {
+   "text": "Proposition 6.2 of the same posting, which tests all tuples and has no condition on sections, fails as printed. For the full relation $R$ and $n=2$ the third condition on pairs asks for a pair at the zero tuple where $R$ fails, and there is none. The definition in section 1 of the posting has an extra alternative, that $x$ itself belongs to the set, which the printed finite form lacks.",
+   "kind": "counterexample to the printed text",
+   "sources": [
+    "literature/finitary-search.md#other-quick-checks",
+    "chains"
+   ]
+  }
+ ],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "IS",
+   "relation": "an earlier posting with the same announced target; it tests nondecreasing tuples",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "sections",
+    "sectionsFix",
+    "literature/finitary-search.md#other-quick-checks"
+   ]
+  },
+  {
+   "code": "EG",
+   "relation": "a later posting with the same announced target; it tests tuples whose first entry is strictly largest",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "greedy",
+    "literature/finitary-search.md#other-quick-checks"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman posted this statement to the FOM mailing list in November 2009. It is a finite form of a statement about a single infinite set of rational tuples in the same posting. He announced that both are equivalent, over $\\mathsf{WKL}_0$, to the consistency of ZFC with a separate axiom \"there is a $k$-huge cardinal\" for each standard positive integer $k$. No proof is printed there. A check in this repository found that empty sets satisfy the finite form. See [the notes on printed rules](literature/finitary-search.md).\n",
+ "repo_path": null,
+ "source_line": "Harvey Friedman, Maximal Lower Chains, Vector Reduction, and Large Cardinals, FOM posting 372, 26 November 2009, section 6, Proposition 6.6",
+ "reference": "chains",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "confirmed against the source",
+ "readings_not_displayed": [
+  "The third condition on pairs is printed here as in section 6 of the posting, without the extra alternative that section 1 has."
+ ]
+}

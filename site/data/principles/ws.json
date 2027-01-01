@@ -1,0 +1,139 @@
+{
+ "code": "WS",
+ "name": "Williamson’s selection rule",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Order types.** Let $\\mathbb N=\\{0,1,2,\\ldots\\}$. Two sequences $(a_1,\\ldots,a_m)$ and $(b_1,\\ldots,b_m)$ of natural numbers have the same *order type* if, for all $i,j$, $a_i<a_j$ holds exactly when $b_i<b_j$ holds. For $x\\in\\mathbb N^k$ let $|x|$ be the largest coordinate of $x$ and $\\min x$ the smallest.\n\n**Selection tables.** Let $k,r\\ge1$. A *selection table* $\\tau$ for $k,r$ assigns to every order type of sequences of length $k(r+1)+r$ either an index from $\\{1,\\ldots,r\\}$ or the value *reject*. For $x,y_1,\\ldots,y_r\\in\\mathbb N^k$ and $v_1,\\ldots,v_r\\in\\mathbb N$ let\n\n$$\n\\tau(x;y_1,\\ldots,y_r;v_1,\\ldots,v_r)\n$$\n\nbe the value of $\\tau$ at the order type of the sequence that lists the coordinates of $x$, then those of $y_1,\\ldots,y_r$, then $v_1,\\ldots,v_r$.\n\n**Labels.** Let $A\\subseteq\\mathbb N^k$ be finite. The *labels* $f(x)\\in\\mathbb N$ for $x\\in A$ are defined by recursion on $|x|$. Let $L(x)$ be the set of all numbers $f(y_i)$ for which $y_1,\\ldots,y_r\\in A$, not necessarily distinct, satisfy $|y_j|<|x|$ for $j=1,\\ldots,r$ and\n\n$$\n\\tau(x;y_1,\\ldots,y_r;f(y_1),\\ldots,f(y_r))=i.\n$$\n\nThen $f(x)=\\min L(x)$ if $L(x)$ is not empty, and $f(x)=\\min x$ if it is empty.\n\n**Principle WS.** For all integers $k,r,p\\ge1$ and every selection table $\\tau$ for $k,r$ there are a finite set $A\\subseteq\\mathbb N^k$ and a set $E\\subseteq\\mathbb N$ with exactly $p$ elements such that $E^k\\subseteq A$ and, for each order type of $k$-tuples, at least one of the following holds for the labels of $A$.\n\n1. $f(x)\\ge\\min x$ for every $x\\in E^k$ of this order type.\n2. There is a number $c<\\min E$ such that $f(x)=c$ for every $x\\in E^k$ of this order type.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "graphSel",
+  "literature/finitary-audit.md#the-clearest-missing-finite-example"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "order type",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "selection table",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "label",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "$k$-subtle cardinal",
+   "in_statement": false,
+   "page": "definitions/n-ineffable-and-n-subtle.md"
+  },
+  {
+   "term": "all degrees of subtlety in one axiom",
+   "in_statement": false,
+   "page": "definitions/all-subtle-degrees.md"
+  },
+  {
+   "term": "finite subtlety scheme",
+   "in_statement": false,
+   "page": "definitions/finite-subtlety-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with the single axiom \"for every positive integer $k$ there is a $k$-subtle cardinal\" proves WS.",
+   "base_theory": "ZFC",
+   "how": "proved in the literature",
+   "checked": "claimed in a manuscript",
+   "assumes": "Theorem 4.4 of the manuscript, which allows arbitrary selection functions; a finite table is a special case. That theorem is derived from Proposition A′ of the manuscript, for which the printed proof only says that it is the same as the proof of Proposition A in Friedman's Annals paper.",
+   "at": "usub",
+   "sources": [
+    "graphSel",
+    "literature/finitary-audit.md#the-clearest-missing-finite-example"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "WS implies the consistency of ZFC with a separate axiom \"there is a $k$-subtle cardinal\" for each standard positive integer $k$.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "claimed in a manuscript",
+   "assumes": "Theorem 4.15 of the manuscript, which leads to Lemma 5.3 of Friedman's Annals paper, and the rest of Part 5 of that paper. The reduction in the manuscript was not independently checked. It uses all values of $r$.",
+   "at": "tsub",
+   "sources": [
+    "graphSel",
+    "ffRec",
+    "ffLo",
+    "literature/finitary-audit.md#the-clearest-missing-finite-example"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "Does WS with $r$ fixed at one or two, and $k$ arbitrary, still imply the consistency of the finite subtlety scheme?",
+   "at": "tsub",
+   "sources": [
+    "literature/finitary-audit.md#the-clearest-missing-finite-example"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "FB",
+   "relation": "lets the values change in an arbitrary decreasing way; WS only copies labels already given",
+   "over": "",
+   "how": null,
+   "sources": [
+    "ffBD",
+    "literature/finitary-audit.md#the-clearest-missing-finite-example"
+   ]
+  },
+  {
+   "code": "GT",
+   "relation": "another rule in which each new point takes the least of many proposals",
+   "over": "",
+   "how": null,
+   "sources": [
+    "treeRule"
+   ]
+  }
+ ],
+ "history_md": "The rule grew out of an inductive model that Gill Williamson proposed for distances in graphs. Harvey Friedman sharpened it and extended it to several earlier points at once in a manuscript of 1997. WS is Proposition B of section 4 there, for the recursion that the manuscript numbers II, with the comparison formula written as a finite table. A paper by Williamson from 2019 uses a domain whose top layer consists only of points of the grid; for finite tables this changes nothing, and for independence the paper refers back to Friedman.\n",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, after Gill Williamson, Applications of large cardinals to graph theory, manuscript, revised October 23, 1997, section 4, recursion II and Proposition B",
+ "reference": "graphSel",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The source gives the selection by a formula without quantifiers. Here it is a finite table. The two are equivalent."
+ ]
+}

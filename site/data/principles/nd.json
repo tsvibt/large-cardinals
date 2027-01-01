@@ -1,0 +1,100 @@
+{
+ "code": "ND",
+ "name": "First-row periods at arbitrary sizes",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Laver algebras.** For every integer $N\\ge2$ there is exactly one binary operation $\\star$ on the set $\\{1,2,\\ldots,N\\}$ such that\n\n$$\n\\begin{aligned}\n&a\\star1=a+1 &&\\text{for }1\\le a<N,\\\\\n&N\\star1=1,\\\\\n&a\\star(b+1)=(a\\star b)\\star(a\\star1) &&\\text{for }a\\le N,\\ b<N.\n\\end{aligned}\n$$\n\nIt is called the *Laver algebra of size $N$*. It need not be left distributive when $N$ is not a power of two.\n\n**First-row period.** Let $\\tau(N)$ be the least $p\\in\\{1,\\ldots,N\\}$ with $1\\star p=N$ in the Laver algebra of size $N$. Such a $p$ exists, and $1\\star b=1\\star c$ whenever $b\\equiv c\\pmod{\\tau(N)}$.\n\n**Principle ND**, as printed, consists of two separate conjectures.\n\n1. Peano arithmetic proves that $\\tau(N)$ tends to infinity, that is, that for every $m$ there is $N_0$ such that $\\tau(N)\\ge m$ for all $N\\ge N_0$.\n2. For every integer $a\\ge2$ there are infinitely many $N$ with $\\tau(N)=a$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "ndPeriod",
+  "ndProjection",
+  "literature/finitary-search.md#a-finite-variant-for-arbitrary-table-sizes"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": null,
+  "text": "The second conjecture is $\\Pi^0_2$; the first says that PA proves a $\\Pi^0_3$ sentence, so it is itself $\\Sigma^0_1$.",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "Laver algebra",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "first-row period",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "Peano arithmetic",
+   "in_statement": true,
+   "page": "definitions/peano-arithmetic.md"
+  }
+ ],
+ "bounds": [],
+ "problems": [
+  {
+   "text": "The two conjectures cannot both hold for the actual periods. What PA proves about numbers is true, so the first one would make $\\tau(N)$ tend to infinity. But if $\\tau(N)$ tends to infinity, then each value is taken only finitely often, while the second conjecture asks for infinitely many $N$ for each value $a\\ge2$. The statement here is the printed one.",
+   "kind": "counterexample to the printed text",
+   "sources": [
+    "literature/finitary-search.md#a-finite-variant-for-arbitrary-table-sizes",
+    "principles/lt.md#known-problems"
+   ]
+  }
+ ],
+ "open_questions": [
+  {
+   "text": "Does $\\tau(N)$ tend to infinity? This would give LT, since the sizes $2^n$ are among the $N$.",
+   "at": null,
+   "sources": [
+    "ndPeriod",
+    "literature/finitary-search.md#a-finite-variant-for-arbitrary-table-sizes"
+   ]
+  },
+  {
+   "text": "Is every integer $a\\ge2$ equal to $\\tau(N)$ for infinitely many $N$?",
+   "at": null,
+   "sources": [
+    "ndPeriod",
+    "literature/finitary-search.md#a-finite-variant-for-arbitrary-table-sizes"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "LT",
+   "relation": "equivalent to this variant of ND: for every $b$ there is $d\\ge1$ such that $\\tau(N)\\ge b$ for every multiple $N$ of $2^d$. The argument is a draft",
+   "over": "",
+   "how": "paper argument",
+   "sources": [
+    "literature/finitary-search.md#a-finite-variant-for-arbitrary-table-sizes",
+    "principles/lt.md"
+   ]
+  },
+  {
+   "code": "L2",
+   "relation": "compares two rows of one table whose size is a power of two",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/l2.md"
+   ]
+  }
+ ],
+ "history_md": "Aguilera and Iannella study the tables that the recursion for Laver tables gives on $\\{1,\\ldots,N\\}$ for every $N$, not only for powers of two. They computed the first-row periods for $N$ up to about 125,000. The period does not grow steadily with $N$, and it reaches values such as 36 much earlier than the powers of two do. They closed the paper with the two conjectures.",
+ "repo_path": null,
+ "source_line": "Juan P. Aguilera and Martina Iannella, Non-dyadic Laver algebras, 2026, arXiv 2610.06106, section 5, Conjectures 1 and 2",
+ "reference": "ndPeriod",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The second conjecture is printed with “there is a size” and with “infinitely many sizes”. The stronger form is given."
+ ]
+}

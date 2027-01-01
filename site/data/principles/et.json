@@ -1,0 +1,224 @@
+{
+ "code": "ET",
+ "name": "Extremal trees",
+ "kind": "ours",
+ "family": "RW",
+ "buttons": [
+  {
+   "code": "RW",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader"
+  },
+  {
+   "code": "3Q",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader"
+  },
+  {
+   "code": "FP",
+   "reason": "equivalent over PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader"
+  },
+  {
+   "code": "S",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Coloring.** Let $d,k,n\\ge1$. Put $m=2^n$ and $A=\\{0,1,\\dots,m^2-1\\}$. Let $c\\colon A^d\\to\\{1,2,3,4\\}$ be a coloring of the sequences of length $d$ over $A$.\n\n**Trees.** A *word* is a finite sequence of elements of $A$. The empty word is allowed. Write $ua$ for the word $u$ followed by the element $a$. The *children* of a word $u$ are the words $ua$ with $a\\in A$. In this statement a *tree* is a finite set $T$ of words that contains the empty word and every initial segment of each of its members, and such that for every $u\\in T$ either none or exactly $m$ of the children of $u$ belong to $T$. In the second case $u$ is an *internal vertex* of $T$. Leaves may have different lengths.\n\n**Conflict.** Two trees $T$ and $T'$ *conflict* if more than $m$ of the children of some word belong to $T\\cup T'$. Consider the families $\\mathcal F$ of trees such that every member has exactly $k$ internal vertices and every two different members conflict. Such a family is *largest* if no other family of this kind has more members. The coloring plays no part in this definition.\n\n**Two counts.** For an integer $a\\ne0$ let $\\nu_2(a)$ be the largest $i$ such that $2^i$ divides $a$. For $x\\in A^d$ and $t\\ge1$ let $h_t(x)$ be the number of colors $c(y)$ of the sequences $y\\in A^d$ with $y_i\\equiv x_i\\pmod{2^t}$ for all $i\\le d$.\n\n**Principle ET.** For all $d,k\\ge1$ there is $n\\ge1$ such that, for every coloring $c\\colon A^d\\to\\{1,2,3,4\\}$, every largest family contains a tree $T$ for which there is an integer $t$ with $1\\le t<2n$ and these two properties.\n\n1. If $u$ is an internal vertex of $T$ and $ua$, $ub$ are two different children of $u$ in $T$, then $\\nu_2(a-b)\\equiv t\\pmod2$.\n2. If $x$ is an internal vertex of $T$ of length $d$, then $h_t(x)\\equiv t\\pmod2$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/rw/conflicting-trees/README.md#the-principle",
+  "principles/et.md"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": [
+   "results/rw/conflicting-trees/README.md#the-principle"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "tree",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "internal vertex",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "conflict",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "largest family",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "Woodin cardinal",
+   "in_statement": false,
+   "page": "definitions/woodin.md"
+  },
+  {
+   "term": "infinitely many Woodin cardinals",
+   "in_statement": false,
+   "page": "definitions/infinitely-many-woodins.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with infinitely many Woodin cardinals proves ET.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "The published theorem of Martin and Steel that infinitely many Woodin cardinals imply projective determinacy. Also the equivalence of ET with RW over PA, which is checked by a second reader.",
+   "at": "ww",
+   "sources": [
+    "results/rw/replay-windows/replay-windows.md",
+    "reviews/2026-12-31-claude-three-questions-upper-woodin-summary.md",
+    "results/rw/conflicting-trees/README.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "PA with ET proves the consistency of ZFC with one Woodin cardinal.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The equivalence of ET with RW over PA, which is checked by a second reader. The theorem of Koellner and Woodin (Large Cardinals from Determinacy, Theorem 7.10) in a coded form, provable in second-order arithmetic with determinacy, that covers every axiom code at once. The text does not write this form down or prove it.",
+   "at": "w",
+   "sources": [
+    "results/rw/replay-windows/replay-windows.md",
+    "results/rw/conflicting-trees/README.md",
+    "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "text": "The proof of the lower bound, the consistency of ZFC with one Woodin cardinal, is taken over from RW. It uses a theorem of Koellner and Woodin in a coded form that the text neither writes down nor proves. The bound therefore stays a draft. No error was found.",
+   "kind": "gap in the cited proof",
+   "sources": [
+    "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md",
+    "principles/rw.md"
+   ]
+  },
+  {
+   "text": "A nearby version is false. A full tree of height $k$ is a tree whose leaves all have length $k$. Replace the largest families by families of trees with at most $k$ internal vertices such that every full tree of height $k$ contains at least one member, with no bound on the number of members it contains. For $d=2$, $k=6$ and every $n$ there are then a coloring and such a family in which no member satisfies conditions 1 and 2 with one common $t$. ET itself is not affected.",
+   "kind": "refuted",
+   "sources": [
+    "results/rw/conflicting-trees/README.md#stronger-cover-theorem",
+    "reviews/2026-12-31-claude-nearby-versions-refuted-summary.md"
+   ]
+  },
+  {
+   "text": "A version of ET with a family of partial maps that is closed under all restrictions is false, already for $d=h=2$ and every $n$, where $h$ is the height. ET itself is not affected.",
+   "kind": "refuted",
+   "sources": [
+    "results/rw/conflicting-trees/Alternatives.md",
+    "reviews/2026-12-31-claude-nearby-versions-refuted-summary.md"
+   ]
+  }
+ ],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "RW",
+   "relation": "equivalent to ET",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/conflicting-trees/README.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  },
+  {
+   "code": "3Q",
+   "relation": "equivalent to ET, since both are equivalent to RW",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/three-questions/QUESTIONS.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  },
+  {
+   "code": "FP",
+   "relation": "equivalent to ET, since both are equivalent to RW; a game with one pile and one four-coloring",
+   "over": "PA",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/finite-pile/README.md",
+    "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+   ]
+  },
+  {
+   "code": "S",
+   "relation": "a restricted form of RW that ZFC proves",
+   "over": "",
+   "how": "paper argument",
+   "sources": [
+    "results/rw/replay-windows/one-game-investigation.md",
+    "reviews/2026-12-31-claude-s-zfc-proof-summary.md"
+   ]
+  }
+ ],
+ "history_md": "ET is a new form of [RW](principles/rw.md). The path leads through a game with one [four-coloring of binary matrices](results/rw/three-questions/MATRIX.md). The possible courses of that game are listed as trees. Two different courses give trees that conflict, and together they form a largest family. A largest family need not come from a game in this way, so the proof that RW implies ET needs its own argument. The tie to Woodin cardinals comes only through RW.",
+ "repo_path": "principles/et.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "Three Questions, Extremal Trees and Finite Pile are each equivalent to RW over PA",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-rw-equivalent-forms-summary.md"
+  },
+  {
+   "claim": "Three Questions, Extremal Trees and Finite Pile from infinitely many Woodin cardinals",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-three-questions-upper-woodin-summary.md"
+  },
+  {
+   "claim": "Five nearby versions of Arrows and Extremal Trees are false",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-nearby-versions-refuted-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The source says that two trees conflict if their union has a vertex with too many children. Here this is said of a word, because every word has the same number of possible children."
+ ]
+}

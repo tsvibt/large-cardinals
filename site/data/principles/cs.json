@@ -1,0 +1,244 @@
+{
+ "code": "CS",
+ "name": "Common-source copies",
+ "kind": "ours",
+ "family": "EC",
+ "buttons": [
+  {
+   "code": "EC",
+   "reason": "variant"
+  },
+  {
+   "code": "XM",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Letters.** Let $P$ be a finite linearly ordered set with least element $0$. Its elements are called points, and $[0,p]$ is the set of points $z\\le p$. Let $\\Lambda$ be a finite set of letters. Each letter has a height in $P$. For each point $p$ there is exactly one *plain* letter of height $p$, and it is identified with $p$. Every other letter $\\lambda$ is a *map letter*. If its height is $p$, it carries a strictly increasing partial map $m_\\lambda$ from $[0,p]$ to $[0,p]$ with $m_\\lambda(z)\\le z$ wherever it is defined. Different letters may carry the same map.\n\n**Words.** Let $r\\ge1$. A *board* consists of $P$, $\\Lambda$ and a set $D\\subseteq\\Lambda^r$ of words with this closure property: if $u\\in D$ and every entry of $w\\in\\Lambda^r$ is an entry of $u$ or the height of an entry of $u$, then $w\\in D$. The height $h(u)$ of a word is the greatest height of its entries.\n\n**Tests.** Let $t\\ge1$. Given words $u,v_1,\\ldots,v_t$ and points $s_1,\\ldots,s_t$, let $z_1,\\ldots,z_M$ be the heights of all entries of these words, in order, followed by $s_1,\\ldots,s_t$. Here $M=r(t+1)+t$. The *pattern* of these data records\n\n- which entries of the words are map letters;\n- for each entry $\\lambda$ that is a map letter and each $j\\le M$, whether $m_\\lambda(z_j)$ is defined;\n- the order, with ties, of all the points $z_j$ and all the defined values $m_\\lambda(z_j)$.\n\nA *test* is a set of patterns.\n\n**Scores.** Given a board and a test, define the score $s(u)$ of $u\\in D$ by recursion on $h(u)$. It is the least element of the set that contains $h(u)$ and, for all $v_1,\\ldots,v_t\\in D$ of height less than $h(u)$ for which the pattern of $u,v_1,\\ldots,v_t,s(v_1),\\ldots,s(v_t)$ belongs to the test, the height of the first entry of $v_1$.\n\n**Copies.** Let $A,B\\subseteq P$ be nonempty sets of the same size with $\\max A<\\min B$. Put $a=\\min A$ and $b=\\max A$. A *copy* of $A$ onto $B$ is a strictly increasing map $j:[0,b]\\to P$ with $j[A]=B$ and $j(z)=z$ for all $z<a$, together with an injective map $\\lambda\\mapsto j\\lambda$ from the letters of height at most $b$ to $\\Lambda$, such that\n\n- $j$ sends the plain letter $p$ to the plain letter $j(p)$, and a map letter of height $p$ to a map letter of height $j(p)$;\n- for every map letter $\\lambda$ of height at most $b$ and every $z\\le b$, $m_{j\\lambda}(j(z))$ is defined if and only if $m_\\lambda(z)$ is defined, and then $m_{j\\lambda}(j(z))=j(m_\\lambda(z))$;\n- for every $u\\in D$ with $h(u)\\le b$, the word $ju=(ju_1,\\ldots,ju_r)$ belongs to $D$ and $s(ju)=j(s(u))$.\n\n**Return maps.** An *exact return map* of this copy is the map $R=j^{-1}$, defined exactly on the values of $j$. A *cover return map* is a strictly increasing partial map $R$ from $[0,\\max B]$ to itself that is defined at every value of $j$, with $R(z)=z$ for all $z<a$, and with $R(z)\\le z$ and $R(z)<\\min B$ wherever it is defined. *Return letters* for $R$ are map letters, one for each $q\\in B$, of height $q$ and carrying the restriction of $R$ to $[0,q]$.\n\n**Principle CS.** It has two versions, *Exact* and *Cover*. Each says: for all integers $r,t,n\\ge1$ and every test there are a board and sets of points $C$, $H=\\{h_1<\\cdots<h_{2n}\\}$ and $Q$ with $|C|=|Q|=n$, $\\max C<h_1$ and $h_{2n}<\\min Q$, with these properties. In the version *Exact* all return maps are exact return maps. In the version *Cover* they are cover return maps.\n\n1. For every $U\\subseteq H$ with $n$ elements there are a copy of $C$ onto $U$, a return map of this copy and return letters for it.\n2. There are a copy of $\\{h_n,\\ldots,h_{2n-1}\\}$ onto $Q$, a return map of this copy and return letters for it.\n3. Every word of length $r$ whose entries are points of $C\\cup H\\cup Q$ or return letters from 1 and 2 belongs to $D$.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/supercompact/exact-and-cover/common-source.md#finite-statement",
+  "results/supercompact/exact-and-cover/Return-maps.md#1-the-finite-question",
+  "principles/cs.md"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "map letter",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "copy",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "return letter",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "ω-Erdős cardinal",
+   "in_statement": false,
+   "page": "definitions/omega-erdos.md"
+  },
+  {
+   "term": "inaccessible cardinal",
+   "in_statement": false,
+   "page": "definitions/inaccessible.md"
+  },
+  {
+   "term": "measurable cardinal",
+   "in_statement": false,
+   "page": "definitions/measurable.md"
+  },
+  {
+   "term": "$n$-subtle cardinal",
+   "in_statement": false,
+   "page": "definitions/n-ineffable-and-n-subtle.md"
+  },
+  {
+   "term": "finite subtlety scheme",
+   "in_statement": false,
+   "page": "definitions/finite-subtlety-scheme.md"
+  },
+  {
+   "term": "supercompact cardinal",
+   "in_statement": false,
+   "page": "definitions/supercompact.md"
+  },
+  {
+   "term": "reflection, consistency and soundness",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "Let $\\kappa$ be an inaccessible cardinal such that for every closed unbounded $E\\subseteq\\kappa$ and every map that sends each nonempty finite subset of $E$ to an ordinal below its least element, some increasing infinite sequence in $E$ has values that depend only on the size of the subset. ZFC with such a cardinal proves both versions of CS.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "",
+   "at": "erd",
+   "sources": [
+    "results/supercompact/exact-and-cover/source-exact.md",
+    "results/supercompact/exact-and-cover/source-cover.md",
+    "reviews/2026-12-31-claude-cs-erdos-upper-summary.md",
+    "principles/cs.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "ZFC with one measurable cardinal proves both versions of CS. If ZFC with a measurable cardinal is consistent, this hypothesis is strictly stronger in consistency strength than the one on closed unbounded sets and regressive maps.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "",
+   "at": "m",
+   "sources": [
+    "results/supercompact/exact-and-cover/source-cover.md",
+    "reviews/2026-12-31-claude-cs-erdos-upper-summary.md",
+    "principles/cs.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "It suffices that some $\\lambda$ carries a normal measure concentrating on the cardinals $\\kappa$ that are $<\\lambda$-supercompact. This first bound is replaced by the later ones.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/common-source.md#paper-upper-bound"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": false,
+   "claim": "If ZFC with a measurable cardinal is consistent, then neither version of CS implies over ZFC the consistency of ZFC with a measurable cardinal.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "ZFC with a measurable cardinal is consistent.",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/Weaker-bounds.md#4-why-common-source-exact-can-come-down-much-further",
+    "principles/cs.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "Let $T$ be ZFC with a separate axiom for each standard $d\\ge1$ saying that there is a $d$-subtle cardinal. Each of the two versions of CS implies the consistency of $T$.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "The part of Friedman's published proof (Finite functions and the necessary use of large cardinals, 1998) after its Lemma 5.3, which the source did not verify in full.",
+   "at": "tsub",
+   "sources": [
+    "results/supercompact/exact-and-cover/Strength.md#6-consequences-and-logical-accounting",
+    "results/supercompact/exact-and-cover/common-source.md#reduction-over-pa",
+    "principles/cs.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "Each version of CS implies the return-map principle of the same name, the original form from which EC was simplified.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "two readers, both Claude (claude-opus-5-6), working separately",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "results/supercompact/exact-and-cover/common-source.md#reduction-over-pa",
+    "reviews/2026-12-31-claude-cs-erdos-upper-summary.md",
+    "principles/cs.md"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "Does CS imply EC over PA?",
+   "at": null,
+   "sources": [
+    "site/data/catalog.js",
+    "principles/cs.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "EC",
+   "relation": "a variant; CS and EC each imply the original return-map principles over PA, and no implication between CS and EC is claimed",
+   "over": "",
+   "how": "paper argument",
+   "sources": [
+    "principles/cs.md",
+    "results/supercompact/exact-and-cover/README.md"
+   ]
+  },
+  {
+   "code": "XM",
+   "relation": "another variant in the family of EC",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/xm.md",
+    "results/supercompact/exact-and-cover/crossed-matchings.md"
+   ]
+  }
+ ],
+ "history_md": "CS changes the original [return-map form](results/supercompact/exact-and-cover/Return-maps.md) of [EC](principles/ec.md). That form has a separate condition that the scores on the marks are regular. CS drops the condition and [derives it](results/supercompact/exact-and-cover/common-source.md) from the many copies of one block. The copies are modelled on elementary embeddings whose critical point is the first point of the copied block.",
+ "repo_path": "principles/cs.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "Common-Source Copies from a regressive ω-Erdős property",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-cs-erdos-upper-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "A test is an arbitrary set of patterns.",
+  "Each copy may have a return map of its own.",
+  "“Fixing everything below a” is read as: the return map is defined there and is the identity."
+ ]
+}

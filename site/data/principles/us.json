@@ -1,0 +1,177 @@
+{
+ "code": "US",
+ "name": "Shifted free sequences",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "For $k\\ge1$ let $V_k$ be the set of all sets of at most $k$ rational numbers; the empty set is included. For $x\\in V_k$ write $|x|$ for its number of elements and $x_1<x_2<\\cdots$ for its elements in increasing order. Let $\\max x$ be the largest element, with $\\max\\varnothing=0$. The *upper shift* $\\operatorname{ush}(x)$ of $x\\in V_k$ is obtained by adding $1$ to every element that is at least $0$ and leaving the negative elements as they are.\n\n**Graphs.** Two pairs $(x,y)$ and $(z,w)$ of members of $V_k$ are *order equivalent* if $|x|=|z|$, $|y|=|w|$ and, for all $i\\le|x|$ and $j\\le|y|$, $x_i<y_j$ holds exactly when $z_i<w_j$ holds. An *order invariant graph* on $V_k$ is an irreflexive symmetric relation $E\\subseteq V_k\\times V_k$ such that every pair that is order equivalent to a pair in $E$ is in $E$. A set $X\\subseteq V_k$ is *free* if no two members of $X$ are related by $E$.\n\n**Reducing.** A set $X\\subseteq V_k$ *reduces* a set $Y\\subseteq V_k$ if for every $y\\in Y$ either $y\\in X$, or there is $x\\in X$ with $x\\mathrel E y$ and $\\max x\\le\\max y$.\n\n**Principle US.** For all integers $k,n,r\\ge1$ and every order invariant graph $E$ on $V_k$ there is a list $x^1,\\ldots,x^r$ of members of $V_k$, repetitions allowed, with these two properties.\n\n1. The set $\\{x^1,\\ldots,x^r,\\operatorname{ush}(x^1),\\ldots,\\operatorname{ush}(x^r)\\}$ is free.\n2. For every $i\\ge1$ such that $s=(8kni)!$ is at most $r$, the set $\\{x^1,\\ldots,x^s\\}$ reduces the set of all subsets with at most $k$ elements of\n\n    $$\n    x^1\\cup\\cdots\\cup x^i\\cup\\{0,1,\\ldots,n\\}.\n    $$\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "fReduce"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": {
+   "class": "Pi^0_1",
+   "over": "EFA",
+   "source": [
+    "fReduce"
+   ]
+  },
+  "source": [
+   "fReduce"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "upper shift",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "order invariant graph",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "free",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "reduces",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "stationary Ramsey scheme (SRP)",
+   "in_statement": false,
+   "page": "definitions/stationary-ramsey-scheme.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "With the printed definition of order equivalence, US has an elementary proof. It is given under Known problems below.",
+   "base_theory": null,
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "fReduce"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "text": "The printed definition of order equivalence compares $x$ and $y$ only through $x_i<y_j$, so it does not separate $x_i=y_j$ from $x_i>y_j$. Since the graphs are symmetric, it follows that adjacency depends only on the numbers of elements of the two sets, and that two sets with the same number of elements are never adjacent. So the printed statement has an elementary proof. Go through the sizes $0,1,\\ldots,k$ and select a size if it is not adjacent to a smaller selected size. List all subsets of $\\{0,\\ldots,n\\}$ of selected sizes, at most $(8kn)!$ of them, and repeat entries or stop early to reach length $r$. A set of an unselected size is adjacent to one of its own subsets, of a smaller selected size, and the upper shift does not change sizes. So the announced equivalence of US with the consistency of SRP over EFA does not fit this statement, if SRP is consistent. The statement given here follows the printed definition.",
+   "kind": "counterexample to the printed text",
+   "sources": [
+    "fReduce"
+   ]
+  }
+ ],
+ "open_questions": [
+  {
+   "text": "If order equivalence of pairs compares $x$ and $y$ by all three relations $x_i<y_j$, $x_i=y_j$ and $x_i>y_j$, is US equivalent to the consistency of SRP over EFA?",
+   "at": "srp",
+   "sources": [
+    "fReduce"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "FR",
+   "relation": "is reported equivalent to the consistency of SRP; the same was announced for US",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "valleys",
+    "fReduce"
+   ]
+  },
+  {
+   "code": "K4",
+   "relation": "is reported equivalent to the consistency of SRP; the same was announced for US",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "towers",
+    "fReduce"
+   ]
+  },
+  {
+   "code": "SR",
+   "relation": "is reported equivalent to the consistency of SRP; the same was announced for US",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "richness",
+    "fReduce"
+   ]
+  },
+  {
+   "code": "IC",
+   "relation": "is reported equivalent to the consistency of SRP; the same was announced for US",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fic24",
+    "fReduce"
+   ]
+  },
+  {
+   "code": "IM",
+   "relation": "is reported equivalent to the consistency of SRP; the same was announced for US",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fic23",
+    "fReduce"
+   ]
+  },
+  {
+   "code": "KG",
+   "relation": "is reported equivalent to the consistency of SRP; the same was announced for US",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fGames",
+    "fReduce"
+   ]
+  },
+  {
+   "code": "UK",
+   "relation": "is reported equivalent to the consistency of SRP; the same was announced for US",
+   "over": "",
+   "how": "announced in the literature",
+   "sources": [
+    "fKernel",
+    "fReduce"
+   ]
+  }
+ ],
+ "history_md": "Harvey Friedman gave this statement in an extended abstract of June 2014. The infinite form asks for a free set that contains its own upper shift and reduces all small sets built from its elements and the natural numbers. US approximates it by finite lists, with a factorial deadline for each obligation.",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, Order Invariant Graphs and Finite Incompleteness, extended abstract, 22 June 2014, Proposition 3.2 and Theorem 3.5",
+ "reference": "fReduce",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The source writes a set of r elements. Repetitions are allowed here, because it does not ask for distinct entries."
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "code": "GW",
+ "name": "Greedy words · 2 intervals",
+ "kind": "ours",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Alphabets.** An *alphabet* is a finite linearly ordered set $A$, whose elements are called letters, with a partial product $(x,y)\\mapsto xy$ on $A$, such that for every $a\\in A$ and all $x,y,z$ for which $ax$, $ay$ and $az$ are defined:\n\n- $x<a$ and $ax<a$;\n- if $x<y$, then $ax<ay$;\n- $xy$ is defined and equal to $z$ if and only if $(ax)(ay)$ is defined and equal to $az$.\n\n**Words and patterns.** Let $d\\ge2$. A word is a sequence $w=(w_1,\\ldots,w_d)$ of letters. Put $w_{d+1}=w_{d-1}w_d$, which may be undefined. A *pattern* is a set of pairs $(s,t)$ with $1\\le s,t\\le d+1$. A word $w$ *matches* a word $v$ on a pattern if for every pair $(s,t)$ of the pattern $w_s$ and $v_t$ are defined and $w_s=v_t$.\n\n**The greedy scan.** Let a finite list of patterns and a set $D$ of words of length $d$ be given. Go through $D$ in increasing lexicographic order. If $w$ matches an earlier kept word on some pattern of the list, then $w$ is not kept, and $r(w)$ is the first such kept word. Otherwise $w$ is *kept*, and $r(w)=w$.\n\n**Principle $\\mathsf{GW}_m$**, for an integer $m\\ge1$. For every $d\\ge2$, every finite list of patterns and every $n\\ge2$ there are an alphabet $A$, a partition of $A$ into $m$ nonempty intervals, each lying entirely below the next, a set $D$ of words of length $d$, and sets\n\n$$\nX_0\\subseteq X_1\\subseteq\\cdots\\subseteq X_n\\subseteq A\n$$\n\nsuch that every word of length $d$ over $X_n$ belongs to $D$ and the following three conditions hold. Kept words and $r$ refer to the scan of $D$ with the given list. Put $X_{-1}=\\varnothing$. For an interval $I$ of the partition let $b_i$ be the greatest element of $X_i\\cap I$.\n\n1. The least letter of each interval belongs to $X_0$. In each interval $b_0<b_1<\\cdots<b_n$.\n2. For $0\\le i<n$, $X_{i+1}$ contains every defined product $xy$ with $x,y\\in X_i$, and all letters of $r(w)$ for every word $w$ of length $d$ over $X_i$.\n3. For each interval $I$ and all $0\\le i<j<n$ there is a letter $a\\in X_{j+1}$ with the following properties, where $S$ is the set of all $x\\in X_{n-1}$ with $x\\le b_j$.\n    - For every $x\\in S$ the product $ax$ is defined and belongs to $X_n$, and $ax=x$ if $x<b_i$.\n    - $b_j<ab_i\\le ab_j$ and $ab_j\\in I$.\n    - For all $w_1,\\ldots,w_d\\in S$ the word $(w_1,\\ldots,w_d)$ is kept if and only if $(aw_1,\\ldots,aw_d)$ is kept.\n    - For all $z\\in X_{i-1}$ and $w_2,\\ldots,w_d\\in S$ the word $(z,w_2,\\ldots,w_d)$ is kept if and only if $(z,aw_2,\\ldots,aw_d)$ is kept.\n\n**Principle GW** is $\\mathsf{GW}_2$, the case of two intervals.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "results/unf/copying-jumps/Vopenka-greedy-words.md#1-the-finite-question",
+  "principles/gw.md"
+ ],
+ "statement_basis": "repository text",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "A primitive recursive bound on the size of the witnesses (draft) gives a $\\Pi^0_1$ form of the statement.",
+  "lower": null,
+  "source": [
+   "results/unf/copying-jumps/Vopenka-greedy-words.md#3-claims-and-size-bound",
+   "principles/gw.md"
+  ]
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "alphabet",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "pattern",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "kept word",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "Vopěnka cardinal",
+   "in_statement": false,
+   "page": "definitions/vopenka.md"
+  },
+  {
+   "term": "reflection, consistency and soundness",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "For every $m\\ge1$, ZFC with at least $m$ Vopěnka cardinals proves $\\mathsf{GW}_m$. So ZFC with two Vopěnka cardinals proves GW.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Published theorems of Hamkins or Brooke-Taylor on embeddings at a Vopěnka cardinal that preserve a given predicate.",
+   "at": "vv",
+   "sources": [
+    "results/unf/copying-jumps/Vopenka-greedy-words.md#4-upper-proof",
+    "reviews/2026-12-31-claude-gw-vopenka-bounds-summary.md",
+    "principles/gw.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "For every $m\\ge1$, $\\mathsf{GW}_m$ implies the consistency of ZFC with at least $m-1$ Vopěnka cardinals. So GW implies the consistency of ZFC with one Vopěnka cardinal.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "A repair, named by the readers, of one gap in section 5 of the source.",
+   "at": "v",
+   "sources": [
+    "results/unf/copying-jumps/Vopenka-greedy-words.md#3-claims-and-size-bound",
+    "reviews/2026-12-31-claude-gw-vopenka-bounds-summary.md",
+    "principles/gw.md",
+    "results/vopenka/greedy-words-swaps/strength.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "exact",
+   "main": false,
+   "claim": "The statement that $\\mathsf{GW}_m$ holds for all $m\\ge1$ is equivalent to the consistency of ZFC with a separate axiom for each standard $m$ saying that there are at least $m$ Vopěnka cardinals.",
+   "base_theory": "ZFC",
+   "how": "paper argument",
+   "checked": "draft",
+   "assumes": "Published theorems of Hamkins or Brooke-Taylor on embeddings at a Vopěnka cardinal that preserve a given predicate. A repair, named by the readers, of one gap in section 5 of the source.",
+   "at": null,
+   "sources": [
+    "results/unf/copying-jumps/Vopenka-greedy-words.md#9-diagonal-calibration-and-formalization",
+    "reviews/2026-12-31-claude-gw-vopenka-bounds-summary.md",
+    "principles/gw.md"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "kind": "gap in the cited proof",
+   "sources": [
+    "reviews/2026-12-31-claude-gw-vopenka-bounds-summary.md",
+    "principles/gw.md#review-notes",
+    "results/vopenka/greedy-words-swaps/lower.md#limitations-and-a-repair-for-the-old-compiler"
+   ],
+   "text": "Section 5 of the source does not say what happens to the first letter of a word when a computation with an outside parameter starts. Two readers found this gap. It concerns only the lower bound and the half of the equivalence that uses it. A short repair is known and stands in a later note, but not in the source itself."
+  }
+ ],
+ "open_questions": [
+  {
+   "text": "Does $\\mathsf{GW}_m$ have exactly the strength of $m$ or of $m-1$ Vopěnka cardinals?",
+   "at": null,
+   "sources": [
+    "principles/gw.md",
+    "results/vopenka/greedy-words-swaps/README.md#results-and-reading-order"
+   ]
+  },
+  {
+   "text": "Do the lower bounds hold over PA? The source has only a plan of a proof.",
+   "at": null,
+   "sources": [
+    "results/unf/copying-jumps/Vopenka-greedy-words.md#9-diagonal-calibration-and-formalization",
+    "principles/gw.md"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "UNF",
+   "relation": "comes from the same investigation and also has an upper bound by Vopěnka cardinals",
+   "over": "",
+   "how": null,
+   "sources": [
+    "principles/gw.md",
+    "results/unf/copying-jumps/Normal-forms.md"
+   ]
+  }
+ ],
+ "history_md": "GW comes from a large cardinal. Below a Vopěnka cardinal there are elementary maps that preserve any given predicate. GW takes the predicate that says which words the greedy scan keeps, together with the product, and its rows are traces of those maps. The fixed first letter in the last condition is where the argument for the lower bound [gets its strength](results/unf/copying-jumps/Vopenka-greedy-words.md#why-two-intervals). Later notes give equivalent forms for each fixed number of intervals: one with [exactly half of a list of product equations](results/vopenka/greedy-words-swaps/graphs.md), over PA, and one with [swaps of letters](results/vopenka/greedy-words-swaps/README.md), over ZFC. Both equivalences are checked by a second reader.",
+ "repo_path": "principles/gw.md",
+ "source_line": "",
+ "reference": null,
+ "review": [
+  {
+   "claim": "The other forms of Greedy Words",
+   "verdict": "holds as written",
+   "summary": "reviews/2026-12-31-claude-gw-equivalent-forms-summary.md"
+  },
+  {
+   "claim": "Bounds for Greedy Words with m intervals",
+   "verdict": "holds with repairs named",
+   "summary": "reviews/2026-12-31-claude-gw-vopenka-bounds-summary.md"
+  }
+ ],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "confirmed against the source",
+ "readings_not_displayed": [
+  "The row letter may lie outside the chosen interval, since the source asks only that it belongs to the stage."
+ ]
+}

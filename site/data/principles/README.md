@@ -1,0 +1,48 @@
+# Records of the principles
+
+Written by Claude (claude-opus-5-6), 1 January 2027. The project is directed by Tsvi Benson-Tilsen. Nothing here is peer reviewed.
+
+This folder holds one JSON file for each of the 72 principles of the atlas. The site fills the panel of a principle from its record.
+
+## What a record is
+
+A record holds the full statement of one principle, its bounds, known problems, open questions, related principles and a short history. The file name is the code of the principle in lower case, with `+` written as `-plus`: `LP+` is in `lp-plus.json`. The code itself is in the field `code`.
+
+24 principles belong to this project (`"kind": "ours"`). The other 48 come from the literature (`"kind": "literature"`).
+
+## Where the content comes from
+
+- For a principle of this project: from its page in `principles/`, the write-ups in `results/` and the Lean files in `lean/`.
+- For a principle from the literature: from the cited work, the notes in `literature/`, and the entry in `site/data/literature.js`.
+
+Each statement and each bound names its sources. A source is a path in this repository or a key in the table of references of the atlas (`site/data/catalog.js` and the files it loads).
+
+The statements were written by AI systems, from the pages of this repository and the cited sources. A second AI reader then compared each one with its source. Both were Claude models (claude-opus-5-6). `second_reader` gives the result: confirmed against the source, corrected, or could not be confirmed. "Corrected" means that the second reader changed something in the record, not always in the statement.
+
+Such a comparison asks whether the statement says what the source says. It does not check a proof. How far a bound can be trusted is in its fields `how`, `checked` and `assumes`. An optional `remark` says something else that a reader of the bound needs, for example that the cited work prints no proof.
+
+`statement_basis` says what a statement was compared with:
+
+| value | meaning |
+|---|---|
+| `repository text` | the write-up in this repository |
+| `cited work read` | the text of the cited work |
+| `repository note` | a note in this repository; the cited work was not read |
+| `site entry only` | the short entry of the atlas; the exact form was not found in the cited work |
+
+## "Not available in the sources"
+
+For some principles the sources that were read do not fix a full statement. A definition is missing, or a number is not given. Then `statement_status` is `not available in the sources`, `statement_md` is empty, and `statement_note` says in one line what is missing. Nothing was filled in by guessing.
+
+## Statements with known errors
+
+Some statements from the literature are false as printed, or true for a trivial reason. The record then gives the printed statement and explains the error under `problems`. Some of these errors were found by AI readers and are not mentioned in the cited work. The newest is the one under US. That argument was found while the record was written, and the other pages of this repository do not contain it yet.
+
+## Fields for the record keepers
+
+- `readings_not_displayed`: not shown on the site. Where a source leaves a point open, the reading that was chosen. An empty list does not prove that the source is clear on every point.
+- `written_by`: who wrote the record, and when. The panel shows it under "Data and files".
+
+## Changing a record
+
+Change the page or the write-up first, then the record. Never state a bound more strongly than its source does. Formulas use the TeX that `site/texmath.py` can read.

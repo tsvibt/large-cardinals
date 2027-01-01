@@ -1,0 +1,81 @@
+{
+ "code": "ZM",
+ "name": "Zero matrix products",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "",
+ "statement_status": "not available in the sources",
+ "statement_note": "The statement is about one particular finite list of $3\\times3$ integer matrices, and the sources read here only say that a suitable list exists. They neither print it nor give its construction. The place to look is Finkel's article of 2019.",
+ "statement_source": [],
+ "statement_basis": "repository note",
+ "complexity": {
+  "written": "Pi^0_1",
+  "text": "For a fixed finite list, it says that no finite product of matrices from the list is the zero matrix.",
+  "lower": null,
+  "source": [
+   "literature/finitary-search.md#finkel-gives-a-real-example-if-encodings-count"
+  ]
+ },
+ "nature": "model-fragment construction",
+ "defined_terms": [
+  {
+   "term": "inaccessible cardinal",
+   "in_statement": false,
+   "page": "definitions/inaccessible.md"
+  },
+  {
+   "term": "consistency",
+   "in_statement": false,
+   "page": "definitions/finitary-principle.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "ZM is equivalent to the consistency of ZFC with at least one inaccessible cardinal. If that theory is consistent, it does not prove ZM.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "remark": "The matrix theorem was read only in the author's slides of 2017, which state it without a proof. The article of 2019 was not available for checking.",
+   "at": "i",
+   "sources": [
+    "finkel",
+    "mortality",
+    "literature/finitary-search.md#finkel-gives-a-real-example-if-encodings-count",
+    "reviews/2026-12-31-claude-citation-check-d.md"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC with at least two inaccessible cardinals proves ZM.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "remark": "The matrix theorem was read only in the author's slides of 2017, which state it without a proof. The article of 2019 was not available for checking.",
+   "at": "ni",
+   "sources": [
+    "finkel",
+    "mortality",
+    "literature/finitary-search.md#finkel-gives-a-real-example-if-encodings-count"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [],
+ "history_md": "Olivier Finkel stated the result in a talk in 2017. The printed source is his article of 2019, which was not read here. For every $p\\ge0$ there is a finite list of $3\\times3$ integer matrices such that no product of them is zero exactly when ZFC with at least $p$ inaccessible cardinals is consistent. ZM is the case $p=1$. The repository's note describes the method: a machine that searches for a contradiction is coded by a correspondence problem on words, and that problem by matrices. Another theory gives another list.",
+ "repo_path": null,
+ "source_line": "Olivier Finkel, Incompleteness Theorems, Large Cardinals, and Automata over Finite Words, International Journal of Foundations of Computer Science 30 (2019), 449–467; the matrix theorem as in slides 29–30 of the talk of 2017",
+ "reference": "mortality",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}

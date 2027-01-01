@@ -1,0 +1,98 @@
+{
+ "code": "FM",
+ "name": "Powers in the final matrix",
+ "kind": "literature",
+ "family": "ST",
+ "buttons": [
+  {
+   "code": "ST",
+   "reason": "variant"
+  }
+ ],
+ "statement_md": "**Laver tables.** For every integer $n\\ge0$ there is exactly one binary operation $*$ on the set $\\{1,2,\\ldots,2^n\\}$ such that, for all $a,b,c$ in this set,\n\n$$\n\\begin{aligned}\n&a*1=a+1\\ \\text{ if }a<2^n,\\qquad 2^n*1=1,\\\\\n&a*(b*c)=(a*b)*(a*c).\n\\end{aligned}\n$$\n\nThe set with this operation is the *Laver table of level $n$*, written $A_n$.\n\n**Products of words.** Fix $n\\ge0$ and a finite alphabet with at least $2^{n+1}$ letters. Let $W_n$ be the set of nonempty words of length at most $2^n$ over it, and write $|u|$ for the length of $u$. There is exactly one binary operation $\\circ$ on $W_n$ such that, for all $u,v\\in W_n$ and every letter $b$,\n\n$$\n\\begin{aligned}\n&u\\circ v=v &&\\text{if }|u|=2^n,\\\\\n&u\\circ b=ub &&\\text{if }|u|<2^n,\\\\\n&u\\circ(vb)=(u\\circ v)\\circ(ub) &&\\text{if }|u|,|v|<2^n.\n\\end{aligned}\n$$\n\nHere $ub$ is the word $u$ followed by the letter $b$. The length of $u\\circ v$ is $|u|*|v|$, computed in $A_n$, and every letter of $u\\circ v$ occurs in $u$ or in $v$.\n\n**Origin of a letter.** Let $x,y\\in\\{1,\\ldots,2^n\\}$ and $1\\le\\ell\\le x*y$. Take $x+y$ different letters $a_1,\\ldots,a_x,b_1,\\ldots,b_y$ and form the product $(a_1\\cdots a_x)\\circ(b_1\\cdots b_y)$. Put $M_n(x,y,\\ell)=-i$ if its $\\ell$-th letter is $a_i$, and $M_n(x,y,\\ell)=i$ if its $\\ell$-th letter is $b_i$.\n\n[[differs]] **The final matrix.** For $x\\in\\{1,\\ldots,2^n\\}$ let $p_n(x)$ be the least integer $p\\ge1$ with $x*p=2^n$ in $A_n$; this is the period of row $x$. For $y\\in\\{1,\\ldots,2^n\\}$ put $F_n(x,y)=M_n(x,p_n(x),y)$. This is defined, since $x*p_n(x)=2^n$.\n\n[[differs]] **Principle FM.** For every integer $r\\ge0$, with $k=2^r$, and for all integers $i,j$ with $0\\le i,j\\le k$, the number $|F_k(2^i,2^j)|$ is a power of two. Here $1=2^0$ counts as a power of two.\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "multiLT",
+  "matrixLT",
+  "literature/finitary-literature.md#laver-tables"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_1",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "Laver table",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "level",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "product of words",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "period",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "final matrix",
+   "in_statement": true,
+   "page": null
+  }
+ ],
+ "bounds": [],
+ "problems": [],
+ "open_questions": [
+  {
+   "text": "Is FM true? The author reports that it holds for the levels 1, 2, 4, 8, 16 and 32.",
+   "at": null,
+   "sources": [
+    "multiLT",
+    "literature/finitary-literature.md#laver-tables"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "code": "ST",
+   "relation": "asks which entries of the same function $M_n$ can be positive or negative, and where",
+   "over": "",
+   "how": null,
+   "sources": [
+    "literature/finitary-literature.md#laver-tables",
+    "multiLT"
+   ]
+  },
+  {
+   "code": "LT",
+   "relation": "concerns the periods that appear in the final matrix",
+   "over": "",
+   "how": null,
+   "sources": [
+    "literature/finitary-literature.md#laver-tables"
+   ]
+  }
+ ],
+ "history_md": "The final matrix records, for each row of a Laver table, where the letters of a product over one full period come from. Van Name computed it at many levels. Up to level 48 the entries at powers of two have absolute value a power of two exactly for the levels 0, 1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 17, 31, 32, 47 and 48, and he conjectured that this is so at every level that is itself a power of two. Nearby patterns need care: for one of them, called SE, the paper proves that it fails at some level if a rank-into-rank cardinal exists.",
+ "repo_path": null,
+ "source_line": "Joseph Van Name, Generalizations of Laver tables, 2018, arXiv 1812.02761, Conjecture 10.10 with Definitions 6.2 and 6.4",
+ "reference": "multiLT",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": [
+  "The source does not say at which level counting starts. Level 0 is taken, since its list of good levels contains the size 1."
+ ]
+}

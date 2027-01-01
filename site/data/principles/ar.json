@@ -1,0 +1,123 @@
+{
+ "code": "AR",
+ "name": "Adjacent Ramsey",
+ "kind": "literature",
+ "family": null,
+ "buttons": [],
+ "statement_md": "**Tuples.** Let $\\mathbb N=\\{0,1,2,\\ldots\\}$ and $r\\ge1$. For $u,v\\in\\mathbb N^r$ write $u\\le v$ if $u_i\\le v_i$ for every $i\\in\\{1,\\ldots,r\\}$. For a tuple $u$ of natural numbers let $\\max u$ be its largest coordinate.\n\n**Principle AR.** For all integers $d,r\\ge1$ there is an integer $R\\ge0$ with the following property. Let $C\\colon\\{0,\\ldots,R\\}^d\\to\\mathbb N^r$ be any function such that $\\max C(x)\\le\\max x+1$ for every $x\\in\\{0,\\ldots,R\\}^d$. Then there are integers $0\\le x_1<x_2<\\cdots<x_{d+1}\\le R$ with\n\n$$\nC(x_1,\\ldots,x_d)\\le C(x_2,\\ldots,x_{d+1}).\n$$\n",
+ "statement_status": "complete",
+ "statement_note": "",
+ "statement_source": [
+  "ram3",
+  "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+ ],
+ "statement_basis": "cited work read",
+ "complexity": {
+  "written": "Pi^0_2",
+  "text": "",
+  "lower": null,
+  "source": []
+ },
+ "nature": "combinatorial statement",
+ "defined_terms": [
+  {
+   "term": "$u\\le v$ for tuples",
+   "in_statement": true,
+   "page": null
+  },
+  {
+   "term": "PA",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "$\\mathsf{I}\\Sigma_n$, PA with induction for $\\Sigma_n$ formulas only",
+   "in_statement": false,
+   "page": "definitions/peano-arithmetic.md"
+  },
+  {
+   "term": "ZFC",
+   "in_statement": false,
+   "page": "definitions/zf-and-zfc.md"
+  }
+ ],
+ "bounds": [
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "ZFC proves AR.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "at": "base",
+   "sources": [
+    "ram3"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": true,
+   "claim": "PA does not prove AR. This is a separation only; the sources used here do not derive the consistency or 1-consistency of PA from AR.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "remark": "The cited paper refers for the proof to a paper of Friedman and Pelupessy, which it lists as a preprint and which was not read here.",
+   "at": "pa",
+   "sources": [
+    "ram3",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "status": "proved",
+   "side": "lower",
+   "main": false,
+   "claim": "For each fixed $d\\ge1$, the theory $\\mathsf{I}\\Sigma_{d+1}$ does not prove AR for functions of $d+1$ variables, with $r$ arbitrary.",
+   "base_theory": null,
+   "how": "proved in the literature",
+   "checked": "published",
+   "assumes": "",
+   "remark": "The cited paper refers for the proof to the same paper of Friedman and Pelupessy, which it lists as a preprint.",
+   "at": null,
+   "sources": [
+    "ram3"
+   ]
+  }
+ ],
+ "problems": [],
+ "open_questions": [],
+ "related": [
+  {
+   "code": "KM",
+   "relation": "has single numbers as colors, bounded by the minimum, and asks for one color for each minimum",
+   "over": "",
+   "how": null,
+   "sources": [
+    "ram3",
+    "literature/finitary-literature.md#lower-benchmarks-and-what-they-distinguish"
+   ]
+  },
+  {
+   "code": "PH",
+   "relation": "asks for a homogeneous set that is large compared with its least element",
+   "over": "",
+   "how": null,
+   "sources": [
+    "ram3",
+    "phPaper"
+   ]
+  }
+ ],
+ "history_md": "The adjacent Ramsey theorem was introduced by Harvey Friedman in a draft of 2010. The finite form with the bound $\\max x+1$ is the one in Florian Pelupessy's paper of 2016, which studies it beside the theorems of Paris and Harrington and of Kanamori and McAloon. That paper also determines for which slower bounds the finite form becomes provable in PA.\n",
+ "repo_path": null,
+ "source_line": "Harvey M. Friedman, Adjacent Ramsey theory, draft, 2010; statement from Florian Pelupessy, Phase transition results for three Ramsey-like theorems, 2016, Definitions 1 and 2 and Theorem 1, with f the identity",
+ "reference": "ram3",
+ "review": [],
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "second_reader": "corrected",
+ "readings_not_displayed": []
+}
