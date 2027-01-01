@@ -95,6 +95,6 @@ Each file says who wrote it and where it came from. Most source files do not nam
 
 The Lean proofs build on libraries by other people. They are named in [lean/](lean/README.md). Results from the literature are cited where they are used.
 
-How to cite or contact: TODO(Tsvi)
+Contact: tsvibtcontact@gmail.com. To cite a page, give its title, this repository's address (https://github.com/tsvibt/large-cardinals), and the commit or the date at which you read it; say that the text is AI-written unless the page says otherwise.
 
-License: TODO(Tsvi): no license has been chosen yet
+License: GNU General Public License, version 3; the full text is in [LICENSE](LICENSE). It covers this repository's own texts, Lean files, scripts and site. The KaTeX library under `site/vendor/katex/` keeps its own license (MIT, in that folder), and the Lean libraries by other people keep theirs.

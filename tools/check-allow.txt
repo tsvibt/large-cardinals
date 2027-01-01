@@ -2,3 +2,4 @@
 # rule<TAB>path<TAB>exact excerpt as check.py prints it<TAB>reason
 # private-term and private-phrase can never be waived.
 local-path	tools/preview.py	HOST = "127.0.0.1" # this computer only	the preview server binds to the loopback address on purpose; no private address
+email	README.md	Contact: tsvibtcontact@gmail.com. To cite a page, give its title, this repository'	the owner's public contact address, put here on his word (2027-01-01)
