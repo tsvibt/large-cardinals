@@ -1,10 +1,10 @@
 # Greedy kernels on a countable order, and the exact strength of Greedy Words
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01. Made from number 16 of [candidates under the wider scope](../../program/wider-scope-candidates.md), from [greedy kernels on a countable order](../greedy-words-swaps/quantifiers.md) and from [the Vopěnka bounds through that order](../greedy-words-swaps/strength.md), both by OpenAI Codex. Revised the same day by another job of the same model after two reports: see [Changes after review](#10-changes-after-review). Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01. Made from number 16 of [candidates under the wider scope](../../program/wider-scope-candidates.md), from [greedy kernels on a countable order](../greedy-words-swaps/quantifiers.md) and from [the Vopěnka bounds through that order](../greedy-words-swaps/strength.md), both by OpenAI Codex. Revised the same day by another job of the same model after two reports: see [Changes after review](#10-changes-after-review). Small additions by the third reader, the same model, are in [section 11](#11-changes-after-a-further-reading). Not peer reviewed.
 
-Status: draft. This covers every claim of this page. Two readers went through all proofs of the first version. Report a says "holds with repairs named", report b says "holds as written". The one repair of substance is the new Lemma 6 in section 6, which carries the direction from $U_m$ to $\mathsf{GK}_m$. Nobody has read the revised text. Writer, readers and reviser are the same model (claude-opus-5-6), so these readings are not independent.
+Status: checked by a second reader: Theorem 1, Lemmas 4, 5 and 6, and Corollary 2; also Corollary 3, assuming the equivalence named under "Depends on", which has its own reports. The reader is reader c (Claude, claude-opus-5-6), who read the whole revised text with the new Lemma 6 and found that it holds as written. Draft: section 9, item 1, which is a sketch. Open: section 9, item 2. Reports a and b were written on the first version and say "holds with repairs named" and "holds as written". The writer, the reviser and all three readers are the same model (claude-opus-5-6), so these readings are not independent. No reader of another vendor has seen the note.
 
-Reports: [summary](../../../reviews/wider-greedy-kernels-exact-strength/summary.md), [a](../../../reviews/wider-greedy-kernels-exact-strength/review-a.md), [b](../../../reviews/wider-greedy-kernels-exact-strength/review-b.md), both on the first version.
+Reports: [summary](../../../reviews/wider-greedy-kernels-exact-strength/summary.md), [a](../../../reviews/wider-greedy-kernels-exact-strength/review-a.md), [b](../../../reviews/wider-greedy-kernels-exact-strength/review-b.md), both on the first version, and [c](../../../reviews/wider-greedy-kernels-exact-strength/review-c.md), on the revised version.
 
 Depends on: for Theorem 1, a part of one published theorem ([Hamkins, Theorem 6](https://arxiv.org/pdf/1606.03778#page=5)), which Lemma 6 below proves again because one step of the printed proof is not available here. That proof uses [Lemma 1](https://arxiv.org/pdf/1606.03778#page=2) of the same paper. For Corollary 3 also the equivalence of the countable form with Greedy Words, [quantifiers.md](../greedy-words-swaps/quantifiers.md), which is checked by a second reader ([report](../../../reviews/2026-12-31-claude-gw-equivalent-forms-summary.md)).
 
@@ -47,7 +47,7 @@ For $m=1$ only $L$ itself has to be good, and two clauses remain: closed, and go
 
 **Class as written: $\Sigma^1_1$.** The order, the family and $H$ are coded by one set of natural numbers. That a listed relation is a kernel of a listed graph, and that a point serves for a test, are arithmetical conditions.
 
-**Lower class.** By Theorem 1, $\mathsf{GK}_m$ is equivalent over ZFC to a consistency statement, so to a $\Pi^0_1$ sentence (draft). The equivalence with Greedy Words gives a second $\Pi^0_1$ form, with the size bound of [that note](../../unf/copying-jumps/Vopenka-greedy-words.md#3-claims-and-size-bound).
+**Lower class.** By Theorem 1, $\mathsf{GK}_m$ is equivalent over ZFC to a consistency statement, so to a $\Pi^0_1$ sentence. The equivalence with Greedy Words gives a second $\Pi^0_1$ form, with the size bound of [that note](../../unf/copying-jumps/Vopenka-greedy-words.md#3-claims-and-size-bound).
 
 **Kind.** The list of candidates calls it "combinatorial, close to logic". My judgement after this work is **model-fragment construction**. The reasons are in section 8.
 
@@ -224,11 +224,11 @@ Let $(M,\mathcal S)$ be a countable model of $U_m$, where $\mathcal S$ is its se
 
 *Step 1. There is $\lambda_0$ such that for every $\lambda\ge\lambda_0$ there are $\theta>\lambda$ and an elementary $j:\mathfrak V_\lambda\to\mathfrak V_\theta$.* Otherwise the $\mathfrak V_\lambda$ for which this fails form a proper class. By VP one of them, $\mathfrak V_\lambda$, embeds elementarily into a different one, $\mathfrak V_\theta$. Then $\theta>\lambda$: if $\theta<\lambda$, then $j(\theta)<\theta$, while a strictly increasing map on ordinals never moves an ordinal down. This contradicts the choice of $\lambda$.
 
-*Step 2. For singular $\lambda\ge\lambda_0$ there are $\eta$ and an elementary $j:\mathfrak V_\lambda\to\mathfrak V_\eta$ with a critical point below $\lambda$.* Take $j:\mathfrak V_{\lambda+1}\to\mathfrak V_\theta$ with $\theta>\lambda+1$. The largest ordinal of the first structure goes to the largest of the second. So $\theta=\eta+1$ and $j(\lambda)=\eta>\lambda$. Hence $j$ moves an ordinal. The least one is not $\lambda$: if $\lambda$ has a cofinal function $h$ from some $\mu<\lambda$ and $j$ fixes all ordinals below $\lambda$, then $j(h)=h$, and $j(\lambda)=\lambda$. Restrict $j$ to $V_\lambda$.
+*Step 2. For singular $\lambda\ge\lambda_0$ there are $\eta$ and an elementary $j:\mathfrak V_\lambda\to\mathfrak V_\eta$ with a critical point below $\lambda$.* Take $j:\mathfrak V_{\lambda+1}\to\mathfrak V_\theta$ with $\theta>\lambda+1$. The largest ordinal of the first structure goes to the largest of the second. So $\theta=\eta+1$ and $j(\lambda)=\eta>\lambda$. Hence $j$ moves an ordinal. The least one is not $\lambda$: if $\lambda$ has a cofinal function $h$ from some $\mu<\lambda$ and $j$ fixes all ordinals below $\lambda$, then $j(h)=h$, and $j(\lambda)=\lambda$. Now $V_\lambda$ is the largest member of $V_{\lambda+1}$ under inclusion, and $V_\eta$ that of $V_{\eta+1}$. So $j(V_\lambda)=V_\eta$, and the restriction of $j$ to $V_\lambda$ is elementary from $\mathfrak V_\lambda$ to $\mathfrak V_\eta$.
 
 *Step 3. One critical point for an unbounded class.* For singular $\lambda\ge\lambda_0$ let $F(\lambda)<\lambda$ be the least critical point of an embedding as in step 2. $F$ is a class, because its definition quantifies over sets only. Suppose that for every $\kappa$ the class $\{\lambda:F(\lambda)=\kappa\}$ is bounded, and let $b(\kappa)$ be its supremum. Then $b$ is a class function. By Replacement there are $\gamma_0=\lambda_0+\omega$ and $\gamma_{n+1}>\gamma_n$ with $b(\kappa)<\gamma_{n+1}$ for all $\kappa<\gamma_n$. Let $\gamma=\sup_n\gamma_n$. It has cofinality $\omega$ and is larger than $\omega$, so it is singular. For $\kappa=F(\gamma)<\gamma$ we get $\gamma\le b(\kappa)<\gamma$, a contradiction. So there is a $\kappa$ with $F(\lambda)=\kappa$ for unboundedly many $\lambda$.
 
-*Step 4. $\kappa$ is $A$-extendible.* Let $\lambda'>\kappa$. Take $\lambda\ge\lambda'$ with $F(\lambda)=\kappa$ and restrict the embedding to $V_{\lambda'}$. This gives an elementary embedding of $\mathfrak V_{\lambda'}$ into some $\mathfrak V_{\theta'}$ with critical point $\kappa$. By [Hamkins, Lemma 1](https://arxiv.org/pdf/1606.03778#page=2), one can have $j(\kappa)>\lambda'$ as well. The proof there is an induction on ordinals for a property defined from $A$ and $C$ with quantifiers over sets only, so GBC carries it out.
+*Step 4. $\kappa$ is $A$-extendible.* Let $\lambda'>\kappa$. Take $\lambda\ge\lambda'$ with $F(\lambda)=\kappa$ and restrict the embedding to $V_{\lambda'}$. This gives an elementary embedding of $\mathfrak V_{\lambda'}$ into some $\mathfrak V_{\theta'}$ with critical point $\kappa$. Also $\kappa$ is a cardinal: a bijection $q:\mu\to\kappa$ with $\mu<\kappa$ lies in $V_\lambda$ for large $\lambda$, and then $j(q)=q$, while $j(q)$ is onto $j(\kappa)>\kappa$. By [Hamkins, Lemma 1](https://arxiv.org/pdf/1606.03778#page=2), one can have $j(\kappa)>\lambda'$ as well. The proof there is an induction on ordinals for a property defined from $A$ and $C$ with quantifiers over sets only, so GBC carries it out. It uses Kunen's theorem only for maps that are sets. (The printed proof picks $\beta<\alpha$ with $\alpha<j(\beta)$. What it has shown is $\alpha\le j(\beta)$, and that is enough, since $j(\beta)<j(h(\kappa))$.)
 
 *Step 5. $\kappa>\beta$.* Let $\lambda>\max(\kappa,\beta)+1$ be a limit ordinal, and $j:\mathfrak V_\lambda\to\mathfrak V_\theta$ with critical point $\kappa$ and $j(\kappa)>\lambda$. Then $C$ has an element below $j(\kappa)$. By elementarity $C$ has an element below $\kappa$. So $\kappa>\beta$. ∎
 
@@ -265,7 +265,7 @@ Suppose ZFC proves the converse. Then ZFC proves $\mathrm{Con}(T_{m-1}+\mathrm{V
 | 3, scope | Inside, as an open request for one countable object ($\Sigma^1_1$). |
 | 4, not a model in disguise | Fails. Step (i) gives all of first-order logic in three lines. Section 6 shows that the ordinals and classes of any model of $U_m$ are a witness as they stand. Section 5 goes back after one recursion. |
 | 5, natural rules | The greedy rule is natural. The family closed under it is less so: it is there to make sets. |
-| 13, lower bound | Exact (draft). |
+| 13, lower bound | Exact (Theorem 1). |
 | 15 and 17, new, new region | The exact value seems to be new here. The region is that of Greedy Words. I made no search of the literature for it. |
 
 **Advice.** Do not add $\mathsf{GK}_m$ as a principle of its own. Keep it as the form of Greedy Words in which the strength can be computed. If it is listed, give it the mark model-fragment construction. The result itself concerns $\mathsf{GW}_m$, which is $\Pi^0_1$, and it belongs on that page after a second reading.
@@ -278,7 +278,7 @@ Suppose ZFC proves the converse. Then ZFC proves $\mathrm{Con}(T_{m-1}+\mathrm{V
 2. **The named maps.** The jumps are sections of one relation $H$. If one only asks that the graph of each jump is in $\mathcal F$, the proof in section 5 breaks, because a finite part of the theory would have to name infinitely many maps. Whether the strength drops is open.
 3. **The base theory.** Theorem 1 is proved over ZFC. The proof uses only countable objects, compactness and completeness, so much less should suffice. This was not checked. Nothing is claimed over PA.
 4. **Soundness.** The theorem is about consistency. No reflection statement is claimed.
-5. **Steps I would read first:** Lemma 6, which is new and which nobody has read. Then the recursion in Lemma 4, in particular that the bounded kernels are computed inside one stage, and the claim that $K_e^c$ agrees with $K_e$ below $c$. Both readers of the first version looked hardest at Lemma 4 and found it right.
+5. **Steps I would read first:** Lemma 6, which is new and which only reader c has read since it was written. Then the recursion in Lemma 4, in particular that the bounded kernels are computed inside one stage, and the claim that $K_e^c$ agrees with $K_e$ below $c$. Both readers of the first version looked hardest at Lemma 4 and found it right.
 6. **No reader of another vendor, and nothing in Lean.**
 
 ## 10. Changes after review
@@ -296,6 +296,15 @@ Two reports were written on the first version: [report a](../../../reviews/wider
 9. **Corollary 3** (b4). Section 7 now says which two readings of the older condition are meant.
 
 One more change was made without a request. Section 9, item 1, now says that the proof of Theorem 12 of Hamkins rests on the same step for definable classes. That item is a sketch, and nothing uses it.
+
+## 11. Changes after a further reading
+
+Added 2027-01-01 by reader c, Anthropic Claude (claude-opus-5-6), with [report c](../../../reviews/wider-greedy-kernels-exact-strength/review-c.md). The reader found no false step and no gap. No statement changed. These additions spell out routine steps that the text left to the reader:
+
+1. Lemma 6, step 2: why the restriction to $V_\lambda$ is elementary into $\mathfrak V_\eta$ (c1).
+2. Lemma 6, step 4: why $\kappa$ is a cardinal, as the definition of $A$-extendible asks (c2).
+3. Lemma 6, step 4: in the cited proof of Lemma 1 a strict inequality should be $\le$. Nothing depends on it (c3).
+4. The status line, two marks "(draft)" in sections 2 and 8, and item 5 of section 9 were brought up to date.
 
 ## Sources opened
 

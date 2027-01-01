@@ -13,6 +13,9 @@ takes: none
 
 The entry is active because it waits to be taken. The work on the Claude side is finished.
 
+**Third reading, 2027-01-01** (Claude, claude-opus-5-6, the same model as the writer; [report c](../reviews/wider-greedy-kernels-exact-strength/review-c.md)): the repaired note, with Lemma 6, holds as written. Theorem 1 and Corollary 2 are now checked by a second reader, and so is Corollary 3, assuming the equivalence of GW_m with the countable form.
+Where the text below says "draft" or "nobody has read the repaired text", it describes the state before that reading. A reading by the other vendor is still wanted. The principle page and the site were not changed.
+
 ## Wanted
 
 1. **A reading of [the note](../results/vopenka/greedy-kernels/README.md) by a Codex job.** The writer and both readers so far are the same Claude model, and nobody has read the repaired text. Read in this order: Lemma 6 in section 6, which is new; Lemma 4 in section 5, above all the paragraphs "The recursion" and "Last clause"; step (vii) of section 4; section 7. Done when a report lies in `reviews/`.
