@@ -1,0 +1,54 @@
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/vopenka-copying-jumps, commit 14730b01e769, path jobs/2026-12-28-vopenka-copying-jumps/UNF-one-step.md in the project's private working repository. Written 2026-12-28 by OpenAI Codex (GPT model; the source does not name the version). Status: draft. Changes at import: none. Not peer reviewed.
+
+# A local construction for the ZFC direction
+
+This records what worked in the attempt to prove [UNF](Normal-forms.md) directly. The construction is elementary. It adds one jump at critical point 1 above an arbitrary earlier finite system. It does not supply all the other required jumps at the new domain. See [the reflection argument](UNF-reflection.md) for a lower bound that rules out any PA-verifiable total construction, assuming consistency of PA.
+
+## Statement
+
+Let the old chain be 0,…,b with b ≥ 2, with a system of labeled jumps satisfying the application laws of UNF, unique normal forms, and
+
+    c(r) < A(r),    B(r) < b
+
+for each old jump r. The first inequality is a useful strictness convention, satisfied by the required generators and preserved by products. The second can be arranged by adjoining a fresh point b at the end.
+
+There is a finite extension, with the old chain as an initial segment and no new roots, containing an arrow of critical point 1 and domain endpoint b. All jumps in the extension still have strict c < A. One can adjoin a fresh root at the end afterwards.
+
+## Construction
+
+Take the lexicographic square (m,i) of the old chain, identifying i with (0,i). Let ν be the old normal form map.
+
+* For s < b take a vertical label V(s,r) for each old r. It fixes the blocks before s, and in block s acts by r through (s,A(r)).
+* Take a horizontal label H(g,d) for each old g and d with ν(d) = 0. Its domain ends at (A(g),0). Below that endpoint it maps (m,i) to (g(m),i). At the endpoint its value is (B(g),d).
+* Add F mapping (0,i) to (i,0) through i = b. Take V(0,r) for the old r.
+
+The horizontal critical point is (c(g),0). Strict c(g) < A(g) ensures that this is outside the exceptional terminal case. The jump requirements follow in each case.
+
+Here are all the products. The parenthesized restrictions are the exact domain conditions.
+
+    F ∗ V(0,r)          = H(r,0)
+    H(g,d) ∗ H(k,e)     = H(g ∗ k,e)              (B(k) < A(g))
+    H(g,d) ∗ V(t,r)     = V(g(t),r)               (t < A(g))
+    V(s,r) ∗ V(t,u)     = V(t,u)                  (t < s)
+                         = V(s,r ∗ u)              (t = s, B(u) < A(r))
+    V(s,r) ∗ H(k,e)     = H(k,e)                  (B(k) < s)
+                         = H(k,r(e))               (B(k) = s, e < A(r))
+
+In particular F is never a right argument. The final digit in the last line still reduces to zero. Distinct labels remain distinct under a fixed left factor by the old injectivity, strict increase on block numbers or digits, and the distinction between vertical and horizontal labels.
+
+## Checks
+
+The endpoint equations and the square for two horizontal labels follow from the old equations on the first coordinate, with the terminal digit of the right argument unchanged. For a horizontal acting on a vertical, the whole vertical block is strictly before the terminal block of the horizontal. For a vertical acting on a horizontal, the only possible change is at the horizontal's last output. For F the square holds on the zero-digit representatives. The product fixes a right label ending below the left critical point in each case.
+
+To check left distributivity, check that each left action preserves the eligible products among its arguments.
+
+* F sees just the old block-zero algebra and sends it to the zero-digit horizontal algebra.
+* H(g,d) applies g to every vertical block number and applies the old left translation by g to every horizontal label's old component. It leaves terminal digits untouched. Products of two horizontal labels use old left distributivity. The horizontal-vertical product uses (g ∗ k)(g(t)) = g(k(t)). The vertical-horizontal product compares a block index to a horizontal endpoint, a comparison preserved by g, and changes a digit in exactly the same case. Vertical-vertical products compare two block numbers and use the unchanged old labels.
+* V(s,r) acts only on verticals of block s and on horizontal terminal digits in block s. For two verticals this is old left distributivity within block s and the unchanged earlier-block rule otherwise. For a horizontal left argument among its inputs, the right argument ends in a block strictly below s. The terminal digit of that left argument has no effect on its product, which also ends below s. For a vertical left argument at block s and horizontal right argument ending at s, the digit equation is r(u(e)) = (r ∗ u)(r(e)). All other mixed cases leave the earlier output unchanged.
+
+The color of (m,i) is ν(i) if ν(i) is nonzero, and ν(m) otherwise. It is invariant under every jump, including F. To finish, retain only the labels generated by F and the original V(0,r), and the initial block closed under their evaluations. Label endpoints and critical points belong to that point set by induction on products. Every extra retained point has an undo path into the initial block by construction, so the colors prove uniqueness. Old roots stay irreducible, since an undo from one would lead to a strictly smaller old root of the same color. Restriction preserves all strict endpoint comparisons and application laws.
+
+## Limitation
+
+For a new critical point c greater than 1, old arrows can move several different points below c. The square then forces the transported row to agree with prescribed values both in that fixed prefix and in the moved part. The single zero-digit representative used above no longer handles those equations. I do not have a general construction for this case, or a way of adding all critical points at the same stage by this method.
+

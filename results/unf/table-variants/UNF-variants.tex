@@ -1,0 +1,328 @@
+% Provenance. Imported 2026-12-31. Source: branch cardinals/unf-variants, commit a87919a0b174, path jobs/2026-12-29-unf-variants/UNF-variants.tex in the project's private working repository.
+% Written 2026-12-29 by OpenAI Codex (GPT model; the source does not name the version).
+% Status: draft.
+% Changes at import: 2 links remapped.
+% Not peer reviewed.
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fontspec,amsmath,unicode-math,geometry,booktabs,xcolor,fancyhdr,hyperref}
+\geometry{left=0.91in,right=0.91in,top=0.97in,bottom=0.91in,headheight=16pt,headsep=17pt,footskip=31pt}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{142941}
+\definecolor{teal}{HTML}{006A68}
+\definecolor{slate}{HTML}{49627A}
+\definecolor{panel}{HTML}{EAF4F3}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={UNF as a finite multiplication table}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} LARGE CARDINALS\quad / \quad FINITE PRINCIPLES}
+\fancyhead[R]{\small\sffamily\color{slate} UNF \quad 29 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate} Research note\quad / \quad Paper arguments, no Lean verification}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\topic}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec#1}{\noindent\color{teal}\sffamily\bfseries #1\hspace{0.7em}{\color{ink}\LARGE #2}\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\color{teal}\sffamily\large\bfseries#1}\par\nopagebreak}
+\newcommand{\boxline}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{panel}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\unf}{\mathsf{UNF}}
+\newcommand{\ord}{\mathsf{OrdTab}}
+\newcommand{\pre}{\mathsf{PreTab}}
+\newcommand{\ld}{\mathsf{LD}_2}
+\newcommand{\fl}{\mathsf{Filt}_2}
+\newcommand{\reach}{\mathsf{Reach}_2}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\jumpurl}{../copying-jumps}
+\newcommand{\furl}{../../f/full-domain-triples}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\begin{document}
+\topic{01}{UNF as a finite multiplication table}
+
+The original \href{\jumpurl/Normal-forms.md}{copying jumps principle} has a presentation with one binary operation. Its row indices carry a total preorder. Requiring a linear order gives a particularly simple strengthening. The linear order forces distinct jump endpoints and requires proper inputs to preserve and reflect endpoint status.
+
+\sub{The ordered version}
+Put a multiplication on $0,\ldots,N$. Each row $y$ is either $x\mapsto\min(x,y)$ or has the form
+\[
+\underbrace{0,1,\ldots,c-1}_{\text{fixed}}\ ,\
+\underbrace{t_c,t_{c+1},\ldots,t_d}_{d<t_c<t_{c+1}<\cdots<t_d=y}\ ,\
+c,c,\ldots,c
+\qquad(0\le c<d<y).
+\]
+Write $d_y$ for the first position of $y$ in its row, counting from zero. Thus $d_y=y$ for a minimum row. Require just the following copying identity.
+\[
+ y(xz)=(yx)(yz)\qquad(x,z<d_y).
+\]
+Join $x$ to $yx$ whenever $x<yx$. In this undirected graph list the \emph{least} vertices of the connected components in increasing order.
+\boxline{\textbf{Question.} Can there be arbitrarily many components if for every consecutive pair $b<t$ on this list
+\[
+ \{\,yy:b<y<t,\ yb=y\,\}=\{0,\ldots,b-1\}\ ?
+\]
+For $b=0$ the right side is empty.}
+
+The diagonal reads the first position moved in each active row. The position of its maximum reads its domain endpoint. The same operation that moves points also copies rows. The graph only uses upward moves, so it ignores the constant tails.
+
+\sub{The exact version}
+Use a finite total preorder. Number its classes, called levels, starting at zero. Write $|x|$ for a level. Every left multiplication $L_y$ must induce a function $y(i)=|yx|$ for $|x|=i$. Apply the entire question above to these rows on levels, using $|y|$ for their maximum, $|yy|$ for the diagonal, and $y(b)=|y|$ for the peak test. The identity is an equality of \emph{elements} for $|x|,|z|<d_y$. On this initial segment require $L_y$ to be injective and to fix each element whose level it fixes. These last two requirements are automatic for a linear order.
+
+\sub{What the change buys}
+Write $\ord$ for the ordered version and $\pre$ for the preorder version. Over PA, $\ord\Rightarrow\pre\Leftrightarrow\unf$. One Vopěnka cardinal suffices for $\ord$ by the argument on pp.\ 5--6. The reverse implication from $\unf$ to $\ord$ is open here. The smallest fourth component minimum is 18 with a linear order and 13 with a preorder. Pages 7--10 use the algebra of Full-Domain Triples. Page 11 removes the preorder from the signature entirely.
+
+
+\topic{02}{Why the preorder version is exact}
+\sub{The original principle}
+A jump is a labeled strictly increasing function $f:[0,A_f]\to X$ on a finite chain $X$, with $B_f=f(A_f)$. Its first moved point $c_f$ satisfies $f(c_f)>A_f$. For $B_g<A_f$ the specified label $h=f*g$ must satisfy
+\[
+(c_h,A_h,B_h)=(f(c_g),f(A_g),f(B_g)),\qquad h(f(i))=f(g(i))\quad(i\le A_g).
+\]
+Left multiplication on eligible labels is injective, fixes $g$ if $B_g<c_f$, and satisfies $f*(g*r)=(f*g)*(f*r)$ when $B_r<A_g$ and $B_g<A_f$.
+
+Undo $f(i)\mapsto i$ whenever $f(i)>i$. A root admits no undo. UNF asks for arbitrarily many roots, a unique final root from every point, and, for consecutive roots $b<t$, jumps with $(c_f,A_f)=(a,b)$ and $B_f<t$ for every $a<b$.
+
+\sub{Removing the uniqueness axiom}
+It suffices to have ordered marks in distinct undirected components with the same supply at consecutive marks. Start with exactly these marks. Whenever a retained point $a<b$ needs a witness at a retained mark $b$ with next mark $t$, add a chosen witness from the original system. Close under eligible products, adding all evaluations at retained inputs. Iterate to stability in the finite system.
+
+The only new points needed are evaluations. A supply jump's critical point and domain were already present, and its target is an evaluation. All three data of a product are evaluations. Each genuinely new point therefore descends to a mark. No two marks are connected. A mark admitting an undo would descend to a smaller mark, an impossibility. Thus the restricted system has unique normal forms and exactly the chosen roots. Renumbering preserves all the laws. All retained jumps have $c_f<A_f$ because the generators do and products preserve strictness.
+
+Conversely, in a confluent witness each component has one root, its minimum. This proves the component-minimum formulation and, more generally, the version asking for a list of marks in distinct components. No increase in chain size is needed.
+
+\sub{Reading a table as jumps}
+Use the non-minimum rows as labels, restricting them through $d_y$. For active $y$ and $|x|<d_y$, set $h=yx$. Applying the identity at $z=x$ gives
+\[
+ |hh|=y(|xx|),\qquad |h|=y(|x|).
+\]
+Strict increase shows that $h$ is active exactly when $x$ is. For active $x$, take $|z|=d_x$. The identity gives $h(y(d_x))=|h|$. The peak occurs just once, so $d_h=y(d_x)$. The remaining inputs through $d_x$ give the square. The table identity on eligible triples is label distributivity. Injectivity and fixation are built in. The graph is exactly the jump graph, so the preceding restriction proves UNF.
+
+\topic{03}{Building the table and separating ranges}
+\sub{Turning jumps into a single operation}
+First use the restriction on p.\ 2 to ensure $c_f<A_f$. At each level $i$ put one element $p_i$ and all jump labels ending at $i$. For any element $z$ put
+\[
+ p_i z=\begin{cases}z& |z|<i,\\p_i& |z|\ge i,\end{cases}
+\qquad
+ fz=\begin{cases}
+ p_{f(j)} & z=p_j,\ j<A_f,\\
+ f*g & z=g\text{ a jump},\ B_g<A_f,\\
+ p_{B_f} & |z|=A_f,\\
+ p_{c_f} & |z|>A_f.
+ \end{cases}
+\]
+These are exactly the rows on p.\ 1. Each $L_f$ below $A_f$ preserves the two kinds of elements and transports levels strictly increasingly. It is injective on each kind and fixes all elements at fixed levels.
+
+For $|x|,|z|<A_f$, check $f(xz)=(fx)(fz)$. If $x=p_i$ this is just the comparison of $|z|$ with $i$. If $x=g$ is active, the three comparisons of $|z|$ with $A_g$ agree with those of $|fz|$ with $f(A_g)$. Below $A_g$ use the square on points or distributivity on labels. At equality use the target equation. Above it use the critical-point equation. For $p_i$ on the left the identity holds because the elements below $i$ form a subalgebra fixed pointwise. This completes the reverse implication.
+
+\sub{An equivalent strengthening within the original language}
+One may require the moved intervals $[f(c_f),B_f]$ of the selected supply jumps at each root to be pairwise disjoint in any prescribed order of critical points.
+
+Retain every fifth root. For $b<x<y<z<t<w$ six consecutive old roots with $b>0$, take $u_a$ at $b$ of critical point $a<b$ ending below $x$. We need $b$ copiers of critical point $b+1$ with disjoint $[A,B]$ between $y$ and $w$. Here points are numbered from zero.
+
+At critical point $y-1$ start with the three jumps at $y,z,t$ supplied by the old roots. From an ordered list of $m$ disjoint jumps at critical point $i$, starting at $y$ with second domain at least $z$, build a list at $i-1$. Start with a new jump at $y$ ending below $z$. For each copier after the first in the old list, append copies of \emph{all} current jumps. Each new interval lies strictly inside the copier's interval, and the critical point stays fixed. The new length is $2^{m-1}\ge m+1$. Since $y\ge 2x+2$, this gives enough copiers at $b+1$.
+
+Assign them in the desired order. Each $L*u_a$ keeps the original critical point and domain and places the moved interval strictly inside $(A_L,B_L)$. Apply p.\ 2 with these witnesses. To prescribe the order on the final points themselves, build one retained root at a time. At $b$ choose the order on the points already present below it. Close under products and evaluations before moving to the next retained root. The cutoff argument on p.\ 6 ensures no new points appear below $b$. See also \href{\jumpurl/Comparisons.md}{Comparisons, §3}.
+
+\topic{04}{The smallest four-component table}
+\boxline{\textbf{Sharp bound.} Numbering from zero, the fourth component minimum of an ordered table is at least 18. Equality is possible. This separates the finite minima, leaving the arithmetic implication between the two principles open.}
+
+\sub{The obstruction}
+Write the first four minima as $0<b<d<t$. Every minimum is an inactive index since an active index receives the edge from its peak position. For active $y$ and $x<d_y$, the diagonal calculation on p.\ 2 says that $yx$ is active exactly when $x$ is.
+
+Take a critical-zero row $g$ at $b$ ending below $d$. Then $d\ge 2b+2\ge4$. Use supply at $d$ to get $d$ distinct indices $f_i$ for $i<d$. Put $s=f_b(b)>d$ and $h=f_b g$. Here we identify single indices with their rows. The index $s$ is inactive by the preceding observation. The row $h$ has critical point zero and peak position $s$.
+
+The $s+1$ values $h(0),\ldots,h(s)$ lie in $(s,t)$. None has peak position $d$ as an active index. Indeed $h(s)=h$ has peak position $s$, and any active proper image $h(x)$ has peak position $h(d_x)>s$. Consequently $(d,t)$ contains at least $d+1+(s+1)$ distinct points, counting the $f_i$, the point $s$, and the displayed values. Hence $t\ge 3d+4$.
+
+For $d\ge5$ this suffices. For $d=4$ we have $b=1$ and $g=(2,3)$ through its peak. The products $f_2 g,f_3 g$ have peak position 1. They differ at input 0 since $f_2(2)>4$ and $f_3(2)=2$. Both indices lie in $(4,t)$ and are disjoint from all previously counted points by activity and peak position. This raises the bound to 18.
+
+\sub{A witness on nineteen points}
+Use minimum rows except for the following entries. The middle column gives the first moved position. Insert the listed values there, then repeat the first moved position.
+\begin{center}
+\begin{tabular}{rrl@{\hspace{26pt}}rrl}
+\toprule
+$y$&$c$&Moved values&$y$&$c$&Moved values\\
+\midrule
+3&0&2, 3&14&0&6, 14\\
+9&6&8, 9&15&2&6, 14, 15\\
+11&0&6, 7, 8, 9, 10, 11&16&0&2, 16\\
+12&1&5, 6, 11, 12&17&3&16, 17\\
+13&0&6, 7, 8, 9, 13&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Direct verification gives minima $0,1,4,18$, unique normal forms, and all 760 required distributivity instances. For comparison, \href{\jumpurl/Normal-forms.md}{Normal forms, §3} proves the bound 13 for the original jump system. Pages 2--3 preserve the minimum number of levels.
+
+
+\topic{05}{One jump per endpoint}
+The issue with a linear order is that the product $f*g$ must be determined by the point $f(B_g)$. Distinct original jump labels can share an endpoint. We construct a partial table $T$ on ordinals first, reserving at most one graph per endpoint. The finite system will use a small part of this table.
+
+\sub{Background and predicates}
+Work below the least Vopěnka cardinal $\delta$. For predicates $P$ on $V_\delta$ let $E(P)$ be the critical points $\kappa$ such that at every $\kappa<\lambda<\delta$ a $P$-elementary embedding of $V_\lambda$ into a higher rank below $\delta$ sends $\kappa$ above $\lambda$. By \href{https://arxiv.org/pdf/1606.03778\#page=7}{Hamkins, Theorem 8}, these sets are stationary. Fix $n\ge3$. As in \href{\jumpurl/Normal-forms.md}{Normal forms, §4}, choose a coloring $C:\delta\to n$ such that each color meets every $E(P)$ stationarily.
+
+Indeed, sets containing some $E(P)$ form a proper $\delta$-complete filter containing the clubs. Code fewer than $\delta$ predicates together, naming a bound on their tags. Extendibility for a club forces membership in it by looking at the critical point in the target. The least Vopěnka cardinal is nonmeasurable, since a normal ultrapower would see that same Vopěnka cardinal below its image by closure under $\delta$-sequences. Thus every positive set splits into two positive sets, or its restriction would yield a measure. Split finitely often.
+
+For arbitrary $T,C$ use the following finite list of first-order definitions in $(V_\delta,\in,T,C)$.
+\[
+\begin{aligned}
+ E_0&=\{\text{inaccessibles}\},\\
+ D_j&=\{B<\delta:B\text{ is limit and } V_B\text{ computes }E_0,\ldots,E_j
+                       \text{ correctly below }B\},\\
+ E_{j+1}&=E(T,C,E_0,\ldots,E_j,D_0,\ldots,D_j)\qquad (j<n).
+\end{aligned}
+\]
+Here $V_B$ uses the restricted predicates. These formulas use satisfaction for sets and only earlier definitions. Each $D_j$ contains a club by finite reflection. The $E_j$ decrease, since critical points are inaccessible and the predicate lists increase.
+
+\sub{Recursion on target ordinals}
+At an inaccessible $B$, compute $E_j^B$ inside $(V_B,\in,T\res B,C\res B)$ for $j<n$. At other stages leave the slot empty. Every graph previously recorded belongs to $V_B$. Order requests $(b,c)$ with $c<b<B$ lexicographically. A graph $g$ at $y\le B$ qualifies for $(b,c)$ if $b<y$ are inaccessible, $C(b)=C(y)=i$, and
+\[
+\begin{gathered}
+ g:V_{b+\omega}\longrightarrow V_{y+\omega}\text{ is elementary},\quad
+ \operatorname{crit}(g)=c,\quad g(c)>b,\quad g(b)=y,\\
+ g(T\res b)=T\res y,\quad g(C\res b)=C\res y,\quad
+ g(E_j^B\cap b)=E_j^B\cap y\quad(j\le i),\\
+ b\in E_i^B,\qquad y=B\ \text{or}\ y\in E_i^B .
+\end{gathered}
+\]
+Here $T\res b$ is the graph of the partial table on ordinals below $b$. At inaccessible $b$ this set belongs to $V_{b+\omega}$, as each earlier entry belongs to $V_b$. Only the approximations $E_j^B$ are computed internally. Test the graphs in the ambient universe. Set $T(B)$ to any qualifying graph at $B$ for the first request with such a candidate and no qualifying earlier $T(y)$, using the \emph{current} tests for both. If none, leave it empty. Fix a well-order to make the choice. No test uses $T(B)$.
+
+\topic{06}{Why the recursion works}
+Call a qualification genuine if it uses the final $E_j$ and requires both $b,y\in E_i$, including at $y=B$. At $B\in D_i\cap E_i$ of color $i$, \emph{every} candidate at $B$ and its earlier competitors for the same request are tested correctly. This is why color determines depth and why the test on the current target was omitted.
+
+\sub{Availability and empty slots}
+Suppose $b\in D_i\cap E_i$, $C(b)=i$, and $c\in E_{i+1}$ is below $b$. There is a genuine recorded answer to $(b,c)$. Apply the embeddings at $c$ at arbitrarily high source ranks above $b+\omega+1$. The images $B$ of $b$ are unbounded, in $D_i\cap E_i$, and of color $i$. Restriction to $V_{b+\omega}$ supplies candidates. The equalities of bounded predicate sets follow by elementarity. If no genuine answer were recorded, every such stage would serve an earlier request for the first time genuinely. Every competing request has depth $i$, and there are fewer than $\delta$ predecessors. Regularity gives a contradiction.
+
+Let $Q$ be a club of closure points of the partial function sending $(b,c)$ to the least genuinely recorded target, when it exists. At $B\in Q\cap E_n\cap\bigcap_{j<n}D_j$ the slot is empty, since otherwise it would first genuinely answer a request with parameters below $B$.
+
+\sub{Finite extraction}
+Choose successive marks in this last set, in colors $n-1,n-2,\ldots,0$, above all earlier data. At each interior mark $b$ of color $i$, all earlier points are in $E_{i+1}$. At every such critical point take a genuine recorded answer with source $b$. Close under $f*g=f(g)$ for $B_g<A_f$, then under evaluations of points. Include the critical, domain and target points.
+
+The equality $f(T\res A_f)=T\res B_f$ gives $T(f(B_g))=f(g)$. All graph and predicate requirements through depth $i$ persist by applying $f$ to the bounded requirements on $g$. Its graph and the ranks needed to check it lie below the inaccessible $A_f$. Each new point stays in $E_i$, including the terminal outputs by genuine qualification. The same argument preserves colors. Products have the square, distributivity, fixation and injectivity by elementarity.
+
+Finiteness and the cutoff follow from \href{\jumpurl/Normal-forms.md}{Normal forms, §4}. Briefly, at a threshold $t$ slide outer copiers of domain $\ge t$ past products of domain $<t$ by distributivity. A high copier producing a low domain fixes that domain and all subsequent right arguments ending below it. A low final target therefore lets one erase the high copier. If the closure were infinite, decreasing targets along genuine left-parent edges would give an infinitely branching copier. At the least such domain $t$, the closure using only low copiers is finite by finite branching and descent, yet contains all its possible right arguments. Likewise a low output of a low-domain row agrees with its inner row after erasing high copiers. Thus at a fresh mark $t$ there are no new points below $t$. Finite point closure follows since a row moves a point past its domain.
+
+Marks have empty slots. At each proper evaluation $x<A_f$, the slot $T(f(x))$ is present exactly when $T(x)$ is, and is then its transported graph. Terminal evaluations give selected graphs. Induction shows every occupied selected point indexes a selected graph. Hence we may fill all remaining rows by minimum and each active tail by its critical point. The square handles active prefixes, critical transport handles tails, and preservation of minimum handles empty rows. All points descend to marks, and colors separate marks. This proves $\ord$.
+\normalsize
+
+
+\topic{07}{A shorter question in the language of F}
+
+Use a finite left-distributive algebra with $ex=x$, $xe=e$ and $x(yz)=(xy)(xz)$. Write $L_x y=xy$. Require
+\[
+ x\le y\quad\Longleftrightarrow\quad L_x^2 y=e
+\]
+to be a total preorder. Write $\ell x$ for the level of $x$, $\infty=\ell e$ for the top, $0$ for the bottom, and $x(\ell y)=\ell(xy)$. Require at least one ordinary level. This is the exponent-two version of the \href{\furl/README.md}{Full-Domain Triples} convention.
+
+\boxline{\textbf{The iteration question.} Put
+\[
+ R(b)=\max_{a\le b}\ \min_{\ell x=a} x(b).
+\]
+For every $n$ is there such a table with $R^n(0)<\infty$?}
+
+Each level $a\le b$ gets to choose its best row at $b$. The furthest of those best outputs determines the next level. This removes marks, the graph, and any separate description of jumps. Its comparison with full UNF is open here.
+
+\sub{Why the iterates encode supply}
+Each $x$ acts strictly increasingly before saturation and fixes everything below its level. At or above that level, it sends an ordinary input past its entire ordinary domain or to $\infty$. In particular $R$ is nondecreasing and $R(b)>b$ for ordinary $b$.
+
+Thus alternate finite iterates give marks $b<t$ with
+\[
+ \forall a<b\quad\exists x\quad \ell x=a,\quad x(b)<t. \tag{*}
+\]
+Conversely, given arbitrary marks $b_0<\cdots<b_k$ with (*) at consecutive pairs, if $u<b_i$ and $i<k$ then $R(u)<b_{i+1}$. Start at $u=0<b_1$. Consequently arbitrarily long lists are equivalent over PA to arbitrarily many finite iterates. The two-step spacing in the first direction makes the strict endpoint bound automatic.
+
+\sub{The action calculation}
+Put $U_x=L_x^2$. Every endomorphism $D$ preserving $e$ satisfies $DU_x=U_{Dx}D$ and preserves the preorder. Reflexivity gives $U_xx=e$, so $U_xL_x=U_x$ and $U_x^2=U_x$. Further, $x\le y$ iff $U_xU_y=U_x$, by the endomorphism law and evaluation at $y$. The top is a singleton since $U_e$ is the identity.
+
+For $x<y$ let $w=U_yx\ne e$. Then $U_yw=w$, so $w<y$, and $U_w=U_wU_y=U_yU_x$. Consequently $U_wx=U_xw=e$ and $w$ ties with $x$. If $Dx\ne e$, then $U_{Dy}Dx=Dw\ne e$. This proves strict increase before saturation, hence extensivity by finiteness. On levels $U_x$ fixes below $\ell x$ and sends the rest to $\infty$. This gives the claimed jump behavior of $L_x$.
+
+\topic{08}{What the shorter question implies}
+\sub{A direct translation}
+For each row $x$ and level $A$ with $\ell x\le A$ and $x(A)<\infty$, take a jump labeled $(x,A)$, using the action of $x$ through $A$. For $y(D)<A$ put
+\[
+ (x,A)*(y,D)=(xy,x(D)).
+\]
+Indeed $(xy)(x(i))=x(y(i))$ and $\ell(xy)=x(\ell y)$. These give the three transported data and the square. Label distributivity holds by the table identity on first coordinates and the square on second coordinates. Supply follows from (*) by taking $A=b$.
+
+This verifies the finite hypotheses used in \href{\jumpurl/UNF-reflection.md}{the arithmetic argument, §1} and \href{\jumpurl/UNF-sets.md}{the set interpretation, §1}. After obtaining marks, the latter explicitly dispenses with confluence, label injectivity and fixation. The \href{\jumpurl/UNF-embeddings.md}{later embedding argument} uses low-label fixation. The iteration question alone has not recovered that law here. No new verification of the reflection arguments is claimed.
+
+\sub{Restoring all the laws}
+First require the moves $i\mapsto x(i)$ with $i<x(i)<\infty$ to have unique normal forms under reversal, with arbitrarily many roots and (*) at consecutive roots. Call this the total-table version. The preceding translation still leaves label injectivity and fixation open.
+
+Now equip it with a decreasing family of congruences $\equiv_i$ indexed by ordinary levels, satisfying
+\[
+ y\equiv_i e\iff\ell y>i,\qquad
+ xy\equiv_{x(i)}xz\iff y\equiv_i z \quad\text{if }x(i)<\infty.
+\]
+In other words $L_x$ embeds the quotient at $i$ in the quotient at $x(i)$. This filtered version implies UNF over PA.
+
+Identify labels $(y,D)$ at a common domain $D$ and endpoint $B=y(D)$ when their rows are congruent at $B$. The first index through $B$ where a row differs from $e$ detects its level if that level is at most $B$. By congruence the same applies after a common right multiplication. Thus equivalent labels give identical point actions through $D$.
+
+Changing the left row of a product gives congruent outputs at $x(A)$, hence at $x(B)$ for $B<A$. Changing the right row works by forward transport. Conversely equality of outputs for a fixed left row first recovers the two right domain and endpoint data by strict increase, then the right label by reflection of congruence. For $B<\ell x$, $x\equiv_B e$ implies $xy\equiv_B y$ and the right label is fixed. The quotient keeps every strict move and inherits distributivity. This proves the implication.
+
+\textbf{Canonical check.} Start with $y\equiv_i e$ for $\ell y>i$ and close under equivalence, congruence, downward inheritance and both transport directions. The finite least closure works iff it never equates $e$ with a row of level $\le i$ at $i$.
+
+\topic{09}{Upper bound for the filtered version}
+This is a paper argument using the complete-tree results in the \href{\furl/reports/F-upper-bound-audit.md}{F upper audit, U1--U2}. The following details specify the additional invariants for this application. The ordered table on p.\ 1 has an independent upper proof.
+
+\sub{The hereditary requirements}
+At ordinal width $s$, use the audit's tree algebra $F_s$, restrictions $R_t$, raw padding, and canonical cuts $P_i$ with $P_s=e$. A proper tree $x$ has an increasing mask enumeration $a$ of length $r<s$, continued by $s$ thereafter, a first move $c=d(x)$ and a child homomorphism $C_x:F_r\to F_s$. Its product is $xy=C_x(R_r y)$ with $d(xy)=a(d(y))$ and $d(e)=s$. Finite subsets generate finite subalgebras by U1.
+
+For a unary predicate $Q$ on ordinals, define $T_s(Q)\subseteq F_s$ by recursion on width and child rank. Include $e$. For a proper tree require $r\le a(c)$, $C_x[T_r(Q)]\subseteq T_s(Q)$ and for $i<r$ and $u,v\in F_r$,
+\[
+\begin{gathered}
+ Q(i)\iff Q(a(i)),\qquad C_x(P_i^r)=P_{a(i)}^s,\\
+ R_{a(i)+1}C_x(u)=R_{a(i)+1}C_x(v)
+       \iff R_{i+1}u=R_{i+1}v .
+\end{gathered}
+\]
+Padding preserves these conditions by induction on children. For a proper restriction to $t$ the new length is $q=\operatorname{otp}(\operatorname{ran}(a\res r)\cap t)$. Pad its inputs from $F_q$ to $F_r$ and use $C_{R_t x}(R_q u)=R_t C_x(u)$. For $i<q$ the two tested restrictions are unchanged since $a(i)+1\le t$, $i+1\le q$. Child induction handles the recursive test. Thus restrictions preserve membership. Cuts belong by padding and products by the child condition. In particular $xP_i=P_{a(i)}$ and $L_x^2 y=e$ iff $d(x)\le d(y)$.
+
+\sub{Generating the table}
+Use the original mark construction at the least Vopěnka cardinal with separate $Q$ for each color cell and each retained $E_j$. Include the actual hierarchy and its operations as tagged predicates in the embedding requests. Add tags for $T(Q)$ as soon as $Q$ has been defined, before defining the next $E_{j+1}$. Each individual width below the cardinal has its data in that rank universe by inaccessibility. Take source heights large enough to contain the data through width $b+1$ at mark $b$.
+
+For each older ordinary level take a rank embedding $j$ with that critical point $c$ and $j(c)>b$. Use the tree of length $b+1$ at width $j(b)+1$ with mask $j\,''(b+1)$ and child rule $u\mapsto j(u)$. The tags give the actual target hierarchy. The tests follow by elementarity, including $R_{j(i)+1}j(u)=j(R_{i+1}u)$. The prefix verification and cutoff are on p.\ 10.
+
+Pad to a common width. Add the cuts at marks and close under products. Every ordinary level $i$ has $P_i$ present by $xP_i=P_{x(i)}$. At the end use the kernels of $R_{i+1}$ at the actual ordinal levels. They are decreasing congruences with the required identity classes. For an ordinary output the hereditary equivalence above, applied to $R_r y,R_r z$, gives exactly quotient transport.
+\normalsize
+
+
+\topic{10}{Prefix checks and remaining questions}
+\sub{Legality of the generating tree}
+For the tree on p.\ 9, put $q_t=\operatorname{otp}(j\,''(b+1)\cap t)$ at $t\le j(b)+1$, so $t\le j(q_t)$. At $t\le c$ take the identity. Otherwise $q_t<t$, since either $t\le j(c)$ and $q_t=c$, or $t>j(c)>b$ and $q_t\le b+1\le j(c)$. Use mask $j\,''q_t$ and rule $u\mapsto R_t j(u)$ on $F_{q_t}$. The critical orbit saturates in at most two steps.
+
+The rule preserves products and identity. At inputs $j(i)<t$ its child acts by $j(u(i))$ clipped at $t$, with first move $j(d(u))$ clipped at $t$. Its mask intersects $j\,''q_t$ in exactly the direct image of the input mask. For $v<t$,
+\[
+ R_v R_t j(u)=R_v R_{j(q_v)}j(u)=R_v j(R_{q_v}u).
+\]
+This gives the required shorter rule. For $v\le c$ use $F_v\subseteq V_c$, including $v=c$ by the bounded-tree lemma in U2. When $c<t\le j(c)$ the rule is raw padding for the same reason. These are the U1 legality tests by induction on $t$. The children are already well-founded and the entire rule is a set.
+
+\sub{Cutoff and roots}
+Take each new mark $b$ above all earlier working widths. Restriction to $b$ fixes the earlier trees, sends $P_b$ to $e$, and sends every new generator to the cut at its critical point, already present. Since restriction is a homomorphism keeping first moves below $b$, no new level below $b$ appears.
+
+Choose successive marks in descending predicate depths as on p.\ 6, starting with a cut, using the embedding generators only at interior marks and ending with a cut. At every stage the retained predicates hold on the old and new generators and hence on the subalgebra. Each ordinary product level $x(d(y))$ is either the previous level $d(y)$ or a strict move from it. Thus all levels descend to marks. The colors distinguish marks, giving confluence. The next mark is above all outputs of the previous stage, so (*) holds. This finishes the proposed upper bound.
+
+\sub{What to test next}
+The clearest unresolved implication is whether longer UNF witnesses suffice to make jump endpoints unique while reflecting the absence of an endpoint on proper inputs. Both properties hold in the construction on pp.\ 5--6. The difference between 13 and 18 rules out a conversion preserving minimum chain length.
+
+In the other direction the short iteration question loses both the graph condition and control of equality between transported labels. A useful intermediate test is the least-congruence construction on p.\ 8. The kernel of the cut at the next \emph{visible} level cannot simply be substituted for $R_{i+1}$ in the proof. There may be a large gap between the actual ordinal $i+1$ and that visible level.
+
+\topic{11}{Two more ways to state the problem}
+\sub{An exact formulation with no order in the signature}
+Use just a finite magma. Require its idempotents $P$ to form a chain under multiplication as minimum. Put
+\[
+ c(x)=xx,\qquad B(x)=(xx)x
+\]
+and require both terms to lie in $P$. For every $x\notin P$, its row on $P$ must have the active shape on p.\ 1, with critical point $c(x)$ and maximum $B(x)$. Let $d_x$ be the peak position. Require $L_x$ to embed the submagma
+\[
+ \{z:B(z)<d_x\}
+\]
+into the whole magma, fixing every $z$ with $B(z)<c(x)$. Here being a submagma is part of the requirement. Use the same graph and supply on $P$ as on p.\ 1, with rows indexed by the nonidempotents and endpoint $B(x)$.
+
+This is again equivalent to UNF over PA. For extraction, both $c$ and $B$ commute with $L_x$ on its specified submagma because they are terms. Thus it takes nonidempotents there to nonidempotents, since $c(z)<B(z)$ is preserved. Peak transport follows from the square exactly as on p.\ 2. Fixation, injectivity and the label law follow from the embedding requirement.
+
+For construction use p.\ 3 with just one change. For a point acting on a jump set $p_i g=g$ if $B_g<i$, and $p_i g=p_{B_g}$ otherwise. Then $(gg)g=p_{B_g}$ and $gg=p_{c_g}$. Products have level at most the maximum of the two input levels. The mixed identity with a point on the inside left and a jump on the inside right now compares $B_g$ with $i$ and uses endpoint transport. All other checks on p.\ 3 persist.
+
+\sub{A weaker game with no designated points}
+In an original jump algebra start with $u=0$. Each round an adversary chooses $a\le u$. Reply with a jump of critical point $a$ and domain endpoint strictly above $u$, then replace $u$ by its image endpoint. Ask for a winning strategy for arbitrarily many rounds. Equivalently iterate the partial function
+\[
+ H(u)=\max_{a\le u}\min\{B_f:c_f=a,\ A_f>u\}
+\]
+from zero, with an empty minimum undefined. Smaller current values only help the responder, so choosing a least available endpoint is optimal.
+
+UNF supplies these rounds by using the next fresh working root each time. Conversely each successful step gives simultaneous supply above $u$ with every endpoint at most $H(u)$. This gives slack for the array constructions in the early drafts. It does not put all the domains at one mark. Truncating a right operand can make new products eligible, and the old algebra need not provide them.
+\end{document}
