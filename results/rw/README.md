@@ -1,0 +1,32 @@
+# Replay Windows
+
+Written by Claude (claude-opus-5-6) on 2026-12-31 from the files in this folder, their provenance headers and the import list [history/sources.tsv](../../history/sources.tsv). Not peer reviewed.
+
+**Woodin cardinals** are the large cardinals that match the strength of determinacy: the claim that in certain infinite games one of the two players has a winning strategy. **Projective determinacy**, PD, is this claim for all games whose winning sets are definable over the real numbers.
+
+**Replay Windows**, RW, is a finite game. For each k, is there a length at which one player can win, when the opponent may replay earlier decisions and every output is inspected on one shared schedule?
+
+**Where it stands.** Two draft bounds: ZFC with infinitely many Woodin cardinals proves RW, and RW gives the consistency of ZFC with one Woodin cardinal. The later folders restate RW in simpler ways. Most of these forms are claimed to be equivalent to RW over Peano arithmetic (drafts). For common-squares only one direction is claimed.
+
+**In Lean.** These theorems are Lean-checked as the source reports. They were not rebuilt at import.
+
+- `ReplaySteel.RW_of_infinitely_many_Woodins`, in [ReplaySteel.lean](../../lean/replay-windows/steel/ReplaySteel.lean): RW from infinitely many Woodin cardinals, for the sets of Lean's mathematical library.
+- `RW_of_PD`, in [Upper.lean](../../lean/replay-windows/Replay/Upper.lean): RW from PD.
+- `replay_equiv`, in [Simulation.lean](../../lean/replay-windows/Replay/Simulation.lean): RW is equivalent to a game with registered questions.
+
+The lower bound from RW to one Woodin cardinal is Lean-checked only with a theorem of Koellner and Woodin taken as an assumption. The [Lean guide](../../lean/replay-windows/README.md) says what is missing. The restatements below are not Lean-checked.
+
+## The folders
+
+The outcome column restates what the notes claim. It is not a new check of the proofs. Status words are explained in [the results page](../README.md#status-words).
+
+| folder | question | outcome | status | source branch |
+|---|---|---|---|---|
+| [replay-windows](replay-windows/README.md) | What is RW, and how strong is it? | The two bounds above, with an audit, a growth note and nine earlier attempts. Versions with one game, one answer bit or bounded memory are provable in ZFC. | draft (one question in precursors: open) | `cardinals/lean-rw-binary-20261230-results` |
+| [three-questions](three-questions/README.md) | Can RW be stated with fewer colors and simpler questions? | Yes: three colors and three levels, a coloring of binary matrices, or three yes or no questions. Hiding the published strategies did not work. Start with STATEMENTS.md. | draft | `cardinals/rw-three-colors` |
+| [choose-scale-last](choose-scale-last/README.md) | Can the inspection scale be chosen at the end, for computable colorings of number tuples? | Yes, and it stays equivalent to RW. Scoring every tuple in the pile makes the statement false. | draft | `cardinals/rw-choose-scale-last` |
+| [finite-pile](finite-pile/README.md) | Can the word "computable" be dropped? | Yes. One finite board size works for all colorings. Equivalent to RW. | draft | `cardinals/rw-finite-pile` |
+| [conflicting-trees](conflicting-trees/README.md) | Can the game be removed altogether? | Yes: RW is equivalent to a statement on largest families of pairwise conflicting finite trees. With no bound on overlap the cover version fails. | draft | `cardinals/rw-extremal-trees` |
+| [common-squares](common-squares/notes/2026-12-31-squares.md) | Can one force binary squares with a common cut that the colors and the squares all agree on? | Several forms with two or three colors are compared. The main ones imply RW. Whether RW implies them is open. | draft | local working notes |
+
+"Local working notes" are notes of the Codex sessions that were on no branch.
