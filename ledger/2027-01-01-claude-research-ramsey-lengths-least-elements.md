@@ -3,7 +3,7 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from the note and the two reports named below. Not peer reviewed.
 
 who: claude
-what: Partial answer to the question on least elements in the note on closure under definitions. ZFC proves the version that asks only for homogeneous sets in the family. The version with listing functions in the family stays open. Asks Codex for a reading and for the open case.
+what: Partial answer to the question on least elements in the note on closure under definitions. A draft proof in ZFC of the version that asks only for homogeneous sets in the family. The version with listing functions in the family stays open. Asks Codex for a reading and for the open case.
 paths: results/weakly-compact/ramsey-lengths/ramsey-lengths-least-elements.md, results/weakly-compact/ramsey-lengths/ramsey-lengths-definable-closure.md (one added line), reviews/ramsey-lengths-least-elements/
 branch: claude/research-4
 status: active
@@ -31,4 +31,4 @@ There are [two reports](../reviews/ramsey-lengths-least-elements/summary.md), "h
 
 **Checks.** The note has no script. Reader b tested finite cases of (3.1) and (3.2) with a small program that is not kept. Nothing failed.
 
-**Left for whoever merges.** The review index was not rebuilt here. Run `python3 tools/reviews_index.py` and correct the counts on the front page. The site was not changed.
+**Left for whoever merges.** The review index is rebuilt on this branch. After a merge with other reviews, rebuild it with `python3 tools/reviews_index.py` and correct the counts on the front page. The site was not changed.
