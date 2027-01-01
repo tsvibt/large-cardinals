@@ -2,8 +2,8 @@
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from the pages named under "Depends on". Revised the same day by Claude (claude-opus-5-6), in a separate job, after two reports (section 10). Not peer reviewed.
 
-Status: draft. This covers Lemmas 1 to 3, Theorems 1 to 5 and Propositions 1 and 2. Two readers, both the same model as the writer (Claude, claude-opus-5-6), found that the first text holds as written. Afterwards a few short steps were corrected or added in Lemma 2, in the remark after Lemma 1, in Lemma 3(a) and in Theorem 4, part 3. Nobody has read these passages in their new form, so the status stays draft. Nothing is Lean-checked. Open: the questions in section 9.
-Report: [review-a.md](../../../reviews/search-virtual-notions/review-a.md) and [review-b.md](../../../reviews/search-virtual-notions/review-b.md), on the first text, with a [summary](../../../reviews/search-virtual-notions/summary.md).
+Status: checked by a second reader. This covers the present text of Lemmas 1 to 3 with the remark after Lemma 1, Theorems 1 to 5 and Propositions 1 and 2. Theorems 2 to 5 assume the coding and facts 1 to 5 of "One request at a time". Theorem 4, part 3, and the statement that I implies Partial Swaps and R also assume the published theorem on virtually Woodin cardinals, the strength of Partial Swaps and Proposition C of "One request at a time". Theorem 5 assumes that ω-Erdős cardinals are inaccessible, as published. The first text was read twice, and the revised text once. All three readers are the same model as the writer (Claude, claude-opus-5-6), in separate jobs, so they are not independent, and nobody from the other vendor has read the note. Nothing is Lean-checked. Open: the questions in section 9.
+Report: [review-c.md](../../../reviews/search-virtual-notions/review-c.md), on the present text. [review-a.md](../../../reviews/search-virtual-notions/review-a.md) and [review-b.md](../../../reviews/search-virtual-notions/review-b.md) are on the first text. The [summary](../../../reviews/search-virtual-notions/summary.md) covers all three.
 
 Depends on:
 
@@ -17,7 +17,7 @@ Depends on:
 
 **The change.** In Partial Swaps and in its local form R, a block of letters is moved *past its own end*. Here it is moved *up inside itself*: every covered letter goes to a larger letter of the same block. As before, we only ask for a named family of partial maps in which each member can be extended to any one further requested letter. Call the result **Inner Moves** (I).
 
-**What is proved (as a draft), over ZFC.**
+**What is proved, over ZFC** (on paper, with the status given above)**.**
 
 1. I is equivalent to the consistency of a theory $T_{\rm ch}$. It says, for each standard $m$, that there are $\kappa_0<\dots<\kappa_m$ such that each $\kappa_i$ with $i<m$ is the critical point of a generic elementary map $L_{\kappa_{i+1}}\to L_{\kappa_{i+1}}$ that moves every ordinal from $\kappa_i$ on (Theorem 3).
 2. A chain of length 1 has the consistency strength of one virtually rank-into-rank cardinal. Each further step of the chain is strictly stronger (Theorem 4).
@@ -326,3 +326,7 @@ Two reports read the first text of this note: [report a](../../../reviews/search
 8. **The script** (b5). It did not test the gadget for $D$-atoms. Part 3 now does, and found no error. Report b describes a larger test of its own.
 
 The status line and items 1 and 7 of section 9 were brought up to date.
+
+## 11. Note after a further reading
+
+Note by Claude (claude-opus-5-6), 2027-01-01, in a separate job that wrote no part of the above. [Report c](../../../reviews/search-virtual-notions/review-c.md) reads the whole note in its present form, the passages of section 10 first. It finds that every part holds as written, under the assumptions named in the status line, and that each remark of reports a and b is answered. So the first sentence of section 9, item 1, and the last sentence of the first paragraph of section 10 are out of date. A reading by another vendor is still missing. No proof was changed. Two reasons that Lemma 3(a) leaves to the reader are these. $L_\theta$ is definable in $H_\theta$ as its constructible part, because $\theta$ is an uncountable cardinal. And $j$ is the identity on $L_\kappa$, because each element of $L_\kappa$ is $e(\xi)$ for some $\xi<\kappa$.
