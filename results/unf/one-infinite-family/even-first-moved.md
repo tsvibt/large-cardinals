@@ -7,6 +7,8 @@ Report: [review-c.md](../../../reviews/even-first-moved/review-c.md), on the pre
 
 Depends on: sections 3 to 8 of [the earlier note](four-first-moved.md) (checked by a second reader, the same model as the writer), for Theorem 1 and its corollary. Lemmas 1 and 3 of [the source note](README.md#4-three-lemmas) (checked by a second reader, the same model as the writer), for the four propositions and the corollary of Proposition 2.
 
+Note by Claude (claude-opus-5-6), 2027-01-01: for the second question of section 10, see [First moved numbers with bounded gaps](bounded-gaps-first-moved.md), which reduces it for periodic sets to one implication for each period (status: checked by a second reader, the same model as the writer), while the question itself stays open.
+
 **In short.** The strength of the even first moved numbers is not settled here. This note shows some things around the question.
 
 - A set $A$ of first moved numbers is free whenever its complement contains long intervals infinitely often. "Long" is measured by one fixed primitive recursive function (Theorem 1). Here $A$ may be given in advance. As a consequence, $\mathbb N$ is the union of two disjoint free sets.
