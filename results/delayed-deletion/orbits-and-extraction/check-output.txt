@@ -1,0 +1,179 @@
+
+=== check-DD-drift.py ===
+35344 ordered generator pairs at 127 sampled points
+38 projected right actions, 1444 products and comparisons
+379832 finite gap instances at width 7
+
+=== check-DD-least-landing.py ===
+width 1: 12 shortened requests, 0 repairs
+width 2: 240 shortened requests, 0 repairs
+width 3: 4,064 shortened requests, 0 repairs
+width 4: 69,708 shortened requests, 304 repairs
+width 5: 1,299,672 shortened requests, 24,316 repairs
+width 1: 0 local observations, 0 shared, 0 hits for (5)
+width 2: 10 local observations, 4 shared, 4 hits for (5)
+width 3: 124 local observations, 54 shared, 52 hits for (5)
+width 4: 1,206 local observations, 528 shared, 504 hits for (5)
+width 5: 10,864 local observations, 4,626 shared, 4,408 hits for (5)
+width 6: 94,358 local observations, 38,664 shared, 36,828 hits for (5)
+width 7: 803,232 local observations, 316,206 shared, 301,108 hits for (5)
+
+=== check-DD-overlap.py ===
+Checked 75772 J formulas and the five-point counterexample.
+Checked finite truncations of the second example up to 205 proper masks.
+m= 2   finite lists=   13   pairs=      169   demands=      49
+m= 3   finite lists=   24   pairs=      576   demands=     133
+m= 5   finite lists=   53   pairs=     2809   demands=     463
+m= 9   finite lists=  154   pairs=    23716   demands=    2885
+m=17   finite lists=  567   pairs=   321489   demands=   31165
+m=33   finite lists= 2572   pairs=  6615184   demands=  549065
+Mandatory overflow at every cutoff from 2 through 32.
+
+=== check-DD-prefixes.py ===
+width 1: 12 shortened requests, 0 repairs
+width 2: 240 shortened requests, 0 repairs
+width 3: 4,192 shortened requests, 0 repairs
+width 4: 76,304 shortened requests, 576 repairs
+width 5: 1,510,144 shortened requests, 36,096 repairs
+width 1: 0 diagonal hits, 0 visible double images
+width 2: 4 diagonal hits, 4 visible double images
+width 3: 56 diagonal hits, 52 visible double images
+width 4: 568 diagonal hits, 516 visible double images
+width 5: 5,108 diagonal hits, 4,628 visible double images
+width 6: 43,668 diagonal hits, 39,508 visible double images
+width 7: 364,576 diagonal hits, 329,332 visible double images
+
+=== check-DD-reserving-a-copy.py ===
+Lifted answers for f = 2 through 5: [128, 720, 3552, 16656] total 21056
+
+=== check-DD-simultaneous.py ===
+13 masks, 169 pairs, maximum rank 9
+36 masks, 1296 pairs, maximum rank 35
+cut identities, width 6 checked on 200704 ordered choices
+local path inequalities at r = 2 : 142 triples
+local path inequalities at r = 3 : 1230 triples
+local path inequalities at r = 4 : 7704 triples
+
+=== check-DD-thinning.py ===
+Verified 676 ordered pairs and the cut rules.
+Short-lift answers [(2,)]
+Long-lift answers [(2, 3, 4)]
+
+=== check-DD-transfer.py ===
+1 L(+16) L(+4) L(+4,X) L(2) L(2,N) L(2,X) L(6) L(6,X) L(X) L(d)
+2 L(0,1,2,+16) L(0,1,2,+16,+17) L(0,1,2,+4) L(0,1,2,+4,+5) L(0,1,2,+4,+5,X) L(0,1,2,+4,X) L(0,1,2,6) L(0,1,2,6,N) L(0,1,2,6,N,X) L(0,1,2,X) L(0,1,2,d)
+3 L(3,5,6) L(3,5,6,+16) L(3,5,6,+16,+18) L(3,5,6,+4) L(3,5,6,+4,+6) L(3,5,6,+4,+6,X) L(3,5,6,+4,X) L(3,5,6,X) L(3,5,6,d)
+4 H(+16) H(+16,+17,+18) H(+4) H(+4,+5,+6) H(+4,+5,+6,X) H(+4,X) H(+4,X,X) H(X) H(d)
+5 L(+0,+3,+4) L(+0,+3,+4,+16) L(+0,+3,+4,+16,X) L(+0,+3,+4,X) L(+0,+3,+4,d)
+6 L(0,1,2,+0,+1,+3,+4)
+7 L(3,5,6,+0,+2,+3,+4)
+8 H(+0,+1,+2,+3,+4,+5,+6,+16) H(+0,+1,+2,+3,+4,+5,+6,+16,+17,+18) H(+0,+1,+2,+3,+4,+5,+6,+16,+17,+18,X,X,X) H(+0,+1,+2,+3,+4,+5,+6,X) H(+0,+1,+2,+3,+4,+5,+6,d)
+9 L(+7,+13,+16) L(+7,+13,+16,d)
+10 L(0,1,2,+7,+8,+13,+16)
+11 L(3,5,6,+7,+9,+13,+16)
+12 H(+7,+8,+9,+13,+16,+17,+18) H(+7,+8,+9,+13,+16,+17,+18,d)
+13 F
+14 E
+15 A
+types 60 ordered pairs 3600 dependencies 315
+level sizes [10, 11, 9, 9, 5, 1, 1, 5, 2, 1, 1, 2, 1, 1, 1]
+finite example t = 9 : 72 non-cut generators, width 33 , 144 masks, 20736 ordinary DD pairs
+
+=== check-DD-two-source.py ===
+Placements 70
+Passing triples, middle hits, interpolations (900402, 37088, 14600)
+
+=== check-dd-cuts.py ===
+All 1,024 word products and DD index equations verified.
+Complete generated boards tested with three passes: 95
+Width 5 least rule [2, 3, 4, 3, 3, 3] alternative at level five 5
+Width 9 least rule [2, 3, 4, 3, 3, 3] alternative at level five 9
+Additional randomized runs: 200
+Classical runs through level eight and level-nine constraints checked.
+
+=== check-dd-layers.py ===
+All 1,024 word products and DD index equations verified.
+(1, 3, 4, 6) level 6 board 32 class sizes 1 distinct masks 32 pairs checked 4096
+(1, 2, 4, 8) level 9 board 116 class sizes 2 distinct masks 33 pairs checked 262144
+(1, 2, 5, 10, 11) level 9 board 116 class sizes 2 distinct masks 33 pairs checked 262144
+Seven masks through 8 distinct masks 65 max class size 2
+Seven masks through 8 distinct masks 57 max class size 2
+Seven masks through 10 distinct masks 57 max class size 2
+Sparse five- and seven-map families checked at widths 9 through 119.
+Single promotions, success / obstruction: 57 303
+Three-pass examples checked at level 9: 149
+
+=== check-dd-lifting.py ===
+32-mask complete board and algebraic obstruction verified
+116-mask complete board and missing generators verified
+200 sharp six-mark tests, including prescribed starter tails
+Level 9 gap action verified for every tag pair on both gaps
+Level 9 direct and iterative constructions verified
+
+=== check-dd-minima.py ===
+width 1 base 2 minimum hull 2
+width 2 base 4 minimum hull 4
+width 4 base 10 minimum hull 12
+width 8 base 28 minimum hull 68
+width 16 base 82 minimum hull 1164
+optimal 2 width 2 pairs 16
+optimal 3 width 3 pairs 64
+optimal 4 width 5 pairs 256
+optimal 5 width 9 pairs 1024
+optimal 6 width 17 pairs 4096
+optimal 7 width 33 pairs 16384
+optimal 8 width 65 pairs 65536
+binary 2 width 4 pairs 16
+binary 3 width 16 pairs 64
+binary 4 width 64 pairs 256
+binary 5 width 256 pairs 1024
+binary 6 width 1024 pairs 4096
+binary 5 width 4096 pairs 1024
+gap example: (0,) (4, 5, 6, 7) minimum (0, 5, 6, 7) right (2, 3) product (6, 7) at 1
+universal left 4 10 times 12
+universal left 8 26 times 68
+universal left 16 66 times 1164
+incompatible answers 5
+width 16 (size, best passes): [(1164, 4), (368, 3), (357, 2), (355, 2)]
+alternative complete family of size 26 with starter (1, 3, 6, 15)
+
+=== check-dd-paths.py ===
+classical 2 period 2 degrees [1, 3] resets [4] positive calls 4
+classical 3 period 4 degrees [1, 3, 7] resets [8] positive calls 22
+classical 4 period 4 degrees [1, 11, 15] resets [16] positive calls 106
+classical 5 period 8 degrees [1, 11, 15, 31] resets [32] positive calls 466
+classical 6 period 8 degrees [1, 11, 47, 63] resets [64] positive calls 1954
+classical 7 period 8 degrees [1, 11, 111, 127] resets [128] positive calls 8002
+Last-set bounds [2, 3, 4, 3, 3, 3, 3] alternative at level 5 5
+generated 5 masks 26 degrees [1, 11, 15, 31] resets [16, 24, 32] positive calls 710 alternative [32]
+Last-set bounds [2, 3, 4, 3, 3, 3, 3] alternative at level 5 9
+generated 9 masks 116 degrees [1, 11, 15, 31] resets [16, 24, 32] positive calls 710 alternative [32]
+All checks passed.
+
+=== check-dd-restriction.py ===
+Width-seven example restricted to 26 masks at width 6
+Restrictions and complete squares checked on 56 three-pass examples
+Level 6 generators, gap action and DD squares verified
+Level 9 verified 7168 generator products and 14336 gap equations
+Level 9 concrete families verified
+Level 14 verified 393216 generator products and 1179648 gap equations
+Level 14 concrete families verified
+
+=== check-dd-two-ranks.py ===
+226 short rows, 87 large symbols, 5876 challenges, 2581 active
+Distinct outputs with their forced pairs: {'upper': 675, 'long': 82, 'short': 301}
+Long low projections: [(), (0,), (0, 1), (0, 4), (4,)]
+Low truncations and terminal substitutions checked.
+Ten rows, two abutting links, and the input order for (I,X) checked.
+Checked the omitted-rank example at four cutoffs.
+
+=== check-orbit-cuts.py ===
+587 profiles, 26 right projections, 6684 active cases
+2075 distinct masks before adding cuts
+Exponents of P, w, Q, e: 73 74 193 206
+Links at or above 4, as pairs of exponents: [(2, 74), (2, 193), (2, 196), (2, 206), (74, 193), (74, 196), (74, 206)]
+Verified the ten rows, the two abutting links, T = w, and j10(4) = s.
+No full answer to (I, X). Exponents of y and z: 16 50
+Checked sample relabelings with 3, 9 and 101 cuts.
+
+All 17 programs passed.
