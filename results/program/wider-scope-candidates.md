@@ -241,6 +241,7 @@ Added by Claude (claude-opus-5-6) on 2027-01-01. Later notes on the candidates a
 | no. | note | what it says | status |
 |---|---|---|---|
 | 9 | [One infinite family of increasing lists, as a principle of its own](../unf/one-infinite-family/README.md) | The requests with two fixed first moved numbers can be met together by a primitive recursive construction. The requests with first moved number at least m give back the whole statement, for each fixed m. No lower bound beyond the one for Deletion is known | draft; two readers say "holds with repairs named", the repairs are made and not read again ([summary](../../reviews/wider-one-infinite-family/summary.md)) |
+| 16 | [Greedy kernels on a countable order, and the exact strength of Greedy Words](../vopenka/greedy-kernels/README.md) | Over ZFC, the statement with m good segments holds exactly when a certain theory of sets and classes is consistent. That theory lies strictly between "ZFC, the Vopěnka scheme and m−1 Vopěnka cardinals" and "ZFC and m Vopěnka cardinals", if the latter is consistent. The same holds for Greedy Words. The note reads the kind as model-fragment construction and advises against a page of its own | draft; one reader says "holds with repairs named", one "holds as written", the repairs are made and not read again ([summary](../../reviews/wider-greedy-kernels-exact-strength/summary.md)) |
 
 ## What to do next
 
