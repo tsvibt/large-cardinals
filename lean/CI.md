@@ -1,0 +1,108 @@
+# How the Lean packages are built in the open
+
+Written by Claude (claude-opus-5-6) on 2026-12-31 from the scripts and guides in this folder, the workflow file, and the public release pages and source files of the tools named below. Not peer reviewed.
+
+The workflow [lean.yml](../.github/workflows/lean.yml) asks GitHub Actions, GitHub's build service, to build the Lean packages on a clean machine. **It has not run yet.** Nothing on this page raises the status of a theorem. The build state is kept in [README.md](README.md#build-state).
+
+## When it runs
+
+- On a push to any branch, if a file under `lean/` or the workflow itself changed. Changes to `.md` files alone do not start it, because they cannot affect a build.
+- By hand, with "Run workflow" on the Actions page. The option `replay` adds a second check of every compiled module by `leanchecker`, a program that comes with Lean and runs each proof through the kernel again.
+
+It does not run on pull requests. A newer push to the same branch cancels the older build. Manual runs are cancelled only by newer manual runs on the same branch.
+
+## The three jobs
+
+There is one job for each of the two packages, and a third for the package nested in `steel/`.
+
+| job | folder | Lean version | time limit |
+|---|---|---|---|
+| `cardinals` | [cardinals/](cardinals/README.md) | 4.37.1 | 350 minutes |
+| `replay-windows` | [replay-windows/](replay-windows/README.md) | 4.37.1 | 240 minutes |
+| `replay-windows/steel` | [replay-windows/steel/](replay-windows/steel/README.md) | 4.37.0-rc1 | 350 minutes |
+
+**`cardinals`**
+
+1. Check out the repository.
+2. Run [check.sh](cardinals/check.sh). It downloads Lean, verifies the archive's SHA-256 digest (a fingerprint of the file), and fetches compiled Mathlib files. It then builds through [reflection-lake.sh](cardinals/reflection-lake.sh), with warnings as errors, and runs the examples and the main axiom audit. The wrapper is needed because a plain `lake build` is reported to run out of memory in Foundation. It builds a private copy of Foundation with two proof lines changed and no statement changed.
+3. Run the 25 focused scripts `check-*.sh`, without `--replay`. All of them run even if one fails. The job then fails and names the failures.
+
+**`replay-windows`**
+
+1. Check out the repository and install elan, Lean's version manager.
+2. Let elan download the Lean version in `lean-toolchain`, and let Lake, Lean's build program, download the dependencies in `lake-manifest.json`.
+3. Fetch the compiled Mathlib files that the sources import.
+4. Run [check.sh](replay-windows/check.sh): build with warnings as errors, examples, axiom audit.
+
+**`replay-windows/steel`**
+
+The same steps, with its own [check.sh](replay-windows/steel/check.sh). That script always includes the `leanchecker` check. The job is separate because this package has another Lean version and other dependencies. It compiles the parent's `Replay` files again under its own version.
+
+The JavaScript check `replay-windows/check-swap.mjs` is not Lean and is not run.
+
+## Action and tool pins
+
+Looked up on 2026-12-31 through GitHub's public API (`api.github.com/repos/<owner>/<name>/releases` and `/git/ref/tags/<tag>`).
+
+| what | version | pin | released |
+|---|---|---|---|
+| [actions/checkout](https://github.com/actions/checkout/releases/tag/v7.0.1) | v7.0.1 | commit `3d3c42e5aac5ba805825da76410c181273ba90b1` | 2026-07-20 |
+| [elan](https://github.com/leanprover/elan/releases/tag/v4.5.0), Linux x86-64 archive | v4.5.0 | SHA-256 `797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4` | 2026-11-30 |
+
+`actions/checkout` is the only action used. Both pins were more than 14 days old on that date. The elan digest is the one GitHub's API reports for the file. The archive was not downloaded to compare.
+
+**Why not the Lean project's own action.** [leanprover/lean-action](https://github.com/leanprover/lean-action) was considered. Its newest release, v1.8.0 of 2026-12-19, was 12 days old. The one before, v1.7.1 of 2026-11-06 (commit `ba3fdfe5c4476c925da13bf11a005ddb47e47aee`), is old enough but does not fit:
+
+- It installs elan by running a script from the moving `master` branch of elan. Pinning the action does not pin that script.
+- Its build step is `lake build`. These packages need their own scripts.
+
+The workflow uses the other method in [elan's README](https://github.com/leanprover/elan/blob/v4.5.0/README.md): take a release, unpack it, and run the installation program inside. Here the release is fixed and its digest is checked first.
+
+## Permissions
+
+- The workflow's token can only read the repository's contents.
+- It uses no secrets, and the checkout does not leave the token on disk for later steps.
+- It stores no cache and uploads nothing. Every run starts from nothing, so a result never depends on an earlier run.
+
+## What it downloads
+
+| what | from | how it is fixed |
+|---|---|---|
+| Lean 4.37.1 for `cardinals`, 661 MB | github.com, releases of leanprover/lean4 | SHA-256 in `check.sh`; equal to the digest GitHub's API reports |
+| Lean 4.37.1 and 4.37.0-rc1 for the other jobs, about 660 MB each | the Lean project's release servers, through elan | version only |
+| elan | github.com, releases of leanprover/elan | SHA-256 in the workflow |
+| sources of Mathlib and all other dependencies | github.com, with Git | commit ids in each `lake-manifest.json` |
+| compiled Mathlib files | `cache.mathlib.org`, the address in the source of both pinned Mathlib versions | file names derived from hashes of the sources |
+
+Main dependencies, with the dates of the pinned commits:
+
+| dependency | used by | commit | commit date |
+|---|---|---|---|
+| Mathlib v4.37.1 | `cardinals`, `replay-windows` | `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` | 2026-12-18 |
+| [Foundation](https://github.com/FormalizedFormalLogic/Foundation) | `cardinals` | `b06643305a1cda8dd449c35a9fc52301b16970ca` | 2026-12-27 |
+| Mathlib v4.37.0-rc1 | `steel` | `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` | 2026-11-19 |
+| [lean4-steel2009](https://github.com/vltanh/lean4-steel2009) (DerivedModel) | `steel` | `ccfb972cc40da8130a08e8a6a4b03bd5ccec3346` | 2026-12-27 |
+| [lean4-set-model](https://github.com/vltanh/lean4-set-model) (SetModel) | `steel` | `97f30e797e9c23e4ecc1b9fd7629b1ab41ae0296` | 2026-12-26 |
+
+The smaller inherited packages are also pinned to one commit each in the manifests.
+
+## Risks
+
+- **Young dependencies.** Foundation and the two libraries by vltanh were pinned at commits 4 to 5 days old on 2026-12-31, and Mathlib v4.37.1 at 13 days. Lean 4.37.1 itself was released on 2026-12-17, 14 days before. These pins came with the imported packages. They were not changed here.
+- **Third-party code runs during the build.** Lean can execute code while it compiles, so a dependency could do what it likes on the temporary build machine. The pins fix what runs. The read-only token and the absence of secrets limit what it could reach. The dependencies' code was not reviewed. For the two vltanh libraries and Foundation only the package configuration was read, and it declares no install script.
+- **The third-party sources may disappear.** The `steel` build fails if those repositories are deleted or the commits removed.
+- **Lean archives fetched by elan are not checked against a digest.** The workflow does not check them, and no such check was found in elan's two source files on downloading and installing. The rest of elan was not read.
+- **Compiled Mathlib files are trusted.** They come from Mathlib's server. `leanchecker` checks the project's own modules against them, not the files themselves.
+- **Time is unknown.** No build time is recorded in the sources. Foundation has 336 Lean files. DerivedModel and SetModel have 649 together, of which Lake compiles only those needed. GitHub stops any job after 6 hours. If a job reaches its limit, it starts from nothing next time. The remedy would be to cache compiled files with the official `actions/cache`.
+- **Memory is unknown.** GitHub's standard Linux machine has 4 processors and 16 GB for a public repository, but 2 and 8 GB for a private one ([GitHub's table](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)). The workflow allows 3 parallel Lean processes in the first case and 2 in the second. A manual run with `replay` loads all of `cardinals` in one `leanchecker` process, which may need more than there is.
+- **Disk is tight.** The same table gives 14 GB. Each job prints its disk use at the end.
+- **Builds are long.** One push can start three jobs of several hours.
+- **The Mathlib download may fail.** The sources report that it failed for `cardinals` on their machine. `check.sh` stops in that case.
+
+## What was not verified
+
+- The workflow has never run. It was written without Lean or a workflow checker at hand.
+- Whether the jobs fit the time, memory and disk limits.
+- Whether the `cardinals` build works from start to finish in one go. The sources report that its steps passed, but not in a single run of `check.sh`.
+
+After a build has passed, record its commit and date in [README.md](README.md#build-state).

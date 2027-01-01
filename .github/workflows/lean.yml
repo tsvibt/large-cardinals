@@ -1,0 +1,170 @@
+# Lean builds
+# Written by Claude (claude-opus-5-6) on 2026-12-31 from the scripts and guides in lean/ and the public release pages of the tools used. Not peer reviewed.
+# Pins, downloads, risks and what is untested: lean/CI.md
+
+name: Lean
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "lean/**"
+      - "!lean/**/*.md"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+    inputs:
+      replay:
+        description: "Also re-check every module of cardinals and replay-windows with leanchecker (slow)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A newer push to the same branch stops the older build. Manual runs are a separate group.
+concurrency:
+  group: lean-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # Parallel Lean processes. Standard runners have 8 GB of memory in private repositories, 16 GB in public ones.
+  LEAN_NUM_THREADS: ${{ github.event.repository.private && '2' || '3' }}
+  REPLAY: ${{ inputs.replay && '--replay' || '' }}
+  ELAN_VERSION: v4.5.0
+  ELAN_SHA256: 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4
+
+jobs:
+  cardinals:
+    name: cardinals
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: lean/cardinals
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # No elan here: check.sh itself fetches the official Lean archive and verifies its SHA-256 digest.
+      # It builds through reflection-lake.sh. A plain "lake build" is reported to run out of memory.
+      - name: Build, examples and axiom audit
+        run: bash check.sh ${REPLAY:+"$REPLAY"}
+
+      - name: Focused axiom audits
+        run: |
+          failed=()
+          for script in check-*.sh; do
+            echo "::group::$script"
+            bash "$script" || failed+=("$script")
+            echo "::endgroup::"
+          done
+          if (( ${#failed[@]} )); then
+            echo "::error::Failed: ${failed[*]}"
+            exit 1
+          fi
+
+      - name: Disk use
+        if: always()
+        run: df -h .
+
+  replay-windows:
+    name: replay-windows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        working-directory: lean/replay-windows
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The installation program from elan's own release page, checked before it runs.
+      - name: Install elan
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o elan.tar.gz \
+            "https://github.com/leanprover/elan/releases/download/$ELAN_VERSION/elan-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$ELAN_SHA256  elan.tar.gz" | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Lean and the pinned dependencies
+        run: |
+          lean --version
+          lake --version
+          lake env true
+
+      # Only the Mathlib modules that the sources import, and what those need.
+      - name: Fetch compiled Mathlib files
+        run: |
+          mapfile -t used < <(grep -rhE '^(public )?import (all )?Mathlib\.' --include='*.lean' \
+            Replay \
+            | grep -oE 'Mathlib\.[a-zA-Z0-9_.]+' | sort -u)
+          echo "${#used[@]} direct Mathlib imports"
+          (( ${#used[@]} > 0 ))
+          lake exe cache get "${used[@]}"
+
+      - name: Build, examples and axiom audit
+        run: bash check.sh ${REPLAY:+"$REPLAY"}
+
+      - name: Disk use
+        if: always()
+        run: df -h .
+
+  # A package of its own: another Lean version, and two third-party libraries built from source.
+  replay-windows-steel:
+    name: replay-windows/steel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    defaults:
+      run:
+        working-directory: lean/replay-windows/steel
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The installation program from elan's own release page, checked before it runs.
+      - name: Install elan
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o elan.tar.gz \
+            "https://github.com/leanprover/elan/releases/download/$ELAN_VERSION/elan-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$ELAN_SHA256  elan.tar.gz" | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Lean and the pinned dependencies
+        run: |
+          lean --version
+          lake --version
+          lake env true
+
+      # Only the Mathlib modules that the sources import, and what those need.
+      - name: Fetch compiled Mathlib files
+        run: |
+          mapfile -t used < <(grep -rhE '^(public )?import (all )?Mathlib\.' --include='*.lean' \
+            .lake/packages/SetModel/SetModel .lake/packages/DerivedModel/DerivedModel ../Replay ReplaySteel \
+            | grep -oE 'Mathlib\.[a-zA-Z0-9_.]+' | sort -u)
+          echo "${#used[@]} direct Mathlib imports"
+          (( ${#used[@]} > 0 ))
+          lake exe cache get "${used[@]}"
+
+      # This script always includes the leanchecker re-check.
+      - name: Build, axiom audit and kernel re-check
+        run: bash check.sh
+
+      - name: Disk use
+        if: always()
+        run: df -h .

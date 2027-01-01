@@ -1,0 +1,245 @@
+# Lean formalizations: what is checked, and what is not
+
+Written by Claude (claude-opus-5-6) on 2026-12-31 from the Lean packages in this folder, their guides, and survey notes on the project's private working repository. Not peer reviewed.
+
+Lean is a proof assistant: a small program, the kernel, checks every step of a proof written in its language. This folder holds the project's Lean proofs about two finite combinatorial principles, **F** and **RW**. OpenAI Codex (GPT model; the sources do not name the version) wrote the proofs, under the direction of Tsvi Benson-Tilsen.
+
+**F and RW themselves are not proved here.** Lean checks two kinds of theorem about them: a large cardinal assumption implies the principle, and the principle implies consistency or soundness of strong theories.
+
+| package | folder | about | Lean files | lines |
+|---|---|---|---|---|
+| `cardinals` | [cardinals/](cardinals/README.md) | F, Full-Domain Triples | 1,016 | 111,689 |
+| `replay` | [replay-windows/](replay-windows/README.md) | RW, Replay Windows | 255 | 35,241 |
+| `replaySteel` | [replay-windows/steel/](replay-windows/steel/README.md) | RW from infinitely many Woodin cardinals | 23 | 2,799 |
+
+## Build state
+
+These three lines are the reference for the build state. Change them when a build has run here.
+
+CI: `cardinals`: reported to build by the sources; not yet built in this repository's continuous integration.
+
+CI: `replay`: reported to build by the sources; not yet built in this repository's continuous integration.
+
+CI: `replaySteel`: reported to build by the sources; not yet built in this repository's continuous integration.
+
+"Continuous integration" means builds run by GitHub Actions on a clean machine. Until such a build passes, the status **Lean-checked** on this page only repeats what the sources report. No log of those builds was available when this page was written.
+
+What the sources report:
+
+- `cardinals`: full build with warnings as errors, examples, and an axiom audit of 16,579 declarations passed. The script `check.sh` did not run to its end, because the download of Mathlib's compiled files failed. Its remaining steps were run by hand. The kernel re-checked 82 of the 989 library modules in the final state. The other modules are reported as re-checked at earlier stages, not all together.
+- `replay`: build, examples, 874 axiom reports, and a kernel re-check of all 253 library modules passed.
+- `replaySteel`: 86 axiom reports and a kernel re-check of all 21 library modules passed.
+
+## The two principles in brief
+
+**F** asks, for every n, for a finite table with one operation. The operation is left distributive: x(yz) = (xy)(xz). It must have n marked elements in increasing order, and certain rows must realize every three marks. The exact rules are in [cardinals/TRIPLES.md](cardinals/TRIPLES.md#the-finite-question), and the Lean definition is `Table.IsF` in [Basic.lean](cardinals/Cardinals/Triples/Basic.lean). **Q** in this package is a stronger version, with exponent four in place of three.
+
+**RW** is about a finite game between Challenger and Keeper on strings of bits. It says that for every budget k ≥ 1 there is a horizon n > k at which Keeper wins on every board. The rules are in [the finite question](../results/rw/replay-windows/README.md#the-finite-question), and the Lean definition is in [Game.lean](replay-windows/Replay/Game.lean). **Q** in this package is a different statement from the Q above: new tables are registered in each round instead of fed back.
+
+## Words used in the tables
+
+- **PA** is Peano arithmetic. **IΣ₁** is a weak part of PA. **Z** is Zermelo set theory, **ZF** adds Replacement, **ZFC** adds Choice.
+- **Σ₁ reflection for T**: whenever T proves that some number passes a mechanical test, such a number exists. In set theories the numbers are the elements of ω.
+- "PA proves that F implies X" is a formal derivation in PA. "F implies X" without PA is a theorem of Lean's own logic, which is stronger than PA.
+- **Conditional**: the theorem takes an unproved statement as a hypothesis. The "assumes" column names it.
+- **Mahlo**, **measurable**, **Woodin** and **2-huge** are large cardinal notions, in increasing order of strength. Each package uses its own formal version.
+
+## Package `cardinals` (principle F)
+
+### Versions
+
+| what | pinned to | file |
+|---|---|---|
+| Lean | v4.37.1 | [lean-toolchain](cardinals/lean-toolchain) |
+| Mathlib | v4.37.1, commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` | [lakefile.toml](cardinals/lakefile.toml), [lake-manifest.json](cardinals/lake-manifest.json) |
+| Foundation (github.com/FormalizedFormalLogic/Foundation) | commit `b06643305a1cda8dd449c35a9fc52301b16970ca` | the same two files |
+| 13 inherited packages | one commit each | `lake-manifest.json` |
+
+### How to build
+
+**Do not use plain `lake build`.** It is reported to run out of memory in Foundation. The script [reflection-lake.sh](cardinals/reflection-lake.sh) makes a private copy of the pinned Foundation, changes two proof lines in it and no statement, and then calls Lake.
+
+```bash
+cd lean/cardinals
+bash check.sh
+```
+
+[check.sh](cardinals/check.sh) fetches Mathlib's compiled files, builds with warnings as errors, and runs the examples and the axiom audit. It needs Git, curl and network access. On x86-64 Linux without Lean it downloads Lean 4.37.1 and verifies its digest. Elsewhere, install the version in `lean-toolchain` first. Set `LEAN_NUM_THREADS` to limit memory use.
+
+To build only, once the dependencies are there:
+
+```bash
+bash reflection-lake.sh build Cardinals
+```
+
+To let the kernel re-check one group of modules, run a focused script after `check.sh`, for example:
+
+```bash
+bash check-mahlo.sh --replay
+```
+
+The [package guide](cardinals/README.md#run-it) lists the other focused scripts. `bash check.sh --replay` re-checks everything in one process and may need much memory.
+
+### Main theorems
+
+Status of every row: Lean-checked, as the sources report. Names are inside the namespace `Cardinals.Triples` unless the note under the table says otherwise. F is a hypothesis wherever the statement says "F implies".
+
+| file | theorem | in plain words | assumes |
+|---|---|---|---|
+| [Standard.lean](cardinals/Cardinals/Triples/Standard.lean) | `F_iff`, `Q_iff` | The arithmetic sentences F and Q are true exactly when the finite tables exist for every n. | nothing |
+| [Statements.lean](cardinals/Cardinals/Triples/Statements.lean) | `q_implies_f_isigma1` | IΣ₁ proves that Q implies F. | nothing |
+| [TwoHuge.lean](cardinals/Cardinals/Triples/TwoHuge.lean) | `twoHuge_proves_Q`, `twoHuge_proves_F` | ZFC plus one measure of 2-huge type proves Q and F. | nothing; the measure is an axiom of the theory |
+| [TwoHuge.lean](cardinals/Cardinals/Triples/TwoHuge.lean) | `zfc_H2_implies_F` | ZFC proves that such a measure implies F. | nothing |
+| [TwoHuge.lean](cardinals/Cardinals/Triples/TwoHuge.lean) | `finite_tables_of_twoHuge` | The finite tables really exist for every n. | a ZFC model with standard natural numbers and such a measure |
+| [OneColumn.lean](cardinals/Cardinals/Triples/OneColumn.lean) | `OneColumn.f_implies_c` | PA proves that F implies the simpler one-column principle C. | nothing |
+| [SepProof.lean](cardinals/Cardinals/Triples/SepProof.lean) | `f_implies_con_z` | PA proves that F implies the consistency of Z. | nothing |
+| [InnerConsistency.lean](cardinals/Cardinals/Triples/InnerConsistency.lean) | `f_implies_con_zf` | PA proves that F implies the consistency of ZF. | nothing |
+| [WireLower.lean](cardinals/Cardinals/Triples/WireLower.lean) | `f_implies_z_reflection` | PA proves that F implies Σ₁ reflection for Z. | nothing |
+| [InnerLower.lean](cardinals/Cardinals/Triples/InnerLower.lean) | `f_implies_zf_reflection` | PA proves that F implies Σ₁ reflection for ZF. | nothing |
+| [InnerPair.lean](cardinals/Cardinals/Triples/InnerPair.lean) | `elementary_pair_of_triples` | One ZF model embeds elementarily and properly in another, and the image is a set there. | F |
+| [HigherScheme.lean](cardinals/Cardinals/Triples/HigherScheme.lean) | `f_implies_higher_fragment` | For each fixed finite list of axioms from a scheme about iterated power sets, PA proves that F implies Σ₁ reflection for ZF with that list. | nothing |
+| [HigherScheme.lean](cardinals/Cardinals/Triples/HigherScheme.lean) | `higher_scheme_of_triples` | The same for the whole scheme, outside PA. | F |
+| [ConstructZFC.lean](cardinals/Cardinals/Triples/ConstructZFC.lean) | `Construct.inner_zfc` | Every ZF model has a definable transitive inner class that satisfies ZFC. | a ZF model |
+| [ConstructLower.lean](cardinals/Cardinals/Triples/ConstructLower.lean) | `zfc_reflection_of_triples`, `mahlo_reflection_of_triples` | Σ₁ reflection for ZFC, and for ZFC with arbitrarily large Mahlo cardinals. | F |
+| [ConstructStrong.lean](cardinals/Cardinals/Triples/ConstructStrong.lean) | `diagonal_reflection_of_triples`, `diagonal_model_of_triples` | Σ₁ reflection for ZFC with an unbounded diagonal Mahlo iteration, and a model of that theory. | F |
+| [ConstructFinite.lean](cardinals/Cardinals/Triples/ConstructFinite.lean) | `f_implies_finite_diagonal_test` | A version in PA for each fixed finite part of that theory. | nothing |
+| [ConstructEnumeration.lean](cardinals/Cardinals/Triples/ConstructEnumeration.lean) | `f_implies_diagonalReflection` | **The strongest lower bound here.** A single theorem of PA: F implies Σ₁ reflection for the whole diagonal Mahlo theory, covering nonstandard proof codes. | nothing |
+| [ConstructInternal.lean](cardinals/Cardinals/Triples/ConstructInternal.lean) | `diagonalReflection_iff` | Over the ordinary numbers, that reflection sentence means what it should. | nothing |
+| [Peano.lean](cardinals/Cardinals/Peano.lean) | `Cardinals.Omega.transfer` | Every theorem of PA becomes a theorem of ZFC about ω. | nothing |
+| [Inaccessible.lean](cardinals/Cardinals/Inaccessible.lean) | `Cardinals.RankMap.consequences` | The critical point is strongly inaccessible and measurable, and passes every stage of an iterated ineffability test. | an elementary self-embedding of a rank segment |
+
+The full name of `f_implies_con_z` has the longer prefix `Cardinals.Triples.Code.Internal.MatrixPA.Tuples.Prior.TrialOrder.Named.Raw.Profile.Matrix`. The diagonal Mahlo iteration is defined in [MAHLO.md](cardinals/MAHLO.md#what-the-diagonal-assertion-says). The models obtained may have nonstandard numbers and ill-founded ordinals.
+
+### Not proved
+
+- **F itself**, and whether ZFC proves F: open.
+- **The gap.** The upper bound is near 2-huge and the lower bound near Mahlo. No lower bound near huge cardinals is proved: open. No strict separation in consistency strength is claimed either.
+- **F implies reflection for iterated ineffability**: open, the main target. Lean has the implication only from an unproved hypothesis, `Rise.Interprets` in [RiseReflection.lean](cardinals/Cardinals/Triples/RiseReflection.lean). Earlier forms of that hypothesis are also unproved: `ReadsSeeds`, `BuildsComparisons`, `InterpretsSelection`, `InterpretsNames`, `InterpretsTrials`, `InterpretsBounded`.
+- **Two unproved hypotheses that are no longer needed**: `Rise.Builds` in [FreeLower.lean](cardinals/Cardinals/Triples/FreeLower.lean) and `ImageSupply` in [ReplLower.lean](cardinals/Cardinals/Triples/ReplLower.lean). They belong to other routes to Z and ZF.
+- **C implies reflection for ZF**: a draft on paper, in [ONE-PAIR.md](cardinals/ONE-PAIR.md). Not in Lean.
+
+These hypotheses are definitions of statements, not axioms. A theorem that needs one takes it as an argument. Two others are now proved: `LocalTreeComparison` by `local_tree_comparison` in `TwoHuge.lean`, and `EnumerationClosure` by `enumerationClosure` in `ConstructEnumeration.lean`. Some guides in the package describe earlier stages and still call proved results open. [HANDOFF.md](cardinals/HANDOFF.md) gives the latest state.
+
+## Package `replay` (principle RW)
+
+### Versions
+
+| what | pinned to | file |
+|---|---|---|
+| Lean | v4.37.1 | [lean-toolchain](replay-windows/lean-toolchain) |
+| Mathlib | v4.37.1, commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` | [lakefile.toml](replay-windows/lakefile.toml), [lake-manifest.json](replay-windows/lake-manifest.json) |
+| 8 inherited packages | one commit each | `lake-manifest.json` |
+
+### How to build
+
+This package needs no wrapper. Install Lean 4.37.1 and Python 3 first: the script does not fetch them.
+
+```bash
+cd lean/replay-windows
+lake exe cache get Mathlib.Order.Filter.Ultrafilter.Basic Mathlib.Data.Fintype.BigOperators Mathlib.Algebra.Order.Ring.Defs Mathlib.Data.Nat.Pairing Mathlib.Order.WellFounded
+bash check.sh --replay
+```
+
+The second line downloads only the compiled Mathlib files that are needed. [check.sh](replay-windows/check.sh) builds with warnings as errors, runs the examples and compares every axiom report with the allowed list. With `--replay` the kernel re-checks all modules. To build only: `lake build Replay`.
+
+### Main theorems
+
+Status of every row: Lean-checked, as the sources report. A conditional row is checked only as an implication from its hypothesis. In the table, `W.` stands for `Replay.Refutation.Hilbert.W.` and `PA.` for `Replay.Host.PA.`. The other names are inside `Replay`.
+
+"The calculus" is the package's two-sorted theory of numbers and sets of numbers. It has comprehension, induction and determinacy of bit games. [The package guide](replay-windows/README.md#the-deductive-system) defines it.
+
+| file | theorem | in plain words | assumes |
+|---|---|---|---|
+| [Simulation.lean](replay-windows/Replay/Simulation.lean) | `replay_equiv` | RW and the registration form Q are equivalent over the ordinary numbers. | nothing |
+| [Upper.lean](replay-windows/Replay/Upper.lean) | `RW_of_PD`, `Q_of_PD` | RW and Q hold. | projective determinacy: in every infinite game of a wide definable class, one player has a winning strategy |
+| [Clock.lean](replay-windows/Replay/Clock.lean) | `q_growth` | Winning horizons for the registration game are at least as large as a tower of exponentials. | a winning horizon, k ≥ 2 |
+| [Reflection.lean](replay-windows/Replay/Reflection.lean) | `replay_consistent` | The calculus is consistent. | RW |
+| [Reflection.lean](replay-windows/Replay/Reflection.lean) | `replay_reflection` | Every "for all a there is b" statement of arithmetic that the calculus proves is true. | RW |
+| [Domination.lean](replay-windows/Replay/Domination.lean) | `least_dominates` | The least winning horizon eventually exceeds every function that the calculus proves total. | RW |
+| [RelayLower.lean](replay-windows/Replay/RelayLower.lean) | `PA.feedback_transfer` | One closed arithmetic sentence is true exactly when RW holds. From it PA derives every such "for all, there is" theorem of the calculus. | nothing |
+| [RelayLower.lean](replay-windows/Replay/RelayLower.lean) | `PA.feedbackOften_lower` | The same derivations need Keeper to win only for arbitrarily large budgets, not for all. | nothing |
+| [WLower.lean](replay-windows/Replay/WLower.lean) | `W.lower` | **Conditional.** PA derives: the RW sentence implies the consistency of ZFC plus one Woodin cardinal, in a form using rank segments. | `W.KW` |
+| [WSemantic.lean](replay-windows/Replay/WSemantic.lean) | `W.one_woodin` | **Conditional.** The same conclusion, and RW gives a countable model of that theory. | `W.KWmodels` |
+| [WCountermodel.lean](replay-windows/Replay/WCountermodel.lean) | `W.model_of_RW` | **Conditional.** RW gives a countable model of that theory. | that the calculus has the existence of a coded model as a consequence |
+| [MeasuredUpper.lean](replay-windows/Replay/MeasuredUpper.lean) | `W.one_woodin_first_pair` | The RW statement holds at the fixed depths 1 and 2. | a full, well-founded model of ZFC plus one Woodin cardinal |
+| [WBoundedUpper.lean](replay-windows/Replay/WBoundedUpper.lean) | `W.omega_bounded_upper` | **Conditional.** RW and Q hold, by an argument with towers of measures. | `W.BoundedDiagrams`, and a full, well-founded model with infinitely many Woodin cardinals |
+
+**The one-Woodin lower bound is conditional.** `W.KW` and `W.KWmodels` are two forms of a theorem of Koellner and Woodin about coded models. This package assumes it and does not prove it. An axiom report does not show this, because the theorem enters as a hypothesis.
+
+### Not proved
+
+- **RW itself**, whether ZFC proves RW, and whether RW is strictly weaker than the Laver table principle: open.
+- **The Koellner and Woodin input** `W.KW` / `W.KWmodels`: assumed, not proved in Lean.
+- **The tower route at all depths**: `W.BoundedDiagrams` and the related hypothesis `W.TrackFlip` are unproved. The missing part is a theory of iteration trees. See [ITERATION.md](replay-windows/ITERATION.md).
+- **The definitions of "Woodin cardinal"** used in the two packages and in the literature are not proved to agree.
+- **RW and Q equivalent inside PA**: not derived. `replay_equiv` is a theorem about the ordinary numbers.
+
+## Package `replaySteel` (RW from infinitely many Woodin cardinals)
+
+### Versions
+
+| what | pinned to | file |
+|---|---|---|
+| Lean | **v4.37.0-rc1**, not the version of the other two | [lean-toolchain](replay-windows/steel/lean-toolchain) |
+| DerivedModel (github.com/vltanh/lean4-steel2009) | commit `ccfb972cc40da8130a08e8a6a4b03bd5ccec3346` | [lakefile.toml](replay-windows/steel/lakefile.toml), [lake-manifest.json](replay-windows/steel/lake-manifest.json) |
+| SetModel (github.com/vltanh/lean4-set-model), inherited | commit `97f30e797e9c23e4ecc1b9fd7629b1ab41ae0296` | `lake-manifest.json` |
+| Mathlib, inherited | v4.37.0-rc1, commit `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` | `lake-manifest.json` |
+| 8 further inherited packages | one commit each | `lake-manifest.json` |
+
+DerivedModel and SetModel are work by others. The package guide names The-Anh Vu-Le as maintainer of the formalization of Steel's derived model theorem. That formalization supplies projective determinacy from Woodin cardinals. Its code is downloaded at build time and is not copied here.
+
+### How to build
+
+Install Lean 4.37.0-rc1 and Python 3 first.
+
+```bash
+cd lean/replay-windows/steel
+lake exe cache get
+bash check.sh
+```
+
+- **Use the script, not plain `lake build`.** The root file does not import [Arithmetic.lean](replay-windows/steel/ReplaySteel/Arithmetic.lean), so a plain build skips it. [check.sh](replay-windows/steel/check.sh) builds it separately, and always runs the kernel re-check.
+- **Keep `steel/` inside `replay-windows/`.** It compiles the parent's `Replay` files itself, under its own Lean version.
+- The full Mathlib download is large. The [package guide](replay-windows/steel/README.md#reproduction) gives a smaller one.
+
+### Main theorems
+
+Status of every row: Lean-checked, as the sources report. Names are inside `ReplaySteel`.
+
+| file | theorem | in plain words | assumes |
+|---|---|---|---|
+| [ReplaySteel.lean](replay-windows/steel/ReplaySteel.lean) | `RW_of_infinitely_many_Woodins`, `Q_of_infinitely_many_Woodins` | RW and Q hold. | infinitely many Woodin cardinals in Mathlib's universe of sets |
+| [Arithmetic.lean](replay-windows/steel/ReplaySteel/Arithmetic.lean) | `feedback_of_infinitely_many_Woodins` | The arithmetic sentence coding RW is true in the ordinary numbers. | the same |
+| [Boards.lean](replay-windows/steel/ReplaySteel/Boards.lean) | `Internal.Finite.board_horizons`, `Internal.Finite.diagonal` | Inside the model, winning horizons exist for all of the model's own numbers and boards, including nonstandard ones. | a ZFC model with an increasing sequence of Woodin cardinals indexed by its ω |
+
+### Not proved
+
+- **A formal derivation of the arithmetic RW sentence in ZFC plus infinitely many Woodin cardinals**: open. The theorems above are about models. The guide names [the two missing steps](replay-windows/steel/README.md#what-remains-for-target-u).
+- **That the Woodin definition used here agrees with the one in `replay`**: not proved.
+
+## `sorry` and axioms
+
+`sorry` is Lean's placeholder for a missing proof. An `axiom` declaration adds an unproved assumption to the logic. I searched every imported `.lean` file with grep and looked at each hit. I then counted again after removing comments and quoted text.
+
+| package | `sorry` | `axiom` declarations | the word "axiom" in comments or messages |
+|---|---|---|---|
+| `cardinals` | **0** | **0** | 86 uses in 51 files |
+| `replay` | **0** | **0** | 33 uses in 25 files |
+| `replaySteel` | **0** | **0** | 1 use in 1 file |
+
+- In `cardinals`, 52 of the 86 uses are in messages printed by the 26 audit files. The other 34 are in comments.
+- Three comment lines begin with the word "axiom", so a simple search may list them: [AssignmentSchemes.lean](cardinals/Cardinals/Triples/AssignmentSchemes.lean) line 9, [RefFinite.lean](replay-windows/Replay/RefFinite.lean) line 74 and [RefSetTheory.lean](replay-windows/Replay/RefSetTheory.lean) line 10.
+- `admit` is another placeholder in Lean. In `cardinals` it occurs in code only as the name of project theorems. In `replay` it occurs only as an English word in comments.
+- `native_decide`, `unsafe`, `implemented_by` and `extern`, which can bypass the kernel or hide code from it, do not occur. `opaque` occurs only as an English word in comments.
+- The audit files list the axioms behind the theorems. They allow only Lean's three usual ones: `propext`, `Classical.choice` and `Quot.sound`. Their results are reported by the sources and have not been rerun here.
+
+These counts concern this repository's files, not the downloaded dependencies. They also cannot show a hypothesis such as `W.KW`. For that, read the "assumes" columns.
+
+## Doubts to keep in mind
+
+- **Do the definitions say what the words say?** Lean checks proofs, not meanings. No comparison by a second reader of the Lean definitions of F, RW, the Mahlo theory or the Woodin sentence with their descriptions in words is recorded.
+- The plain-words columns were written from the theorem statements and the guides. The proofs were not read for this page.
+
+## Where the files came from
+
+`cardinals` was imported from the branch `cardinals/lean-f-closure-20261230-results`, commit `d4b5b5c90974`, of the project's private working repository. The other two came from `cardinals/lean-rw-binary-20261230-results`, commit `c8560b2b198d`. The contents of every `.lean` file are identical to the source. One file was renamed: `steel/FeedbackAudit.lean` is now [ArithmeticAudit.lean](replay-windows/steel/ArithmeticAudit.lean), and `steel/check.sh` was adapted to that name. Some guides and scripts were edited at import, as their headers say. Each folder has a `PROVENANCE.md`.
