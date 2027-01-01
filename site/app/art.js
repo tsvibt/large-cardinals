@@ -9,6 +9,7 @@ function part(type, values, parent) {
 const paths = {
   literature: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
   map: "M4 4v16h16 M9 7v7m5-10v14m5-9v5 M7 7h4m1 11h4m1-9h4",
+  list: "M9 6h12M9 12h12M9 18h12M4 6h.1M4 12h.1M4 18h.1",
   origins: "M6 6v12m0-8c0 5 12-1 12 5 M4 3h4v4H4z M4 17h4v4H4z M16 15h4v4h-4z",
   implications: "M4 7h14l-4-4m4 4-4 4M4 17h17l-4-4m4 4-4 4",
   find: "M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0",

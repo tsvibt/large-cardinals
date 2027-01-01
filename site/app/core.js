@@ -49,7 +49,7 @@ export const chart = $("#chart"),
   detail = $("#detail"),
   dialog = $("#dialog"),
   content = $("#content");
-export const views = ["map", "literature", "implications", "origins"];
+export const views = ["map", "list", "literature", "implications", "origins"];
 export const tabs = ["bounds", "statement", "history"];
 export const reportFilters = { all: "All", review: "Expanded review", ...statusLabels };
 export const sourceScopes = { all: "All sources", project: "Project", literature: "Literature", review: "Expanded review" };
@@ -78,7 +78,8 @@ function read() {
   const library = view === "literature" || (view === "map" && item?.ranges?.length === 0);
   const selected = library ? (item?.status ? item : ids.LT) : item;
   const subset =
-    Object.hasOwn(sourceScopes, scope) && (!selected?.shape || inScope(selected, scope))
+    Object.hasOwn(sourceScopes, scope) && !(view === "list" && ["literature", "review"].includes(scope)) &&
+      (!selected?.shape || inScope(selected, scope))
       ? scope
       : "all";
   const open = groups.filter((g) =>

@@ -431,6 +431,46 @@ for (const scope of ["all", "project", "literature", "review"]) {
     }
   }
 }
+// The list has each entry of the project once, in the order of the map's rows, with the ranges that the map shows.
+const own = principles.filter((p) => !p.status);
+check(own.length === 24, "24 project entries");
+const listed = () => query(".listed").map((a) => a.dataset.entry);
+for (const way of ["down", "up"]) {
+  for (const kinds of ["p", "l", "g", "pl", "pg", "lg", "plg"]) {
+    const where = "list " + way + " " + kinds;
+    load("#list/F/bounds/" + way + "/" + kinds + "/-/dra/project");
+    const shown = (p) => p.ranges.filter((r) => kinds.includes(r.kind[0]));
+    const expected = own.filter((p) => shown(p).length), found = listed();
+    check(found.length === expected.length && expected.every((p) => found.includes(p.id)), where + ": each entry once");
+    const onMap = arrange({ scope: "project", open: [], reverse: false, enabled: ["paper", "lean", "goal"].filter((k) => kinds.includes(k[0])) });
+    check(onMap.lanes.flat().flatMap((box) => box.members).every((p) => found.includes(p.id)), where + ": the entries of the map");
+    const tops = found.map((id) => index.indexOf(shown(principles.find((p) => p.id === id))[0].top));
+    check(tops.every((x, i) => !i || (way === "down" ? tops[i - 1] <= x : tops[i - 1] >= x)), where + ": order");
+    for (const a of query(".listed")) {
+      const p = principles.find((p) => p.id === a.dataset.entry);
+      const words = a.all().map((n) => n.textContent ?? "").join("\n");
+      check(a.all().filter((n) => n.matches(".listRange")).length === shown(p).length, where + ": ranges of " + p.id);
+      for (const r of shown(p).filter((r) => r.kind !== "goal")) {
+        for (const end of [r.top, r.bottom]) check(!end || words.includes(rows.find((x) => x.id === end).name), where + ": " + p.id + " " + end);
+        check(!r.conditional || words.includes("(conditional)"), where + ": conditional " + p.id);
+      }
+    }
+  }
+}
+load("#list/F/bounds/down/plg/-/dra/literature");
+check(listed().length === 24 && query(".listed.active")[0].dataset.entry === "F", "the list has the project's entries only");
+check(query(".listTwin").length === 6, "entries with the same range as the one above");
+const listOrder = $("#layers").children.find((e) => e.attributes["aria-label"] === "Order of the list");
+listOrder.value = "name";
+listOrder.onchange();
+check(listed()[0] === "P" && $("#flip").hidden, "list by name");
+listOrder.value = "lower";
+listOrder.onchange();
+check(principles.find((p) => p.id === listed()[0]).ranges[0].bottom === "ah", "list by lower bound");
+listOrder.value = "upper";
+listOrder.onchange();
+query(".listed").find((a) => a.dataset.entry === "RW").onclick();
+check(location.hash.startsWith("#list/RW/"), "a press in the list stays in the list");
 load("#origins/F/history");
 check(query(".tree").length === origins.length, "history");
 load("#implications/e/from/down/plg/-/dra");

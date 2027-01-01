@@ -574,12 +574,15 @@ aside {
   border-radius: 5px;
   white-space: nowrap;
 }
-@container atlas (max-width:1070px) {
+/* Five tabs and the title share one line. */
+@container atlas (max-width:1390px) { nav { gap:16px; } }
+@container atlas (max-width:1270px) { nav svg { display:none; } }
+@container atlas (max-width:1110px) {
   nav { gap:10px; }
   nav button { font-size:12px; }
-  nav svg { display:none; }
 }
-@container atlas (min-width:776px) and (max-width:900px) {
+@container atlas (min-width:776px) and (max-width:1110px) { h1 { font-size:21px; } }
+@container atlas (min-width:776px) and (max-width:970px) {
   #find { font-size:0; gap:0; }
   #find kbd { display:none; }
   h1 { font-size:20px; }
@@ -596,6 +599,8 @@ aside {
 /* A phone with a large page zoom: the title has a line of its own. */
 @container atlas (max-width:300px) {
   .brand { flex:1 0 100%; }
+  nav { flex-wrap:wrap; height:auto; gap:0 12px; }
+  nav button { height:34px; }
 }
 /* On a wide screen the opening words fit on one line. */
 @container atlas (min-width:1800px) {

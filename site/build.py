@@ -274,7 +274,7 @@ def note(key, where, source, record, near):
     entry = where.get("entry")
     at = "/" + entry if entry else ""
     nav = ('<nav><a class="home" href="../">Large cardinals</a>'
-           f'<a href="../#map{at}">Strength</a><a href="../#literature">Literature</a><a href="../#implications">Implications</a><a href="../#origins{at}">Origins</a>'
+           f'<a href="../#map{at}">Strength</a><a href="../#list{at}">List</a><a href="../#literature">Literature</a><a href="../#implications">Implications</a><a href="../#origins{at}">Origins</a>'
            + (f'<a class="entry" href="../#map/{entry}/bounds/down/plg/-/dra/all">Entry {html.escape(entry)}</a>' if entry else "") + "</nav>")
     return shell(source["title"], nav, article), seen, unknown
 

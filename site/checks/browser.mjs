@@ -93,6 +93,7 @@ const first = {
   "#implications/w/to/down/plg/-/dra": "implications-to",
   "#implications/v/catalogue": "implications-catalogue",
   "#origins/F/history": "origins",
+  "#list/RW/bounds/down/plg/-/dra/all/all": "list",
   "#nonsense/__proto__/x": null,
 };
 for (const [hash, name] of Object.entries(first)) {
@@ -115,6 +116,8 @@ const visited = await evaluate(`
   for (const p of lit.literature) list.push(["literature", p.id, "bounds", "down/plg/-/dra/all/all"]);
   for (const s of ["all", "review", ...Object.keys(lit.statusLabels)]) list.push(["literature", "GT", "bounds", "down/plg/-/dra/all/" + s]);
   for (const r of catalog.rows) for (const tab of ["from", "to", "catalogue"]) list.push(["implications", r.id, tab, "down/plg/-/dra"]);
+  for (const p of catalog.principles) list.push(["list", p.id, "bounds", "down/plg/-/dra"]);
+  for (const way of ["up", "down"]) for (const kinds of ["p", "l", "g", "pl"]) list.push(["list", "F", "bounds", way, kinds].join("/").split("/"));
   for (const p of catalog.principles) list.push(["origins", p.id, "history", "down/plg/-/dra"]);
   for (const scope of ["all", "project", "literature", "review"]) for (const way of ["up", "down"]) for (const open of ["-", "all"])
     for (const kinds of ["p", "l", "g", "pl", "plg"]) list.push(["map", "F", "bounds", [way, kinds, open, "dra", scope].join("/")]);
@@ -151,6 +154,9 @@ expect(await press(`const g = $(".splitter"); g.dispatchEvent(new KeyboardEvent(
 expect(await press(`const key = (k) => dispatchEvent(new KeyboardEvent("keydown", { key: k, metaKey: true })); key("="); await wait(50); const z = pageZoom(); return z === 1.1`), "page zoom");
 await picture("zoomed");
 expect(await press(`dispatchEvent(new KeyboardEvent("keydown", { key: "0", metaKey: true })); return pageZoom() === 1`), "zoom reset");
+expect(await press(`$("#list").click(); await wait(80); const first = all(".listed").length, top = $("#chart").scrollTop, o = $(".listOrder"); o.value = "lower"; o.dispatchEvent(new Event("change"));
+  const e = all(".listed").at(-1), id = e.dataset.entry; e.focus(); e.click(); await wait(80); return first === 24 && top === 0 && location.hash.startsWith("#list/" + id + "/") && $(".listed.active") === document.activeElement && $(".listOrder").value === "lower"`), "list: order, choice and focus");
+await picture("list-by-lower-bound");
 const keys = await evaluate("return Object.keys(localStorage)");
 expect(keys.length > 2 && keys.every((k) => k.startsWith("cardinals:")), "storage keys " + keys);
 expect(!(await send("Network.getCookies")).cookies.length, "cookie");
@@ -212,7 +218,7 @@ const screens = [
   { name: "1440-zoom150", width: 1440, zoom: 150 },
 ];
 const views = { strength: "", literature: "#literature/LT/bounds/down/plg/-/dra/all/all", implications: "#implications/e/from/down/plg/-/dra",
-  catalogue: "#implications/v/catalogue", origins: "#origins/F/history" };
+  catalogue: "#implications/v/catalogue", origins: "#origins/F/history", list: "#list/F" };
 // What opens over or beside the map, looked at on touch screens only.
 const extras = {
   "group list": ["dialog[open]", `document.querySelector(".groupHead").click()`],

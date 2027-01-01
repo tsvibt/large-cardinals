@@ -298,6 +298,12 @@ export function toolbar() {
     layers.append(button(review ? "Review entries ›" : "All reports ›", () => openReports(review), "exploreTab"));
     return;
   }
+  evidenceButtons();
+}
+
+// The evidence filters, for the map and for the list of the project's principles.
+export function evidenceButtons() {
+  const layers = $("#layers");
   layers.append(el("span", "keyTitle", "Evidence"));
   const evidence = {
     paper: "Blue circles · Written arguments from our project and the literature, including drafts.",

@@ -8,6 +8,7 @@ import { explorer } from "./implications.js";
 import { originList } from "./origins.js";
 import { inspect } from "./selection.js";
 import { strip } from "./strip.js";
+import { projectList } from "./list.js";
 import { libraryView } from "./library.js";
 import { fitNews, startNews, uncover } from "./news.js";
 import { pageScale } from "./panels.js";
@@ -41,7 +42,7 @@ function render() {
   onMap = false;
   const x = chart.scrollLeft, y = chart.scrollTop;
   $("main").classList.toggle("mapping", state.view === "map");
-  $("#intro").hidden = state.view !== "map";
+  $("#intro").hidden = !["map", "list"].includes(state.view);
   toolbar();
   chart.replaceChildren();
   $("#legend").replaceChildren();
@@ -49,6 +50,7 @@ function render() {
 
   let selectedGroup;
   if (state.view === "map") selectedGroup = map();
+  else if (state.view === "list") projectList();
   else if (state.view === "literature") libraryView();
   else if (state.view === "implications") explorer();
   else originList();
@@ -60,7 +62,10 @@ function render() {
     chart.scrollTop = 0;
     return;
   }
-  if (state.view === "literature" && (old.view !== state.view || old.status !== state.status)) {
+  if (
+    (state.view === "literature" && (old.view !== state.view || old.status !== state.status)) ||
+    (state.view === "list" && old.view !== state.view)
+  ) {
     chart.scrollTop = 0;
   } else if (old.view === state.view) {
     chart.scrollLeft = x;
@@ -76,6 +81,7 @@ function render() {
       button.focus({ preventScroll: true });
     }
   } else if (pressed) showSelected({ pressed });
+  else if (state.view === "list" && old.view !== state.view) return; // the list opens at its top
   else if (
     old.view !== state.view || old.id !== state.id || old.reverse !== state.reverse ||
     old.open?.join() !== state.open.join() || old.scope !== state.scope || old.status !== state.status
