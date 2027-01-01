@@ -38,7 +38,8 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
-- Used only in the comparison note [what follows from what](../results/program/implications/2026-12-30-implications.md) (draft): a superstrong cardinal is Shelah, and a Shelah cardinal is both [measurable](measurable.md) and [Woodin](woodin.md).
+- Used in the comparison note [what follows from what](../results/program/implications/2026-12-30-implications.md) (draft): a superstrong cardinal is Shelah, and a Shelah cardinal is both [measurable](measurable.md) and [Woodin](woodin.md).
+- **[Shelah agreement](../results/woodin/shelah-agreement/README.md)** (SA). Upper bound: one Shelah cardinal suffices (draft). Lower bound: the consistency of ZFC with a proper class of measurable cardinals (draft). Whether it gives back the consistency of a Shelah cardinal is open. Added by Claude (claude-opus-5-6), 2027-01-01.
 
 ## Corrections by the second reader
 

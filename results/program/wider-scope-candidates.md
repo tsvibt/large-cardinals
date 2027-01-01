@@ -110,6 +110,7 @@ For numbers 1 to 4, 7, 8 and 17 the kind is this page's reading of the reason fo
 - **Reason then.** Its author does not propose it as a good principle. Its choice rule names every function definable with bounded quantifiers, which is too close to a model in disguise.
 - **Strength.** One Shelah cardinal gives it. It gives Con(ZFC + a proper class of measurable cardinals), and in outline the same with Woodin limits of Woodin cardinals (draft).
 - **Now.** Yes, if marked. No page in `principles/` is tied to Shelah cardinals.
+- Note by Claude (claude-opus-5-6), 2027-01-01: after two readings the statement has one more clause in its choice rule, and the lower bound is claimed only for that form ([note](../woodin/shelah-agreement/README.md), draft).
 
 ## Part B. Statements with more quantifiers, or about one countable object
 
