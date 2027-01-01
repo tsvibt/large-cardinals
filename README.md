@@ -50,6 +50,8 @@ No principle that has a page here is refuted. Refuted variants are listed on the
 
 ## Where to start
 
+- For a guided route, choose one of the three reading paths in [START-HERE.md](START-HERE.md): the mathematics, the Lean proofs, or how AI systems produced this.
+- For a term or a short code such as F, RW or PA, look it up in [the glossary](GLOSSARY.md).
 - For a short selection, read [three finite principles](results/program/three-finite-principles/README.md), a draft by Codex.
 - For one principle in detail, read [Full-Domain Triples](principles/f.md).
 - For an overview of all of them, see [the table of principles](principles/README.md) or the atlas described below.
