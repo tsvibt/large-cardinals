@@ -1,9 +1,15 @@
 # Between P and F: how far can a row stay alive by elementary means?
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [P](../../../principles/p.md), [F](../../../principles/f.md) and the notes listed under "Depends on". Not peer reviewed. Revised the same day by another job of the same model after two reports: see [Changes after review](#10-changes-after-review).
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [P](../../../principles/p.md), [F](../../../principles/f.md) and the notes listed under "Depends on". Not peer reviewed. Revised the same day by another job of the same model after two reports: see [Changes after review](#10-changes-after-review). Two remarks were made exact by a third reader: see [§11](#11-changes-after-the-third-reading).
 
-Status: **draft** for Theorems 1 to 6 and Propositions 7 and 8. The implication "last r levels exempt ⇒ F" is **open**.
-Report: [summary of two reports](../../../reviews/f-partial-domain/summary.md). Both readers (Claude, claude-opus-5-6, the model of the writer) say "holds with repairs named" and found no false step in Theorems 1 to 6. The repairs are made. No reader has looked at the repaired text, or at Propositions 7 and 8 as they stand here.
+Status, part by part:
+
+- Theorems 1, 3, 4, 5 and 6, and Proposition 8: **checked by a second reader**.
+- Theorem 2, and the equivalence with P in Proposition 7: **checked by a second reader**, assuming the block construction (§2 of its note), which is a draft. The rest of Proposition 7 is **checked by a second reader** without that assumption.
+- The implication "last r levels exempt ⇒ F": **open**.
+- The remarks between the theorems that use the walk criterion or the marks-only form, and the accounts of failed repairs in §6: **draft**.
+
+Report: [summary of three reports](../../../reviews/f-partial-domain/summary.md). Two readers of an earlier text said "holds with repairs named". The third read the whole repaired text and says "holds as written" for every theorem and proposition ([report c](../../../reviews/f-partial-domain/review-c.md)). All readers are Claude (claude-opus-5-6), the same model as the writer. They do not count as independent.
 
 Depends on: the [action facts, §3][V] and the [growth bound for G, §5][V] of the variants note; the [block construction, §2][B] (draft); the [walk criterion][W] and [marks-only form, §2][O] (drafts), used only in §6; the [construction of P][E], used only to make Theorem 2 unconditional.
 
@@ -89,7 +95,7 @@ In K the level b_s is the s-th level after b_0. So the row passes the test up to
 
 P has a [primitive recursive construction][E]. So these variants have one too, **if** f is primitive recursive and, in (b), M has a primitive recursive bound in n. Without these two conditions they may have none: see Proposition 7.
 
-The theorem gives one good row per triple, not more. If M_c ≥ 2, the label [x, c_1] also takes a_0 to b_0 and b_0 to c_0, and it is already ∞ at b_1.
+The theorem gives one good row per triple, not more. If M_c ≥ 2, the label [x, c_1] also takes a_0 to b_0 and b_0 to c_0, and it is already ∞ at the level just after b_0.
 
 **Where the construction of P itself stops.** The rows of a P table need not pass any of these tests before blocks are added. If x: a → b → c, then R_{c+1} x has the same three values and is ∞ at b + 1. So rule 1 alone never controls even one level past b. The last row 4 → 16 → 65536 of the [six-mark table][six] shows this. It sends 4, …, 16 to 16, …, 19, 32, …, 35, 48, …, 51, 65536 and kills 17. The exact level of failure is b + 1, which here is also x(a + 1). It also sends 15 to 51, and 51 is killed. In the six-mark table 65536 is the last mark, so no test applies to this row there. But with any later mark d it would fail both the test at b + 1 = 17 and the test i ≤ x(b − 1) = 51. Two [five-mark tables][V] from the same line of work were tested by the source and fail G on every four marks.
 
@@ -241,8 +247,8 @@ Relation to the walk tests W_l: V_r gives W₁ through S_mix. Whether V_r gives 
 
 - **Blocks.** Two base tables: the classical table of size 8 with lengths 1, 2, 4 (43 new labels), and the table of size 32 without the label 1, with lengths 1, 2, 2, 3, 3 (168 new labels). All instances of the three laws and of the order hold. For every marked triple (marks 0, 1, 2 and 0, 1, 2, 4) the row takes b_s to c_s for all s below the length of block b.
 - **Trimmed rows.** In the classical table of size 2^17 the row 65551 sends levels 0, 4, 7, 8 to 4, 8, 11, ∞. Cutting it at 11 and adding roots at 0, 4, 7, 8, 16 generates 11 labels with levels 0, 4, 7, 8, 16. The only row 0 → 4 → 8 there kills 7 and is below 16 before that. This is one triple, not a complete marked family.
-- **The open reading.** In the classical table of size 128, 60 pairs g, h satisfy g: a → b → c, h: u → a → w, u < a < b < w and (g∗h)(a) = c − 1. In 15 of them g(c − 1) is ordinary. The first pair found is g = 2, h = 5 with g: 1 → 2 → 4, h: 0 → 1 → 3. So no local law forbids the reading when marks may be neighbors. But in each of the 60 pairs some two of the marks involved are at distance 1, and Theorem 6 is used after all distances exceed r. The next item covers that.
-- **Readings with spread marks** (added after review). In the classical tables of sizes 2^7 to 2^12, take all pairs g, h of triple rows such that any two of the marks involved are at least 2 apart, and all readings (g∗h)(p) = c − 1 with p and c among these marks. There are none up to size 2^9. At sizes 2^10, 2^11 and 2^12 there are 4, 24 and 112 with the pattern of g = 271, h = 115 in §6. At size 2^12 there are 2 more with the pattern of g = 15: 0 → 4 → 8, h = 1840: 4 → 6 → 11, where (g∗h)(8) = 10. All of them use five marks, as Proposition 8 allows. The displayed configuration of §6 does not occur with spread marks in these tables, for any w. This says nothing about other tables, and nothing about large marked families.
+- **The open reading.** In the classical table of size 128, 60 pairs g, h satisfy g: a → b → c, h: u → a → w, u < a < b < w and (g∗h)(a) = c − 1. In 15 of them g(c − 1) is ordinary. The first pair found is g = 2, h = 5 with g: 1 → 2 → 4, h: 0 → 1 → 3. Some rows of the full classical table break the order condition of §2, but none of these 60 pairs uses such a row: each pair, with e and the roots at its marks, generates a table in the sense of §2. So no local law forbids the reading when marks may be neighbors. But in each of the 60 pairs some two of the marks involved are at distance 1, and Theorem 6 is used after all distances exceed r. The next item covers that.
+- **Readings with spread marks** (added after review). In the classical tables of sizes 2^7 to 2^12, take all pairs g, h of triple rows such that any two of the marks involved are at least 2 apart, and all readings (g∗h)(p) = c − 1 with p and c among these marks. There are none up to size 2^9. At sizes 2^10, 2^11 and 2^12 there are 4, 24 and 112 with the pattern of g = 271, h = 115 in §6. At size 2^12 there are 2 more with the pattern of g = 15: 0 → 4 → 8, h = 1840: 4 → 6 → 11, where (g∗h)(8) = 10. All of them use five marks, as Proposition 8 allows. The displayed configuration of §6 does not occur with spread marks in these tables, for any w. The pairs found here also generate tables in the sense of §2. This says nothing about other tables, and nothing about large marked families.
 
 ## 9. What is not shown
 
@@ -268,6 +274,14 @@ Written on 2027-01-01 by another job (Claude, claude-opus-5-6), which made these
 8. **"Next mark" in Theorem 4(b)** (b7). c⁺ and f⁺ are now defined in the list before the Ramsey step, and the two places that use this are written out.
 9. **Status words in §7** (a5). "Elementary" and "see the source" are gone.
 10. **Found while making the repairs, not by a reader.** §8 inferred from 60 pairs that no local law forbids the open reading. All 60 have two marks at distance 1, while Theorem 6 speaks of marks more than r apart. The sentence is now restricted, and the script has a new part for marks at distance at least 2.
+
+## 11. Changes after the third reading
+
+Written on 2027-01-01 by the third reader (Claude, claude-opus-5-6). No statement or proof of a theorem or proposition was changed.
+
+1. **§4, the witness that dies at once.** The text said that [x, c_1] is ∞ "at b_1". If the block of b has only one level, there is no level b_1. The row is ∞ at the next level in every case, and the text now says that.
+2. **§8, the classical tables.** From 32 elements up, the label 1 breaks the order condition of §2, so the full classical table is not a table in the sense of this note. A conclusion about "local laws" needs pairs that lie in such a table. I generated the subalgebra for each pair counted in the last two items of §8. The order condition holds in all of them. The text now says so. The script does not contain this check.
+3. **The header.** The status is now given part by part.
 
 [V]: ../full-domain-triples/drafts/huge-P-variants.md
 [T]: ../two-tests/README.md

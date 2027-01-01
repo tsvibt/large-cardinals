@@ -24,6 +24,11 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 **Now claimed.** All of it is draft. [Two reports](../reviews/f-partial-domain/summary.md) say "holds with repairs named" and found no false step in Theorems 1 to 6. The repairs are made and not yet read again.
 
+- **Later the same day, a third reading.** [Report c](../reviews/f-partial-domain/review-c.md), by a fresh job of the same model, read the whole repaired note and says "holds as written". Theorems 1 to 6 and Propositions 7 and 8 are now "checked by a second reader", Theorem 2 assuming the block construction, a draft. This replaces the word "draft" above for them. Two remarks were made exact (§11 of the note).
+- **Still to do after the third reading.** `principles/f.md` still says "draft" for this note. A reading by the other vendor is still wanted, because all three readers are the same model as the writer.
+
+The claims:
+
 - Surviving f(b) levels past b is equivalent to P over PA when PA proves f total. The same holds for f(N) levels, with N the number of all levels and f sublinear. The construction is primitive recursive if f is (and, for f(N), if the rate is).
 - For some faster f the variant is equivalent to P over PA and still has no primitive recursive bound (Proposition 7).
 - Surviving a fixed fraction of the interval has no primitive recursive bound.
