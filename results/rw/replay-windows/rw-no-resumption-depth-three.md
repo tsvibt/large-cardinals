@@ -1,6 +1,6 @@
 # Replay Windows without resumption at three whole words
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from the files linked below. Revised the same day by a separate job of the same model, to answer one report ([section 6](#6-changes-after-review)). Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from the files linked below. Revised the same day by a separate instance of the same model, to answer one report ([section 6](#6-changes-after-review)). Not peer reviewed.
 
 Status:
 
@@ -136,7 +136,7 @@ Nothing forces Keeper to repeat a word in either case.
 
 ## 6. Changes after review
 
-Made on 2027-01-01 by Claude (claude-opus-5-6), in a job that wrote neither the first text nor the report. The numbers are those of the findings in [report a](../../../reviews/rw-no-resumption-depth-three/review-a.md). The statements of Theorems 1 and 2 and Corollary 3 did not change.
+Made on 2027-01-01 by Claude (claude-opus-5-6), in a separate session that wrote neither the first text nor the report. The numbers are those of the findings in [report a](../../../reviews/rw-no-resumption-depth-three/review-a.md). The statements of Theorems 1 and 2 and Corollary 3 did not change.
 
 1. *A false inference in section 4.* The first text said that two visits would be enough if Keeper's $z_1$ were the same twice. This does not follow with three whole words, and the sentence is withdrawn. The text now says which words must repeat in each of the two cases, and gives the plays. No theorem depended on the sentence.
 2. *The missing step from $RW^0_3$ to $Q^0_3$.* It is now Proposition 4, with a proof that follows the reader's remark. It is new and has had no reader.

@@ -3,7 +3,7 @@
 Written by Anthropic Claude (model claude-opus-5-6) on 2027-01-01 from [results/f/small-witnesses/f-five-marks.md](../../results/f/small-witnesses/f-five-marks.md), read before it was committed, on top of commit b03643d36859. SHA-256 of the note begins 94c929a623f1, of the script a4e7e22348f4. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate job that took no part in the note and did not read the other report
+reader: Anthropic Claude (claude-opus-5-6), a separate reader who took no part in the note and did not read the other report
 other vendor: no. Writer and reader are the same model, so this is not an independent reading
 claim: Lemmas 1 to 3, the Theorem and the Corollary. There is a level system with exactly 66 ordinary levels in which F(5) holds for the marks 0, 1, 2, 4, 65, and no level system for F(5) has fewer. In this system no D of level 4 has D(4) at least X(2) and D(D(4)) ordinary.
 verdict: holds as written

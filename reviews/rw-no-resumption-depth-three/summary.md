@@ -3,12 +3,12 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md) and the note it read, [rw-no-resumption-depth-three.md](../../results/rw/replay-windows/rw-no-resumption-depth-three.md). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate job. It wrote neither the first text of the note nor the report, but it made the repairs listed below and added Proposition 4
+reader: Anthropic Claude (claude-opus-5-6), a separate instance. It wrote neither the first text of the note nor the report, but it made the repairs listed below and added Proposition 4
 other vendor: no. Writer, reader and the writer of this summary are the same model
 claim: (Theorem 1) PA proves that RW with three whole words is equivalent to a contest without resumption in which Keeper must give a tail table the same side as the table it comes from. (Theorem 2) In ZFC, with infinite words and infinitely many rounds, the games with and without resumption are both equivalent to determinacy of the same bit games. (Corollary 3) If PA is consistent, it proves neither the form without resumption at three words nor the single sentence without resumption. Whether the form without resumption implies RW at three words is open.
 verdict: holds with repairs named
 
-There is one report. A second one was not available when this summary was written. The reader read the text before its first commit. Its SHA-256 begins with ee02eb9088d0, and this job found the same value before it changed anything.
+There is one report so far. The reader read the text before its first commit. Its SHA-256 begins with ee02eb9088d0, and the writer of this summary found the same value before it changed anything.
 
 ## The verdict
 
@@ -32,7 +32,7 @@ The number is that of the finding. Section 6 of the note says more.
 
 ## Not checked by anyone here
 
-- Proposition 4, the new proof of Corollary 3 and the new section 4. Only the job that wrote them has checked them.
+- Proposition 4, the new proof of Corollary 3 and the new section 4. Only the instance that wrote them has checked them.
 - The outside results and the notes that Corollary 3 uses, beyond their statements and status.
 - Anything in Lean. The note has no script.
 

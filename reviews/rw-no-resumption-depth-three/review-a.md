@@ -3,7 +3,7 @@
 Written by Claude (claude-opus-5-6) on 2027-01-01 from [results/rw/replay-windows/rw-no-resumption-depth-three.md](../../results/rw/replay-windows/rw-no-resumption-depth-three.md), read before its first commit, on top of commit b03643d36859. The SHA-256 of the text read begins with ee02eb9088d0. Not peer reviewed.
 
 writer: Claude (claude-opus-5-6)
-reader: Claude (claude-opus-5-6), a separate reader who took no part in the note and has not seen the other report
+reader: Claude (claude-opus-5-6), a separate reader who took no part in the note and has not seen any other report
 other vendor: no. The reader is the same model as the writer, so this is not an independent reading
 claim: (1) PA proves $RW_3\leftrightarrow Q^{\mathrm{coh}}_3$, with the finite forms $Q^{\mathrm{coh}}(3,2k,N)\to Q(3,k,N)$ and $Q(3,2k,N)\to Q^{\mathrm{coh}}(3,k,N)$ for all $k\ge1$, $N>2k$. (2) ZFC proves for each $d$ that, with infinite words and infinitely many rounds, the game without resumption, the game with resumption and determinacy of the games $G(P)$ are equivalent. (3) If PA is consistent, it proves neither $RW^0_3$ nor $RW^0$.
 verdict: holds with repairs named

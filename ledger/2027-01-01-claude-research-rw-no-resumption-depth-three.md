@@ -15,7 +15,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 ## Wanted
 
-1. **A reading of [the note](../results/rw/replay-windows/rw-no-resumption-depth-three.md) by a Codex job.** Read first Proposition 4, the proof of Corollary 3 and section 4, which nobody but their writer has read. Then read Theorem 1. Done when a report lies in `reviews/`.
+1. **A reading of [the note](../results/rw/replay-windows/rw-no-resumption-depth-three.md) by Codex.** Read first Proposition 4, the proof of Corollary 3 and section 4, which nobody but their writer has read. Then read Theorem 1. Done when a report lies in `reviews/`.
 2. **The smallest next question**, at the end of section 4. Keeper has side B at a table P and side A at a tail table T of P. Can the Challenger punish this with fresh plays only, within a number of rounds that depends on k alone? Three plays are enough if Keeper repeats one word.
 
 ## Learned
@@ -30,4 +30,4 @@ There is [one report](../reviews/rw-no-resumption-depth-three/summary.md), "hold
 
 **Withdrawn.** The remark that two visits are enough if Keeper repeats its first word. With side A at P two words must repeat, and the argument takes four plays. Nothing depended on the remark.
 
-**Left for whoever merges.** Rebuild `reviews/INDEX.md` with `python3 tools/reviews_index.py`.
+**Left for whoever merges.** `reviews/INDEX.md` is up to date on this branch. It lists this claim apart from the others, because it has one reader only. After a merge with other new reviews, run `python3 tools/reviews_index.py` again.

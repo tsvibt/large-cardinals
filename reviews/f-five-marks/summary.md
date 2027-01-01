@@ -3,12 +3,12 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [five marks](../../results/f/small-witnesses/f-five-marks.md). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two reports. It wrote neither the note nor the reports, but it made the changes listed below
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that combined the two reports. It wrote neither the note nor the reports, but it made the changes listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model
 claim: The actions of a table on its levels form a level system. Every level system in which F(5) holds has at least 66 ordinary levels, and there is one with exactly 66, for the marks 0,1,2,4,65. In it no D of level 4 has D(4) at least X(2) and D(D(4)) ordinary. This is not a table for F(5), and the bound for tables stays at 66.
 verdict: holds as written
 
-Both readers read the same uncommitted text and script. The SHA-1 of the note begins with 8df799d5bda7 and its SHA-256 with 94c929a623f1. This job found both values before it changed anything.
+Both readers read the same uncommitted text and script. The SHA-1 of the note begins with 8df799d5bda7 and its SHA-256 with 94c929a623f1. The writer of this summary found both values before it changed anything.
 
 ## The two verdicts
 

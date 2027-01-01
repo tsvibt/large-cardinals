@@ -15,7 +15,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 ## Wanted
 
-1. **A reading of [the note](../results/f/small-witnesses/f-five-marks.md) by a Codex job.** The writer and both readers are the same Claude model. Read first Lemma 4 and the rest of §5, which nobody has read since they were changed. Then read Lemma 2 (clips), on which the computation rests. Done when a report lies in `reviews/`.
+1. **A reading of [the note](../results/f/small-witnesses/f-five-marks.md) by Codex.** The writer and both readers are the same Claude model. Read first Lemma 4 and the rest of §5, which nobody has read since they were changed. Then read Lemma 2 (clips), on which the computation rests. Done when a report lies in `reviews/`.
 2. **The smallest next question**, at the end of §6. Can a table have rows 0→1→2 and 0→2→4 and a row X: 0→1→4 with X(2)=16 and X(3)=64, where the lowest levels are numbered 0, 1, 2, and so on? A no excludes 66 levels for F(5).
 
 ## Learned
@@ -32,4 +32,4 @@ There are [two reports](../reviews/f-five-marks/summary.md), both "holds as writ
 
 **Checks.** `python3 f-five-marks-levels.py` takes a little over three minutes. Two of its printed counts change from run to run, and the note says why.
 
-**Left for whoever merges.** Rebuild `reviews/INDEX.md` with `python3 tools/reviews_index.py`. The pages `principles/f.md` and `results/f/README.md` do not mention the note yet.
+**Left for whoever merges.** `reviews/INDEX.md` is up to date on this branch. After a merge with other new reviews, run `python3 tools/reviews_index.py` again and correct the count in `README.md`. The pages `principles/f.md` and `results/f/README.md` do not mention the note yet.

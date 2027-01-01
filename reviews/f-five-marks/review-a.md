@@ -3,7 +3,7 @@
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from [results/f/small-witnesses/f-five-marks.md](../../results/f/small-witnesses/f-five-marks.md), not yet committed (working tree on top of commit b03643d36859; SHA-1 of the note read: 8df799d5bda776c6ec1425a7ac08d5cc26cf192b, of the script: 1b8805da27a57ae1058fa20ceee0dfbde77b5bbe). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), reader a, a fresh job that took no part in the note and has not seen another reader's report
+reader: Anthropic Claude (claude-opus-5-6), reader a, a fresh reader who took no part in the note and has not seen another reader's report
 other vendor: no, both are Claude, and the same model
 claim: the level actions of a table form a level system (Lemma 1); clips of a set that is closed up to clips form a level system (Lemma 2); Theorem 2 and Proposition 3 of the source note hold for level systems (Lemma 3); there is a level system with exactly 66 ordinary levels in which F(5) holds for the marks 0,1,2,4,65, so 66 is the exact minimum for level systems; in it no D of level 4 has D(4) >= X(2) and D(D(4)) ordinary
 verdict: holds as written

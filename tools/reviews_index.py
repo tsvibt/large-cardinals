@@ -7,6 +7,8 @@
 It reads every reviews/*-summary.md, every reviews/<folder>/summary.md and every ledger entry, and replaces the text
 between the two marker lines of reviews/INDEX.md. Nothing outside the markers is touched. It copies what the summaries say and decides nothing itself,
 with one exception: the principle column comes from the name of the summary's file or folder (see PAGES and EXTRA below).
+A summary of a single report is listed on its own line below the table and is not counted: the count is of claims with at
+least two readers.
 Exit code 2 means that a summary could not be read in full; the page is then left as it was.
 Standard library only. Written by Claude (claude-opus-5-6), 31 December 2026; folders added 1 January 2027.
 """
@@ -86,8 +88,8 @@ def readers(text, path):
         if len(row) < 3 or not re.fullmatch(r"[a-z](, on the (repaired|revised) text)?", row[0]):
             break
         out.append(row[:3])
-    if len(out) < 2:
-        raise ValueError(f"{path.name}: fewer than two readers in the table of verdicts")
+    if not out:
+        raise ValueError(f"{name_of(path)}: no reader in the table of verdicts")
     return out
 
 
@@ -146,19 +148,24 @@ def ledger_entries(name, slug):
 
 
 def build():
-    rows, claims, count = [], [], dict.fromkeys(VERDICTS, 0)
+    rows, claims, single, count = [], [], [], dict.fromkeys(VERDICTS, 0)
     summaries = sorted(REVIEWS.glob("*-summary.md")) + sorted(REVIEWS.glob("*/summary.md"))
     for path in summaries:
         text, name = relink(path.read_text(encoding="utf-8"), path), name_of(path)
-        title = re.sub(r"^#\s*(Summary of \w+ reports:\s*)?", "", text.splitlines()[0])
+        title = re.sub(r"^#\s*(Summary of \w+ reports?:\s*)?", "", text.splitlines()[0])
         title = cell(title[:1].upper() + title[1:])
         slug = slug_of(path)
         verdict = field(text, "verdict", path)
         kind = next((v for v in VERDICTS if verdict.startswith(v)), None)
         if kind is None:
             raise ValueError(f"{name}: unknown verdict '{verdict}'")
+        found = readers(text, path)
+        if len(found) < 2:
+            single.append(f"- {title} ([summary]({name})). One reader, {found[0][1]}. Verdict: **{verdict}**. "
+                          f"Principle: {principles(slug)}. Ledger entry for the author: {ledger_entries(name, slug)}.")
+            continue
         count[kind] += 1
-        each = "<br>".join(f"{a}, {cell(r)}: {cell(v)}" for a, r, v in readers(text, path))
+        each = "<br>".join(f"{a}, {cell(r)}: {cell(v)}" for a, r, v in found)
         rows.append(f"| {title} | {principles(slug)} | {each} | **{cell(verdict)}** | {ledger_entries(name, slug)} "
                     f"| [summary]({name}) |")
         claims.append(f"- **{title}** ([summary]({name}))\n"
@@ -168,9 +175,11 @@ def build():
     waiting = sorted(p for p in REVIEWS.glob("2*.md") if p not in summaries
                      and re.sub(r"(-[a-z])?\.md$", "", p.name) not in done)
     total = "; ".join(f"{n} \"{v}\"" for v, n in count.items())
-    lines = [f"**{len(summaries)} reviewed claims.** Combined verdicts: {total}.", "",
+    lines = [f"**{len(rows)} reviewed claims.** Combined verdicts: {total}.", "",
              "| claim | principle | the readers' verdicts | combined verdict | ledger entry for the author | report |",
              "|---|---|---|---|---|---|", *rows, ""]
+    if single:
+        lines += ["**Read by one reader only, and not counted above:**", "", *single, ""]
     if waiting:
         lines += ["Reports that no summary covers yet: " + ", ".join(f"[{p.stem}]({p.name})" for p in waiting) + ".", ""]
     lines += ["## The exact claims, with the remarks beside each verdict", "",
