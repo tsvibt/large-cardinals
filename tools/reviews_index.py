@@ -44,6 +44,7 @@ EXTRA = {
     "even-first-moved": ["deletion"],
     "largest-first-implies-r": ["partial-swaps"],
     "search-virtual-notions": ["partial-swaps"],
+    "inner-moves-weak-form": ["partial-swaps"],
 }
 
 
@@ -65,7 +66,8 @@ def principles(slug):
         page = PAGES.get(part, part)
         if not (ROOT / "principles" / f"{page}.md").is_file():
             break
-        pages.append(page)
+        if page not in pages:
+            pages.append(page)
     pages += [p for p in EXTRA.get(slug, []) if p not in pages]
     links = []
     for page in pages:

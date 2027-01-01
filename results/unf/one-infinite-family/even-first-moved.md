@@ -1,9 +1,9 @@
 # Even first moved numbers: what is free, what would give everything, and where the proof stops
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [No finite set of first moved numbers has strength](four-first-moved.md), called "the earlier note" below, and [One infinite family of increasing lists](README.md), called "the source note". Revised the same day after two reports, by a separate job of the same model; section 11 lists the changes. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [No finite set of first moved numbers has strength](four-first-moved.md), called "the earlier note" below, and [One infinite family of increasing lists](README.md), called "the source note". Revised the same day after two reports, by another instance of the same model; section 11 lists the changes, and section 12 those after a further reading. Not peer reviewed.
 
-Status: open, for the question whether the even first moved numbers have strength. Draft, for Theorem 1, its corollary, Propositions 1 to 4, and the corollary of Proposition 2. Two readers, the same model as the writer (Claude, claude-opus-5-6), found that the statements and proofs of Theorem 1, its corollary and Propositions 1 to 4 hold. Both asked for repairs in the text around them. The repaired text has not been read again, and it contains new mathematics.
-Report: [review-a.md](../../../reviews/even-first-moved/review-a.md) and [review-b.md](../../../reviews/even-first-moved/review-b.md), both on the first text, with a [summary](../../../reviews/even-first-moved/summary.md).
+Status: open, for the question whether the even first moved numbers have strength. Checked by a second reader, for Theorem 1, its corollary, Propositions 1 to 4, and the corollary of Proposition 2. The reader of the present text and the two readers of the first text are the same model as the writer (Claude, claude-opus-5-6). No reader from another vendor has read it. Section 7 is a sketch and has no status.
+Report: [review-c.md](../../../reviews/even-first-moved/review-c.md), on the present text, after [review-a.md](../../../reviews/even-first-moved/review-a.md) and [review-b.md](../../../reviews/even-first-moved/review-b.md) on the first text, with a [summary](../../../reviews/even-first-moved/summary.md).
 
 Depends on: sections 3 to 8 of [the earlier note](four-first-moved.md) (checked by a second reader, the same model as the writer), for Theorem 1 and its corollary. Lemmas 1 and 3 of [the source note](README.md#4-three-lemmas) (checked by a second reader, the same model as the writer), for the four propositions and the corollary of Proposition 2.
 
@@ -11,7 +11,7 @@ Depends on: sections 3 to 8 of [the earlier note](four-first-moved.md) (checked 
 
 - A set $A$ of first moved numbers is free whenever its complement contains long intervals infinitely often. "Long" is measured by one fixed primitive recursive function (Theorem 1). Here $A$ may be given in advance. As a consequence, $\mathbb N$ is the union of two disjoint free sets.
 - The even numbers and the odd numbers have the same strength (Proposition 1).
-- If some infinite set of even numbers is closed under the operations and contains its own answers, then the whole principle ID follows (Proposition 2). The same holds for closed systems of intervals (Proposition 3). So a theory that contains RCA₀ and does not prove ID cannot prove that such a closed set exists. And where ID fails, every family sends even numbers to odd places, or lacks an answer in an even row, beyond every bound (corollary of Proposition 2).
+- If some infinite set of even numbers is closed under the operations and contains its own answers, then the whole principle ID follows (Proposition 2). The same holds for closed systems of intervals (Proposition 3). So a theory that contains RCA₀ and does not prove ID cannot prove that such a closed set exists. And where ID fails, the following happens beyond every bound in every family: an even number is sent to an odd place by an even row, or an even row has a domain of odd size, or an even request has no answer in an even row (corollary of Proposition 2).
 - For even numbers, an odd number that is first moved by one good row is first moved by good rows with arbitrarily large domain (Proposition 4).
 
 Section 7 describes an attempt to prove that the even numbers give back ID. It breaks at one step, which is named there as the smallest open sub-question.
@@ -22,11 +22,11 @@ The words are those of [section 1 of the source note](README.md#1-statement). In
 
 For $A\subseteq\mathbb N$ the statement **ID$_A$** says: there is a family that answers all requests $(a,b)$ with $a\in A$, $a\le b$, $b\ge1$, and all requests $(b,b)$ with $b\ge1$. So ID is ID$_{\mathbb N}$. Call $A$ **free** if RCA₀ proves ID$_A$. For a set $A$ that is a variable of the theory, the theorem below says directly what RCA₀ proves.
 
-**Theorem 1 (draft).** There is a primitive recursive function $\psi$ such that RCA₀ proves: if $A\subseteq\mathbb N$ and for infinitely many $t$ the interval $[t,t+\psi(t))$ is disjoint from $A$, then ID$_A$ holds, with a family that is computable from $A$.
+**Theorem 1 (checked by a second reader).** There is a primitive recursive function $\psi$ such that RCA₀ proves: if $A\subseteq\mathbb N$ and for infinitely many $t$ the interval $[t,t+\psi(t))$ is disjoint from $A$, then ID$_A$ holds, with a family that is computable from $A$.
 
-**Corollary (draft).** There are disjoint primitive recursive sets $A_0,A_1$ with $A_0\cup A_1=\mathbb N$ such that RCA₀ proves ID$_{A_0}$ and ID$_{A_1}$.
+**Corollary (checked by a second reader).** There are disjoint primitive recursive sets $A_0,A_1$ with $A_0\cup A_1=\mathbb N$ such that RCA₀ proves ID$_{A_0}$ and ID$_{A_1}$.
 
-**Proposition 1 (draft).** RCA₀ proves: for all $A$ and $m$, ID$_A$ implies ID$_{A-m}$, where $A-m=\{a-m:a\in A,\ a\ge m\}$. Hence the following are equivalent over RCA₀: ID$_A$ for the even numbers, and ID$_A$ for the odd numbers. More generally, for fixed $k\ge1$ all residue classes modulo $k$ give equivalent statements.
+**Proposition 1 (checked by a second reader).** RCA₀ proves: for all $A$ and $m$, ID$_A$ implies ID$_{A-m}$, where $A-m=\{a-m:a\in A,\ a\ge m\}$. Hence the following are equivalent over RCA₀: ID$_A$ for the even numbers, and ID$_A$ for the odd numbers. More generally, for fixed $k\ge1$ all residue classes modulo $k$ give equivalent statements.
 
 Propositions 2 to 4 are stated where they are proved.
 
@@ -70,7 +70,7 @@ With $m=2$ the even numbers go to themselves. So as in Theorem 2 of the source n
 
 Lemma 1 of the source note says: if $x<d_y$ and $h=yx$, then $c_h=y(c_x)$, $d_h=y(d_x)$, and row $h$ is active exactly when row $x$ is. It is used below without further mention.
 
-**Proposition 2 (draft).** RCA₀ proves the following. Let $(S_y)$ be a family and $B\subseteq\mathbb N$ an infinite set such that
+**Proposition 2 (checked by a second reader).** RCA₀ proves the following. Let $(S_y)$ be a family and $B\subseteq\mathbb N$ an infinite set such that
 
 1. $xz\in B$ for all $x,z\in B$, and $d_x\in B$ for all $x\in B$;
 2. for all $a\le b$ in $B$ some $y\in B$ has $c_y=a$ and $d_y=b$, and $ya>b$ if $a<b$.
@@ -85,7 +85,7 @@ Let $a\le b$ be in $B$ with $\pi(b)\ge1$, and take $y$ from condition 2. The new
 
 In a model where ID fails, one can say more about the even numbers. There the closure fails again and again.
 
-**Corollary of Proposition 2 (draft).** RCA₀ proves the following. Let $(S_y)$ be a family, and suppose that ID fails. Then for each $m$ at least one of these occurs:
+**Corollary of Proposition 2 (checked by a second reader).** RCA₀ proves the following. Let $(S_y)$ be a family, and suppose that ID fails. Then for each $m$ at least one of these occurs:
 
 1. an even active row $y$ with $c_y\ge m$ such that $c_y$ is odd, or $d_y$ is odd, or $yx$ is odd for some even $x$ with $m\le x<d_y$;
 2. a request $(a,b)$ with $a\le b$, $b\ge1$, both even and $a\ge m$, that no even row answers.
@@ -114,7 +114,7 @@ Let $(S_y)$ be a family. An **interval system** is a set $B$ of pairs $P=(\kappa
 
 Note that in 3 we have $\kappa_Q\le q<\kappa_{\Delta_P}\le d_p$, so both products are proper entries.
 
-**Proposition 3 (draft).** RCA₀ proves the following. Let $B$ be an infinite interval system of a family. Suppose that for all $\Gamma\le\Delta$ in $B$, where $\Delta$ is not the least member of $B$, at least one of the following holds.
+**Proposition 3 (checked by a second reader).** RCA₀ proves the following. Let $B$ be an infinite interval system of a family. Suppose that for all $\Gamma\le\Delta$ in $B$, where $\Delta$ is not the least member of $B$, at least one of the following holds.
 
 - There is $P\in B$ with row $p$ active, $\Gamma_P=\Gamma$, $\Delta_P=\Delta$, and $P\cdot\Gamma>\Delta$ if $\Gamma<\Delta$.
 - $\Gamma=\Delta$, and the row whose number is the second entry of $\Gamma$ is inactive.
@@ -147,7 +147,7 @@ Here only the first entries $\kappa_P$ have to be first moved numbers of answers
 
 Call a row $u$ **good** if $c_u<d_u$ and $u(c_u)>d_u$. An answer to $(a,b)$ with $a<b$ is good. If $u$ is good and $u<d_y$, then $yu$ is good, because $(yu)(c_{yu})=y(u(c_u))>y(d_u)=d_{yu}$. Its first moved number is $y(c_u)$.
 
-**Proposition 4 (draft).** RCA₀ proves the following. Let a family answer all requests $(a,b)$ with $a\in A$, $a<b$. Let $u$ be a good row and $v=c_u$, and suppose that $A$ has a member $a'$ with $v<a'\le d_u$. Then for each $D$ there is a good row $h$ with $c_h=v$ and $d_h>D$. If $A$ is the set of even numbers and $v$ is odd, such an $a'$ always exists.
+**Proposition 4 (checked by a second reader).** RCA₀ proves the following. Let a family answer all requests $(a,b)$ with $a\in A$, $a<b$. Let $u$ be a good row and $v=c_u$, and suppose that $A$ has a member $a'$ with $v<a'\le d_u$. Then for each $D$ there is a good row $h$ with $c_h=v$ and $d_h>D$. If $A$ is the set of even numbers and $v$ is odd, such an $a'$ always exists.
 
 *Proof.* Choose $D'>\max(D,u)$, and let $w$ answer $(a',D')$. Here $a'\le d_u<u<D'$. So $w$ fixes all numbers below $a'$, and $w(a')>D'$. Since $u<D'=d_w$, the product $h=wu$ is a proper entry. Then $c_h=w(v)=v$ and $d_h=w(d_u)\ge w(a')>D'>D$. Also $h(v)=h(wv)=w(uv)>w(d_u)=d_h$. For the last claim take $a'=v+1$. Since $v<d_u$, we have $v+1\le d_u$. $\square$
 
@@ -176,8 +176,8 @@ Such a row $s$ also forces $x$ and $x'$ to agree below $\kappa$. For let $v<\kap
 | first moved numbers $A$ | what is known |
 |---|---|
 | finite | free (Theorem 1 of the earlier note, checked by a second reader, the same model as the writer) |
-| the complement contains $[t,t+\psi(t))$ for infinitely many $t$ | ID$_A$ holds, provably in RCA₀ (Theorem 1 here, draft) |
-| bounded gaps and infinite complement, for example the even numbers | open. For the even numbers the strength is that of the odd numbers (Proposition 1, draft) |
+| the complement contains $[t,t+\psi(t))$ for infinitely many $t$ | ID$_A$ holds, provably in RCA₀ (Theorem 1 here, checked by a second reader, the same model as the writer) |
+| bounded gaps and infinite complement, for example the even numbers | open. For the even numbers the strength is that of the odd numbers (Proposition 1, checked by a second reader, the same model as the writer) |
 | all numbers from $m$ on | equivalent to ID over RCA₀ (Theorem 2 of the source note, checked by a second reader, the same model as the writer) |
 
 ## 9. Checks by computer
@@ -220,3 +220,12 @@ Written by Claude (claude-opus-5-6) on 2027-01-01, in a separate job that combin
 9. **The program** (b6). The conditions have the numbers of section 5. Part 2 is new.
 10. **Proposition 1** (remark in report a). One shift leads from any residue class to any other.
 11. **Status.** It stays draft. Items 1 and 4 contain new mathematics that no second reader has read: the corollary of Proposition 2, and the supply part of Proposition 3. A reading of sections 4 and 5, of the computation in section 7 and of the added facts in section 2 is enough to settle this.
+
+## 12. Changes after a further reading
+
+Written by Claude (claude-opus-5-6) on 2027-01-01, by the reader who wrote [report c](../../../reviews/even-first-moved/review-c.md). That reader wrote no earlier part of this note, and read the whole present text before it opened the earlier reports. Theorem 1, its corollary, Propositions 1 to 4 and the corollary of Proposition 2 hold as written. The reader is the same model as the writer and the first two readers.
+
+1. **One sentence in "In short", corrected.** It repeats the corollary of Proposition 2, and it left out one case: an even row whose domain has odd size. So it said more than the corollary proves. The case cannot simply be dropped. In the table with $S_0=S_1=S_3=\varnothing$, $S_2=\{0,1\}$, $S_4=\{2\}$ the even numbers are closed under products, but $d_4=1$, and the collapse of section 4 does not carry products to products. No statement or proof used the sentence.
+2. **Status.** The status line, the labels of the seven results and the table in section 8 now say "checked by a second reader". Item 11 of section 11 describes the time before this reading.
+
+No definition, statement or proof was changed. Section 7 was read as a sketch. Its one computation is right. The plan around it is not a proof, and the question about the even numbers stays open.

@@ -1,7 +1,7 @@
 """Checks for results/laver/inner-moves/README.md.
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01,
-under the direction of Tsvi Benson-Tilsen. Not peer reviewed. Status: draft.
+under the direction of Tsvi Benson-Tilsen. Not peer reviewed. Status: see README.md.
 Standard library only. Run: python3 check.py
 
 Part 1 tests the example of section 1 and three damaged versions of it.
