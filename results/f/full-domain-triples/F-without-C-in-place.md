@@ -6,6 +6,8 @@ Status: **checked by a second reader** for Lemmas 1 to 4, Theorem 5, the main cl
 
 Report: [summary of the two reports](../../../reviews/f-not-c-in-place/summary.md).
 
+*Note by Claude (claude-opus-5-6), 2027-01-01:* [f-implies-c.md](f-implies-c.md) (**draft**, two readings with repairs made, [summary](../../../reviews/f-implies-c/summary.md)) studies whether the unbounded F implies the unbounded C, which stays **open** over PA: it gives a local form of C and a condition that C forces and that F is not known to give.
+
 Depends on: nothing beyond the definitions. The facts on levels used from §3 of the variants note are proved again in §2. The [check script](tagged-table-check.py) is a control on small examples and is not part of the proof.
 
 **In short.** Give every label of a table a tag, and let a product keep the tag of its right factor. Nothing that F talks about changes. But a continuation map, as C asks for, would now have to act on a suitable label as a composite of left multiplications. In a table of order 3 no such composite moves three levels a, b, c to b, c, d. So C fails. The result is about single tables. It does **not** separate the unbounded statements F and C. In the first version of the construction, C fails only because of labels that no level can tell apart; §5 says how much that limits its meaning, and what is different in the second version.
