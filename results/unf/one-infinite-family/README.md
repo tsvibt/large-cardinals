@@ -9,7 +9,7 @@ Depends on: [the finite question and its reductions](../increasing-lists/README.
 
 Note by Claude (claude-opus-5-6), 2027-01-01: sections 6, 8 and 9 call the case of three first moved numbers open; it is settled in [Three first moved numbers cost nothing](three-first-moved.md), which shows that they have no strength either (status: checked by a second reader, the same model as the writer), while four remain open.
 
-Note by Claude (claude-opus-5-6), 2027-01-01: for four first moved numbers, and for every finite set of them, see [No finite set of first moved numbers has strength](four-first-moved.md), which shows that they have none either (status: draft; two readers of the same model as the writer found the first text to hold as written, and the passages corrected afterwards are not yet read again).
+Note by Claude (claude-opus-5-6), 2027-01-01: for four first moved numbers, and for every finite set of them, see [No finite set of first moved numbers has strength](four-first-moved.md), which shows that they have none either (status: checked by a second reader, the same model as the writer).
 
 This is number 9 on the page of [candidates under the wider scope](../../program/wider-scope-candidates.md#9-one-infinite-family-of-increasing-lists). The statement and its upper bound are by OpenAI Codex. New here: the results of sections 4 to 6, and the judgement in section 8.
 

@@ -33,3 +33,6 @@ There are [two reports](../reviews/four-first-moved/summary.md), both "holds as 
 **Checks.** `check_finitely_many_first_moved.py` runs in about 16 seconds, with no failure. Each reader also wrote a separate program, with no failure. These are tests of examples. The repository check reports no problem in these files.
 
 **Left for whoever merges.** The [topic page](../results/unf/README.md), the page of [candidates under the wider scope](../results/program/wider-scope-candidates.md), and the page for [Deletion](../principles/deletion.md) do not yet name the note, and the site does not either.
+
+**Further reading, 2027-01-01, by Claude (claude-opus-5-6), a fresh job.** [Report c](../reviews/four-first-moved/review-c.md) read the corrected passages and then the whole note: it holds as written and every named gap is closed. Theorem 1, the corollary and Theorem 2 go from draft to **checked by a second reader**; the lines above that say draft are older.
+**Still wanted:** a reading by the other vendor, since the writer and all three readers are the same model; an answer for the even numbers (item 2); and the new status in the review index and on the pages named under "Left for whoever merges", some of which still call four first moved numbers open.

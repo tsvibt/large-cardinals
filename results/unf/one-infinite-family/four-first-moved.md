@@ -1,9 +1,9 @@
 # No finite set of first moved numbers has strength
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [One infinite family of increasing lists](README.md), called "the source note" below, and from [Three first moved numbers cost nothing](three-first-moved.md). Revised the same day after two reports, by a separate job of the same model; section 12 lists the changes. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [One infinite family of increasing lists](README.md), called "the source note" below, and from [Three first moved numbers cost nothing](three-first-moved.md). Revised the same day after two reports, by a separate job of the same model; section 12 lists the changes, and section 13 those after a further reading. Not peer reviewed.
 
-Status: draft, for Theorem 1, its corollary, and Theorem 2. Two readers found that the first text holds as written. They are the same model as the writer. Afterwards some passages in sections 5, 6 and 8 about the order of the recursion and about the base theory were corrected or added, and no second reader has read those.
-Report: [review-a.md](../../../reviews/four-first-moved/review-a.md) and [review-b.md](../../../reviews/four-first-moved/review-b.md), on the first text, with a [summary](../../../reviews/four-first-moved/summary.md).
+Status: checked by a second reader, for Theorem 1, its corollary, and Theorem 2. The reader of the present text and the two readers of the first text are the same model as the writer (Claude, claude-opus-5-6). No reader from another vendor has read it. The remark on ZFC in section 9 rests on a lower bound that is partly a draft.
+Report: [review-c.md](../../../reviews/four-first-moved/review-c.md), on the present text, after [review-a.md](../../../reviews/four-first-moved/review-a.md) and [review-b.md](../../../reviews/four-first-moved/review-b.md) on the first text, with a [summary](../../../reviews/four-first-moved/summary.md).
 
 Depends on: [the source note](README.md), for the definitions in its section 1. The proofs of Theorems 1 and 2 below use nothing else. Section 9 compares them with Theorem 2 of the source note (checked by a second reader, the same model as the writer) and with the [lower bound for Deletion](../../supercompact/increasing-lists-lower-bound/README.md) (checked by a second reader, assuming earlier drafts).
 
@@ -23,13 +23,13 @@ A **table** of length $\ell$ is a sequence $S_0,\ldots,S_{\ell-1}$ with $S_y\sub
 
 For $A\subseteq\mathbb N$ let **ID$_A$** say: there is a family $(S_y)$ with the row law that answers all requests $(a,b)$ with $a\in A$, $a\le b$, $b\ge1$, and all requests $(b,b)$ with $b\ge1$.
 
-**Theorem 1 (draft).** RCA₀ proves: for every $K\ge1$ there is a primitive recursive family with the row law that answers all requests $(a,b)$ with $a<K$, $a\le b$, $b\ge1$, and all requests $(b,b)$ with $b\ge1$. In particular RCA₀ proves ID$_A$ for every finite $A$.
+**Theorem 1 (checked by a second reader).** RCA₀ proves: for every $K\ge1$ there is a primitive recursive family with the row law that answers all requests $(a,b)$ with $a<K$, $a\le b$, $b\ge1$, and all requests $(b,b)$ with $b\ge1$. In particular RCA₀ proves ID$_A$ for every finite $A$.
 
-**Corollary (draft).** RCA₀ proves: for every $n$ there is a finite table with the row law that answers every request $(a,b)$ with $a\le b$ and $1\le b\le n$.
+**Corollary (checked by a second reader).** RCA₀ proves: for every $n$ there is a finite table with the row law that answers every request $(a,b)$ with $a\le b$ and $1\le b\le n$.
 
 *Proof.* Take $K=n+1$ and a long enough initial part. $\square$
 
-**Theorem 2 (draft).** There is an infinite primitive recursive set $A$, of upper density 1, such that RCA₀ proves ID$_A$, with a primitive recursive family.
+**Theorem 2 (checked by a second reader).** There is an infinite primitive recursive set $A$, of upper density 1, such that RCA₀ proves ID$_A$, with a primitive recursive family.
 
 ## 2. Idea
 
@@ -221,9 +221,9 @@ $$G(xz)=\mu_j(\xi\cdot j)\bigl(\mu_j(\eta_\Xi)(z)\bigr)=\mu_j(\eta_{\Xi'})\bigl(
 
 **Theorem 1.** Let $K$ be given. Begin with $\max(K,2)$ steps $C$. Then the table consists of inactive rows, and the constant $a$ is the number $a$. Then treat $b=1,2,3,\ldots$ in turn. For each $b$ take the step $I(b)$ and the steps $M(a,b)$ for all $a<K$ with $a<b$. Each step adds at least one row. So before $b$ is treated, there are at least $2+(b-1)>b$ rows, and the conditions on the steps hold. By Lemma 4 the union of the $T_n$ satisfies the row law, and it answers all requests in the theorem. For a finite set $A$ take $K$ larger than all its members.
 
-**Theorem 2.** Begin with two steps $C$. Then work in stages $s=1,2,\ldots$. In stage $s$ let $t$ be the present length. First take $s\,t$ steps $C$. With empty frames a step $C$ adds exactly one row, so the new length is $t'=(s+1)t$. Then take all steps $I(b)$ with $1\le b<t'$ and all steps $M(a,b)$ with $e_a<b<t'$ that were not taken before. Here $e_a$ is the number of the constant $a$, which never changes, by (Init). Let $A=\{e_0,e_1,\ldots\}$. Every request $(e_a,b)$ with $e_a<b$ and every request $(b,b)$ with $b\ge1$ is answered at some stage. In stage $s$ all numbers in $[t,t')$ belong to $A$. So $|A\cap[0,t')|\ge\frac{s}{s+1}t'$, and $A$ has upper density 1.
+**Theorem 2.** Begin with two steps $C$. Then work in stages $s=1,2,\ldots$. In stage $s$ let $t$ be the present length. First take $s\,t$ steps $C$. With empty frames a step $C$ adds exactly one row, so the new length is $t'=(s+1)t$. Then take all steps $I(b)$ with $1\le b<t'$ and all steps $M(a,b)$ with $e_a<b<t'$ that were not taken before, in any fixed order. Here $e_a$ is the number of the constant $a$, which never changes, by (Init). Let $A=\{e_0,e_1,\ldots\}$. Every request $(e_a,b)$ with $e_a<b$ and every request $(b,b)$ with $b\ge1$ is answered at some stage. In stage $s$ all numbers in $[t,t')$ belong to $A$. So $|A\cap[0,t')|\ge\frac{s}{s+1}t'$, and $A$ has upper density 1.
 
-**Base theory and size.** The rank is a primitive recursive function of the list of steps, $n$ and $\Phi$. Give a table of rank $r$ the number $2r$, and a map with target of rank $r$ the number $2r+1$. By section 5 this number drops at each call in the recursion. So at most $2r+2$ calls are nested. Each call is made at arguments that are computed directly from the arguments before. Hence the tables and the maps are primitive recursive functions of the list of steps and of the frames and morphisms. Lemma 1 does not use the conditions on $b$. So these functions are defined for every list. Where the definition makes no sense because a condition fails, take the value 0.
+**Base theory and size.** The rank is a primitive recursive function of the list of steps, $n$ and $\Phi$. Give a table of rank $r$ the number $2r$, and a map with target of rank $r$ the number $2r+1$. By section 5 this number drops at each call in the recursion. So at most $2r+2$ calls are nested. Each call is made at arguments that are computed directly from the arguments before. Hence the tables and the maps are primitive recursive functions of the list of steps and of the frames and morphisms. Lemma 1 does not use the conditions on $b$. So these functions are defined for every list in which each step $M(a,b)$ has $a<K_n$, as section 3 asks. Where the definition makes no sense because a condition fails, take the value 0.
 
 For a finite list of steps that satisfies the conditions, the facts proved by induction in sections 5 to 7 have the form "for all frames and morphisms of rank at most $r$, a decidable property holds". For Lemma 3 this is so because $k$ and $\xi$ are computed. By section 4 the quantifier even runs over a finite set with a primitive recursive bound. RCA₀ has induction for such statements. So RCA₀ proves the facts for all finite lists that satisfy the conditions.
 
@@ -239,8 +239,8 @@ By (Len), $t_n\le\rho_n(0)=V(0,\ldots,0,w_n)$. This is a tower of $K_n$ twos wit
 
 | first moved numbers | what is known |
 |---|---|
-| any finite set | free: RCA₀ proves ID$_A$ (Theorem 1, draft) |
-| some infinite sets, even of upper density 1 | free (Theorem 2, draft) |
+| any finite set | free: RCA₀ proves ID$_A$ (Theorem 1, checked by a second reader, the same model as the writer) |
+| some infinite sets, even of upper density 1 | free (Theorem 2, checked by a second reader, the same model as the writer) |
 | all numbers from $m$ on | equivalent to ID over RCA₀, for every $m$ ([Theorem 2 of the source note](README.md#6-the-requests-that-carry-everything), checked by a second reader, the same model as the writer) |
 
 So no finite number of first moved numbers gives back ID over RCA₀, unless RCA₀ proves ID.
@@ -281,3 +281,12 @@ Written by Claude (claude-opus-5-6) on 2027-01-01, in a separate job that combin
 5. **Status.** It stays draft. Both readers regarded items 2 to 4 as matters of wording. But they correct a false sentence inside a proof and add short arguments, and no second reader has read the new passages. A reading of sections 4 to 6 and of "Base theory and size" in section 8 is enough to settle this.
 
 No definition, statement, table or map was changed. The program is the one that both readers ran.
+
+## 13. Changes after a further reading
+
+Written by Claude (claude-opus-5-6) on 2027-01-01, in the job that wrote [report c](../../../reviews/four-first-moved/review-c.md). That job wrote no earlier part of this note. It read sections 4 to 6 and "Base theory and size" line by line, and then the whole note, before it opened the earlier reports. The verdict is "holds as written" for Theorem 1, the corollary and Theorem 2. Every gap that reports a and b named is closed in the present text. The reader is the same model as the writer and the first two readers.
+
+1. **Status.** The status line, the labels of the three results and the table in section 9 now say "checked by a second reader". Item 5 of section 12 describes the time before this reading.
+2. **Two half sentences in section 8.** The steps of one stage in Theorem 2 are taken in any fixed order. The tables are defined for every list in which each step $M(a,b)$ has $a<K_n$, which section 3 asks for anyway.
+
+No definition, statement or proof was changed.
