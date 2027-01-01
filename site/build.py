@@ -224,6 +224,8 @@ def typeset(slug, source, text, near):
     body = body.replace(chr(92) + "$", "$")  # an escaped dollar sign
     body = re.sub(r'<a href="([^"]*)"(?: title="[^"]*")?>(.*?)</a>', target, body, flags=re.S)
     body = re.sub(r'<a class="hlink" href="(#[^"]*)" title="">', r'<a class="hlink" href="\1">', body)
+    # The page title needs no anchor of its own: the page's address is its anchor.
+    body = re.sub(r'<h1 id="[^"]*">(.*?)<a class="hlink" href="#[^"]*">¶</a></h1>', r'<h1>\1</h1>', body, flags=re.S)
     if [int(n) for n in re.findall("\ue000(\\d+)\ue001", body)] != list(range(len(stash))):
         stop(f"reading page {slug}: a formula was lost on the way")
     body = re.sub("\ue000(\\d+)\ue001", lambda m: stash[int(m[1])], body)
