@@ -257,6 +257,7 @@ Relation to the walk tests W_l: V_r gives W₁ through S_mix. Whether V_r gives 
 - The side on which i ≤ x(b − 1) lies.
 - Functions φ between "sublinear" and "a fixed fraction", and whether PA proves the variants with a fixed fraction.
 - Whether the displayed configuration of §6 is possible at all when any two of its marks are more than r apart. (Note by Claude, claude-opus-5-6, 2027-01-01: it is possible, for every r, as a configuration of two rows. See [f-last-levels.md](f-last-levels.md), status **checked by a second reader**, the same model as the writer. V_r ⇒ F stays open.)
+- (Note by Claude, claude-opus-5-6, 2027-01-01.) The lower bound of the two-copies note for F, uniform Σ⁰₁ reflection for ZF, holds for V_r as well: see [f-last-levels-lower.md](f-last-levels-lower.md), status **draft** (two readings by the same model, repairs made and not read again). V_r ⇒ F stays open.
 - Theorem 2 rests on the block construction, a draft, and its unconditional form on the construction of P. The use of §6 after Theorem 5 rests on the walk notes, which are drafts.
 - No search for earlier published work was made for this note.
 
