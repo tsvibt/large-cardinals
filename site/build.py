@@ -129,8 +129,25 @@ def load_sources():
 
 # ---- news and search -------------------------------------------------------------------------------------------------
 
-def news_slugs():
-    """The address of each item of data/news.js, in the order of the file: its day and the first six words of its title."""
+def with_formulas(text):
+    """A plain text with LaTeX in it, as the nested lists that app/record.js turns into elements. None without a formula."""
+    parts, at = [], 0
+    for found in latex.FORMULA.finditer(text):
+        tex, block = latex.parts(found)
+        try:
+            made = latex.mathml(tex, block)
+        except latex.Unsupported as error:
+            stop(f"news.js: the formula {tex.strip()[:60]}: {error}")
+        tree = records.Tree()
+        tree.feed(f'<span class="formula">{made}</span>' if block else made)
+        parts += [text[at:found.start()], *tree.root]
+        at = found.end()
+    return records.close_up([part for part in [*parts, text[at:]] if part]) if parts else None
+
+
+def news():
+    """(addresses, texts). The address of each item of data/news.js, in the order of the file, is its day and the first six
+    words of its title. The texts are those with formulas, typeset, by address."""
     text = read(SITE / "data/news.js")
     found = re.search(r"^export const findings = (\[.*\]);\s*\Z", text, re.S | re.M)
     if not found:
@@ -140,14 +157,18 @@ def news_slugs():
         items = json.loads(plain)
     except json.JSONDecodeError as error:
         stop(f"news.js: {error}")
-    slugs = []
-    for day, _, title, *_ in items:
+    slugs, texts = [], {}
+    for day, _, title, summary, *_ in items:
+        if latex.FORMULA.search(title):
+            stop(f"news.js: a formula in the title {title}. Titles are plain text")
         words = re.findall(r"[a-z0-9]+", unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode().lower())
         slug = "-".join([day, *words[:6]])
         if slug in slugs or not words:
             stop(f"news.js: two items with the address {slug}. Change the first words of one title")
         slugs.append(slug)
-    return slugs
+        if made := with_formulas(summary):
+            texts[slug] = made
+    return slugs, texts
 
 
 def defined_terms():
@@ -608,6 +629,9 @@ def security(stamp, files, facts, sources, pages):
               "", "## Other hosts named in the files", "",
               "Nothing is loaded from them. They occur as links that the visitor can click, opened with `rel=\"noopener noreferrer\"`, as text in the notes, or as the SVG namespace name.", ""]
     lines += [f"- {host} ({n})" for host, n in sorted(facts["hosts"].items())]
+    lines += ["", "## Code from outside", "", "None in these files. KaTeX 0.19.1 (MIT license) typesets the formulas on the computer that makes the build, without access to files or to the network when `deno` runs it. "
+              "`site/latex.py` writes its MathML again from a list of allowed elements and attributes. Its three files agreed with `site/vendor/katex/SHA256SUMS` when this build was made. "
+              "In this build: " + ", ".join(f"{number} formulas {'by ' if how != 'shown as TeX' else ''}{how}" for how, number in latex.counts.items()) + "."]
     shown = sum("page" in s for s in sources.values())
     lines += ["", "## Links to the repository on GitHub", "", "On: `site/config.json` says that the repository is public." if repo_public() else "Off: `site/config.json` says that the repository is not public. No file of the build has its address."]
     lines += ["", "## Sources", "", f"{len(sources)} sources, {shown} with a page in this build, {len(sources) - shown} marked as not yet published. "
@@ -644,7 +668,10 @@ def main():
     for path in sorted((SITE / "app").iterdir()) + sorted((SITE / "data").glob("*.js")):
         if path.name.startswith(".") or path.name == "index.html" or path.name == "github.svg" and not repo_public():
             continue
-        files[path.parent.name + "/" + path.name] = read(path).encode()
+        text = read(path)
+        if path.parent.name == "data" and path.name != "news.js" and (found := latex.FORMULA.search(text.replace("\\\\", "\\"))):
+            stop(f"{path.name}: the formula {found[0][:60]}. The texts of this file are shown as they are: write characters such as Σ₁")
+        files[path.parent.name + "/" + path.name] = text.encode()
     files["index.html"] = front_page(read(SITE / "app/index.html")).encode()
     sources, texts = load_sources()
     made, pages = all_pages(args.test_pages, sources, texts)
@@ -656,7 +683,8 @@ def main():
     # The page needs the names and the addresses. Branch, commit and path of the original stay in data/sources.json.
     shown = {key: {k: source[k] for k in ("label", "title", "later", "page") if k in source} for key, source in sources.items()}
     lean = records.build_state(SITE / "data/lean.json", read(REPO / "lean/README.md"), stop)
-    files["data/site.json"] = dump({"stamp": args.stamp, "sources": shown, "pages": pages, "news": news_slugs(), "terms": defined_terms(),
+    slugs, news_texts = news()
+    files["data/site.json"] = dump({"stamp": args.stamp, "sources": shown, "pages": pages, "news": slugs, "newsTexts": news_texts, "terms": defined_terms(),
                                     "records": index, "lean": lean, "leanFiles": github("lean", "tree")}).encode()
     files["data/health.json"] = dump({"ok": True, "stamp": args.stamp, "files": len(files) + 1}).encode()
     files = dict(sorted(files.items()))

@@ -48,12 +48,12 @@ const named = (text = "") => {
 export const title = (id) => ids[id]?.name || id;
 export const labels = { paper: "Paper", lean: "Lean", goal: "Open" };
 export const controls = Object.keys(labels);
-// newsSlugs: the address of each item of the news. terms: the words that the statement of a principle defines.
+// newsSlugs: the address of each item of the news. newsTexts: its text, if that has formulas, by the address. terms: the words that the statement of a principle defines.
 // records: for each principle the name, the row of buttons and the file of its record. lean: the state of the Lean builds.
 // leanFiles: the address of the Lean packages on GitHub, or null while the repository is not public.
-export let sources, pages, newsSlugs, terms, records, lean, leanFiles;
+export let sources, pages, newsSlugs, newsTexts, terms, records, lean, leanFiles;
 export function useSite(site) {
-  ({ sources, pages, news: newsSlugs, terms, records, lean, leanFiles } = site);
+  ({ sources, pages, news: newsSlugs, newsTexts, terms, records, lean, leanFiles } = site);
   // A record has the name without the code of another principle in front.
   for (const [id, record] of Object.entries(records)) if (record.name) ids[id].name = record.name;
   // What the glyph of a principle shows.

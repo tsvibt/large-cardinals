@@ -214,7 +214,7 @@ def convert(element):
             return ["apply", {}]
         if tag == "mtext" and text in WIDTHS:
             return ["mspace", {"width": WIDTHS[text]}]
-        text = text.translate(INVISIBLE)
+        text = unicodedata.normalize("NFC", text.translate(INVISIBLE))
         if tag == "mtext":
             text = text.replace(" ", "\u00a0")  # a plain space at the end of an element is not shown
         if not text:

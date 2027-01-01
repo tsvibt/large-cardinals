@@ -46,6 +46,9 @@ def run():
     page, _, unknown, _ = build.typeset("test", "", "$a$ and \\(b\\), \\[c\\]\n\n$$d\n=e$$\n\nIt costs \\$5, `$f$` and `\\(g\\)`.\n", lambda path: None)
     check(page.count("<math") == 4 and page.count('display="block"') == 2 and not unknown, "delimiters: " + page)
     check("$5" in page and "<code>$f$</code>" in page and "<code>\\(g\\)</code>" in page, "delimiters in code: " + page)
+    tree = build.with_formulas("It proves $x$, and no more.")
+    check(tree[0] == "It proves " and tree[1][:2] == ["span", {"class": "closed"}] and tree[1][2][0] == "math" and tree[1][3:] == [","] and tree[2] == " and no more.", f"news: {tree}")
+    check(build.with_formulas("It costs \\$5.") is None, "news without a formula")
     return f"KaTeX: {files} files as in SHA256SUMS, {len(REFUSED)} formulas refused, {len(MADE)} compared, 4 kinds of delimiters"
 
 
