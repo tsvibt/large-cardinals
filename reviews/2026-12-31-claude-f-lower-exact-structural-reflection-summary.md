@@ -1,6 +1,6 @@
 # Summary of two reports: F implies reflection for the super A₂ theories and for exact structural reflection at a fixed pair
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-lower-exact-structural-reflection-a.md), [report b](2026-12-31-claude-f-lower-exact-structural-reflection-b.md) and the two files they read, at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-lower-exact-structural-reflection-a.md), [report b](2026-12-31-claude-f-lower-exact-structural-reflection-b.md) and the two files they read, at commit 4a9622ee2520. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated), for both files
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

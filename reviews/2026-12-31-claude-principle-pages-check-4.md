@@ -1,6 +1,6 @@
 # Check of the principle pages against their sources, part 4 of 4
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from seven pages and the list in `principles/` at commit 5b7e3e5461fa and the sources they link. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from seven pages and the list in `principles/` at commit a1c82e25f774 and the sources they link. Not peer reviewed.
 
 This report compares pages with their sources. It does not check any proof, and it raises no status. The pages were written by Claude (claude-opus-5-6), the same model as this reader, in other jobs. So the two may share blind spots. The mathematics in the sources was written by OpenAI Codex (GPT model, version not stated).
 

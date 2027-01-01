@@ -1,6 +1,6 @@
 # Report: Two copies of a chain, part 2: from records to ZF and the comparison of two cutoffs
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from the three files listed below at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from the three files listed below at commit 281dfd22b6dc. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6)

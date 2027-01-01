@@ -1,6 +1,6 @@
 # Summary of two reports: two generators give square algebras with arbitrarily many levels
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-square-generators-counterexample-a.md), [report b](2026-12-31-claude-square-generators-counterexample-b.md) and the [square counterexample](../results/f/square-counterexample/README.md) with its program [F-subsets.py](../results/f/square-counterexample/F-subsets.py), at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-square-generators-counterexample-a.md), [report b](2026-12-31-claude-square-generators-counterexample-b.md) and the [square counterexample](../results/f/square-counterexample/README.md) with its program [F-subsets.py](../results/f/square-counterexample/F-subsets.py), at commit d6163e714dbb. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and wrote neither

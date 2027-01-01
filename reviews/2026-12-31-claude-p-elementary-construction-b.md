@@ -1,6 +1,6 @@
 # Report: an elementary construction for P, the huge triple principle (second referee)
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md`, `endpoints.md` and `lift.md` in the same folder, at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md`, `endpoints.md` and `lift.md` in the same folder, at commit 281dfd22b6dc. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

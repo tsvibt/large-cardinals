@@ -1,6 +1,6 @@
 # Summary of two reports: delayed deletion implies reflection for stationary partition cardinals
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-dd-lower-stationary-partitions-a.md), [report b](2026-12-31-claude-dd-lower-stationary-partitions-b.md) and [the text they read](../results/delayed-deletion/lower-bound/delayed-deletion-large-cardinal-bound.md) at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-dd-lower-stationary-partitions-a.md), [report b](2026-12-31-claude-dd-lower-stationary-partitions-b.md) and [the text they read](../results/delayed-deletion/lower-bound/delayed-deletion-large-cardinal-bound.md) at commit 281dfd22b6dc. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

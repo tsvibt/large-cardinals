@@ -1,6 +1,6 @@
 # Report: Full-domain triples from an almost 2-huge cardinal, and from the rank condition B
 
-Written by Claude (claude-fable-5-2) on 2026-12-31 from `results/f/exact-structural-reflection/F-almost-2-huge-upper.md` at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-fable-5-2) on 2026-12-31 from `results/f/exact-structural-reflection/F-almost-2-huge-upper.md` at commit 281dfd22b6dc. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated by the source)
 reader: Claude (claude-fable-5-2)

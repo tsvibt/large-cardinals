@@ -13,7 +13,7 @@ takes: none
 
 ## Wanted
 
-Read the [summary](../reviews/2026-12-31-claude-gw-vopenka-bounds-summary.md) first. It links both reports. Places refer to [the text](../results/unf/copying-jumps/Vopenka-greedy-words.md) at commit 82e4558c5b5e.
+Read the [summary](../reviews/2026-12-31-claude-gw-vopenka-bounds-summary.md) first. It links both reports. Places refer to [the text](../results/unf/copying-jumps/Vopenka-greedy-words.md) at commit d6163e714dbb.
 
 **What is missing.** The text does not say what happens to position one when a root word with parameter z calls an ordinary relation such as P, A or E.
 

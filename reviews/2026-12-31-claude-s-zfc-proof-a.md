@@ -1,6 +1,6 @@
 # Report: One public game is provable in ZFC
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 (finished 23:16 local time) from `results/rw/replay-windows/one-game-investigation.md` and section 6.1 of `results/rw/replay-windows/replay-windows-audit.md`, as they stand at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 (finished 23:16 local time) from `results/rw/replay-windows/one-game-investigation.md` and section 6.1 of `results/rw/replay-windows/replay-windows-audit.md`, as they stand at commit 6b0b1e7fca9e. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

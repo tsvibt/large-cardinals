@@ -1,6 +1,6 @@
 # Summary of two reports: Partial Functions is equivalent to F over PA, judged on its own
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-pf-equivalence-alone-a.md), [report b](2026-12-31-claude-pf-equivalence-alone-b.md) and [the note they read](../results/f/partial-functions/README.md), last changed at commit e8b29536912e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-pf-equivalence-alone-a.md), [report b](2026-12-31-claude-pf-equivalence-alone-b.md) and [the note they read](../results/f/partial-functions/README.md), last changed at commit 1f9a2a7a0f14. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

@@ -1,6 +1,6 @@
 # Summary of two reports: RW equals its registration form over PA, and lies strictly below LT
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-rw-below-laver-periods-a.md), [report b](2026-12-31-claude-rw-below-laver-periods-b.md) and sections 1, 2 and 5 of the [audit](../results/rw/replay-windows/replay-windows-audit.md) they read, at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-rw-below-laver-periods-a.md), [report b](2026-12-31-claude-rw-below-laver-periods-b.md) and sections 1, 2 and 5 of the [audit](../results/rw/replay-windows/replay-windows-audit.md) they read, at commit d6163e714dbb. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

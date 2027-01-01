@@ -1,6 +1,6 @@
 # Summary of two reports: F, Expression Colors and Partial Functions are equivalent over PA
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-expression-and-partial-forms-a.md), [report b](2026-12-31-claude-f-expression-and-partial-forms-b.md) and the two notes they read, at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-expression-and-partial-forms-a.md), [report b](2026-12-31-claude-f-expression-and-partial-forms-b.md) and the two notes they read, at commit d6163e714dbb. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated), for both notes
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

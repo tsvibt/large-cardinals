@@ -1,6 +1,6 @@
 # Summary of two reports: delayed deletion implies reflection for strongly uplifting cardinals
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-dd-lower-strongly-uplifting-a.md), [report b](2026-12-31-claude-dd-lower-strongly-uplifting-b.md) and [the text they read](../results/delayed-deletion/commuting-squares/finite-squares.md), last changed at commit d83917a02410. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-dd-lower-strongly-uplifting-a.md), [report b](2026-12-31-claude-dd-lower-strongly-uplifting-b.md) and [the text they read](../results/delayed-deletion/commuting-squares/finite-squares.md), last changed at commit 000b7084cfae. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

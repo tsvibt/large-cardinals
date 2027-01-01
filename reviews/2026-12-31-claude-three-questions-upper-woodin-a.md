@@ -1,6 +1,6 @@
 # Report: Three Questions, Extremal Trees and Finite Pile from infinitely many Woodin cardinals
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/rw/three-questions/WOODINS.md`, `STATEMENTS.md` and `QUESTIONS.md` in the same folder, and the files listed under "Read", at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/rw/three-questions/WOODINS.md`, `STATEMENTS.md` and `QUESTIONS.md` in the same folder, and the files listed under "Read", at commit f06dc310cabe. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

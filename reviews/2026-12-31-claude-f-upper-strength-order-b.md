@@ -1,6 +1,6 @@
 # Report: Where the sufficient hypotheses for F lie among the large cardinals
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/exact-structural-reflection/F-almost-2-huge-upper.md` and `results/f/variable-prefixes/README.md` at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/exact-structural-reflection/F-almost-2-huge-upper.md` and `results/f/variable-prefixes/README.md` at commit 6b0b1e7fca9e. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

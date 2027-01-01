@@ -1,6 +1,6 @@
 # Report: Do the Lean theorems about F say what the prose says?
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `principles/f.md` and the Lean package `lean/cardinals/` at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `principles/f.md` and the Lean package `lean/cardinals/` at commit 281dfd22b6dc. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated) for the Lean files; Claude (claude-opus-5-6) for the principle page
 reader: Claude (claude-opus-5-6), a fresh job that took no part in the work

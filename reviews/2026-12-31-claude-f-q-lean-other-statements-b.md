@@ -1,6 +1,6 @@
 # Report: Do the other Lean theorems about F and Q say what the prose says?
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from `lean/cardinals/Cardinals/Triples/` (Statements, Windows, InternalWindows, OneColumn, ConstructLower) at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from `lean/cardinals/Cardinals/Triples/` (Statements, Windows, InternalWindows, OneColumn, ConstructLower) at commit f06dc310cabe. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated) for the Lean files and their guides; Claude (claude-opus-5-6) for the pages `principles/f.md` and `principles/q.md`
 reader: Claude (claude-opus-5-6)

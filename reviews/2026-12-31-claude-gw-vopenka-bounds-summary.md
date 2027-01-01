@@ -1,6 +1,6 @@
 # Summary of two reports: bounds for Greedy Words with m intervals
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-gw-vopenka-bounds-a.md), [report b](2026-12-31-claude-gw-vopenka-bounds-b.md) and [the text they read](../results/unf/copying-jumps/Vopenka-greedy-words.md) at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-gw-vopenka-bounds-a.md), [report b](2026-12-31-claude-gw-vopenka-bounds-b.md) and [the text they read](../results/unf/copying-jumps/Vopenka-greedy-words.md) at commit d6163e714dbb. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

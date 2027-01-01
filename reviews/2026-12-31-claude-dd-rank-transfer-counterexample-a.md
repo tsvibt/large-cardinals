@@ -1,6 +1,6 @@
 # Report: A counterexample to rank transfer for DD
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/delayed-deletion/orbits-and-extraction/DD-transfer.md` at commit d83917a02410. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/delayed-deletion/orbits-and-extraction/DD-transfer.md` at commit 000b7084cfae. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

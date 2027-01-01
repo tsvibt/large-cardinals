@@ -1,6 +1,6 @@
 # Report: lower bound for F, part 2: from records to ZF, two cutoffs, Mahlo cardinals
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [F-two-copies-Mahlo.md](../results/f/full-domain-triples/drafts/F-two-copies-Mahlo.md), [F-lower-bound-audit.md](../results/f/full-domain-triples/reports/F-lower-bound-audit.md) and [F-all-finite-subtleties.md](../results/f/full-domain-triples/drafts/F-all-finite-subtleties.md) at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [F-two-copies-Mahlo.md](../results/f/full-domain-triples/drafts/F-two-copies-Mahlo.md), [F-lower-bound-audit.md](../results/f/full-domain-triples/reports/F-lower-bound-audit.md) and [F-all-finite-subtleties.md](../results/f/full-domain-triples/drafts/F-all-finite-subtleties.md) at commit 281dfd22b6dc. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

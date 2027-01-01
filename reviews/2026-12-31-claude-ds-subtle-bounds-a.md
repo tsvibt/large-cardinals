@@ -1,6 +1,6 @@
 # Report: A finite insertion rule on disjoint stars
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `literature/finite-stars.md` at commit ecebffd3b316. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `literature/finite-stars.md` at commit 8e977eea4f66. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), first of two readers of this claim, working without contact with the other

@@ -1,6 +1,6 @@
 # Report: F and the canonical model, and the failure of the converse
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/canonical-model/README.md` and `results/f/canonical-model-converse/README.md` at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/canonical-model/README.md` and `results/f/canonical-model-converse/README.md` at commit 4a9622ee2520. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6)

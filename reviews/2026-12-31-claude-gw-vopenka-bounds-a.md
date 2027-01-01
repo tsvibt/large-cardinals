@@ -1,6 +1,6 @@
 # Report: Greedy words and Vopěnka cardinals, sections 1 to 9 (bounds for GW_m)
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/unf/copying-jumps/Vopenka-greedy-words.md` at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/unf/copying-jumps/Vopenka-greedy-words.md` at commit d6163e714dbb. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

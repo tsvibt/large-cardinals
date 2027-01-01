@@ -1,6 +1,6 @@
 # Report: F gives an extendible cardinal above an almost huge one (reader b)
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/exact-structural-reflection/F-almost-huge-with-extendibles.md` and sections 9, 10.1 and 10.3 of `results/f/exact-structural-reflection/F-bounded-embedding.md`, at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/exact-structural-reflection/F-almost-huge-with-extendibles.md` and sections 9, 10.1 and 10.3 of `results/f/exact-structural-reflection/F-bounded-embedding.md`, at commit 4a9622ee2520. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6)

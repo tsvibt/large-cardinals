@@ -1,6 +1,6 @@
 # Report: the lower bound shared by Exact, Cover and Crossed Matchings
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from `Strength.md`, `Return-maps.md`, `One-rank-expression.md`, `crossed-matchings.md` and `Rank-Exact-Cover.md` in `results/supercompact/exact-and-cover/`, at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from `Strength.md`, `Return-maps.md`, `One-rank-expression.md`, `crossed-matchings.md` and `Rank-Exact-Cover.md` in `results/supercompact/exact-and-cover/`, at commit f06dc310cabe. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

@@ -1,6 +1,6 @@
 # Report: Replay windows, all fixed depths together and projective determinacy
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/rw/replay-windows/replay-windows.md`, `numerical-finitization.md` and `replay-windows-audit.md` in the same folder, at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/rw/replay-windows/replay-windows.md`, `numerical-finitization.md` and `replay-windows-audit.md` in the same folder, at commit f06dc310cabe. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

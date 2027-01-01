@@ -1,6 +1,6 @@
 # Report: two proposed comparisons of chain lengths for P are false (second referee)
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from the five files listed under "What I read", at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from the five files listed under "What I read", at commit f06dc310cabe. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

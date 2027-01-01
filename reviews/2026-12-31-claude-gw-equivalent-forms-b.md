@@ -1,6 +1,6 @@
 # Report: The other forms of Greedy Words
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/vopenka/greedy-words-swaps/` (`graphs.md`, `quantifiers.md`, `swaps.md`, `sparse.md`, `README.md`) and `results/vopenka/four-occurrences/notes/2026-12-30-swaps.md` at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/vopenka/greedy-words-swaps/` (`graphs.md`, `quantifiers.md`, `swaps.md`, `sparse.md`, `README.md`) and `results/vopenka/four-occurrences/notes/2026-12-30-swaps.md` at commit 4a9622ee2520. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

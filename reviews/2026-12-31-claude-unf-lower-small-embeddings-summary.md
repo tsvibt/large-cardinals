@@ -1,6 +1,6 @@
 # Summary of two reports: small embeddings between ranks from UNF
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-unf-lower-small-embeddings-a.md), [report b](2026-12-31-claude-unf-lower-small-embeddings-b.md) and the three files they read, at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-unf-lower-small-embeddings-a.md), [report b](2026-12-31-claude-unf-lower-small-embeddings-b.md) and the three files they read, at commit 281dfd22b6dc. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated), for all three files
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either
@@ -25,7 +25,7 @@ The files:
 
 Both readers went through all of E and S, and R sections 1 to 7. They are the same model from one vendor, and so is the writer of this summary. They worked separately, but they may share blind spots. They do not count as independent readers.
 
-Report a read the files at an earlier commit, 88038883bea1. The three files are the same at both commits.
+Report a read the files at an earlier commit, a35e749c09d6. The three files are the same at both commits.
 
 ## Where the reports differ
 

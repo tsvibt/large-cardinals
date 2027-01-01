@@ -1,6 +1,6 @@
 # Summary of two reports: square-root descent in Laver tables, upper bound from LT and growth of witnesses
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-root-descent-bounds-a.md), [report b](2026-12-31-claude-root-descent-bounds-b.md) and [the write-up they read](../results/laver/root-descent/large-cardinals-and-root-descent.md), sections 3 and 4, at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-root-descent-bounds-a.md), [report b](2026-12-31-claude-root-descent-bounds-b.md) and [the write-up they read](../results/laver/root-descent/large-cardinals-and-root-descent.md), sections 3 and 4, at commit f06dc310cabe. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

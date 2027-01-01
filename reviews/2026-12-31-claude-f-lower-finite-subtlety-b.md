@@ -1,6 +1,6 @@
 # Report: F implies reflection for ZFC with cardinals subtle in every finite degree (reader b)
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/full-domain-triples/drafts/F-all-finite-subtleties.md` and `results/f/full-domain-triples/reports/F-lower-bound-audit.md` at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/full-domain-triples/drafts/F-all-finite-subtleties.md` and `results/f/full-domain-triples/reports/F-lower-bound-audit.md` at commit d6163e714dbb. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

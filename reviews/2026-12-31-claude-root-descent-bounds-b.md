@@ -1,6 +1,6 @@
 # Report: Square-root descent in Laver tables, upper bound from LT and growth of witnesses
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/laver/root-descent/large-cardinals-and-root-descent.md` at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/laver/root-descent/large-cardinals-and-root-descent.md` at commit f06dc310cabe. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

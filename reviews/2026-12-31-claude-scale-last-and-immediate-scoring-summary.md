@@ -1,6 +1,6 @@
 # Summary of two reports: the pile game with the scale chosen last, and the refuted version that scores at once
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-scale-last-and-immediate-scoring-a.md), [report b](2026-12-31-claude-scale-last-and-immediate-scoring-b.md) and the files they read, at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-scale-last-and-immediate-scoring-a.md), [report b](2026-12-31-claude-scale-last-and-immediate-scoring-b.md) and the files they read, at commit f06dc310cabe. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated), for both files
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

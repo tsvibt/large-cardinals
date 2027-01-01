@@ -1,6 +1,6 @@
 # Report: UNF, the weak Vopěnka principle for definable classes, and RW
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from [UNF-higher.md](../results/unf/copying-jumps/UNF-higher.md), sections 1 to 5, 7 and 8, and [UNF-squares.md](../results/unf/copying-jumps/UNF-squares.md), sections 1 and 7, at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from [UNF-higher.md](../results/unf/copying-jumps/UNF-higher.md), sections 1 to 5, 7 and 8, and [UNF-squares.md](../results/unf/copying-jumps/UNF-squares.md), sections 1 and 7, at commit f06dc310cabe. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6)

@@ -1,6 +1,6 @@
 # Report: Partial swaps and virtually Woodin cardinals
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/woodin/partial-swaps/virtual.md` and the section on 0♯ in `results/woodin/partial-swaps/destinations.md`, both at commit 1184d6f43fe0. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/woodin/partial-swaps/virtual.md` and the section on 0♯ in `results/woodin/partial-swaps/destinations.md`, both at commit dfd1651ef794. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

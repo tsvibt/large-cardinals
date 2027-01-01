@@ -1,6 +1,6 @@
 # Summary of two reports: the canonical model bound for F, and the failure of its converse
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-canonical-model-converse-a.md), [report b](2026-12-31-claude-f-canonical-model-converse-b.md) and the two files they read, at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-canonical-model-converse-a.md), [report b](2026-12-31-claude-f-canonical-model-converse-b.md) and the two files they read, at commit 4a9622ee2520. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated), for both files
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

@@ -1,6 +1,6 @@
 # Summary of two reports: four other forms of F: square roots, words, categories, one row per quadruple
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-other-equivalent-forms-a.md), [report b](2026-12-31-claude-f-other-equivalent-forms-b.md) and the write-ups they read, at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-other-equivalent-forms-a.md), [report b](2026-12-31-claude-f-other-equivalent-forms-b.md) and the write-ups they read, at commit 4a9622ee2520. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated), for all the write-ups
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

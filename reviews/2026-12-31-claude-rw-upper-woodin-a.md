@@ -1,6 +1,6 @@
 # Report: RW from infinitely many Woodin cardinals
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/rw/replay-windows/replay-windows.md` (sections 1 and 2), `results/rw/replay-windows/numerical-finitization.md` (sections 1 and 2) and `lean/replay-windows/UPPER.md` at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/rw/replay-windows/replay-windows.md` (sections 1 and 2), `results/rw/replay-windows/numerical-finitization.md` (sections 1 and 2) and `lean/replay-windows/UPPER.md` at commit 281dfd22b6dc. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated in the source)
 reader: Claude (claude-opus-5-6), one of two separate readers of this claim; the other reader's report was not seen

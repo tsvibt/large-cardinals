@@ -1,6 +1,6 @@
 # Report: the other forms of Greedy Words
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [graphs](../results/vopenka/greedy-words-swaps/graphs.md), [quantifiers](../results/vopenka/greedy-words-swaps/quantifiers.md) (first part), [swaps](../results/vopenka/greedy-words-swaps/swaps.md), [sparse](../results/vopenka/greedy-words-swaps/sparse.md), [four occurrences](../results/vopenka/four-occurrences/notes/2026-12-30-swaps.md) and the [README](../results/vopenka/greedy-words-swaps/README.md) at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [graphs](../results/vopenka/greedy-words-swaps/graphs.md), [quantifiers](../results/vopenka/greedy-words-swaps/quantifiers.md) (first part), [swaps](../results/vopenka/greedy-words-swaps/swaps.md), [sparse](../results/vopenka/greedy-words-swaps/sparse.md), [four occurrences](../results/vopenka/four-occurrences/notes/2026-12-30-swaps.md) and the [README](../results/vopenka/greedy-words-swaps/README.md) at commit 4a9622ee2520. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

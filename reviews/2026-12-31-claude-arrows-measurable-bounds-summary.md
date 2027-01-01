@@ -1,6 +1,6 @@
 # Summary of two reports: A Family of Arrows is equivalent to Leftmost Paths and has measurable bounds
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-arrows-measurable-bounds-a.md), [report b](2026-12-31-claude-arrows-measurable-bounds-b.md) and the five files they read, at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-arrows-measurable-bounds-a.md), [report b](2026-12-31-claude-arrows-measurable-bounds-b.md) and the five files they read, at commit 6b0b1e7fca9e. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated), for all five files
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

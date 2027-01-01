@@ -1,6 +1,6 @@
 # Citation check: the two finitary literature reviews
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from [finitary-literature.md](../literature/finitary-literature.md) and [finitary-audit.md](../literature/finitary-audit.md) at commit ecebffd3b316. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from [finitary-literature.md](../literature/finitary-literature.md) and [finitary-audit.md](../literature/finitary-audit.md) at commit 8e977eea4f66. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system.
 

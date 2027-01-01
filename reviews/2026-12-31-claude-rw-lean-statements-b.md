@@ -1,6 +1,6 @@
 # Report: Do the Lean theorems about RW say what the prose says?
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `principles/rw.md` and `lean/replay-windows/` at commit `f7fa3ba3827b`. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `principles/rw.md` and `lean/replay-windows/` at commit `281dfd22b6dc`. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

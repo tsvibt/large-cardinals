@@ -1,6 +1,6 @@
 # Summary of two reports: Common-Source Copies from a regressive ω-Erdős property
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-cs-erdos-upper-a.md), [report b](2026-12-31-claude-cs-erdos-upper-b.md) and the three files they read at commit 955a9dd2d97b: [source-exact.md](../results/supercompact/exact-and-cover/source-exact.md), [source-cover.md](../results/supercompact/exact-and-cover/source-cover.md) and [common-source.md](../results/supercompact/exact-and-cover/common-source.md). Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-cs-erdos-upper-a.md), [report b](2026-12-31-claude-cs-erdos-upper-b.md) and the three files they read at commit 6b0b1e7fca9e: [source-exact.md](../results/supercompact/exact-and-cover/source-exact.md), [source-cover.md](../results/supercompact/exact-and-cover/source-cover.md) and [common-source.md](../results/supercompact/exact-and-cover/common-source.md). Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

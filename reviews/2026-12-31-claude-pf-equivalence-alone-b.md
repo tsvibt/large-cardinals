@@ -1,6 +1,6 @@
 # Report: Partial Functions is equivalent to F over PA, judged alone
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/f/partial-functions/README.md` at commit e8b29536912e (the last commit that changed it). Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/f/partial-functions/README.md` at commit 1f9a2a7a0f14 (the last commit that changed it). Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

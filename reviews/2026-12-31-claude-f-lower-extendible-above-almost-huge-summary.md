@@ -1,6 +1,6 @@
 # Summary of two reports: F implies reflection for ZFC with an extendible cardinal above an almost huge one
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-lower-extendible-above-almost-huge-a.md), [report b](2026-12-31-claude-f-lower-extendible-above-almost-huge-b.md), [F-almost-huge-with-extendibles.md](../results/f/exact-structural-reflection/F-almost-huge-with-extendibles.md) and [F-bounded-embedding.md](../results/f/exact-structural-reflection/F-bounded-embedding.md) at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-lower-extendible-above-almost-huge-a.md), [report b](2026-12-31-claude-f-lower-extendible-above-almost-huge-b.md), [F-almost-huge-with-extendibles.md](../results/f/exact-structural-reflection/F-almost-huge-with-extendibles.md) and [F-bounded-embedding.md](../results/f/exact-structural-reflection/F-bounded-embedding.md) at commit 4a9622ee2520. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

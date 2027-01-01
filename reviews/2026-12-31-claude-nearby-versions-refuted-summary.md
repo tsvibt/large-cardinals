@@ -1,6 +1,6 @@
 # Summary of two reports: five nearby versions of Arrows and Extremal Trees are false
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-nearby-versions-refuted-a.md), [report b](2026-12-31-claude-nearby-versions-refuted-b.md) and the arguments they read, at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-nearby-versions-refuted-a.md), [report b](2026-12-31-claude-nearby-versions-refuted-b.md) and the arguments they read, at commit 6b0b1e7fca9e. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and wrote neither

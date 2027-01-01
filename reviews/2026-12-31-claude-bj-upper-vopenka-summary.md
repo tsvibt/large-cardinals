@@ -1,6 +1,6 @@
 # Summary of two reports: Blocks of copying jumps, upper bounds
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-bj-upper-vopenka-a.md), [report b](2026-12-31-claude-bj-upper-vopenka-b.md) and the argument they read, [Block-jumps.md](../results/supercompact/exact-and-cover/Block-jumps.md), sections 1 and 2, at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-bj-upper-vopenka-a.md), [report b](2026-12-31-claude-bj-upper-vopenka-b.md) and the argument they read, [Block-jumps.md](../results/supercompact/exact-and-cover/Block-jumps.md), sections 1 and 2, at commit 4a9622ee2520. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

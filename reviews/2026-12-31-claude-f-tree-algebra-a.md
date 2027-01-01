@@ -1,6 +1,6 @@
 # Report: the tree algebra behind the upper bounds of F, and Q and F from one 2-huge cardinal
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [the upper referee report](../results/f/full-domain-triples/reports/F-upper-bound-audit.md), [the generated filters note](../results/delayed-deletion/upper-bound-attempts/DD-generated-filters.md) and [the variants note](../results/f/full-domain-triples/drafts/huge-P-variants.md) at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [the upper referee report](../results/f/full-domain-triples/reports/F-upper-bound-audit.md), [the generated filters note](../results/delayed-deletion/upper-bound-attempts/DD-generated-filters.md) and [the variants note](../results/f/full-domain-triples/drafts/huge-P-variants.md) at commit d6163e714dbb. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

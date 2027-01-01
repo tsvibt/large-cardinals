@@ -1,6 +1,6 @@
 # Report: F implies reflection for T_*, rank embeddings that preserve truth in higher ranks
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/columns-and-reflection/F-truth-above-the-image.md` and `results/f/columns-and-reflection/F-coverage-and-endpoint.md`, both as they stand at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/columns-and-reflection/F-truth-above-the-image.md` and `results/f/columns-and-reflection/F-coverage-and-endpoint.md`, both as they stand at commit 6b0b1e7fca9e. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

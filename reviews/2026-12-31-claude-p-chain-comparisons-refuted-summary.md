@@ -1,6 +1,6 @@
 # Summary of two reports: two proposed comparisons of chain lengths for P are false
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-p-chain-comparisons-refuted-a.md), [report b](2026-12-31-claude-p-chain-comparisons-refuted-b.md) and the files they read, at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-p-chain-comparisons-refuted-a.md), [report b](2026-12-31-claude-p-chain-comparisons-refuted-b.md) and the files they read, at commit f06dc310cabe. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and wrote neither

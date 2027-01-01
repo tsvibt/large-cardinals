@@ -1,6 +1,6 @@
 # Check of the definition pages against the literature, part 2 of 4
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from thirteen pages in `definitions/` at commit 5b7e3e5461fa, the project write-ups they cite, and published sources. The job began on 2026-12-31, hence the file name. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from thirteen pages in `definitions/` at commit a1c82e25f774, the project write-ups they cite, and published sources. The job began on 2026-12-31, hence the file name. Not peer reviewed.
 
 This report checks definitions, equivalent forms, stated relations and references. It checks no proof of a project result and raises no status. The pages were written by Claude (claude-opus-5-6), the same model as this reader, in another job. So the two may share blind spots.
 

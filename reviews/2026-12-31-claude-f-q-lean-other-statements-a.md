@@ -1,6 +1,6 @@
 # Report: Do the other Lean theorems about F and Q say what the prose says?
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from [the page for F](../principles/f.md), [the page for Q](../principles/q.md) and the Lean files named below at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from [the page for F](../principles/f.md), [the page for Q](../principles/q.md) and the Lean files named below at commit f06dc310cabe. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

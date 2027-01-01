@@ -1,6 +1,6 @@
 # Summary of two reports: Three Questions, Extremal Trees and Finite Pile from infinitely many Woodin cardinals
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-three-questions-upper-woodin-a.md), [report b](2026-12-31-claude-three-questions-upper-woodin-b.md) and the files named below, at commit 52d517c586dd. Not peer reviewed. The file name carries the date of the review batch.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-three-questions-upper-woodin-a.md), [report b](2026-12-31-claude-three-questions-upper-woodin-b.md) and the files named below, at commit f06dc310cabe. Not peer reviewed. The file name carries the date of the review batch.
 
 writer: OpenAI Codex (GPT model, version not stated), for all files below
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

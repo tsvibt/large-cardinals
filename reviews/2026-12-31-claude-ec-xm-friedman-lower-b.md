@@ -1,6 +1,6 @@
 # Report: the lower bound shared by Exact, Cover and Crossed Matchings
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/supercompact/exact-and-cover/Strength.md` and four files beside it, named below, at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/supercompact/exact-and-cover/Strength.md` and four files beside it, named below, at commit f06dc310cabe. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated in the source)
 reader: Claude (claude-opus-5-6), one of two separate readers of this claim; the other reader's report was not seen

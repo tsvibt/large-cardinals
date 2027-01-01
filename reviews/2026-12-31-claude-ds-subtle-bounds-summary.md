@@ -1,6 +1,6 @@
 # Summary of two reports: Insertion on disjoint stars, upper bound and proposed lower bound
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-ds-subtle-bounds-a.md), [report b](2026-12-31-claude-ds-subtle-bounds-b.md) and the argument they read, [finite-stars.md](../literature/finite-stars.md), at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-ds-subtle-bounds-a.md), [report b](2026-12-31-claude-ds-subtle-bounds-b.md) and the argument they read, [finite-stars.md](../literature/finite-stars.md), at commit 4a9622ee2520. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

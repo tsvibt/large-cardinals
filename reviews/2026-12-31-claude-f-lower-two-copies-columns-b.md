@@ -1,6 +1,6 @@
 # Report: Lower bound for F, part 1 (from the tables to columns, records and arithmetic)
 
-Written by Claude (claude-fable-5-2) on 2026-12-31 from `results/f/full-domain-triples/drafts/F-two-copies-Mahlo.md` at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-fable-5-2) on 2026-12-31 from `results/f/full-domain-triples/drafts/F-two-copies-Mahlo.md` at commit 281dfd22b6dc. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-fable-5-2)

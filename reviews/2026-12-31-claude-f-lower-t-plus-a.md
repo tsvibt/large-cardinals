@@ -1,6 +1,6 @@
 # Report: a full rank embedding from F, and reflection for T-plus
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [F-full-rank.md](../results/f/columns-and-reflection/F-full-rank.md) and the sections of [F-super-A2.md](../results/f/exact-structural-reflection/F-super-A2.md) that it imports, at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [F-full-rank.md](../results/f/columns-and-reflection/F-full-rank.md) and the sections of [F-super-A2.md](../results/f/exact-structural-reflection/F-super-A2.md) that it imports, at commit d6163e714dbb. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

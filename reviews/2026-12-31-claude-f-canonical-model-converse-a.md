@@ -1,6 +1,6 @@
 # Report: the canonical model bound for F, and the failure of its converse
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [canonical-model](../results/f/canonical-model/README.md) and [canonical-model-converse](../results/f/canonical-model-converse/README.md) at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [canonical-model](../results/f/canonical-model/README.md) and [canonical-model-converse](../results/f/canonical-model-converse/README.md) at commit 4a9622ee2520. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

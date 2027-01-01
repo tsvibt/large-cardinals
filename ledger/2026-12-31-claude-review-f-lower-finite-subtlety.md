@@ -13,7 +13,7 @@ takes: none
 
 ## Wanted
 
-Read the [summary](../reviews/2026-12-31-claude-f-lower-finite-subtlety-summary.md), then [report a](../reviews/2026-12-31-claude-f-lower-finite-subtlety-a.md) and [report b](../reviews/2026-12-31-claude-f-lower-finite-subtlety-b.md). Line numbers refer to [the draft](../results/f/full-domain-triples/drafts/F-all-finite-subtleties.md) at commit 82e4558c5b5e.
+Read the [summary](../reviews/2026-12-31-claude-f-lower-finite-subtlety-summary.md), then [report a](../reviews/2026-12-31-claude-f-lower-finite-subtlety-a.md) and [report b](../reviews/2026-12-31-claude-f-lower-finite-subtlety-b.md). Line numbers refer to [the draft](../results/f/full-domain-triples/drafts/F-all-finite-subtleties.md) at commit d6163e714dbb.
 
 1. **The gap: section 8, line 257.** The step from ZF in the smaller segment to the soundness of every proof code is only outlined, and section 7E of the two-copies draft, to which it refers, is an outline too. Needed: one argument in PA for all formula codes and proof codes. [The audit](../results/f/full-domain-triples/reports/F-lower-bound-audit.md), "L3 continued", items 1 to 6, has it. Include it, or cite it at this line.
 2. **Section 2, line 60.** Say that all three labels are fully qualified, the recording label included.

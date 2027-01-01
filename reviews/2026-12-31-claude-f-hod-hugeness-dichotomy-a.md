@@ -1,6 +1,6 @@
 # Report: How close is F to reflection for a huge cardinal? (sections 1 to 4)
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from [results/f/hod-and-hugeness/README.md](../results/f/hod-and-hugeness/README.md) at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from [results/f/hod-and-hugeness/README.md](../results/f/hod-and-hugeness/README.md) at commit f06dc310cabe. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6)

@@ -1,6 +1,6 @@
 # Report: F, Expression Colors and Partial Functions are equivalent over PA
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [F as a coloring of expressions](../results/program/quantifier-tradeoffs/F.md) ("the coloring note") and [F via partial functions](../results/f/partial-functions/README.md) ("the partial function note") at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [F as a coloring of expressions](../results/program/quantifier-tradeoffs/F.md) ("the coloring note") and [F via partial functions](../results/f/partial-functions/README.md) ("the partial function note") at commit d6163e714dbb. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

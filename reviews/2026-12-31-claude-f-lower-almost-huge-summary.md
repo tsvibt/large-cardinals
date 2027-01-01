@@ -1,6 +1,6 @@
 # Summary of two reports: F implies reflection for ZFC with an almost huge cardinal
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-lower-almost-huge-a.md), [report b](2026-12-31-claude-f-lower-almost-huge-b.md) and [F-almost-huge.md](../results/f/exact-structural-reflection/F-almost-huge.md) at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-lower-almost-huge-a.md), [report b](2026-12-31-claude-f-lower-almost-huge-b.md) and [F-almost-huge.md](../results/f/exact-structural-reflection/F-almost-huge.md) at commit 281dfd22b6dc. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

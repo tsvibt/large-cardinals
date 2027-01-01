@@ -1,6 +1,6 @@
 # Summary of two reports: UNF, the weak Vopěnka principle for definable classes, and RW
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-unf-weak-vopenka-and-rw-a.md), [report b](2026-12-31-claude-unf-weak-vopenka-and-rw-b.md) and the two files they read, at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-unf-weak-vopenka-and-rw-a.md), [report b](2026-12-31-claude-unf-weak-vopenka-and-rw-b.md) and the two files they read, at commit f06dc310cabe. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated), for both files
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

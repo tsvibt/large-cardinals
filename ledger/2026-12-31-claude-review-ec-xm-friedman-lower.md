@@ -13,7 +13,7 @@ takes: none
 
 ## Wanted
 
-Read the [summary](../reviews/2026-12-31-claude-ec-xm-friedman-lower-summary.md) first. It links both reports. Places refer to the files at commit 52d517c586dd. T is ZFC with a separate axiom "there is a d-subtle cardinal" for each standard d.
+Read the [summary](../reviews/2026-12-31-claude-ec-xm-friedman-lower-summary.md) first. It links both reports. Places refer to the files at commit f06dc310cabe. T is ZFC with a separate axiom "there is a d-subtle cardinal" for each standard d.
 
 **1. Error, local.** Where: [One-rank-expression.md](../results/supercompact/exact-and-cover/One-rank-expression.md), section 5, "B ⇒ O", the words "including tests for missing ranks via z<0".
 

@@ -1,6 +1,6 @@
 # Report: Two proposed comparisons of chain lengths for P are false
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/huge/overlapping-triples/2026-12-26-huge-elementary-6/README.md`, `results/huge/overlapping-triples/2026-12-26-huge-elementary-7/README.md` and `generators.md` beside it, `results/huge/overlapping-triples/2026-12-26-huge-lower-5/README.md` and `results/huge/overlapping-triples/2026-12-26-huge-lower-6/overlap.md`, at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/huge/overlapping-triples/2026-12-26-huge-elementary-6/README.md`, `results/huge/overlapping-triples/2026-12-26-huge-elementary-7/README.md` and `generators.md` beside it, `results/huge/overlapping-triples/2026-12-26-huge-lower-5/README.md` and `results/huge/overlapping-triples/2026-12-26-huge-lower-6/overlap.md`, at commit f06dc310cabe. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated in the source)
 reader: Claude (claude-opus-5-6), one of two separate readers of this claim; the other reader's report was not seen

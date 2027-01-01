@@ -1,6 +1,6 @@
 # Report: Local actions and rank embeddings from UNF
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/unf/copying-jumps/UNF-embeddings.md`, with `UNF-sets.md` and `UNF-reflection.md` in the same folder, at commit 88038883bea1. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/unf/copying-jumps/UNF-embeddings.md`, with `UNF-sets.md` and `UNF-reflection.md` in the same folder, at commit a35e749c09d6. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not named in the source)
 reader: Claude (claude-opus-5-6), one of two readers of this claim; I have not seen the other report

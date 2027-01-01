@@ -1,6 +1,6 @@
 # Summary of two reports: do the Lean theorems about RW say what the prose says?
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-rw-lean-statements-a.md), [report b](2026-12-31-claude-rw-lean-statements-b.md), `principles/rw.md` and the files under `lean/replay-windows/` that they discuss, at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-rw-lean-statements-a.md), [report b](2026-12-31-claude-rw-lean-statements-b.md), `principles/rw.md` and the files under `lean/replay-windows/` that they discuss, at commit 281dfd22b6dc. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated) for the Lean files and guides; Claude (claude-opus-5-6) for the principle page
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

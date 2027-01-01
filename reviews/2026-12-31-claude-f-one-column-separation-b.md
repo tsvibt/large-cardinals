@@ -1,6 +1,6 @@
 # Report: The one-column principle C does not give F back
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/f/columns-and-reflection/F-C-separation.md` at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/f/columns-and-reflection/F-C-separation.md` at commit f06dc310cabe. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6)

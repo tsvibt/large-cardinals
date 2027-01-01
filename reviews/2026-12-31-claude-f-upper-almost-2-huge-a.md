@@ -1,6 +1,6 @@
 # Report: Full-domain triples from an almost 2-huge cardinal
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [F-almost-2-huge-upper.md](../results/f/exact-structural-reflection/F-almost-2-huge-upper.md) ("the note") and sections U1 and U2 of [F-upper-bound-audit.md](../results/f/full-domain-triples/reports/F-upper-bound-audit.md) ("the audit") at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [F-almost-2-huge-upper.md](../results/f/exact-structural-reflection/F-almost-2-huge-upper.md) ("the note") and sections U1 and U2 of [F-upper-bound-audit.md](../results/f/full-domain-triples/reports/F-upper-bound-audit.md) ("the audit") at commit 281dfd22b6dc. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

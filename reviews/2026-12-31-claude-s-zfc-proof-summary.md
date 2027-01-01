@@ -1,6 +1,6 @@
 # Summary of two reports: One public game is provable in ZFC
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-s-zfc-proof-a.md), [report b](2026-12-31-claude-s-zfc-proof-b.md), the [one-game note](../results/rw/replay-windows/one-game-investigation.md) and sections 3.2 and 6.1 of the [audit](../results/rw/replay-windows/replay-windows-audit.md), at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-s-zfc-proof-a.md), [report b](2026-12-31-claude-s-zfc-proof-b.md), the [one-game note](../results/rw/replay-windows/one-game-investigation.md) and sections 3.2 and 6.1 of the [audit](../results/rw/replay-windows/replay-windows-audit.md), at commit 6b0b1e7fca9e. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

@@ -1,6 +1,6 @@
 # Report: A Family of Arrows is equivalent to Leftmost Paths and has measurable bounds (reader b)
 
-Written by Claude (claude-opus-5-6) on 2026-12-31, 23:10 local time, from `results/measurable/arrows/Arrows.md` and the files listed below at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31, 23:10 local time, from `results/measurable/arrows/Arrows.md` and the files listed below at commit 6b0b1e7fca9e. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

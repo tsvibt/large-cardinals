@@ -1,6 +1,6 @@
 # Summary of two reports: Exact, Cover and Crossed Matchings from finite degrees of subtlety
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-ec-xm-subtle-upper-a.md), [report b](2026-12-31-claude-ec-xm-subtle-upper-b.md) and the three files they read at commit 82e4558c5b5e: [Strength.md](../results/supercompact/exact-and-cover/Strength.md), [Rank-Exact-Cover.md](../results/supercompact/exact-and-cover/Rank-Exact-Cover.md) and [crossed-matchings.md](../results/supercompact/exact-and-cover/crossed-matchings.md). Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-ec-xm-subtle-upper-a.md), [report b](2026-12-31-claude-ec-xm-subtle-upper-b.md) and the three files they read at commit d6163e714dbb: [Strength.md](../results/supercompact/exact-and-cover/Strength.md), [Rank-Exact-Cover.md](../results/supercompact/exact-and-cover/Rank-Exact-Cover.md) and [crossed-matchings.md](../results/supercompact/exact-and-cover/crossed-matchings.md). Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

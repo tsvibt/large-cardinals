@@ -1,6 +1,6 @@
 # Report: Rank Exact, Rank Cover and Crossed Matchings from finite degrees of subtlety
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/supercompact/exact-and-cover/Strength.md`, `results/supercompact/exact-and-cover/Rank-Exact-Cover.md` and `results/supercompact/exact-and-cover/crossed-matchings.md` at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/supercompact/exact-and-cover/Strength.md`, `results/supercompact/exact-and-cover/Rank-Exact-Cover.md` and `results/supercompact/exact-and-cover/crossed-matchings.md` at commit d6163e714dbb. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated in the source)
 reader: Claude (claude-opus-5-6), one of two separate readers of this claim; the other reader's report was not seen

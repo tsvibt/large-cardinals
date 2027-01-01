@@ -1,6 +1,6 @@
 # Report: the order of the variants of F, the growth of their tables, and no way back to the Laver period statement
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from [the variants note](../results/f/full-domain-triples/drafts/huge-P-variants.md) and the section "LT comparison and limits" of [the upper referee report](../results/f/full-domain-triples/reports/F-upper-bound-audit.md#lt-comparison-and-limits) at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from [the variants note](../results/f/full-domain-triples/drafts/huge-P-variants.md) and the section "LT comparison and limits" of [the upper referee report](../results/f/full-domain-triples/reports/F-upper-bound-audit.md#lt-comparison-and-limits) at commit f06dc310cabe. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

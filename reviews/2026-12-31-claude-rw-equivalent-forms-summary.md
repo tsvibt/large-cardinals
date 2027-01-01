@@ -1,6 +1,6 @@
 # Summary of two reports: Three Questions, Extremal Trees and Finite Pile are each equivalent to RW over PA
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-rw-equivalent-forms-a.md), [report b](2026-12-31-claude-rw-equivalent-forms-b.md) and the files they read, at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-rw-equivalent-forms-a.md), [report b](2026-12-31-claude-rw-equivalent-forms-b.md) and the files they read, at commit d6163e714dbb. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated), for all files below
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

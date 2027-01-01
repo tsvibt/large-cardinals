@@ -1,6 +1,6 @@
 # Report: RW implies the consistency of ZFC with one Woodin cardinal
 
-Written by Claude (claude-fable-5-2) on 2026-12-31 from `results/rw/replay-windows/replay-windows.md` and `results/rw/replay-windows/numerical-finitization.md` at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-fable-5-2) on 2026-12-31 from `results/rw/replay-windows/replay-windows.md` and `results/rw/replay-windows/numerical-finitization.md` at commit 281dfd22b6dc. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model; the source does not name the version)
 reader: Claude (claude-fable-5-2)

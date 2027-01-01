@@ -1,6 +1,6 @@
 # Summary of two reports: a complete delayed-deletion board that cannot be enlarged to carry Laver labels
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-dd-enlargement-counterexample-a.md), [report b](2026-12-31-claude-dd-enlargement-counterexample-b.md), [the width-16 note](../results/delayed-deletion/laver-reversal-attempts/dd-enlargement-counterexample.md) and [the trimming note](../results/delayed-deletion/laver-reversal-attempts/dd-trimming.md), section 1, at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-dd-enlargement-counterexample-a.md), [report b](2026-12-31-claude-dd-enlargement-counterexample-b.md), [the width-16 note](../results/delayed-deletion/laver-reversal-attempts/dd-enlargement-counterexample.md) and [the trimming note](../results/delayed-deletion/laver-reversal-attempts/dd-trimming.md), section 1, at commit d6163e714dbb. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

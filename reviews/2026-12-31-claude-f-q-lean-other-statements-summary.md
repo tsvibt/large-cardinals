@@ -1,6 +1,6 @@
 # Summary of two reports: Do the other Lean theorems about F and Q say what the prose says?
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-f-q-lean-other-statements-a.md), [report b](2026-12-31-claude-f-q-lean-other-statements-b.md), [the page for F](../principles/f.md), [the page for Q](../principles/q.md) and the Lean files named below, at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-f-q-lean-other-statements-a.md), [report b](2026-12-31-claude-f-q-lean-other-statements-b.md), [the page for F](../principles/f.md), [the page for Q](../principles/q.md) and the Lean files named below, at commit f06dc310cabe. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated) for the Lean files and their guides; Claude (claude-opus-5-6) for the two pages
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

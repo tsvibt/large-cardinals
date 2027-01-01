@@ -1,6 +1,6 @@
 # Report: All fixed depths of RW together prove the same halting statements as projective determinacy
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/rw/replay-windows/replay-windows.md`, `results/rw/replay-windows/numerical-finitization.md` and `results/rw/replay-windows/replay-windows-audit.md` at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/rw/replay-windows/replay-windows.md`, `results/rw/replay-windows/numerical-finitization.md` and `results/rw/replay-windows/replay-windows-audit.md` at commit f06dc310cabe. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

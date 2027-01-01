@@ -1,6 +1,6 @@
 # Report: A Family of Arrows is equivalent to Leftmost Paths and has measurable bounds
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [Arrows.md](../results/measurable/arrows/Arrows.md), [Stopping.md](../results/measurable/arrows/Stopping.md), [Maxima.md](../results/measurable/arrows/Maxima.md), [Proofs.md](../results/measurable/arrows/Proofs.md) and [section 4 of the shortlist](../results/program/finite-principles-shortlist/README.md#4-a-family-of-arrows) at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [Arrows.md](../results/measurable/arrows/Arrows.md), [Stopping.md](../results/measurable/arrows/Stopping.md), [Maxima.md](../results/measurable/arrows/Maxima.md), [Proofs.md](../results/measurable/arrows/Proofs.md) and [section 4 of the shortlist](../results/program/finite-principles-shortlist/README.md#4-a-family-of-arrows) at commit 6b0b1e7fca9e. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

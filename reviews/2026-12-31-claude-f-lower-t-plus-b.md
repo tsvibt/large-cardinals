@@ -1,6 +1,6 @@
 # Report: A full rank embedding from the simultaneous rows of F
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/columns-and-reflection/F-full-rank.md` and sections 1 to 4.1 and 10.3 of `results/f/exact-structural-reflection/F-super-A2.md`, at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/columns-and-reflection/F-full-rank.md` and sections 1 to 4.1 and 10.3 of `results/f/exact-structural-reflection/F-super-A2.md`, at commit d6163e714dbb. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated in the source)
 reader: Claude (claude-opus-5-6)

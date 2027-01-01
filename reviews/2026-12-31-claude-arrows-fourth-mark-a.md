@@ -1,6 +1,6 @@
 # Report: The fourth mark and a singular limit of measurables
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/woodin/partial-swaps/singular.md` at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/woodin/partial-swaps/singular.md` at commit 4a9622ee2520. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated in the source)
 reader: Claude (claude-opus-5-6), one of two separate readers of this claim; the other reader's report was not seen

@@ -1,6 +1,6 @@
 # Summary of two reports: F implies reflection for ZFC with an extendible cardinal
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-lower-bounded-embedding-a.md), [report b](2026-12-31-claude-f-lower-bounded-embedding-b.md) and the file they read, [F-bounded-embedding.md](../results/f/exact-structural-reflection/F-bounded-embedding.md), at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-lower-bounded-embedding-a.md), [report b](2026-12-31-claude-f-lower-bounded-embedding-b.md) and the file they read, [F-bounded-embedding.md](../results/f/exact-structural-reflection/F-bounded-embedding.md), at commit 281dfd22b6dc. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

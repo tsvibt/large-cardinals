@@ -1,6 +1,6 @@
 # Report: The pile game with the scale chosen last, and the refuted version that scores at once
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/rw/choose-scale-last/README.md` and `results/program/quantifier-tradeoffs/RW.md` at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/rw/choose-scale-last/README.md` and `results/program/quantifier-tradeoffs/RW.md` at commit f06dc310cabe. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

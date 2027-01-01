@@ -1,6 +1,6 @@
 # Summary of two reports: infinitely many measurable cardinals give A Family of Arrows, and the fourth mark
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-arrows-fourth-mark-a.md), [report b](2026-12-31-claude-arrows-fourth-mark-b.md) and the argument they read, [singular.md](../results/woodin/partial-swaps/singular.md), at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-arrows-fourth-mark-a.md), [report b](2026-12-31-claude-arrows-fourth-mark-b.md) and the argument they read, [singular.md](../results/woodin/partial-swaps/singular.md), at commit 4a9622ee2520. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and wrote neither

@@ -1,6 +1,6 @@
 # Report: UNF implies reflection for ZFC with proper classes of strong and of Woodin cardinals
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [UNF-squares.md](../results/unf/copying-jumps/UNF-squares.md) and [UNF-higher.md, section 6](../results/unf/copying-jumps/UNF-higher.md#6-a-separate-argument-with-choice) at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [UNF-squares.md](../results/unf/copying-jumps/UNF-squares.md) and [UNF-higher.md, section 6](../results/unf/copying-jumps/UNF-higher.md#6-a-separate-argument-with-choice) at commit d6163e714dbb. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

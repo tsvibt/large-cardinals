@@ -1,6 +1,6 @@
 # Report: One Vopěnka cardinal gives Deletion and the infinite jump system, and both give UNF
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [upper.md](../results/unf/increasing-lists/upper.md), the [README beside it](../results/unf/increasing-lists/README.md) and [Jumps.md](../results/program/quantifier-tradeoffs/Jumps.md) at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [upper.md](../results/unf/increasing-lists/upper.md), the [README beside it](../results/unf/increasing-lists/README.md) and [Jumps.md](../results/program/quantifier-tradeoffs/Jumps.md) at commit 6b0b1e7fca9e. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model; the sources do not name the version)
 reader: Claude (claude-opus-5-6)

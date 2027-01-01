@@ -1,6 +1,6 @@
 # Report: Deletion (D) and the infinite jump system (JI), upper bound from one Vopěnka cardinal
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/unf/increasing-lists/upper.md`, `results/unf/increasing-lists/README.md` and `results/program/quantifier-tradeoffs/Jumps.md` at commit 88038883bea1. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/unf/increasing-lists/upper.md`, `results/unf/increasing-lists/README.md` and `results/program/quantifier-tradeoffs/Jumps.md` at commit a35e749c09d6. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

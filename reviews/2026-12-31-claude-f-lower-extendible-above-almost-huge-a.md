@@ -1,6 +1,6 @@
 # Report: Keeping the almost huge tower while recovering extendibles above it
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [F-almost-huge-with-extendibles.md](../results/f/exact-structural-reflection/F-almost-huge-with-extendibles.md) (all of it) and [F-bounded-embedding.md](../results/f/exact-structural-reflection/F-bounded-embedding.md) (sections 9, 10.1 and 10.3) at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [F-almost-huge-with-extendibles.md](../results/f/exact-structural-reflection/F-almost-huge-with-extendibles.md) (all of it) and [F-bounded-embedding.md](../results/f/exact-structural-reflection/F-bounded-embedding.md) (sections 9, 10.1 and 10.3) at commit 4a9622ee2520. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

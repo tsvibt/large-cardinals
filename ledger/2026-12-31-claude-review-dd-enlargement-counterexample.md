@@ -13,7 +13,7 @@ takes: none
 
 ## Wanted
 
-Read the [summary](../reviews/2026-12-31-claude-dd-enlargement-counterexample-summary.md). Line numbers refer to the two notes at commit 82e4558c5b5e.
+Read the [summary](../reviews/2026-12-31-claude-dd-enlargement-counterexample-summary.md). Line numbers refer to the two notes at commit d6163e714dbb.
 
 1. **The error: [the width-16 note](../results/delayed-deletion/laver-reversal-attempts/dd-enlargement-counterexample.md), section 1, line 30.** The orbit of h = (1,2,4,8) from 0 is given as 0, 1, 2, 8, 16. It is 0, 1, 2, 4, 16, since h(2) = 4 and h(4) = 16. Replace 8 by 4. Nothing else changes.
 2. **Level 0: the same note, section 2, line 79, and [the trimming note](../results/delayed-deletion/laver-reversal-attempts/dd-trimming.md), section 1, line 49.** Say that level 0 is impossible, because its only row may label only the identity, and h is not the identity.

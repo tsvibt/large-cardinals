@@ -1,6 +1,6 @@
 # Citation check, part D: finite search, finite stars, and the topic folders
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from the five literature files named below at commit 5b7e3e5461fa, and published sources. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from the five literature files named below at commit a1c82e25f774, and published sources. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system.
 

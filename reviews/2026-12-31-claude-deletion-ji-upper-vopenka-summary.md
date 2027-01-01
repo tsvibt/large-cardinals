@@ -1,6 +1,6 @@
 # Summary of two reports: One Vopěnka cardinal gives Deletion and the infinite jump system, and both give UNF
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-deletion-ji-upper-vopenka-a.md), [report b](2026-12-31-claude-deletion-ji-upper-vopenka-b.md) and the three files they read, at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-deletion-ji-upper-vopenka-a.md), [report b](2026-12-31-claude-deletion-ji-upper-vopenka-b.md) and the three files they read, at commit 6b0b1e7fca9e. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated), for all three files
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

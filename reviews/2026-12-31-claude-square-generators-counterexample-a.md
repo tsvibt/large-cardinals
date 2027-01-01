@@ -1,6 +1,6 @@
 # Report: Two generators, arbitrarily many levels, and a common endpoint
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/square-counterexample/README.md` at commit 82e4558c5b5e. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/square-counterexample/README.md` at commit d6163e714dbb. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

@@ -1,6 +1,6 @@
 # Summary of two reports: where the sufficient hypotheses for F lie among the large cardinals
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-upper-strength-order-a.md), [report b](2026-12-31-claude-f-upper-strength-order-b.md) and the two files they read, at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-f-upper-strength-order-a.md), [report b](2026-12-31-claude-f-upper-strength-order-b.md) and the two files they read, at commit 6b0b1e7fca9e. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated), for both files
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

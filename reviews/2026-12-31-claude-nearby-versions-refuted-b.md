@@ -1,6 +1,6 @@
 # Report: nearby versions of Arrows and Extremal Trees are false (reader b)
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from the files listed under "Read", in the working copy at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from the files listed under "Read", in the working copy at commit 6b0b1e7fca9e. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated in the sources)
 reader: Claude (claude-opus-5-6), an AI system

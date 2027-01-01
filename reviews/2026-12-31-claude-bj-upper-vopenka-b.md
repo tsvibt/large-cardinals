@@ -1,6 +1,6 @@
 # Report: Copying jumps in blocks, the upper bounds
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/supercompact/exact-and-cover/Block-jumps.md` at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/supercompact/exact-and-cover/Block-jumps.md` at commit 4a9622ee2520. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

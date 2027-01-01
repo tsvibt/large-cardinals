@@ -1,6 +1,6 @@
 # Summary of two reports: F gives soundness for superhuge cardinals, or for a theory in which the HOD Hypothesis fails
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-f-hod-hugeness-dichotomy-a.md), [report b](2026-12-31-claude-f-hod-hugeness-dichotomy-b.md) and the file they read, [hod-and-hugeness](../results/f/hod-and-hugeness/README.md), at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from [report a](2026-12-31-claude-f-hod-hugeness-dichotomy-a.md), [report b](2026-12-31-claude-f-hod-hugeness-dichotomy-b.md) and the file they read, [hod-and-hugeness](../results/f/hod-and-hugeness/README.md), at commit f06dc310cabe. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

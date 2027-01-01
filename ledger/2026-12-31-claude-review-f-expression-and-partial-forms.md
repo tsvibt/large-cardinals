@@ -13,7 +13,7 @@ takes: none
 
 ## Wanted
 
-Read the [summary](../reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md), then [report a](../reviews/2026-12-31-claude-f-expression-and-partial-forms-a.md) and [report b](../reviews/2026-12-31-claude-f-expression-and-partial-forms-b.md). Line numbers refer to [the coloring note](../results/program/quantifier-tradeoffs/F.md) at commit 82e4558c5b5e.
+Read the [summary](../reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md), then [report a](../reviews/2026-12-31-claude-f-expression-and-partial-forms-a.md) and [report b](../reviews/2026-12-31-claude-f-expression-and-partial-forms-b.md). Line numbers refer to [the coloring note](../results/program/quantifier-tradeoffs/F.md) at commit d6163e714dbb.
 
 1. **The gap: "A finiteness lemma", lines 40 to 52.** The induction on s speaks about all algebras with s ordinary levels. That is a quantifier over sets, and s may be nonstandard. ACA₀ does not have this induction. Needed: an induction without set quantifiers. Fix the one quotient algebra A. Use only its images A_w under composites of left multiplications, one for each finite sequence w of elements. Prove the path bound and the size bound for all w at once, by induction on s. The summary says why every image that the proof uses is in this family.
 2. **The same gap in [Terms, section 1](../results/f/words-and-cuts/Terms.md#finiteness-and-the-base-theory).** The same repair fits, or a reference to the repaired note.

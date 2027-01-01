@@ -1,6 +1,6 @@
 # Summary of two reports: Partial Swaps and virtually Woodin cardinals
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-ps-virtually-woodin-a.md), [report b](2026-12-31-claude-ps-virtually-woodin-b.md) and the argument they read, [virtual.md](../results/woodin/partial-swaps/virtual.md) and the section on 0♯ in [destinations.md](../results/woodin/partial-swaps/destinations.md#a-substantially-lower-upper-bound-for-the-uncapped-problem), at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-ps-virtually-woodin-a.md), [report b](2026-12-31-claude-ps-virtually-woodin-b.md) and the argument they read, [virtual.md](../results/woodin/partial-swaps/virtual.md) and the section on 0♯ in [destinations.md](../results/woodin/partial-swaps/destinations.md#a-substantially-lower-upper-bound-for-the-uncapped-problem), at commit 6b0b1e7fca9e. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

@@ -1,6 +1,6 @@
 # Summary of two reports: UNF from one Vopěnka cardinal
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-unf-upper-vopenka-a.md), [report b](2026-12-31-claude-unf-upper-vopenka-b.md) and the argument they read, [Normal-forms.md](../results/unf/copying-jumps/Normal-forms.md), sections 1 and 4, at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-unf-upper-vopenka-a.md), [report b](2026-12-31-claude-unf-upper-vopenka-b.md) and the argument they read, [Normal-forms.md](../results/unf/copying-jumps/Normal-forms.md), sections 1 and 4, at commit 281dfd22b6dc. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

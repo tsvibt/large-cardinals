@@ -1,6 +1,6 @@
 # Report: a direct separation of F from the one-column principle C
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from [F-C-separation.md](../results/f/columns-and-reflection/F-C-separation.md), with [F-internal-C.md](../results/f/columns-and-reflection/F-internal-C.md) sections 1 to 6 and [F-linear-columns.md](../results/f/columns-and-reflection/F-linear-columns.md) sections 1 to 3, at commit 52d517c586dd. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from [F-C-separation.md](../results/f/columns-and-reflection/F-C-separation.md), with [F-internal-C.md](../results/f/columns-and-reflection/F-internal-C.md) sections 1 to 6 and [F-linear-columns.md](../results/f/columns-and-reflection/F-linear-columns.md) sections 1 to 3, at commit f06dc310cabe. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

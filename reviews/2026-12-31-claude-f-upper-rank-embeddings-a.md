@@ -1,6 +1,6 @@
 # Report: F from weaker rank embeddings (the hypotheses D, S and J)
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/variable-prefixes/README.md`, `results/f/variable-prefixes/single-maps.md` and section 4 of `results/f/columns-and-reflection/C-endpoint-upper.md` at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/variable-prefixes/README.md`, `results/f/variable-prefixes/single-maps.md` and section 4 of `results/f/columns-and-reflection/C-endpoint-upper.md` at commit 281dfd22b6dc. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated in the source)
 reader: Claude (claude-opus-5-6), one of two separate readers of this claim; the other reader's report was not seen

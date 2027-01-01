@@ -1,6 +1,6 @@
 # Report: The huge-cardinal triple principle has a primitive recursive construction
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [the construction](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md), [endpoints](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/endpoints.md) and [lift](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/lift.md) at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [the construction](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/README.md), [endpoints](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/endpoints.md) and [lift](../results/huge/overlapping-triples/2026-12-26-huge-elementary-8/lift.md) at commit 281dfd22b6dc. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

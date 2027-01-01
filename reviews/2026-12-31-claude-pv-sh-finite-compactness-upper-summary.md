@@ -1,6 +1,6 @@
 # Summary of two reports: Private and Shared Team Prices from finite degrees of compactness
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-pv-sh-finite-compactness-upper-a.md), [report b](2026-12-31-claude-pv-sh-finite-compactness-upper-b.md) and the argument they read, in [Weaker-bounds.md](../results/supercompact/exact-and-cover/Weaker-bounds.md) and [team-prices.md](../results/supercompact/exact-and-cover/team-prices.md), at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-pv-sh-finite-compactness-upper-a.md), [report b](2026-12-31-claude-pv-sh-finite-compactness-upper-b.md) and the argument they read, in [Weaker-bounds.md](../results/supercompact/exact-and-cover/Weaker-bounds.md) and [team-prices.md](../results/supercompact/exact-and-cover/team-prices.md), at commit 6b0b1e7fca9e. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

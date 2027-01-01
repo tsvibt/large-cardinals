@@ -1,6 +1,6 @@
 # Report: Four other forms of F: square roots, words, categories, one row per quadruple
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/probabilistic-square-roots/README.md`, `results/f/words-and-cuts/README.md`, `results/f/symmetric-coequalizers/README.md` and the last section of `results/program/quantifier-tradeoffs/F.md` at commit ad7ad06c8563. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/f/probabilistic-square-roots/README.md`, `results/f/words-and-cuts/README.md`, `results/f/symmetric-coequalizers/README.md` and the last section of `results/program/quantifier-tradeoffs/F.md` at commit 151eb58a0f59. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

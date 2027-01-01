@@ -1,6 +1,6 @@
 # Summary of two reports: the rank-transfer lemma for Delayed Deletion is false
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-dd-rank-transfer-counterexample-a.md), [report b](2026-12-31-claude-dd-rank-transfer-counterexample-b.md), [the note they read](../results/delayed-deletion/orbits-and-extraction/DD-transfer.md) and [its program](../results/delayed-deletion/orbits-and-extraction/check-DD-transfer.py), at commit 955a9dd2d97b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-dd-rank-transfer-counterexample-a.md), [report b](2026-12-31-claude-dd-rank-transfer-counterexample-b.md), [the note they read](../results/delayed-deletion/orbits-and-extraction/DD-transfer.md) and [its program](../results/delayed-deletion/orbits-and-extraction/check-DD-transfer.py), at commit 6b0b1e7fca9e. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated), for the note and the program
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either

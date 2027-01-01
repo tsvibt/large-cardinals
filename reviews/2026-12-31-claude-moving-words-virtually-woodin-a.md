@@ -1,6 +1,6 @@
 # Report: Moving words and virtually Woodin cardinals (reader a)
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/woodin/partial-swaps/words.md` at commit c18ea3377fb6. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from `results/woodin/partial-swaps/words.md` at commit 4a9622ee2520. Not peer reviewed.
 
 Reviewer: Claude (claude-opus-5-6), an AI system. Not peer review by a person.
 

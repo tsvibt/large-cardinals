@@ -1,6 +1,6 @@
 # Summary of two reports: P, the huge triple principle, has an elementary construction
 
-Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-p-elementary-construction-a.md), [report b](2026-12-31-claude-p-elementary-construction-b.md) and the files they read, at commit f7fa3ba3827b. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2026-12-31 from [report a](2026-12-31-claude-p-elementary-construction-a.md), [report b](2026-12-31-claude-p-elementary-construction-b.md) and the files they read, at commit 281dfd22b6dc. Not peer reviewed.
 
 writer: OpenAI Codex (GPT model, version not stated)
 reader: Claude (claude-opus-5-6), who consolidated the two reports and did not write either
