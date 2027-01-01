@@ -112,9 +112,40 @@
       var(--grip) minmax(0,1fr) var(--grip) var(--news-width);
   }
 }
+/* The News button. From 1031 px a tab at the right edge, in a strip that main keeps free. Below, at the end of the line
+   under the header. */
+#toggleNews {
+  flex: none;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--secondary);
+  background: #1c232b;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+#toggleNews:hover { background: #232b34; }
 #toggleNews[aria-expanded=true], #newsFilters button[aria-pressed=true] {
   color: var(--accent);
   background: #9ae7cf15;
+}
+@media (pointer:coarse) { #toggleNews { min-height: 44px; min-width: 44px; padding-inline: 7px; } }
+@container atlas (width > 1030px) {
+  #intro, main { --tab: 32px; }
+  main { padding-right: calc(var(--tab) + 8px); }
+  #toggleNews {
+    position: absolute;
+    z-index: 2;
+    top: calc(100% + 9px);
+    right: 0;
+    width: var(--tab);
+    min-height: 96px;
+    padding: 0;
+    writing-mode: vertical-rl;
+    border-right: 0;
+    border-radius: 8px 0 0 8px;
+  }
+  @media (pointer:coarse) { #intro, main { --tab: 44px; } }
 }
 .newsTop {
   position: sticky;
@@ -124,12 +155,7 @@
   border-bottom: 1px solid var(--line);
   padding: 14px 13px 10px;
 }
-.newsDate { color: var(--faint); }
-/* On phones the date goes below the word, so that the title keeps its two lines. */
-@container atlas (max-width:600px) {
-  #toggleNews { flex-direction: column; gap: 0; min-height: 36px; padding: 2px 7px; line-height: 1.2; }
-  .newsDate { font-size: 11px; }
-}
+#newsDate { font: 12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing: 0; white-space: nowrap; }
 .closeNews {
   position: absolute;
   top: 8px;
@@ -163,6 +189,9 @@
 .newsRead { font: 12px system-ui; color: var(--secondary); }
 .newsRead:hover { text-decoration: underline; }
 .finding h4 { font-size: 15px; line-height: 1.35; margin: 7px 0 5px; }
+.newsTitle { display: block; color: var(--ink); }
+.newsTitle:hover { text-decoration: underline; }
+@media (pointer:coarse) { .newsTitle { padding-block: 8px; margin-block: -6px; } }
 .finding p { color: var(--secondary); font-size: 13px; line-height: 1.5; }
 /* Up to 1030 px the news has a view of its own. news.js sets the class. */
 html:has(.newsOver) { overflow: hidden; }
@@ -291,8 +320,7 @@ html:has(.newsOver) { overflow: hidden; }
 .reportMain { display:grid; gap:3px; min-width:0; }
 .reportIcon { display:grid; justify-items:center; color:var(--lit); font:12px var(--mono); gap:6px; }
 .reportTitle strong { color:var(--ink); font-size:15px; }
-.reportSummary { font-size:13px; color:#ced9e4; }
-.placement { color:#9cbadc; font: 12px/1.5 var(--mono); margin-top:3px; }
+.placement { color:#9cbadc; font-size:12px; line-height:1.5; }
 .byline { margin:0; }
 @container atlas (max-width:440px) {
   .report {grid-template-columns:32px 1fr; gap:10px; padding:13px 10px;}

@@ -107,7 +107,7 @@ nav,
   gap: 9px;
 }
 header {
-  height: 68px;
+  height: 52px;
   padding: 0 var(--gutter);
   border-bottom: 1px solid var(--line);
   background: #101418;
@@ -116,31 +116,36 @@ header {
   gap: 12px;
 }
 h1 {
-  font: normal 25px/1.1 var(--serif);
-  letter-spacing: -.65px;
+  font: normal 24px/1.1 var(--serif);
+  letter-spacing: -.6px;
 }
-/* What this is and who wrote it, above the map. */
+/* One line under the header: what this is and who wrote it. news.js and lists.css put the News button here or beside it. */
 #intro {
-  padding: 9px var(--gutter);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px var(--gutter);
   border-bottom: 1px solid var(--line);
   background: #101418;
 }
 #intro p {
+  flex: 1;
   margin: 0;
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 19px;
   color: var(--secondary);
-  white-space: normal;
 }
 /* The area to press is larger than the word, and does not push the lines apart. */
-#intro button {
+#about {
   display: inline-block;
-  padding: 9px 6px;
-  margin: -9px -2px;
+  padding: 9px 8px;
+  margin: -9px -4px;
   color: var(--paper);
 }
-#intro button:hover {
-  color: white;
+@media (pointer:coarse) {
+  #about { padding: 13px 8px; margin: -13px -4px; }
+  #find, #help, #close { min-width: 44px; min-height: 44px; }
 }
 nav {
   height: 100%;
@@ -204,8 +209,8 @@ main {
   --grip: 12px;
   display: grid;
   grid-template-columns: minmax(0,1fr) var(--grip) clamp(340px,calc(27vw / var(--zf, 1)),470px);
-  padding: 17px var(--gutter);
-  /* What the header and the opening words leave. */
+  padding: 8px var(--gutter) 12px;
+  /* What the header and the line under it leave. */
   flex: 1 0 0;
   min-height: 480px;
 }
@@ -581,7 +586,7 @@ aside {
   nav { gap:10px; }
   nav button { font-size:12px; }
 }
-@container atlas (min-width:776px) and (max-width:1110px) { h1 { font-size:21px; } }
+@container atlas (min-width:776px) and (max-width:1110px) { h1 { font-size:22px; } }
 @container atlas (min-width:776px) and (max-width:970px) {
   #find { font-size:0; gap:0; }
   #find kbd { display:none; }
@@ -589,22 +594,16 @@ aside {
   header {gap:4px;}
   .brand {gap:5px;}
 }
-/* On phones the title takes two lines beside the buttons, and the opening words at most five. The guide has the rest. */
 @container atlas (max-width:600px) {
-  h1 { font-size:19px; }
-  #intro p { font-size:12px; }
-  #intro { padding-block:7px; }
-  .roomy { display:none; }
+  h1 { font-size:21px; }
+  #intro { gap: 6px; padding-inline: 12px; }
+  #intro p { font-size:12px; line-height:17px; }
 }
 /* A phone with a large page zoom: the title has a line of its own. */
 @container atlas (max-width:300px) {
   .brand { flex:1 0 100%; }
   nav { flex-wrap:wrap; height:auto; gap:0 12px; }
   nav button { height:34px; }
-}
-/* On a wide screen the opening words fit on one line. */
-@container atlas (min-width:1800px) {
-  #intro p { font-size:12.5px; }
 }
 @container atlas (max-width:440px) {
   nav {gap:5px;}
@@ -637,6 +636,7 @@ aside {
 /* Small buttons and links are 36 px high for a finger. */
 @media (pointer:coarse) {
   .pill, .small, .jump, .newsRead, .memberId { min-height: 36px; }
+  .small { min-width: 36px; }
   a.pill, .newsRead, .memberId { display: inline-flex; align-items: center; }
   /* These stand between lines of text. The area grows and the lines stay. */
   .end button { padding-block: 8px; margin-block: -8px; }

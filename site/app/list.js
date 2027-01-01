@@ -1,15 +1,18 @@
-// The list of the project's own principles: name, question and bounds, in the order of their strength.
+// The list of the project's own principles: name and bounds, in the order of their strength.
 // Written by Claude (claude-opus-5-6), 1 January 2027.
 import { $, chart, div, el, hash, ids, labels, prefs, select, state, title } from "./core.js";
 import { evidenceButtons } from "./bar.js";
 import { consequence } from "./layout.js";
-import { listIntro } from "./origins.js";
 import { principles, rows } from "../data/catalog.js";
+import { glyph } from "./art.js";
 
 const project = principles.filter((p) => !p.status);
 const level = new Map(rows.map((r, i) => [r.id, i]));
 const sorts = { upper: "Upper bound", lower: "Lower bound", name: "Name" };
-const implied = { Con: "consistency of ", "R₁": "Σ₁ reflection of ", "R₂": "Π⁰₂ reflection of " };
+// What stands before the name of the theory at the lower end.
+export const implied = {
+  Con: "consistency of ", "R₁": "Σ₁ reflection of ", "R₂": "Π⁰₂ reflection of ", "⊬": "not provable in ",
+};
 
 const visible = (p) => p.ranges.filter((r) => state.enabled.includes(r.kind));
 // Two entries with the same key have the same ends, for each kind of evidence that is shown.
@@ -72,7 +75,7 @@ function entry(p, twin) {
   };
   if (selected) a.setAttribute("aria-current", "true");
   const name = el("span", "listName"), ranges = el("span", "listRanges");
-  name.append(el("strong", "", p.name), el("small", "listCode", p.id), el("span", "listQuestion", p.summary));
+  name.append(glyph(p.shape, 24), el("small", "listCode", p.id), el("strong", "", p.name));
   ranges.append(...visible(p).map((r) => range(p, r)));
   if (twin) ranges.append(el("span", "listTwin", "same range as " + twin.name));
   a.append(name, ranges);
@@ -80,10 +83,6 @@ function entry(p, twin) {
 }
 
 export function projectList() {
-  listIntro(
-    "Principles of this project",
-    "An upper bound is an assumption that is reported to prove the principle. A lower bound is what the principle is reported to imply. Most of the arguments are drafts.",
-  );
   const more = el("a", "", "Principles from the literature");
   more.href = "#literature";
   const line = el("p", "listMore"), count = el("span");

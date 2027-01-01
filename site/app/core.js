@@ -33,9 +33,10 @@ export const ids = Object.fromEntries([...rows, ...principles].map((x) => [x.id,
 export const title = (id) => ids[id]?.name || id;
 export const labels = { paper: "Paper", lean: "Lean", goal: "Open" };
 export const controls = Object.keys(labels);
-export let sources, pages;
+// newsSlugs: the address of each item of the news. terms: the words that the statement of a principle defines.
+export let sources, pages, newsSlugs, terms;
 export function useSite(site) {
-  ({ sources, pages } = site);
+  ({ sources, pages, news: newsSlugs, terms } = site);
 }
 // Every address is built from this file's own place, so the site works under any path.
 export const data = (name) => new URL("../data/" + name, import.meta.url);
@@ -66,12 +67,38 @@ export const prefs = {
       localStorage.setItem("cardinals:" + key, value);
     } catch { /* URL state remains available. */ }
   },
+  removeItem(key) {
+    try {
+      localStorage.removeItem("cardinals:" + key);
+    } catch { /* Nothing was kept. */ }
+  },
 };
+// Kept by earlier versions, and no longer read.
+for (const key of ["news", "intro", "key"]) prefs.removeItem(key);
+
+// Escape closes what opened last, the news or the key. An open dialog comes first and closes by itself, and a search
+// field is emptied first.
+const openParts = [];
+export function escapeCloses(close, open) {
+  if (openParts.includes(close)) openParts.splice(openParts.indexOf(close), 1);
+  if (open) openParts.push(close);
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || e.defaultPrevented || e.isComposing || dialog.open) return;
+  if (e.target?.type === "search" && e.target.value) return;
+  openParts.at(-1)?.();
+});
+
 export let state = {};
 export const arrowKinds = Object.keys(kinds);
 
+// The item that an address such as #news/<slug> names, "" for #news, and null for every other address. Such an address
+// says nothing about the view behind the news. On a first visit that is the map.
+export const newsItem = () => location.hash.match(/^#news(?:\/|$)(.*)/)?.[1] ?? null;
+
 function read() {
-  const [view, id, tab, sort, filter, folds, arrows, scope, status] = location.hash.slice(1).split("/");
+  const [view, id, tab, sort, filter, folds, arrows, scope, status] =
+    (newsItem() === null ? location.hash.slice(1) : "").split("/");
   const enabled = controls.filter((k) => (filter || prefs.getItem("layers") || "plg").includes(k[0]));
   const raw = folds ?? prefs.getItem("families") ?? "-";
   const item = Object.hasOwn(ids, id) ? ids[id] : null;

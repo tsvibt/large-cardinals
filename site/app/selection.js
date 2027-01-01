@@ -191,7 +191,6 @@ export function inspect(selectedGroup) {
     meta.append(el("span", "", item.by));
     hero.append(meta);
   }
-  if (item.shape) hero.append(el("p", "", item.summary));
   if (item.status) {
     if (state.view !== "literature") {
       hero.append(button("Browse literature ›", () => openReports(state.scope === "review"), "pill"));

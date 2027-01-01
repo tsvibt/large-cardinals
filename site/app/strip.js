@@ -1,4 +1,4 @@
-// The strip over the chart on narrow screens: the selected entry in one or two sentences, and the way to its panel.
+// The strip over the chart on narrow screens: the name and the bounds of the selected entry, and the way to its panel.
 // From 1031 px up the panel is beside the chart, and strip.css hides the strip.
 // Written by Claude (claude-opus-5-6), 1 January 2027.
 import { $, badge, detail, el, ids, literatureTag, state, title } from "./core.js";
@@ -43,9 +43,7 @@ export function strip() {
       }
     }
     parts.push(...bounds(item));
-  } else parts.push(el("span", "", item.definition));
-  // A definition can be long. The panel has all of it.
-  text.className = item.shape ? "" : "short";
+  }
   text.replaceChildren(...parts.flatMap((part) => [part, " "]));
 }
 

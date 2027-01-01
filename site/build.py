@@ -117,6 +117,36 @@ def load_sources():
     return public, files
 
 
+# ---- news and search -------------------------------------------------------------------------------------------------
+
+def news_slugs():
+    """The address of each item of data/news.js, in the order of the file: its day and the first six words of its title."""
+    text = read(SITE / "data/news.js")
+    found = re.search(r"^export const findings = (\[.*\]);\s*\Z", text, re.S | re.M)
+    if not found:
+        stop("news.js: the list of findings was not found")
+    plain = re.sub(r'("(?:[^"\\]|\\.)*")|,(?=\s*\])', lambda m: m[1] or "", found[1])  # JSON has no comma before a closing bracket
+    try:
+        items = json.loads(plain)
+    except json.JSONDecodeError as error:
+        stop(f"news.js: {error}")
+    slugs = []
+    for day, _, title, *_ in items:
+        words = re.findall(r"[a-z0-9]+", unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode().lower())
+        slug = "-".join([day, *words[:6]])
+        if slug in slugs or not words:
+            stop(f"news.js: two items with the address {slug}. Change the first words of one title")
+        slugs.append(slug)
+    return slugs
+
+
+def defined_terms():
+    """The words that the checked records define, by the code of the principle. The search finds a principle by them."""
+    made = [read_json(path) for path in sorted((SITE / "data/principles").glob("*.json"))]
+    words = {r["code"]: [re.sub(r"\$[^$]*\$", " ", t["term"]).strip(" -,") for t in r["defined_terms"]] for r in made}  # without formulas
+    return {code: list(filter(None, terms)) for code, terms in words.items()}
+
+
 # ---- reading pages ---------------------------------------------------------------------------------------------------
 
 class Checked(HTMLParser):
@@ -465,7 +495,7 @@ def security(stamp, files, facts, sources, pages):
               "Inline scripts, event handler attributes, `style` attributes, `<style>`, `<base>`, frames, forms, `http-equiv`, active content in SVG, `url(` or `@import` in style sheets."]
     lines += ["", "In the scripts:", ""] + [f"- {rule}: `{pattern}`" for rule, pattern in FORBIDDEN.items()]
     lines += ["", "## Storage", "", "Local storage only, no cookies. Every key starts with `cardinals:` and no other key is read. The places:", ""] + [f"- {x}" for x in facts["storage"]]
-    lines += ["", "Keys kept: `cardinals:layers`, `cardinals:families`, `cardinals:arrows`, `cardinals:order`, `cardinals:news`, `cardinals:panelWidths`, "
+    lines += ["", "Keys kept: `cardinals:layers`, `cardinals:families`, `cardinals:arrows`, `cardinals:order`, `cardinals:listOrder`, `cardinals:rail`, `cardinals:newsTab`, `cardinals:panelWidths`, "
               "`cardinals:panelWidthsWithNews`, `cardinals:selectionWidths` (display choices) and `cardinals:zoom:<page path>` (zoom level in percent).",
               "", "## Other hosts named in the files", "",
               "Nothing is loaded from them. They occur as links that the visitor can click, opened with `rel=\"noopener noreferrer\"`, as text in the notes, or as the SVG namespace name.", ""]
@@ -500,7 +530,7 @@ def main():
         files[name] = page.encode()
     for key, record in texts.items():
         files[f"data/sources/{key}.json"] = dump(record).encode()
-    files["data/site.json"] = dump({"stamp": args.stamp, "sources": sources, "pages": pages}).encode()
+    files["data/site.json"] = dump({"stamp": args.stamp, "sources": sources, "pages": pages, "news": news_slugs(), "terms": defined_terms()}).encode()
     files["data/health.json"] = dump({"ok": True, "stamp": args.stamp, "files": len(files) + 1}).encode()
     files = dict(sorted(files.items()))
 

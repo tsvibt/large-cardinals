@@ -18,20 +18,22 @@
 </head>
 <body>
 <header>
-  <div class="brand"><img src="mark.svg" width="34" height="34" alt=""><h1>Large cardinals and finite statements</h1></div>
+  <div class="brand"><img src="mark.svg" width="34" height="34" alt=""><h1>Large cardinals</h1></div>
   <nav><button id="map">Strength</button><button id="list">List</button><button id="literature">Literature</button><button id="implications">Implications</button><button id="origins">Origins</button></nav>
-  <div class="tools"><button id="toggleNews" aria-controls="news">News</button><button id="find" aria-label="Search" title="Search">Search <kbd>/</kbd></button><button id="help" aria-label="Reading guide" title="Reading guide"></button></div>
+  <div class="tools"><button id="find" aria-label="Search" title="Search">Search <kbd>/</kbd></button><button id="help" aria-label="Reading guide" title="Reading guide"></button></div>
 </header>
 <section id="intro" aria-label="What this is">
-  <p><span id="introText">Short statements about finite objects, placed by the large cardinal assumptions that prove them and by what they imply. Written by AI systems (OpenAI Codex / GPT and Anthropic Claude) under the direction of Tsvi Benson-Tilsen; not peer reviewed. <span class="roomy">Some results are reported as checked in Lean. </span><button id="more" aria-label="More about this atlas">More</button></span><span id="introShort" hidden>AI-written, not peer reviewed.</span> <button id="introToggle" aria-controls="introText">Close</button></p>
+  <p>Finite statements placed by large cardinal strength. AI-written, not peer reviewed. <button id="about" aria-label="About this atlas">About</button></p>
+  <button id="toggleNews" aria-controls="news" aria-expanded="false">News</button>
 </section>
 <main>
   <section id="workspace">
     <div class="bar">
-      <div id="layers" aria-label="Evidence filters"></div>
+      <div id="layers"></div>
+      <button id="keyToggle" aria-controls="mapKey"><span>Key<span class="narrowOnly"> and filters</span></span></button>
+      <span id="chosenFilters"></span>
       <div class="tools"><button id="fold"></button><button id="flip"></button></div>
-      <div id="keyHead"><button id="keyToggle" aria-controls="mapKey arrows"><span>Key<span class="narrowOnly"> and filters</span></span></button><span id="chosenFilters"></span><div id="briefKey"></div></div>
-      <div id="mapKey" role="group" aria-label="What the marks mean"></div>
+      <div id="mapKey" role="group" aria-label="What the marks mean" hidden></div>
     </div>
     <div id="arrows"></div>
     <div id="strip" role="group" aria-label="Selected entry"><p id="stripText" aria-live="polite"></p><button id="stripDetails">Details</button></div>
@@ -42,7 +44,7 @@
   <aside id="detail" aria-label="Selection" tabindex="-1"></aside>
   <div id="newsSplitter" class="splitter" aria-label="Selection width" aria-controls="detail" hidden></div>
   <aside id="news" aria-label="News" hidden>
-    <div class="newsTop"><h2>News</h2><div id="newsFilters"></div></div>
+    <div class="newsTop"><h2>News <small id="newsDate"></small></h2><div id="newsFilters"></div></div>
     <div id="newsList"></div>
   </aside>
 </main>

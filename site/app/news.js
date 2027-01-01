@@ -2,18 +2,17 @@
 // Written by OpenAI Codex (GPT model), 29-31 December 2026. Ported to a static site, and split by view, by Claude
 // (claude-opus-5-6).
 import {
-  $, button, controls, div, el, go, hint, ids, link, prefs, reference, sources, stacked, state,
+  $, button, controls, div, el, escapeCloses, go, hash, hint, ids, link, newsItem, newsSlugs, prefs, reference, sources,
+  stacked, state,
 } from "./core.js";
 import { note } from "./dialogs.js";
 import { findings } from "../data/news.js";
 import { selectedInView, showSelected } from "./map.js";
 import { references } from "../data/catalog.js";
-import { installPanels } from "./panels.js";
+import { installPanels, pageScale } from "./panels.js";
 
-// From this width the column is open until somebody closes it.
-const roomy = 2200;
 const panel = $("#news"), toggleNews = $("#toggleNews"), main = $("main");
-const closeNews = button("×", () => choose(false), "closeNews");
+const closeNews = button("×", () => close(), "closeNews");
 closeNews.setAttribute("aria-label", "Close news");
 
 // On a narrow screen the news covers the page, and the rest cannot be reached until it is closed.
@@ -33,15 +32,14 @@ function showNews(open) {
   main.classList.toggle("withNews", open);
   installPanels(main, prefs, open ? "panelWidthsWithNews" : "panelWidths", [400, 300, 240]);
   cover();
+  escapeCloses(close, open);
+  if (covers()) globalThis.scrollTo?.(0, 0);
   if (inView && !stacked()) showSelected(); // the map has become narrower or wider
 }
 
-// The column follows the choice made before, or else the width. A page that the news would cover starts without it.
-function wanted() {
-  if (stacked()) return false;
-  const chosen = prefs.getItem("news");
-  return chosen ? chosen === "open" : document.body?.clientWidth >= roomy;
-}
+// Closed at first at every width. A column that somebody opened stays open at the next visit. A page that the news
+// would cover starts without it.
+const wanted = () => !stacked() && prefs.getItem("newsTab") === "open";
 let last;
 export function fitNews() {
   const open = wanted();
@@ -51,17 +49,34 @@ export function fitNews() {
 }
 // Opened or closed by hand. Only the choice about the column is remembered.
 function choose(open) {
-  if (!stacked()) prefs.setItem("news", open ? "open" : "closed");
+  if (!stacked()) prefs.setItem("newsTab", open ? "open" : "closed");
   showNews(open);
   last = wanted();
-  if (covers()) {
-    globalThis.scrollTo?.(0, 0);
-    closeNews.focus();
-  } else if (!open) toggleNews.focus({ preventScroll: true });
+  if (covers()) closeNews.focus();
+  else if (!open) toggleNews.focus({ preventScroll: true });
+}
+function close() {
+  // The address of an item would open the news again at a reload.
+  if (newsItem() !== null) globalThis.history?.replaceState(null, "", hash(state));
+  choose(false);
 }
 // Another entry was chosen: show it.
 export function uncover() {
   if (covers()) choose(false);
+}
+// The address names an item: open the news there, whatever was remembered, and leave what is remembered alone.
+// An unknown name opens the news at the top.
+export function openItem() {
+  if (selected !== "All") {
+    selected = "All";
+    drawNews();
+  }
+  if (panel.hidden) showNews(true);
+  const item = items.get(newsItem());
+  panel.scrollTop = 0;
+  if (!item) return closeNews.focus();
+  panel.scrollTop = (item.getBoundingClientRect().top - $(".newsTop").getBoundingClientRect().bottom) / pageScale();
+  item.querySelector(".newsTitle").focus({ preventScroll: true });
 }
 
 const filters = ["All", "Candidate", "Paper", "Lean", "Literature"];
@@ -80,14 +95,15 @@ const dateLabel = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
   year: "numeric",
 });
-const shortDate = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric" });
+const items = new Map(); // by the name in the address
 function drawNews() {
   const list = $("#newsList");
   list.replaceChildren();
+  items.clear();
   buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(filters[i] === selected)));
   const all = selected === "All";
   let lastDay = "";
-  for (const [day, kind, title, summary, source, targets] of findings) {
+  for (const [i, [day, kind, title, summary, source, targets]] of findings.entries()) {
     if (!all && selected !== kind) continue;
     if (day !== lastDay) list.append(el("h3", "newsDay", dateLabel.format(new Date(day + "T12:00:00Z"))));
     lastDay = day;
@@ -100,7 +116,11 @@ function drawNews() {
     read.className = "newsRead";
     const meta = div("newsMeta");
     meta.append(el("span", "", kind), read);
-    item.append(meta, el("h4", "", title), el("p", "", summary));
+    const heading = el("h4"), address = el("a", "newsTitle", title);
+    address.href = "#news/" + newsSlugs[i];
+    items.set(newsSlugs[i], item);
+    heading.append(address);
+    item.append(meta, heading, el("p", "", summary));
     if (targets?.length) {
       const links = div("related");
       for (const id of targets) {
@@ -128,15 +148,13 @@ function drawNews() {
 // Called once, after the first drawing.
 export function startNews() {
   const newest = new Date(findings.map(([day]) => day).sort().at(-1) + "T12:00:00Z");
-  toggleNews.append(el("span", "newsDate", shortDate.format(newest)));
+  $("#newsDate").textContent = "newest item " + dateLabel.format(newest);
   toggleNews.setAttribute("aria-label", "News, newest item " + dateLabel.format(newest));
-  toggleNews.onclick = () => choose(panel.hidden);
-  panel.onkeydown = (event) => {
-    if (event.key === "Escape" && covers()) choose(false);
-  };
+  toggleNews.onclick = () => panel.hidden ? choose(true) : close();
   $(".newsTop").append(closeNews);
   $("#newsFilters").append(...buttons);
   drawNews();
+  if (newsItem() !== null) openItem();
   // The page zoom changes the width too, without a resize of the window.
   if (document.body) new ResizeObserver(fitNews).observe(document.body);
 }

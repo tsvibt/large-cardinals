@@ -6,6 +6,8 @@ import {
   title,
 } from "./core.js";
 import { refs } from "./dialogs.js";
+import { implied } from "./list.js";
+import { consequence } from "./layout.js";
 import { literature, projectVariants, reviewGroups, reviewIds } from "../data/literature.js";
 import { glyph } from "./art.js";
 
@@ -70,25 +72,19 @@ export function libraryView() {
     const main = el("span", "reportMain"), line = el("span", "reportTitle");
     line.append(el("strong", "", p.name), badge(p.status));
     if (p.extra && p.extra.status !== p.status) line.append(badge(p.extra.status));
-    const r = p.ranges[0];
+    const r = p.ranges[0], under = r && (implied[consequence(p, r)] ?? "");
     const placement = !r
       ? (p.status === "issue" && p.extra ? "Unplaced · " + p.extra.title : "Unplaced")
       : r.exact
-      ? "⇔ " + r.tag + " · " + title(r.top)
-      : "Upper · " + title(r.top) + (r.bottom
-        ? "    /    " + (r.conditional ? "Conditional " : "") +
-          (r.tag === "⊬" ? "Unprovable in" : r.tag) + " · " + title(r.bottom)
-        : " only");
+      ? "Equivalent to " + under + title(r.top)
+      : "Upper bound " + title(r.top) +
+        (r.bottom ? " · Lower bound " + under + title(r.bottom) + (r.conditional ? " (conditional)" : "") : "");
     main.append(
       line,
       el("span", "byline", p.by),
-      el("span", "reportSummary", p.summary),
       el("span", "placement", placement),
     );
     b.append(icon, main);
     chart.append(b);
   }
-  $("#legend").append(
-    el("span", "", "R₁  Σ₁ soundness   ·   Con  Consistency   ·   ⊬  Unprovable in the lower theory"),
-  );
 }

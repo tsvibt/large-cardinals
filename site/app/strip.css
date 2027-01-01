@@ -31,12 +31,6 @@
     white-space: normal;
     overflow-wrap: anywhere;
   }
-  #stripText.short {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-  }
   #stripText strong {
     font-weight: 600;
     color: white;

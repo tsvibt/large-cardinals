@@ -1,11 +1,16 @@
-/* The controls above the chart, the key above it and the key below it.
+/* The controls above the chart, and the key.
    Written by OpenAI Codex (GPT model), 29-31 December 2026, as part of style.css. Split by Claude (claude-opus-5-6). */
 .bar {
-  padding: 10px 14px;
+  padding: 6px 10px;
+  gap: 6px;
   border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
   flex: none;
+  justify-content: flex-start;
 }
+.bar > .tools { margin-left: auto; gap: 6px; }
+.bar > .tools button { padding-block: 5px; }
+.evidence { display: flex; flex-wrap: wrap; gap: 6px; }
 #layers {
   gap: 6px;
   max-width: 100%;
@@ -15,7 +20,7 @@
   font-size: 12px;
   font-weight: 550;
   color: var(--faint);
-  padding: 6px 10px;
+  padding: 5px 10px;
   border-radius: 6px;
   box-shadow: inset 0 0 0 1px #ffffff10;
 }
@@ -50,16 +55,13 @@
 }
 @container atlas (max-width:1270px) {
   .bar {
-    padding: 8px;
+    padding-inline: 8px;
   }
   #layers button {
     padding: 5px 8px;
   }
 }
 @container atlas (max-width:775px) {
-  .bar {
-    gap: 7px;
-  }
   #legend {
     gap: 3px 12px;
     padding: 8px;
@@ -105,18 +107,11 @@
   }
 }
 
-/* The key. The button and the line beside it stay. Folded, the rest of the key and the kinds of arrow are hidden. */
-#keyHead {
-  display: flex;
-  align-items: center;
-  gap: 6px 12px;
-  width: 100%;
-  font-size: 12px;
-  color: var(--secondary);
-}
+/* The key: a button in the bar, and a panel under it. Closed at first. */
 #keyToggle {
   flex: none;
-  padding: 5px 9px;
+  padding: 4px 9px;
+  font-size: 12px;
   font-weight: 550;
   color: var(--secondary);
   border: 1px solid var(--line);
@@ -133,37 +128,12 @@
 #keyToggle[aria-expanded=true]::after { transform: translateY(1px) rotate(225deg); }
 #keyToggle[aria-expanded=true] { color: var(--accent); border-color: #87e7cd55; }
 .narrowOnly, #chosenFilters { display: none; }
-#briefKey {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 4px 14px;
-  line-height: 1.35;
-}
-/* Beside the two lines of the bar: on a wide chart one line, otherwise sources above arrows. */
-.briefMarks, .briefGroup { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 14px; }
-#briefKey .barKey { flex: none; gap: 9px; padding-left: 3px; white-space: nowrap; }
-.briefGroup { flex-wrap: nowrap; gap: 9px; white-space: nowrap; }
-.briefGroup .keyItem { gap: 5px; }
-.briefGroup .badge { padding-block: 0; }
-.briefGroup .edgeKey { white-space: nowrap; gap: 4px; }
-.briefGroup .edgeKey b { font-size: 15px; }
-@container workspace (max-width:1000px) {
-  .briefGroup .briefSign { display: none; }
-}
-@container workspace (max-width:870px) {
-  .briefArrows, .briefGroup > :not(.briefLiterature) { display: none; }
-}
-.bar:not(.folded) #briefKey { display: none; }
-main.mapping .bar.folded #mapKey,
-main.mapping .bar.folded + #arrows { display: none; }
 #mapKey {
   width: 100%;
-  max-height: calc(34dvh / var(--zf, 1));
+  max-height: calc(46dvh / var(--zf, 1));
   overflow: auto;
   overscroll-behavior: contain;
-  padding-top: 9px;
+  padding: 11px 4px 2px;
   border-top: 1px solid var(--line);
   font-size: 12px;
   line-height: 1.4;
@@ -174,8 +144,28 @@ main.mapping .bar.folded + #arrows { display: none; }
   -webkit-mask-image: linear-gradient(#000 calc(100% - 44px),transparent);
   mask-image: linear-gradient(#000 calc(100% - 44px),transparent);
 }
-.keyColumns { columns: 190px; column-gap: 20px; }
-.keyPart { margin-bottom: 12px; }
+/* On a wide map the marks have the middle, in two columns. */
+.keyColumns {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,2.4fr) minmax(0,.9fr);
+  grid-template-rows: auto 1fr;
+  gap: 10px 26px;
+}
+.keyMarks { grid-area: 1 / 2 / span 2; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-content: start; gap: 0 26px; }
+.keyMarks h3 { grid-column: 1/-1; }
+.keyBars { grid-area: 1 / 1 / span 2; }
+.keyColors, .keyArrows { grid-column: 3; }
+@container workspace (max-width:960px) {
+  .keyColumns { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: none; }
+  .keyBars { grid-area: 1 / 1 / span 2; }
+  .keyColors, .keyArrows { grid-column: 2; }
+  .keyMarks { grid-area: 3 / 1 / auto / span 2; }
+}
+@container workspace (max-width:560px) {
+  .keyColumns { display: block; }
+  .keyPart { margin-bottom: 14px; }
+  .keyMarks { display: block; }
+}
 .keyPart h3 {
   margin-bottom: 4px;
   font: 600 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -202,8 +192,8 @@ main.mapping .bar.folded + #arrows { display: none; }
   align-items: center;
   min-height: 17px;
 }
-.keyPart .keySample { min-width: 46px; }
-.keyPart.statusKey .keySample { min-width: 98px; }
+.keyPart .keySample { min-width: 30px; }
+.keyStatuses .keySample { min-width: 110px; justify-content: flex-start; }
 /* A small bar with its two labels. The pins and the stem are those of the map. */
 .barKey {
   display: flex;
@@ -213,7 +203,7 @@ main.mapping .bar.folded + #arrows { display: none; }
   break-inside: avoid;
 }
 .barEnds { display: flex; flex-direction: column; }
-.keyPart .barKey { padding-left: 18px; gap: 25px; }
+.keyPart .barKey { padding-left: 10px; gap: 17px; }
 .keyPart .barEnds { gap: 12px; }
 .sampleBar, .samplePin { position: relative; flex: none; color: var(--c); }
 .sampleBar { width: 11px; margin-block: 7px; min-height: 15px; }
@@ -222,14 +212,6 @@ main.mapping .bar.folded + #arrows { display: none; }
 .samplePin .pin { top: 50%; }
 .samplePin.mini .pin { transform: translate(-50%,-50%) scale(.6); }
 .samplePin.mini.goal .pin { transform: translate(-50%,-50%) rotate(45deg) scale(.6); }
-.plainSample {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  color: #d0dce9;
-  font: 600 12px var(--mono);
-}
-.keySample svg { color: #afc4df; }
 .keySample .literatureTag svg { color: inherit; }
 .keyItem .tagSample { font: 600 12px/17px var(--mono); color: var(--paper); }
 .keyItem .countSample {
@@ -253,23 +235,7 @@ main.mapping .bar.folded + #arrows { display: none; }
   background: repeating-linear-gradient(135deg,transparent 0 5px,#c6a4ff30 5px 6px);
 }
 .mixedSample { --lit: #d5dfea; --border: dotted; border-style: dotted dashed; }
-.arrowNote {
-  flex: 1 1 260px;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--secondary);
-}
-.keyTitle {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--faint);
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-#layers .keyTitle { margin: 0 2px 0 9px; }
-@container workspace (max-width: 800px) {
-  .keyTitle { display: none; }
-}
+.keyArrows .edgeKey { display: flex; margin: 5px 0; }
 /* Where the page scrolls, an open key has its full height, and the map keeps a screen of its own below it. */
 @container atlas (max-width:1030px) {
   #workspace:has(.bar:not(.folded) > #mapKey:not([hidden])) { height: auto; }
@@ -280,26 +246,20 @@ main.mapping .bar.folded + #arrows { display: none; }
   }
   #mapKey { max-height: none; overflow: visible; }
 }
-/* Narrow: one button for the key and the controls, and one line that says what is chosen. */
-@container atlas (max-width:775px) {
-  main.mapping .bar.folded :is(#layers,.tools) { display: none; }
-  #keyHead { order: -1; }
-  .narrowOnly { display: inline; }
-  #keyToggle { padding-inline: 11px; }
-  /* Of the key only the mark of the literature stays. */
-  #briefKey > :not(.briefMarks), .briefArrows, .briefGroup > :not(.briefLiterature) { display: none; }
-  #briefKey { flex: none; }
-  #chosenFilters { display: flex; flex-wrap: wrap; gap: 0 8px; line-height: 1.35; }
-  #chosenFilters span { display: inline-flex; align-items: center; gap: 4px; color: var(--c); }
-  #keyToggle, #fold, #flip, .scope, #layers button, .edgeKey { min-height: 36px; }
-}
+.narrowOnly, #chosenFilters { display: none; }
 @media (pointer:coarse) {
-  #keyToggle, #fold, #flip, .scope, #layers button, .edgeKey { min-height: 36px; }
+  #keyToggle, #fold, #flip, .scope, .landmark, #layers button, .edgeKey { min-height: 36px; }
+  #layers button { min-width: 36px; }
+  .keyArrows .edgeKey { margin-block: 0; }
 }
+/* On a phone one button holds the key and the controls, and beside it stands what is filtered away. */
 @container atlas (max-width:600px) {
-  main.mapping:not(.railed) .arrowNote { display: none; }
-  /* Two short lines beside the button: what is chosen, and the mark of the literature. */
-  .bar.folded #keyHead { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; }
-  .bar.folded #keyToggle { grid-row: span 2; }
+  main.mapping .bar.folded :is(#layers,.tools) { display: none; }
+  main.mapping #keyToggle { order: -1; }
+  .narrowOnly { display: inline; }
+  #keyToggle, #fold, #flip, .scope, #layers button, .edgeKey { min-height: 36px; }
+  main.mapping .bar > .tools { margin-left: 0; }
+  .bar.folded #chosenFilters { display: flex; flex-wrap: wrap; gap: 0 8px; margin-left: 4px; font-size: 12px; line-height: 1.35; color: var(--secondary); }
+  #chosenFilters span { display: inline-flex; align-items: center; gap: 4px; color: var(--c); }
 }
 .scope { font: inherit; font-size: 12px; background: #191e25; padding: 5px 6px; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }

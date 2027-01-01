@@ -6,7 +6,6 @@ import {
   memberLink, prefs, select, sourceName, stacked, state, title, toggleFamily,
 } from "./core.js";
 import { modal } from "./dialogs.js";
-import { edgeButtons } from "./bar.js";
 import { edgeInfo } from "./implications.js";
 import { rail } from "./relations.js";
 import { statusLabels } from "../data/literature.js";
@@ -132,17 +131,16 @@ export function memberNav(members) {
 function singleHead(p) {
   const head = hint(
     button("", () => select(p.id), "head" + (p.id === state.id ? " active" : "")),
-    describe(p) + " · " + sourceName(p) +
-      (p.status ? " · " + statusLabels[p.status] + "\n" + p.by : "") + "\n" + p.summary,
+    describe(p) + (p.status ? "\n" + statusLabels[p.status] + " · " + p.by : ""),
   );
   if (p.status) head.classList.add("lit-" + p.status);
   if (p.extra?.status === "issue") {
     head.classList.add("hasIssue");
-    hint(head, head.dataset.hint + "\nIssue in text · " + p.extra.title);
+    hint(head, head.dataset.hint + "\nAlso: issue in text");
   }
   if (p.extra?.status === "conjecture") {
     head.classList.add("hasConjecture");
-    hint(head, head.dataset.hint + "\nAlso includes a conjecture");
+    hint(head, head.dataset.hint + "\nAlso: conjecture");
   }
   head.append(glyph(p.shape, 29), el("span", "", p.id));
   if (p.status) head.append(literatureTag());
@@ -197,8 +195,8 @@ export function showSelected({ pressed = false, upright = true } = {}) {
   if (stacked() && below > 0) globalThis.scrollBy(0, below + 12);
 }
 
-// On a narrow screen the arrows take room from the entries, so they are off until asked for.
-// map.css shows this switch only there. Wider maps always have the arrows.
+// On a narrow screen the arrows take room from the entries, so they are off until asked for. The switch is in the key,
+// and map.css shows it only there. Wider maps always have the arrows.
 function arrowSwitch() {
   const show = (on) => {
     $("main").classList.toggle("railed", on);
@@ -213,7 +211,7 @@ function arrowSwitch() {
   }, "railSwitch");
   b.prepend(el("b", "", "↳"));
   show(prefs.getItem("rail") === "on");
-  $("#arrows").append(b);
+  $("#mapKey").querySelector(".keyArrows").append(b);
 }
 
 export function map() {
@@ -226,7 +224,6 @@ export function map() {
   if (state.reverse) plot.classList.add("reversed");
   const axis = div("axis"), body = div("body");
   const lines = [], bands = [];
-  edgeButtons();
   arrowSwitch();
   for (const [i, r] of shown.entries()) {
     const selected = state.id === r.id;

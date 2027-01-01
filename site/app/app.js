@@ -1,7 +1,7 @@
 // Starts the atlas and draws it again at every change of the address.
 // Written by OpenAI Codex (GPT model), 29-31 December 2026. Ported to a static site, and split by view, by Claude
 // (claude-opus-5-6).
-import { $, chart, data, detail, follow, prefs, stacked, state, takeAnchor, title, useSite } from "./core.js";
+import { $, chart, data, detail, follow, newsItem, stacked, state, takeAnchor, title, useSite } from "./core.js";
 import { toolbar } from "./bar.js";
 import { map, showSelected } from "./map.js";
 import { explorer } from "./implications.js";
@@ -10,7 +10,7 @@ import { inspect } from "./selection.js";
 import { strip } from "./strip.js";
 import { projectList } from "./list.js";
 import { libraryView } from "./library.js";
-import { fitNews, startNews, uncover } from "./news.js";
+import { fitNews, openItem, startNews, uncover } from "./news.js";
 import { pageScale } from "./panels.js";
 
 // Whether the last press was on the map. Then the map moves only if what was pressed is partly hidden.
@@ -42,7 +42,6 @@ function render() {
   onMap = false;
   const x = chart.scrollLeft, y = chart.scrollTop;
   $("main").classList.toggle("mapping", state.view === "map");
-  $("#intro").hidden = !["map", "list"].includes(state.view);
   toolbar();
   chart.replaceChildren();
   $("#legend").replaceChildren();
@@ -90,26 +89,12 @@ function render() {
   }
 }
 
-// The opening words. Closed, one line stays. The choice is remembered.
-function showIntro(open) {
-  $("#introText").hidden = !open;
-  $("#introShort").hidden = open;
-  $("#introToggle").textContent = open ? "Close" : "About this atlas";
-  $("#introToggle").setAttribute("aria-expanded", String(open));
-}
-$("#introToggle").onclick = () => {
-  const open = $("#introText").hidden;
-  showIntro(open);
-  prefs.setItem("intro", open ? "open" : "closed");
-};
-$("#more").onclick = $("#help").onclick;
-showIntro(prefs.getItem("intro") !== "closed");
-
 fitNews();
 try {
   useSite(await (await fetch(data("site.json"))).json());
   render();
-  globalThis.addEventListener("hashchange", render);
+  // An item of the news opens beside or over the page, which stays as it is.
+  globalThis.addEventListener("hashchange", () => newsItem() === null ? render() : openItem());
 } catch (err) {
   chart.textContent = "Could not load the atlas. " + err.message;
   throw err;

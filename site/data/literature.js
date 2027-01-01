@@ -580,7 +580,7 @@ const caution = "Textual checks";
 function checkText(id, name, by, source, from, summary, statement, title, text, ...refs) {
   entry(
     caution, id, name, "square", "issue", "Harvey Friedman · " + by, source,
-    summary, statement, null, from, summary,
+    summary, statement, null, from, "From Harvey Friedman, " + by + ".",
     { status: "issue", title, text, refs: [source, ...refs, "reviewChecks"] },
   );
 }

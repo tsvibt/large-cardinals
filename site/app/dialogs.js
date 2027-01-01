@@ -4,9 +4,8 @@
 import { guide as guideText, guideSources } from "../data/guide.js";
 import {
   $, button, content, controls, data, describe, dialog, div, el, go, hint, link, literatureTag, reference,
-  sourceName, sources, state, title,
+  sources, state, terms,
 } from "./core.js";
-import { statusLabels } from "../data/literature.js";
 import { principles, references, rows } from "../data/catalog.js";
 import { glyph } from "./art.js";
 import { pageScale } from "./panels.js";
@@ -105,33 +104,14 @@ export function nameRank(item, q) {
   if ((" " + name + " ").includes(" " + q + " ")) return 3;
   return name.includes(q) || code.includes(q) ? 4 : Infinity;
 }
-// The texts of an entry besides its name, each with the words that say where a match was found.
-function texts(item) {
-  const list = [
-    ["short label", item.hint],
-    ["in the question", item.summary],
-    ["in the statement", item.statement],
-    ["in the definition", item.definition],
-    ["in the reflection text", item.reflection],
-  ];
-  for (const r of item.ranges || []) {
-    const open = r.kind === "goal" ? "open " : "";
-    list.push(
-      [`in the ${open}upper bound`, [title(r.top), r.upper].join(" ")],
-      [`in the ${open}lower bound`, [r.bottom && title(r.bottom), r.lower].join(" ")],
-      ["in the notes on the bounds", [r.label, r.audit].join(" ")],
-    );
-  }
-  list.push(
-    ["in the author line", item.by],
-    ["topic", item.topic],
-    ["status", statusLabels[item.status]],
-    ["in the further claim", [statusLabels[item.extra?.status], item.extra?.text].join(" ")],
-  );
-  return list;
-}
-// Names first. Then the entries that have the words elsewhere, each with the place. Equal matches keep the order of
-// the data, which is also the order without a query.
+// Where else an entry is found, each with the words that say so. Landmarks have a short label such as SRP.
+const places = (item) => [
+  ["in the author line", item.by],
+  ["in the defined terms", terms?.[item.id]?.join("\n")],
+  ["short label", item.hint],
+];
+// Names and codes first. Then the entries that have the words elsewhere, each with the place. Equal matches keep the
+// order of the data, which is also the order without a query.
 export function search(query) {
   const q = plain(query), all = [...principles, ...rows];
   if (!q) return all.map((item) => ({ item }));
@@ -147,7 +127,7 @@ export function search(query) {
       hits.push({ item, rank: 5, reason: "short code" });
       continue;
     }
-    const found = texts(item).find(([, text]) => text && plain(text).includes(q));
+    const found = places(item).find(([, text]) => text && plain(text).includes(q));
     if (found) hits.push({ item, rank: 6, reason: found[0] });
   }
   return hits.sort((a, b) => a.rank - b.rank);
@@ -155,7 +135,7 @@ export function search(query) {
 function find() {
   modal("Find a principle or cardinal");
   const input = el("input"), list = div();
-  input.placeholder = "Name, abbreviation or keyword";
+  input.placeholder = "Name, code, author or term";
   input.setAttribute("aria-label", "Search the atlas");
   content.append(input, list);
   function results() {
@@ -172,11 +152,8 @@ function find() {
           enabled: controls,
         }, true);
       }, "jump");
-      const kind = item.status ? statusLabels[item.status] : item.shape ? sourceName(item) : "Landmark";
-      b.append(
-        el("span", "", item.shape ? describe(item) : item.name),
-        el("small", "", reason ? reason + " · " + kind : kind),
-      );
+      b.append(el("span", "", item.shape ? describe(item) : item.name));
+      if (reason) b.append(el("small", "", reason));
       if (item.status) b.prepend(literatureTag());
       list.append(b);
     }
@@ -195,7 +172,7 @@ function find() {
 }
 
 $("#find").onclick = find;
-$("#help").onclick = guide;
+$("#help").onclick = $("#about").onclick = guide;
 document.addEventListener("keydown", (e) => {
   if (e.key === "/" && e.target?.tagName !== "INPUT" && !dialog.open && !e.metaKey && !e.ctrlKey) {
     e.preventDefault();

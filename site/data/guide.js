@@ -1,11 +1,12 @@
 // Provenance: ported 2026-12-31 into the public repository from the project's local atlas, file app.js.
 // Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
 // Changes at the port: moved out of the code, a section on authorship added, the section on coverage restated.
+// Changed on 2027-01-01 by Claude (claude-opus-5-6): what “reported as checked in Lean” means, and where the key is.
 // [heading, text]. {notes} becomes the number of notes.
 export const guide = [
   [
     "What this is, and who made it",
-    "Large cardinals are assumptions about very large infinite sets. They cannot be proved in ordinary set theory, and they are compared by strength. The atlas collects short statements about finite objects and shows, for each one, which large cardinal assumption is reported to prove it and what it is reported to imply.\n\nThe principles, drafts and summaries were written by AI systems, OpenAI Codex (GPT models) and Anthropic Claude models, under the direction of Tsvi Benson-Tilsen. Nothing here is peer reviewed. Drafts are for checking. Some results are reported as checked in Lean, a program that verifies formal proofs. The panel of an entry says which.",
+    "Large cardinals are assumptions about very large infinite sets. They cannot be proved in ordinary set theory, and they are compared by strength. The atlas collects short statements about finite objects and shows, for each one, which large cardinal assumption is reported to prove it and what it is reported to imply.\n\nThe principles, drafts and summaries were written by AI systems, OpenAI Codex (GPT models) and Anthropic Claude models, under the direction of Tsvi Benson-Tilsen. Nothing here is peer reviewed. Drafts are for checking.\n\nLean is a program that checks every step of a formal proof. “Reported as checked in Lean” means that a note of the project says that Lean accepted a proof of the named theorem. The atlas repeats the note. The theorem can have hypotheses of its own. The panel of an entry says which results these are, and what they assume.\n\nThe button Key above the map explains every mark on it. The button News at the right opens what is new.",
   ],
   [
     "Reading the map",

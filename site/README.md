@@ -19,13 +19,13 @@ Only the Python standard library is used, plus the `markdown` module for the rea
 | place | content |
 |---|---|
 | `app/` | interface code and style sheets, no content |
-| `app/core.js`, `base.css` | shared pieces: building elements, the address, saved settings; colours, header, buttons, dialogs |
-| `app/bar.js`, `bar.css` | tabs, controls above the chart, and the keys |
+| `app/core.js`, `base.css` | shared pieces: building elements, the address, saved settings, what Escape closes; colours, header, buttons, dialogs |
+| `app/bar.js`, `bar.css` | tabs, the row of controls above the chart, and the key, which explains every mark of the map once and is closed at first |
 | `app/map.js`, `map.css` | the strength map, with its row and column sizes |
 | `app/selection.js`, `selection.css` | the panel for the selected entry |
 | `app/strip.js`, `strip.css` | the selected entry in short, over the chart on screens up to 1030 px wide |
 | `app/list.js`, `list.css` | the list of the project's principles: a table, or cards where the list is narrow |
-| `app/implications.js`, `origins.js`, `library.js`, `news.js`, `lists.css` | the other views and the news column, which is open at first from 2200 pixels and has a view of its own up to 1030 |
+| `app/implications.js`, `origins.js`, `library.js`, `news.js`, `lists.css` | the other views, and the news: closed at first at every width, a column behind a tab at the right edge, and a page of its own up to 1030 pixels |
 | `app/dialogs.js` | source notes, reading guide, search, and the hover text |
 | `app/app.js` | starts the atlas and draws it again when the address changes |
 | `data/catalog.js` | landmarks (`rows`), principles, origins, and the table of references |
@@ -46,6 +46,10 @@ The style sheets load in the order base, bar, map, selection, strip, lists, list
 2. Add at least one line to `origins` in the same file. The checks ask for it.
 3. Add the source to `data/sources.json`, and a row to `data/source-map.json`. Ids use letters and digits only.
 4. Add a news item to `data/news.js` if it is news.
+
+The field `summary` of an entry is one sentence about it. No page shows it, and the checks look for it in every view.
+
+Each item of the news has an address, `#news/<day>-<first six words of its title>`. The build makes it from the title, so a new title gives a new address and old links open the news at the top. The build stops if two items get the same one.
 
 Some checks state exact counts, for example the number of groups on the default map. Change those numbers in `checks/atlas.mjs` when the content changes, after looking at the map.
 

@@ -28,7 +28,7 @@ const { findings } = await module("data/news.js");
 const { compose, conclusions, premises } = await module("app/inference.js");
 const { arrange, groups } = await module("app/layout.js");
 const { kinds, relations, visibleEdges } = await module("app/relations.js");
-const { sources, pages } = await (await serve(base + "data/site.json")).json();
+const { sources, pages, news: slugs } = await (await serve(base + "data/site.json")).json();
 function check(v, msg) {
   if (!v) throw Error(msg);
 }
@@ -117,7 +117,8 @@ class Stub {
 const nodes = {};
 const $ = (q) => nodes[q] ??= new Stub(q);
 $("main").append($("#workspace"), $(".splitter"), $("#detail"), $("#newsSplitter"), $("#news"));
-const storage = new Map(), events = {}, resized = [];
+// What earlier versions kept. The news was open then, and nobody may have chosen that.
+const storage = new Map([["cardinals:news", "open"], ["cardinals:key", "open"]]), events = {}, resized = [], typed = [];
 Object.defineProperty(globalThis, "localStorage", {
   value: { getItem: (k) => storage.get(k), setItem: (k, v) => storage.set(k, v), removeItem: (k) => storage.delete(k) },
 });
@@ -134,14 +135,16 @@ Object.assign(globalThis, {
     querySelector: $,
     createElement: (tag) => new Stub(tag),
     createElementNS: (_, tag) => new Stub(tag),
-    addEventListener: () => {},
+    addEventListener: (name, fn) => name === "keydown" && typed.push(fn),
   },
 
   location: { hash: "#literature/GT/bounds/down/plg/-/dra/review/review" },
   matchMedia: () => ({ matches: false }),
   fetch: (url) => serve(base + String(url).slice(local.href.length)),
+  history: { replaceState: (_, __, address) => location.hash = address },
   addEventListener: (name, fn) => events[name] = fn,
 });
+const escape = () => typed.forEach((fn) => fn({ key: "Escape" }));
 await module("app/app.js");
 const chart = $("#chart");
 const query = (c) => chart.all().filter((n) => n.matches(c));
@@ -155,7 +158,7 @@ check(query(".report.active")[0]?.href.startsWith("#literature/GT/"), "review co
 check(query(".report").length === reviewIds.size && reviewIds.size === 18, "review report count");
 check(query(".litTopic").length === reviewGroups.length, "review reading order");
 check(query(".report")[0].querySelector(".badge.lit-issue"), "D.22 visible in list");
-check(query(".report")[0].querySelector(".placement").textContent.includes("Conditional"), "conditional GT in list");
+check(query(".report")[0].querySelector(".placement").textContent.includes("(conditional)"), "conditional GT in list");
 // A link to a reading page is shown exactly when the build has the page.
 const readingLink = (key) => $("#detail").all().some((e) => e.href === references[key][1]) ===
   pages.includes(references[key][1].match(/^review\/([a-z-]+)\.html/)[1]);
@@ -210,10 +213,10 @@ events.hashchange();
 query(".edge")[0].onclick();
 check($("#dialog").open, "Edge detail");
 $("#close").onclick();
-$("#arrows").children[0].onclick();
+$("#mapKey").querySelector(".edgeKey.direct").onclick();
 events.hashchange();
 check(!query(".edge.direct").length, "Arrow filter");
-$("#arrows").children[0].onclick();
+$("#mapKey").querySelector(".edgeKey.direct").onclick();
 events.hashchange();
 check(query(".edge.direct").length, "Restore direct edges");
 $("#flip").onclick();
@@ -293,14 +296,11 @@ for (const k of Object.keys(statusLabels)) {
   );
   check(query(".report.active").length === 1, "selected " + k);
 }
-check($("#mapKey").hidden, "map key hidden in literature index");
+check($("#mapKey").hidden && $("#keyToggle").hidden, "map key hidden in literature index");
 for (const direction of ["up", "down"]) {
   load("#map/FB/bounds/" + direction + "/plg/-/dra/all");
   const key = $("#mapKey");
-  check(
-    !key.hidden && key.querySelector(".plainSample") && key.querySelector(".literatureTag"),
-    "source key",
-  );
+  check(key.hidden && !$("#keyToggle").hidden && key.querySelector(".literatureTag"), "the key is closed, and explains LIT");
   check(key.querySelector(".questionMark") && query(".head.hasConjecture").length > 0, "conjecture key");
   checkHeads(principles.filter((p) => p.ranges.length), "all entries after grouping");
   check(query(".literatureTag").length === placed.length - 18, "one book per visible literature box");
@@ -332,10 +332,9 @@ for (const direction of ["up", "down"]) {
     const p = principles.find((p) => p.id === head.children[1].textContent);
     const external = literature.includes(p);
     check(!!head.querySelector(".literatureTag") === external, "book tag on " + p.id);
-    check(
-      head.dataset.hint.includes(external ? "From the literature" : "Our project"),
-      "source on " + p.id,
-    );
+    // The text over a name: code, name, and for the literature the status and the author.
+    check(head.dataset.hint === p.id + " · " + p.name + (external ? "\n" + statusLabels[p.status] + " · " + p.by : "") +
+      ({ issue: "\nAlso: issue in text", conjecture: "\nAlso: conjecture" }[p.extra?.status] ?? ""), "text over " + p.id);
     if (external) {
       check(key.querySelector(".badge.lit-" + p.status), "frame for " + p.status);
       check(
@@ -391,7 +390,7 @@ for (const direction of ["up", "down"]) {
   check(!query(".groupHead.active").length && !members().length, "single visible Mahlo member");
 }
 load("#map/F/bounds/down/lg/-/dra/all");
-check(!query(".literatureTag").length && !$("#mapKey").querySelector(".statusKey"), "paper turned off");
+check(!query(".literatureTag").length, "paper turned off");
 load("#map/FB/bounds/down/plg/-/dra/literature");
 checkHeads(placed, "literature filter");
 check($("#detail").querySelector(".badge.lit-conjecture"), "published with conjecture");
@@ -405,32 +404,46 @@ scope.value = "project";
 scope.onchange();
 events.hashchange();
 checkHeads(principles.filter((p) => !p.status), "project filter");
-check(!query(".literatureTag").length && !$("#mapKey").querySelector(".statusKey"), "project only");
+check(!query(".literatureTag").length, "project only");
 check($("#detail").querySelector(".originLabel").textContent.includes("Our project"), "project detail");
-// The key explains the marks that are on the map, and no others.
+// The key explains every mark that the map uses exactly once, with every filter, and the six statuses.
 for (const scope of ["all", "project", "literature", "review"]) {
   for (const kinds of ["plg", "p", "l", "g"]) {
     for (const way of ["down", "up"]) {
       load("#map/" + { literature: "FB", review: "GT" }[scope] + "/bounds/" + way + "/" + kinds + "/-/dra/" + scope);
-      const key = $("#mapKey"), where = [scope, kinds, way].join(" ");
-      const same = (mark, sample, shown = query(mark).length > 0) => check(!!key.querySelector(sample ?? mark) === shown, `key: ${mark} in ${where}`);
-      same(".literatureTag");
-      same(".groupCount", ".countSample");
-      for (const type of ["exact", "conditional", "review", "solo"]) same(".pin." + type);
-      same(".stem");
-      same(".badge", ".statusKey", query(".literatureTag").length > 0);
-      for (const status of ["published", "claim", "announced", "mixed"]) {
-        same(".head.lit-" + status, status === "mixed" ? ".mixedSample" : ".badge.lit-" + status);
-      }
-      same(".head.hasIssue", ".issueMark");
-      same(".side", ".hatchSample");
-      same(".foldone", ".foldSample");
-      same("project entries", ".plainSample", query(".head").some((h) => headIds(h).some((id) => !literature.some((p) => p.id === id))));
-      const ends = key.querySelector(".barEnds");
-      if (ends) check(ends.children[way === "up" ? 1 : 0].textContent === "this assumption proves it", "key: direction " + where);
+      const key = $("#mapKey").all(), where = [scope, kinds, way].join(" ");
+      const samples = (cls) => key.filter((n) => n.matches(cls)).length;
+      const once = (mark, sample = mark, n = samples(sample)) => check(!query(mark).length || n === 1, `key: ${mark} explained ${n} times in ${where}`);
+      once(".literatureTag");
+      once(".groupCount", ".countSample");
+      for (const type of ["exact", "conditional", "review", "solo"]) once(".pin." + type);
+      once(".stem");
+      for (const status of ["published", "claim", "announced", "mixed"]) once(".head.lit-" + status, status === "mixed" ? ".mixedSample" : ".badge.lit-" + status);
+      once(".head.hasIssue", ".issueMark");
+      once(".head.hasConjecture", ".questionMark");
+      once(".side", ".hatchSample");
+      once(".foldone", ".foldSample");
+      once(".marks", ".samplePin.mini");
+      for (const kind of Object.keys(kinds)) once(".edge." + kind, ".edgeKey." + kind);
+      for (const tag of query(".consequence")) check(key.filter((n) => n.matches(".tagSample") && n.textContent === tag.textContent).length === 1, "key: " + tag.textContent + " in " + where);
+      const colors = key.find((n) => n.matches(".keyColors")).all();
+      for (const kind of ["paper", "lean", "goal"]) check(colors.filter((n) => n.matches(".samplePin." + kind)).length === 1, "key: " + kind);
+      for (const status of Object.keys(statusLabels)) check(samples(".badge.lit-" + status) === 1, "key: " + status);
+      const ends = key.find((n) => n.matches(".barEnds"));
+      check(ends.children[way === "up" ? 1 : 0].textContent === "this assumption proves it", "key: direction " + where);
+      check(!$("#legend").children.length, "nothing below the map");
     }
   }
 }
+// The key opens on a press, and Escape or another view closes it.
+$("#keyToggle").onclick();
+check(!$("#mapKey").hidden && $("#keyToggle").attributes["aria-expanded"] === "true", "open the key");
+escape();
+check($("#mapKey").hidden && $("#keyToggle").attributes["aria-expanded"] === "false", "Escape closes the key");
+$("#keyToggle").onclick();
+load("#list/F");
+load("#map/F");
+check($("#mapKey").hidden && ![...storage.keys()].some((k) => /:(key|intro|news)$/.test(k)), "the key is closed in another view, and not remembered");
 // The list has each entry of the project once, in the order of the map's rows, with the ranges that the map shows.
 const own = principles.filter((p) => !p.status);
 check(own.length === 24, "24 project entries");
@@ -677,6 +690,15 @@ for (
   check(firstReason < 0 || hits.slice(firstReason).every((h) => h.reason), "search " + query + " mixes names and texts");
 }
 check(search("").length === principles.length + rows.length, "search without a query");
+const reasons = new Set(["friedman", "h(3)", "srp", "vopenka", "level", "woodin"].flatMap((q) => search(q).map((h) => h.reason ?? "")));
+check([...reasons].every((r) => ["", "in the author line", "in the defined terms", "short label", "short code"].includes(r)) && reasons.has("in the author line") &&
+  reasons.has("short label"), "places where the search looks: " + [...reasons]);
+// The one-sentence description of an entry stays in the data, and no script reads it. The news has a word of the same
+// name, and so have the review lists of the records (record.js, principle.js).
+for (const { name } of Deno.readDirSync(new URL("app/", local))) {
+  const text = Deno.readTextFileSync(new URL("app/" + name, local));
+  check(["news.js", "record.js", "principle.js"].includes(name) || !/\.summary\b/.test(text), "a description is read in " + name);
+}
 console.error({
   reports: literature.length,
   plotted: placed.length,
@@ -709,6 +731,9 @@ check(has("usub", "tsub", "exists") && !has("tsub", "usub", "exists"), "scheme d
 check(has("ds", "dp", "exists") && !has("dp", "ds", "exists"), "normality direction");
 const newsItems = (cls) => $("#newsList").all().filter((n) => n.matches(cls));
 check(newsItems(".finding").length === findings.length, "news");
+check(slugs.length === findings.length && new Set(slugs).size === slugs.length &&
+  slugs.every((s, i) => /^\d{4}-\d\d-\d\d(-[a-z0-9]+)+$/.test(s) && s.startsWith(findings[i][0])), "addresses of the news");
+check(newsItems(".newsTitle").every((a, i) => a.href === "#news/" + slugs[i] && a.textContent === findings[i][2]), "each title links to its item");
 $("#newsFilters").children.find((n) => n.textContent === "Literature").onclick();
 check(newsItems(".finding.literature").length === 2, "literature news");
 for (const b of newsItems(".pill").filter((n) => n.textContent.endsWith(" report ›"))) {
@@ -733,22 +758,47 @@ for (const b of $("#newsFilters").children.slice(1, 4)) {
   );
 }
 check(!$("#newsFilters").children.some((n) => n.textContent === "Commits"), "no commit filter");
-// Closed at first, open from 2200 px, and never open at first where it would cover the page. A choice wins.
+// Closed at first at every width, whatever the old key says. Opened by hand, the column is remembered.
 const wide = (width) => {
   document.body.clientWidth = width;
   resized.forEach((fn) => fn());
   return !$("#news").hidden;
 };
-check($("#news").hidden && wide(3440) && wide(2200) && !wide(2199) && !wide(360), "news follows the width");
+check($("#news").hidden && !wide(3440) && !wide(1031) && !wide(360), "news closed at every width");
 $("#toggleNews").onclick();
-check(!$("#news").hidden && $("#workspace").inert && !storage.has("cardinals:news"), "news covers a narrow page");
+check(!$("#news").hidden && $("#workspace").inert && !storage.has("cardinals:newsTab"), "news covers a narrow page");
 newsItems(".pill")[0].onclick();
 check($("#news").hidden && !$("#workspace").inert, "a choice in the news leads back to the page");
+$("#toggleNews").onclick();
+$("#dialog").open = true;
+escape();
+check(!$("#news").hidden, "Escape closes an open dialog first");
+$("#close").onclick();
+escape();
+check($("#news").hidden && !storage.has("cardinals:newsTab"), "Escape closes the news over a narrow page");
 wide(1440);
 $("#toggleNews").onclick();
-check(storage.get("cardinals:news") === "open" && wide(1100) && !wide(1030) && wide(1440), "an open column is remembered");
-$("#toggleNews").onclick();
-check(!wide(3440) && !wide(1440), "a closed column is remembered");
+check(storage.get("cardinals:newsTab") === "open" && wide(1100) && !wide(1030) && wide(1440), "an open column is remembered");
+// Escape closes what opened last.
+$("#keyToggle").onclick();
+escape();
+check($("#mapKey").hidden && !$("#news").hidden, "first the key");
+escape();
+check($("#news").hidden && storage.get("cardinals:newsTab") === "closed" && !wide(3440) && !wide(1440), "then the news, and that is remembered");
+// The address of an item opens the news at any width and changes neither what is remembered nor the page behind.
+load("#list/RW/bounds/down/plg/-/dra/all");
+for (const width of [1440, 360]) {
+  for (const address of ["#news/" + slugs[5], "#news", "#news/unknown", "#news/F/bounds"]) {
+    wide(width);
+    load(address);
+    check(!$("#news").hidden && query(".listed.active")[0].dataset.entry === "RW" && storage.get("cardinals:newsTab") === "closed", address + " at " + width);
+    $(".newsTop").all().find((n) => n.matches(".closeNews")).onclick();
+    check($("#news").hidden && location.hash.startsWith("#list/RW/"), "closed, the address is that of the page");
+    storage.set("cardinals:newsTab", "closed");
+  }
+}
+wide(1440);
+load("#map/F/bounds/down/plg");
 $("#toggleNews").onclick();
 check(!$("#news").hidden, "show news");
 console.error("News sources, filters, widths and visibility passed");
