@@ -440,6 +440,7 @@ check(
     query(".proofLink").every((b) => b.children[0].textContent.toLowerCase().includes("woodin")),
   "filter names",
 );
+check(query(".proofLink")[0].children[0].textContent === "Woodin", "filter puts the exact name first");
 proofSearch.value = "";
 proofSearch.oninput();
 query(".proofLink").find((b) => b.children[0].textContent === "Superstrong").onclick();
@@ -619,6 +620,20 @@ for (const scope of ["project", "literature", "review"]) {
     }
   }
 }
+// Names come before entries that only mention the word. Those say where.
+const { search } = await module("app/dialogs.js");
+for (
+  const [query, id] of Object.entries({
+    woodin: "w", f: "F", rw: "RW", huge: "h", vopenka: "v", laver: "LT", "2-huge": "h2", "paris harrington": "PH",
+    jonsson: "jonsson", atr0: "atr", wc: "wc",
+  })
+) {
+  const hits = search(query);
+  check(hits[0]?.item.id === id, "search " + query + " starts with " + hits[0]?.item.id);
+  const firstReason = hits.findIndex((h) => h.reason);
+  check(firstReason < 0 || hits.slice(firstReason).every((h) => h.reason), "search " + query + " mixes names and texts");
+}
+check(search("").length === principles.length + rows.length, "search without a query");
 console.error({
   reports: literature.length,
   plotted: placed.length,

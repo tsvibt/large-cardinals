@@ -4,7 +4,7 @@
 import { guide as guideText, guideSources } from "../data/guide.js";
 import {
   $, button, content, controls, data, describe, dialog, div, el, go, hint, link, literatureTag, reference,
-  sourceName, sources, state,
+  sourceName, sources, state, title,
 } from "./core.js";
 import { statusLabels } from "../data/literature.js";
 import { principles, references, rows } from "../data/catalog.js";
@@ -90,6 +90,68 @@ function guide() {
   }
   content.append(refs(guideSources));
 }
+// Names are compared without accents, capitals, hyphens, raised and lowered digits, or curly quotes.
+export const plain = (text) =>
+  text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
+    .replaceAll("♯", "#").replaceAll("’", "'").replace(/[\s\-‐–·]+/g, " ").trim();
+// How well the name or code of an entry fits a query that went through plain(). Lower is better: the whole name or
+// code, a name that starts with the word, one that starts with these letters, the word inside a name, the letters
+// inside a name. Infinity when neither the name nor the code has it. Landmarks show no code.
+export function nameRank(item, q) {
+  const name = plain(item.name), code = item.shape ? plain(item.id) : name;
+  if (name === q || code === q) return 0;
+  if ((name + " ").startsWith(q + " ")) return 1;
+  if (name.startsWith(q) || code.startsWith(q)) return 2;
+  if ((" " + name + " ").includes(" " + q + " ")) return 3;
+  return name.includes(q) || code.includes(q) ? 4 : Infinity;
+}
+// The texts of an entry besides its name, each with the words that say where a match was found.
+function texts(item) {
+  const list = [
+    ["short label", item.hint],
+    ["in the question", item.summary],
+    ["in the statement", item.statement],
+    ["in the definition", item.definition],
+    ["in the reflection text", item.reflection],
+  ];
+  for (const r of item.ranges || []) {
+    const open = r.kind === "goal" ? "open " : "";
+    list.push(
+      [`in the ${open}upper bound`, [title(r.top), r.upper].join(" ")],
+      [`in the ${open}lower bound`, [r.bottom && title(r.bottom), r.lower].join(" ")],
+      ["in the notes on the bounds", [r.label, r.audit].join(" ")],
+    );
+  }
+  list.push(
+    ["in the author line", item.by],
+    ["topic", item.topic],
+    ["status", statusLabels[item.status]],
+    ["in the further claim", [statusLabels[item.extra?.status], item.extra?.text].join(" ")],
+  );
+  return list;
+}
+// Names first. Then the entries that have the words elsewhere, each with the place. Equal matches keep the order of
+// the data, which is also the order without a query.
+export function search(query) {
+  const q = plain(query), all = [...principles, ...rows];
+  if (!q) return all.map((item) => ({ item }));
+  const hits = [];
+  for (const item of all) {
+    const rank = nameRank(item, q);
+    if (rank < Infinity) {
+      hits.push({ item, rank });
+      continue;
+    }
+    // The address calls a landmark by a short code, such as wc. It counts when typed in full.
+    if (item.id.toLowerCase() === q) {
+      hits.push({ item, rank: 5, reason: "short code" });
+      continue;
+    }
+    const found = texts(item).find(([, text]) => text && plain(text).includes(q));
+    if (found) hits.push({ item, rank: 6, reason: found[0] });
+  }
+  return hits.sort((a, b) => a.rank - b.rank);
+}
 function find() {
   modal("Find a principle or cardinal");
   const input = el("input"), list = div();
@@ -98,29 +160,7 @@ function find() {
   content.append(input, list);
   function results() {
     list.replaceChildren();
-    const normalize = (x) => x.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("-", " ");
-    const q = normalize(input.value.trim());
-    for (const item of [...principles, ...rows]) {
-      if (
-        !normalize(
-          [
-            item.name,
-            item.id,
-            item.summary,
-            item.hint,
-            item.statement,
-            item.definition,
-            item.reflection,
-            item.by,
-            item.topic,
-            statusLabels[item.status],
-            statusLabels[item.extra?.status],
-            item.extra?.text,
-            item.ranges?.map((r) => [r.label, r.audit, r.upper, r.lower].join(" ")).join(" "),
-          ]
-            .join(" "),
-        ).includes(q)
-      ) continue;
+    for (const { item, reason } of search(input.value)) {
       const b = button("", () => {
         dialog.close();
         go({
@@ -132,22 +172,23 @@ function find() {
           enabled: controls,
         }, true);
       }, "jump");
+      const kind = item.status ? statusLabels[item.status] : item.shape ? sourceName(item) : "Landmark";
       b.append(
         el("span", "", item.shape ? describe(item) : item.name),
-        el(
-          "small",
-          "",
-          item.status ? statusLabels[item.status] : item.shape ? sourceName(item) : "Landmark",
-        ),
+        el("small", "", reason ? reason + " · " + kind : kind),
       );
       if (item.status) b.prepend(literatureTag());
       list.append(b);
     }
     if (!list.children.length) list.textContent = "No matching entry.";
+    content.scrollTop = 0;
   }
   input.oninput = results;
   input.onkeydown = (e) => {
-    if (e.key === "Enter") list.firstElementChild?.click();
+    if (e.key !== "Enter" || e.isComposing) return;
+    // Otherwise the same key press also reaches the button that gets the focus when the dialog closes.
+    e.preventDefault();
+    list.firstElementChild?.click();
   };
   results();
   input.focus();

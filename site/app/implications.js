@@ -2,7 +2,7 @@
 // Written by OpenAI Codex (GPT model), 29-31 December 2026. Ported to a static site, and split by view, by Claude
 // (claude-opus-5-6).
 import { $, button, chart, content, dialog, div, el, explore, go, ids, node, order, state, title } from "./core.js";
-import { modal, refs } from "./dialogs.js";
+import { modal, nameRank, plain, refs } from "./dialogs.js";
 import { edgeButtons } from "./bar.js";
 import { listIntro, selectedFirst } from "./origins.js";
 import { conclusions, wording } from "./inference.js";
@@ -109,15 +109,22 @@ export function explorer() {
     ["rank", "Class-many inside Vκ"],
     ["exists", "Implications in V"],
   ];
-  const normalize = (x) => x.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  // The same order as in the search: the best name first, in its group, and the group that has it first.
+  const rank = (e, q) => {
+    if (!q) return 0;
+    const best = nameRank(ids[e[match]], q);
+    return best === Infinity && e[match].toLowerCase() === q ? 5 : best;
+  };
   function list() {
     chart.replaceChildren();
     chart.scrollTop = 0;
-    const q = normalize(search.value.trim());
-    const hits = filtered.filter((e) => normalize(title(e[match]) + " " + e[match]).includes(q));
-    for (const [mode, label] of inspectable) {
-      const edges = hits.filter((e) => e.mode === mode);
-      if (!edges.length) continue;
+    const q = plain(search.value);
+    const ranks = new Map(filtered.map((e) => [e, rank(e, q)]));
+    const hits = filtered.filter((e) => ranks.get(e) < Infinity).sort((a, b) => ranks.get(a) - ranks.get(b));
+    const found = inspectable.map(([mode, label]) => [label, hits.filter((e) => e.mode === mode)])
+      .filter(([, edges]) => edges.length)
+      .sort(([, a], [, b]) => ranks.get(a[0]) - ranks.get(b[0]));
+    for (const [label, edges] of found) {
       const group = div("proofGroup " + edges[0].kind);
       group.append(el("h3", "", label), el("span", "", String(edges.length)));
       chart.append(group);
@@ -151,6 +158,11 @@ export function explorer() {
     );
   }
   search.oninput = list;
+  search.onkeydown = (e) => {
+    if (e.key !== "Enter" || e.isComposing || !search.value.trim()) return;
+    e.preventDefault();
+    chart.querySelector(".proofLink")?.click();
+  };
   list();
 }
 
