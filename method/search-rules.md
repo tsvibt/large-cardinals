@@ -106,3 +106,5 @@ The conditions are in [criteria.md](criteria.md#scope-since-1-january-2027), whi
 47. **Record class and kind with every principle.** (S) Give the class as written, any lower class that is proved with its base theory and source, and the kind: combinatorial statement or model-fragment construction. Add a line to [complexity-and-kind.md](complexity-and-kind.md).
 
 **A search by these rules that retired both of its candidates:** [finite threads and closed lifts, from subcompact cardinals](../results/supercompact/subcompact-search/README.md) (checked by a second reader, the same model as the writer, except one direction of its Theorem 4, which is a draft).
+
+**A search by these rules that retired its candidate:** [views and chosen cuts, from strongly unfoldable cardinals](../results/weakly-compact/unfoldable-search/README.md) (draft: two readers, the same model as the writer, found that it holds with repairs named, and the repaired text is unread).
