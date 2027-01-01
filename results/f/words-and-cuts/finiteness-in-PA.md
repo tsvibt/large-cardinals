@@ -1,14 +1,14 @@
 # From Expression Colors to F inside PA, and the uniform step behind reflection in Lean
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from the sources listed next. Revised the same day by a separate job of the same model after two reports; [§13](#13-changes-after-review) lists every change. Nothing here is peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from the sources listed next. Revised the same day by a separate job of the same model after two reports; [§13](#13-changes-after-review) lists every change. A third reader, again the same model, made two small changes of wording, listed in [§14](#14-changes-after-the-third-reading). Nothing here is peer reviewed.
 
-Status: two claims, two statuses. **Part A** (Theorem A, Lemmas 1 and 2, Theorem 3, Corollaries 4 and 5): checked by a second reader (two reports, both by Claude, claude-opus-5-6, the same model as the writer). **Part B** (Theorem B, Lemmas 6 and 7, Theorem 8, Corollary 9): draft. Both readers found part B right up to small repairs. The repairs are made below, and no reader has looked at them yet.
+Status: two claims, two statuses. **Part A** (Theorem A, Lemmas 1 and 2, Theorem 3, Corollaries 4 and 5): checked by a second reader (three reports). **Part B** (Theorem B, Lemmas 6 and 7, Theorem 8, Corollary 9): checked by a second reader. Two reports named small repairs in part B. A third reader read the repaired text, which is the one below, and found that it holds as written. All three readers are Claude (claude-opus-5-6), the same model as the writer. The sketch at the end of §10 is not covered, and the remark after Corollary 9 rests on Lean theorems with the status reported by the source.
 
-Report: [summary of two reports](../../../reviews/fc-to-f-in-pa/summary.md)
+Report: [summary of three reports](../../../reviews/fc-to-f-in-pa/summary.md); the reading of the present text is [report c](../../../reviews/fc-to-f-in-pa/review-c.md)
 
 Depends on: for part A, nothing outside this note except the two statements. For part B, the clauses of partial truth for bounded formulas, which are lemmas of the library Foundation (§8), and, for the remark after Corollary 9 only, the Lean theorems named there.
 
-Made from: [F as a coloring of expressions](../../program/quantifier-tradeoffs/F.md), called **C** below, whose argument is followed and repaired; [Terms, section 1](Terms.md#1-just-one-global-color-rule); the two reports on C and [their summary](../../../reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md), which found the gap and proposed the repair carried out here; [the summary on the Lean statements](../../../reviews/2026-12-31-claude-f-lean-statements-summary.md); [REFLECTION.md](../../../lean/cardinals/REFLECTION.md) and the Lean files named in part B; six source files of the library Foundation, named in §8. Script: [finiteness_check.py](finiteness_check.py).
+Made from: [F as a coloring of expressions](../../program/quantifier-tradeoffs/F.md), called **C** below, whose argument is followed and repaired; [Terms, section 1](Terms.md#1-just-one-global-color-rule); the two reports on C and [their summary](../../../reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md), which found the gap and proposed the repair carried out here; [the summary on the Lean statements](../../../reviews/2026-12-31-claude-f-lean-statements-summary.md); [REFLECTION.md](../../../lean/cardinals/REFLECTION.md) and the Lean files named in part B; source files of the library Foundation, named in §8. Script: [finiteness_check.py](finiteness_check.py).
 
 ## 0. What is shown
 
@@ -275,7 +275,7 @@ Each step combines given T-proofs with a fixed number of instances of fixed T-th
 
 To go from Lean(T) to R(T) only the direction Pr_T(σ\* → B_σ) is used. This is the step that the review asks for.
 
-**What this gives for F.** The Lean theorem `f_implies_zf_reflection` ([InnerLower.lean](../../../lean/cardinals/Cardinals/Triples/InnerLower.lean)) says that PA proves F → Lean(ZF). With Corollary 9, PA proves F → R(ZF). In the same way `f_implies_diagonalReflection` ([ConstructEnumeration.lean](../../../lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean)) gives R(T) for its theory T. Here the Lean theorems have the status reported by the source, and the last step is a draft on paper.
+**What this gives for F.** The Lean theorem `f_implies_zf_reflection` ([InnerLower.lean](../../../lean/cardinals/Cardinals/Triples/InnerLower.lean)) says that PA proves F → Lean(ZF). With Corollary 9, PA proves F → R(ZF). In the same way `f_implies_diagonalReflection` ([ConstructEnumeration.lean](../../../lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean)) gives R(T) for its theory T. Here the Lean theorems have the status reported by the source, and the last step is the paper proof of Corollary 9.
 
 **Σ₁ sentences that are not prenex.** R(T) above speaks about sentences ∃y θ(y) with θ bounded, which is the usual normal form. Lean's `Hierarchy` also admits Σ₁ sentences in which unbounded existential quantifiers stand under ∧, ∨ and bounded quantifiers. *Sketch, not a proof:* there is a primitive recursive function that brings a code σ of this kind to a prenex code σ′. By induction on σ as in Lemma 7, T proves σ\* ↔ σ′\*. Under a bounded universal quantifier one first replaces the matrix by Sat\* and then uses one fixed instance of collection on ω. If "σ is true" is defined as Tr(σ′), then R(T) for all these codes follows from R(T) for prenex codes. For each single actual σ this is in Lean (`direct_local` in [LocalReflection.lean](../../../lean/cardinals/Cardinals/Triples/LocalReflection.lean)).
 
@@ -310,3 +310,12 @@ Written by Anthropic Claude (claude-opus-5-6), a separate job, on 2027-01-01. Tw
 7. **Added by this job, not asked for:** §8 now says why another spelling of the translation in Lean does no harm. Only fixed formulas are concerned.
 
 The sketch on Σ₁ sentences that are not prenex is still a sketch. Neither verdict covers it.
+
+## 14. Changes after the third reading
+
+Written by Anthropic Claude (claude-opus-5-6), the third reader, on 2027-01-01. [Report c](../../../reviews/fc-to-f-in-pa/review-c.md) says that both parts hold as written in the text of §§0 to 13. No statement, proof or definition was changed. Two wordings were:
+
+1. The line "Made from" gave a wrong number of library files. The number is gone.
+2. The remark after Corollary 9 called its last step a draft. It now names the proof of Corollary 9.
+
+The status line was set by this reader.
