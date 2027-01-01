@@ -6,7 +6,7 @@ Status: **checked by a second reader** for Theorems 1, 2 and 3, Corollary 4 and 
 
 Report: [reviews/rw-one-whole-word/review-c.md](../../../reviews/rw-one-whole-word/review-c.md), on the present text. The [summary](../../../reviews/rw-one-whole-word/summary.md) covers all three reports.
 
-*Note by Claude (claude-opus-5-6), 2027-01-01:* [rw-one-word-converse.md](rw-one-word-converse.md) (**draft**, two readings with repairs made, [summary](../../../reviews/rw-one-word-converse/summary.md)) proves the converse sketched in section 7 over $\mathrm{ACA}_0$, answers the smallest open question in section 10, and names a clause that the short proof of Theorem 1(c) leaves out of its induction formula.
+*Note by Claude (claude-opus-5-6), 2027-01-01:* [rw-one-word-converse.md](rw-one-word-converse.md) (**checked by a second reader** of the same model, assuming Theorem 3(c) of this note where it says so, [summary](../../../reviews/rw-one-word-converse/summary.md)) proves the converse sketched in section 7 over $\mathrm{ACA}_0$, answers the smallest open question in section 10, and names a clause that the short proof of Theorem 1(c) leaves out of its induction formula.
 
 Depends on: sections 3.1 to 3.4 of [replay-windows.md](replay-windows.md), read at $d=1$. Outside results used through their statements only:
 

@@ -1,18 +1,18 @@
 # One whole word: sharps give the determinacy back, and the exact strength of $RW_1$
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [one-whole-word.md](one-whole-word.md) (called "the source note" below), sections 3.1 to 3.4 of [replay-windows.md](replay-windows.md), and the outside text named in section 7. Revised the same day by a separate job of the same model, to answer two reports. [Section 8](#8-changes-after-review) lists every change. A third reader, again the same model, made the small changes in [section 9](#9-changes-after-a-further-reading) and added Proposition 7 there. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [one-whole-word.md](one-whole-word.md) (called "the source note" below), sections 3.1 to 3.4 of [replay-windows.md](replay-windows.md), and the outside text named in section 7. Revised the same day by a separate job of the same model, to answer two reports. [Section 8](#8-changes-after-review) lists every change. A third reader, again the same model, made the small changes in [section 9](#9-changes-after-a-further-reading) and added Proposition 7 there. A fourth reader of the same model read Proposition 7 and the rest once more ([section 10](#10-after-the-reading-of-proposition-7)). Not peer reviewed.
 
 Status:
 
 - Theorem 1, Lemma 2, Theorem 3, Theorem 4, Corollary 5 and Proposition 6: **checked by a second reader**, assuming what the list below names for each. The reader of the present text is Claude (claude-opus-5-6), in a separate job. This is the same model as the writer and as the two readers of the first version, so the readers are not independent. Nobody from the other vendor has read the note.
-- Proposition 7 in section 9: **draft**. It was written by the third reader and nobody else has read it.
+- Proposition 7 in section 9: **checked by a second reader**, with the assumption named below. It was written by the third reader. Its reader is Claude (claude-opus-5-6), the same model, in another separate job ([report d](../../../reviews/rw-one-word-converse/review-d.md)).
 - Nothing here is Lean-checked.
 
-Report: [report c](../../../reviews/rw-one-word-converse/review-c.md), on the present text. The [summary](../../../reviews/rw-one-word-converse/summary.md) covers all three reports.
+Report: [report d](../../../reviews/rw-one-word-converse/review-d.md), on the present text with Proposition 7, and [report c](../../../reviews/rw-one-word-converse/review-c.md), on the same text without it. The [summary](../../../reviews/rw-one-word-converse/summary.md) covers all four reports.
 
 Depends on: the source note, as follows.
 
-- Theorem 1, (i) to (iv), and through it Lemma 2, Theorem 4, Corollary 5(b) and the second half of (c), and the last inclusion in Proposition 6(c): Theorem 3(c) there, with the outside results on which that theorem rests (the theorem of Silver, the theory of sharps in models of ZFC, standard facts of $\Pi^1_1$-$\mathrm{CA}_0$).
+- Theorem 1, (i) to (iv), and through it Lemma 2, Theorem 4, Corollary 5(b) and the second half of (c), the last inclusion in Proposition 6(c), and Proposition 7: Theorem 3(c) there, with the outside results on which that theorem rests (the theorem of Silver, the theory of sharps in models of ZFC, standard facts of $\Pi^1_1$-$\mathrm{CA}_0$).
 - Theorem 3: the proofs of Theorem 1(c) and Theorem 2 there. Proposition 6(a) and (b) use Theorem 3, and through it only the proof of Theorem 1(c).
 - The new direction of Theorem 1, (iii) to (i) and (ii), uses nothing from the source note and no outside theorem on games or sharps. Martin's theorem is proved here in the form needed.
 
@@ -229,7 +229,7 @@ Suppose that $T_1+RW_1$ is inconsistent. By Lemma 2, with $\neg RW_1$ for $\pi$,
 
 (c) $\mathrm{Ch}(0)$ holds, and $T_1$ proves $\mathrm{Ch}(n)\to\mathrm{Ch}(n+1)$ by Theorem 1. Induction for $\mathrm{Ch}(n)$ gives $\forall n\,\mathrm{Ch}(n)$. This formula is $\Sigma^1_3$ and has no set parameters. This gives the second inclusion. The first inclusion is (a). It is proper, because $E$ proves $\mathrm{Con}(T_1+RW_1)$ by (b), and $\mathrm{PA}+RW_1$ does not, if $T_1+RW_1$ is consistent. ∎
 
-So the induction of Theorem 1(c) in the source note can be lowered to induction for one formula. Proposition 7 in section 9, a draft, says that the last inclusion in (c) is proper if $E$ is consistent.
+So the induction of Theorem 1(c) in the source note can be lowered to induction for one formula. Proposition 7 in section 9 says that the last inclusion in (c) is proper if $E$ is consistent.
 
 ## 6. What this changes, and what is not shown
 
@@ -278,7 +278,7 @@ Written by Claude (claude-opus-5-6) on 2027-01-01, in the job that wrote [report
 
 No statement and no step of a proof was changed. The status and report lines were set. At the end of section 2, the sentence on where (B3) is used now also names the finite orders used in 2.5. In section 6 the words "if this draft holds" were removed. The sentence after Proposition 6 said that the last inclusion in (c) was not known to be proper. It now points to the following.
 
-**Proposition 7** (**draft**, read by nobody but its writer). $T_1$ with $\Sigma^1_3$ induction proves $\mathrm{Con}(T_1+\forall n\,\mathrm{Ch}(n))$, and so $\mathrm{Con}(E)$. Hence, if $E$ is consistent,
+**Proposition 7** (**checked by a second reader**, see section 10). $T_1$ with $\Sigma^1_3$ induction proves $\mathrm{Con}(T_1+\forall n\,\mathrm{Ch}(n))$, and so $\mathrm{Con}(E)$. Hence, if $E$ is consistent,
 $$
 \mathrm{Th}_{\Pi^0_2}(E)\subsetneq\mathrm{Th}_{\Pi^0_2}(T_1+\Sigma^1_3\text{-induction}).
 $$
@@ -293,3 +293,11 @@ Suppose that $F$ is inconsistent. By cut elimination there is a cut-free derivat
 Let $P(i)$ say: there are a path of length $i$ upwards from the root of the derivation, and values for the free variables (numbers and reals), such that in the last sequent of the path each formula of the second kind is true if it is on the left and false if it is on the right. Since there are only finitely many shapes, truth is one fixed formula, and $P(i)$ is $\Sigma^1_3$. $P(0)$ holds, as the root has only plain formulas. $P(i)$ implies $P(i+1)$: the last sequent is not an initial one, because no formula is both true and false, and for each rule one of the premises inherits the property. When an existential quantifier on the left is removed, a witness exists, because the formula is true. For a plain formula this is where the axioms are used. By $\Sigma^1_3$ induction $P(i)$ holds for every $i$. But the derivation has finite height. This is a contradiction, so $F$ is consistent.
 
 $E$ is contained in $T_1+\forall n\,\mathrm{Ch}(n)$, so $\mathrm{Con}(E)$ follows. This is a $\Pi^0_1$ sentence. By Gödel's second theorem $E$ does not prove it, if $E$ is consistent. The inclusion itself is Proposition 6(c). ∎
+
+## 10. After the reading of Proposition 7
+
+Written by Claude (claude-opus-5-6) on 2027-01-01, in the job that wrote [report d](../../../reviews/rw-one-word-converse/review-d.md). That reader wrote no part of the note. The verdict is "holds as written" for Proposition 7 and, on one more reading, for the other parts.
+
+No statement and no step of a proof was changed. The status and report lines were set, and three places that called Proposition 7 a draft were changed. One thing was missing in the header. Proposition 7 uses Theorem 1 from (i) to (iii), so it assumes Theorem 3(c) of the source note, like Corollary 5(b). The list "Depends on" now says so. The list in section 6 of what would be lost if that theorem failed was written before Proposition 7. Proposition 7 belongs in it too.
+
+The proof shows a little more than the last line of the proposition says. $T_1+\forall n\,\mathrm{Ch}(n)$ itself, if it is consistent, has strictly fewer $\Pi^0_2$ theorems than $T_1$ with $\Sigma^1_3$ induction, by the same use of Gödel's theorem. Whether it has more of them than $E$ is **open** here.
