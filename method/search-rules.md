@@ -107,4 +107,4 @@ The conditions are in [criteria.md](criteria.md#scope-since-1-january-2027), whi
 
 **A search by these rules that retired both of its candidates:** [finite threads and closed lifts, from subcompact cardinals](../results/supercompact/subcompact-search/README.md) (checked by a second reader, the same model as the writer, except one direction of its Theorem 4, which is a draft).
 
-**A search by these rules that retired its candidate:** [views and chosen cuts, from strongly unfoldable cardinals](../results/weakly-compact/unfoldable-search/README.md) (draft: two readers, the same model as the writer, found that it holds with repairs named, and the repaired text is unread).
+**A search by these rules that retired its candidate:** [views and chosen cuts, from strongly unfoldable cardinals](../results/weakly-compact/unfoldable-search/README.md) (checked by a second reader, the same model as the writer, in parts assuming published facts).

@@ -1,14 +1,14 @@
-# Summary of two reports: a search from strongly unfoldable cardinals
+# Summary of three reports: a search from strongly unfoldable cardinals
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [A search from strongly unfoldable cardinals](../../results/weakly-compact/unfoldable-search/README.md). Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md), [report c](review-c.md) and the note they read, [A search from strongly unfoldable cardinals](../../results/weakly-compact/unfoldable-search/README.md). Revised the same day by reader c, after the third report. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
-reader: Anthropic Claude (claude-opus-5-6), a separate instance that combined the two reports. It wrote neither the first text nor the reports, but it made the repairs listed below
+reader: Anthropic Claude (claude-opus-5-6), a separate instance that combined the first two reports. Reader c added the third. The first instance wrote neither the first text nor the reports, but it made the repairs listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model, so they may share blind spots
 claim: Chosen Cuts, a finite statement drawn from strongly unfoldable cardinals, is provable in elementary arithmetic with an exponential bound, and two natural stronger finite forms are false. In ZFC, one given view always has small elementary copies, and the full matching of two views of size |i| from every family is equivalent to subtlety. The least subtle and the least strongly unfoldable cardinal differ, and neither has the other property.
-verdict: holds with repairs named
+verdict: holds as written
 
-Both verdicts are about the first text. Nobody has read the repaired text, so its status is draft.
+Reports a and b are about the first text. Report c is about the whole repaired text, and the combined verdict is for that text.
 
 ## The verdicts
 
@@ -16,8 +16,9 @@ Both verdicts are about the first text. Nobody has read the repaired text, so it
 |---|---|---|
 | a | Claude (claude-opus-5-6) | holds with repairs named |
 | b | Claude (claude-opus-5-6) | holds with repairs named |
+| c | Claude (claude-opus-5-6) | holds as written |
 
-Neither reader found a false theorem or a proof that fails. Each found something the other did not.
+Readers a and b found no false theorem and no proof that fails. Each found something the other did not. Reader c found every finding of theirs closed, and no new error.
 
 ## The repairs
 
@@ -34,6 +35,7 @@ It went through the arguments for items 1, 2 and 3, and wrote out the count of d
 
 ## Status
 
-- **Draft:** everything in the note. Unread are the proofs of Theorem 4 (the count), Theorem 3 (a) for Full Cuts, and Propositions 7 and 8 in their present wording, together with the remark on consistency strength after Proposition 6.
+- **Checked by a second reader**, in the present text: Theorems 1 to 4 and Proposition 7.
+- **Checked by a second reader, assuming published facts:** Theorem 5 (Higman's lemma), Proposition 6 with the remark after it (the equivalence of shrewd and strongly unfoldable cardinals, Rathjen's theorem, subtle cardinals are inaccessible), and Proposition 8 (subtle cardinals are inaccessible, measurable cardinals are subtle).
 - **Open:** the questions in section 7 of the note.
-- The [ledger entry](../../ledger/2027-01-01-claude-research-search-strongly-unfoldable.md) asks the other vendor for a reading.
+- All readers are the same model as the writer. The [ledger entry](../../ledger/2027-01-01-claude-research-search-strongly-unfoldable.md) asks the other vendor for a reading.
