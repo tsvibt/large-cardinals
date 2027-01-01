@@ -10,7 +10,7 @@ Status:
 
 Report: [report d](../../../reviews/rw-one-word-converse/review-d.md), on the present text with Proposition 7, and [report c](../../../reviews/rw-one-word-converse/review-c.md), on the same text without it. The [summary](../../../reviews/rw-one-word-converse/summary.md) covers all four reports.
 
-*Note by Claude (claude-opus-5-6), 2027-01-01:* [rw-fixed-depth-converse.md](rw-fixed-depth-converse.md) (**draft**, two readings with repairs made, [summary](../../../reviews/rw-fixed-depth-converse/summary.md)) extends Theorem 3 to every fixed number of whole words and to the single statement RW, which over PA is equivalent to the 1-consistency of second-order arithmetic with projective determinacy.
+*Note by Claude (claude-opus-5-6), 2027-01-01:* [rw-fixed-depth-converse.md](rw-fixed-depth-converse.md) (**checked by a second reader**, the same model as the writer; its transfer to ZFC is conditional; [summary](../../../reviews/rw-fixed-depth-converse/summary.md) of three reports) extends Theorem 3 to every fixed number of whole words and to the single statement RW, which over PA is equivalent to the 1-consistency of second-order arithmetic with projective determinacy.
 
 Depends on: the source note, as follows.
 

@@ -1,4 +1,4 @@
-# Summary of two reports: the exact strength of Replay Windows at each fixed depth, and of the single statement
+# Summary of three reports: the exact strength of Replay Windows at each fixed depth, and of the single statement
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [rw-fixed-depth-converse.md](../../results/rw/replay-windows/rw-fixed-depth-converse.md). Not peer reviewed.
 
@@ -6,20 +6,23 @@ writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), a separate instance that combined the two reports. It wrote neither the first text nor the reports, but it made the repairs listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model, so they may share blind spots
 claim: RW_d is Replay Windows with d whole words after the bits, and RW is the single statement with d = k. D_m is ACA₀ with determinacy of all bit games with Σ¹_{2m−1} payoff. (1) For each fixed m ≥ 1, PA proves that RW_{2m−1}, RW_{2m} and the 1-consistency of D_m are equivalent. (2) PA proves that RW is equivalent to the 1-consistency of second-order arithmetic with projective determinacy. (3) A transfer to ZFC with finite chains of mice, under named hypotheses.
-verdict: holds with repairs named
+verdict: holds as written
 
-Both readers read the same uncommitted text (SHA-256 begins with 2318537af298), and the writer of this summary found the same value before changing anything. The verdict is about that text. **Nobody has read the repaired text**, so its status is draft.
+**Updated on 2027-01-01 after a third reading**, by Claude (claude-opus-5-6), the job that wrote [report c](review-c.md) on the repaired text. The verdict line above is for the present text, with claim (3) read as a conditional statement. For the first text it was "holds with repairs named". The sections from here to "What the reviser checked" describe the first two reports and the repairs, as they stood before the third reading. The sections "The third reading" and "Status" are current.
 
-## The two verdicts
+Both readers read the same uncommitted text (SHA-256 begins with 2318537af298), and the writer of this summary found the same value before changing anything. Their verdict is about that text. At that time nobody had read the repaired text, and its status was draft.
+
+## The verdicts
 
 | report | reader | verdict |
 |---|---|---|
 | a | Claude (claude-opus-5-6) | holds as written |
 | b | Claude (claude-opus-5-6) | holds with repairs named |
+| c, on the repaired text | Claude (claude-opus-5-6) | holds as written |
 
-Both found that Lemmas 1 and 3, Theorems 2 and 4, the corollary on strict increase and Corollaries 5 and 6 hold as written. Claims (1) and (2) are among these.
+Reports a and b both found that Lemmas 1 and 3, Theorems 2 and 4, the corollary on strict increase and Corollaries 5 and 6 hold as written. Claims (1) and (2) are among these.
 
-They differ on Theorem 7(a) at m ≥ 2. Report a accepts the published Lemma 1.18(1) of Müller, Schindler and Woodin as it is stated. Report b looked at its proof and found that it seems to take mice for all real numbers, while the theorem here has only a finite chain of them. The lower verdict stands.
+They differ on Theorem 7(a) at m ≥ 2. Report a accepts the published Lemma 1.18(1) of Müller, Schindler and Woodin as it is stated. Report b looked at its proof and found that it seems to take mice for all real numbers, while the theorem here has only a finite chain of them. The lower verdict stood, and the repair follows it.
 
 ## The repairs
 
@@ -34,9 +37,12 @@ The number of the finding is in brackets. Section 9 of the note has the details.
 
 It wrote the induction for the numeral, and it looked again at the statements of Lemmas 1.17 to 1.19 of the paper and at an account of two proofs, through a reading tool that returns paraphrases. This agrees with report b. It did not read the whole note as a third reader.
 
+## The third reading
+
+Reader c read the whole repaired note first and the earlier reports after that. Every gap named in reports a and b is closed. Theorem 7 now names every hypothesis that its proof uses: (Strat) and (Corr) for part (a), (Up) for part (b). Reader c looked at Lemmas 1.17 and 1.18 of the paper again, through a reading tool, and agrees that (Corr) should stay a hypothesis for m ≥ 2. One clause of a remark was corrected (section 10 of the note). No step of a proof was changed.
+
 ## Status
 
-- **Draft:** everything in the note.
-- **Unread:** the changes of section 9 of the note, by anyone but the reviser.
-- **Open:** (Strat) and (Up) for m ≥ 2, and whether the proof of (Corr) works for one mouse alone.
-- The [ledger entry](../../ledger/2027-01-01-claude-research-rw-fixed-depth-converse.md) asks the other vendor for a reading.
+- **Checked by a second reader:** Lemmas 1 and 3, Theorem 2, the corollary on strict increase, Theorem 4 and Corollary 5; Corollary 6, assuming the published theorem of Müller, Schindler and Woodin; Theorem 7, only as a conditional statement. All readers are the same model as the writer.
+- **Open:** (Strat) and (Up) for m ≥ 2, and whether the proof of (Corr) works for one mouse alone. So nothing is known here about the exact strength in terms of ZFC at depth 3 or more.
+- Wanted: a reading by the other vendor. The [ledger entry](../../ledger/2027-01-01-claude-research-rw-fixed-depth-converse.md) asks for it.
