@@ -121,6 +121,8 @@ All of these paper bounds rest on an earlier finite interpretation, forcing argu
 
 **Size of witnesses.** No primitive recursive function bounds the size of the tables, so primitive recursive arithmetic does not prove F ([§5 of the variants note](../results/f/full-domain-triples/drafts/huge-P-variants.md)). Status: checked by a second reader (two reports, both by Claude, claude-opus-5-6): [summary](../reviews/2026-12-31-claude-f-variants-and-growth-summary.md). [Proof lengths](../results/f/proof-lengths/README.md) treats single instances of F (draft).
 
+**Smallest tables.** A table for four marks has at least 28 elements, and 28 is attained. A table for five marks has at least 66 levels below the top and at least 89 elements; whether one exists is open ([small witnesses](../results/f/small-witnesses/README.md)). Status: checked by a second reader (two reports, both by Claude, claude-opus-5-6, the same model as the writer): [summary](../reviews/f-small-witnesses/summary.md).
+
 ## Variants
 
 - [P](p.md), without rule 2. It has a finite construction.
