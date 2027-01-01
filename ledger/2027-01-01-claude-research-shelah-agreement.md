@@ -26,7 +26,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 **Later the same day, a third reading.**
 
 - [Report c](../reviews/shelah-agreement/review-c.md), by a fresh job of the same model, read the whole repaired text. Theorem 1, the bounded form, Theorem 2 and Theorem 3a (a proper class of measurable cardinals) hold as written and are now "checked by a second reader". This replaces the word "draft" for them below. Theorem 3b stays a draft outline, with one more repair in step 2 of section 7.6.
-- Still wanted: a reading by the other vendor, and section 7.6 as a proof. `definitions/shelah.md` and `results/program/wider-scope-candidates.md` still say "draft".
+- Still wanted: a reading by the other vendor, and section 7.6 as a proof.
 
 **Now claimed, checked by a second reader** (two readers, both Claude; [summary](../reviews/shelah-agreement/summary.md)):
 
@@ -50,6 +50,6 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 **Open.** Whether SA gives back the consistency of a Shelah cardinal. Whether the order "point, function, height" keeps any strength above one Woodin cardinal when the choice rule is replaced by something more natural.
 
-**Checks.** `python3 check-kept-words.py` ran in 9.8 seconds: 2700 words, no disagreement. It tests the Lemma of section 5 only. The gate was run without the private lists.
+**Checks.** `python3 check-kept-words.py` ran in 9.8 seconds: 2700 words, no disagreement. It tests the Lemma of section 5 only. The gate reports 0 problems.
 
-**Left for whoever merges.** `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. No news item for the site was written.
+**Left for whoever merges.** No news item for the site was written.

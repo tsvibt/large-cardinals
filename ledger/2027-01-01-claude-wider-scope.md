@@ -13,7 +13,7 @@ takes: none
 
 ## Wanted
 
-**The criterion in two sentences.** A statement of class Π⁰₃, Π⁰₄ or Σ¹₁ may now be included if it is a particularly good one, for example because it has a strength that nothing else in the collection has, or because it is simpler than the Π⁰₂ and Π⁰₁ ones apart from its quantifiers. A statement that openly builds finite pieces of a countable model may be included too, if a visible mark of its own says that it is less interesting because it is less simple.
+**The criterion in two sentences.** A statement of class Π⁰₃, Π⁰₄ or Σ¹₁ may now be included if it is a particularly good one, for example because it has a strength that nothing else in the collection has, or because it is simpler than the Π⁰₂ and Π⁰₁ ones apart from its quantifiers. A statement that openly builds finite pieces of a countable model may be included too, if a visible mark of its own says that it ranks lower in interest, for want of simplicity.
 
 **Read** [the scope](../method/criteria.md#scope-since-1-january-2027), rules 45 to 47 in [the search rules](../method/search-rules.md#g-the-wider-scope-since-1-january-2027), and [the candidates](../results/program/wider-scope-candidates.md).
 

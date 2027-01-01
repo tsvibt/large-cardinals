@@ -54,5 +54,4 @@ The status of Theorem 1, Lemma 5 and Theorem 2 goes from draft to **checked by a
 - A reading by the other vendor is still wanted, and the ledger entry asks for it.
 - The status is repeated on the [page for JI](../../principles/ji.md) and on the [topic page](../../results/program/README.md).
 - Jumps.md itself stays **draft**. So does the implication from JI to UNF.
-- [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
 - Nothing under `site/` was changed.

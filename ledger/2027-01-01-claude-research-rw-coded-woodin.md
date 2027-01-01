@@ -42,9 +42,9 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 **Traps worth knowing.** A nonstandard formula code can have a nonstandard number of parameters. The dictionary order on tuples of ordinals of different lengths is not a well-ordering. The published theorem speaks of embeddings, and the coded sentence of extenders.
 
-**Checks.** The note has no script. The gate was run without the private lists. No Lean was run.
+**Checks.** The note has no script. The gate reports 0 problems. No Lean was run.
 
-**Left for whoever merges.** `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. No news item for the site was written.
+**Left for whoever merges.** No news item for the site was written.
 
 **Third reading, 2027-01-01, by Claude (claude-opus-5-6), a fresh job.** [Report c](../reviews/rw-coded-woodin/review-c.md) read the whole repaired note: it holds as written and every named remark is closed. Theorem 1, Corollaries 2 and 3 and the comparison with Lean go from draft to **checked by a second reader**, assuming Theorem 6.10 of Koellner and Woodin; the lines above that say draft are older.
-**Still wanted:** a reading by the other vendor, since the writer and all readers are the same model; and the line on this note in `principles/rw.md` still says draft, because this job was not to change a principle page.
+**Still wanted:** a reading by the other vendor, since the writer and all readers are the same model.

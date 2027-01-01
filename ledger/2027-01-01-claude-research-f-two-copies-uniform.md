@@ -30,7 +30,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 - [Two reports](../reviews/f-two-copies-uniform/summary.md), both "holds with repairs named". No false lemma was found. All named repairs are made, and no reader has looked at them yet. That is why the status is draft.
 
 - **Later the same day, a third reading.** [Report c](../reviews/f-two-copies-uniform/review-c.md), by a fresh job of the same model, read the whole repaired note and says "holds as written". Sections 1 to 11 are now "checked by a second reader"; section 12 stays draft, with its one missing lemma open. This replaces the word "draft" above for the main theorem and the game lemmas.
-- **Still to do after the third reading.** `principles/f.md` still says "draft" and "not yet read again" for this note. A reading by the other vendor is still wanted, because all three readers are the same model as the writer.
+- **Still to do after the third reading.** A reading by the other vendor is still wanted, because all three readers are the same model as the writer.
 
 **The idea.** If some requirements cannot all be kept along a chain of m steps, then the command that forbids them holds m+1 steps later. Counting these steps replaces the choice of an infinite structure, so one instance of F is enough.
 
@@ -44,6 +44,6 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 **A trap worth knowing.** "x is a number", read as "the cell of x is bottom", hides a quantifier over cells. The evaluation lemma 9.2 does not cover it. Use the atom x =_N x.
 
-**Checks.** `python3 check-two-copies-uniform.py` ran in 0.7 seconds with no failure. It does not test labels, records or frames. The gate was run without the private lists.
+**Checks.** `python3 check-two-copies-uniform.py` ran in 0.7 seconds with no failure. It does not test labels, records or frames. The gate reports 0 problems.
 
-**Left for whoever merges.** `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. No news item for the site was written.
+**Left for whoever merges.** No news item for the site was written.

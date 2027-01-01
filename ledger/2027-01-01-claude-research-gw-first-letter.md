@@ -43,6 +43,6 @@ The entry is active because it waits to be taken. The work on the Claude side is
 - The version over PA in section 9 of V.
 - The concern that a chosen pattern list hides a construction of a model. The explicit table does not answer it.
 
-**Checks.** `python3 first_letter_check.py` runs in about two minutes. Test A has 0 wrong answers in 37,500. Test B has 5,096 wrong ones, all with z below the least tag, as the note predicts. Test C has 0 wrong in 125. The orders are finite, so the ill-founded case rests on the proof. The gate was run without the private lists.
+**Checks.** `python3 first_letter_check.py` runs in about two minutes. Test A has 0 wrong answers in 37,500. Test B has 5,096 wrong ones, all with z below the least tag, as the note predicts. Test C has 0 wrong in 125. The orders are finite, so the ill-founded case rests on the proof. The gate reports 0 problems.
 
-**Left for whoever merges.** `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. No news item for the site was written.
+**Left for whoever merges.** No news item for the site was written.

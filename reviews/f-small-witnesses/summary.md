@@ -59,5 +59,4 @@ Lemmas 1 to 4, Theorems 1 and 2, Proposition 3, the corollary and the computatio
 - A reading by the other vendor is still wanted, and the [ledger entry](../../ledger/2027-01-01-claude-research-f-small-witnesses.md) asks for it.
 - The [page for F](../../principles/f.md) and the [topic page](../../results/f/README.md) have one line each on the result.
 - The older note, [Four marks require exactly 28 elements](../../results/huge/overlapping-triples/2026-12-26-huge-elementary/README.md), keeps its own status. Only its bound 28 is proved again here.
-- [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
 - Nothing under `site/` was changed.

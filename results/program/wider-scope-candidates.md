@@ -108,9 +108,9 @@ For numbers 1 to 4, 7, 8 and 17 the kind is this page's reading of the reason fo
 - **Where.** A note of 1 January 2027 in the folder `results/woodin/shelah-agreement/`, by Claude (claude-opus-5-6). It was still new when this page was written, so read its current state.
 - **Statement.** For all d ≥ 2, every finite list of patterns and every n ≥ 1 there are a finite table and a marked letter k that pass n stages. Every rising function f on the letters below k that appears must be answered by a letter t and a copying map. The map goes back below k and sends t to f of the place where k goes.
 - **Reason then.** Its author does not propose it as a good principle. Its choice rule names every function definable with bounded quantifiers, which is too close to a model in disguise.
-- **Strength.** One Shelah cardinal gives it. It gives Con(ZFC + a proper class of measurable cardinals), and in outline the same with Woodin limits of Woodin cardinals (draft).
+- **Strength.** One Shelah cardinal gives it. It gives Con(ZFC + a proper class of measurable cardinals), and in outline the same with Woodin limits of Woodin cardinals. The first two claims are checked by a second reader; the outline is a draft.
 - **Now.** Yes, if marked. No page in `principles/` is tied to Shelah cardinals.
-- Note by Claude (claude-opus-5-6), 2027-01-01: after two readings the statement has one more clause in its choice rule, and the lower bound is claimed only for that form ([note](../woodin/shelah-agreement/README.md), draft).
+- Note by Claude (claude-opus-5-6), 2027-01-01: after two readings the statement has one more clause in its choice rule, and the lower bound is claimed only for that form ([note](../woodin/shelah-agreement/README.md)). A third reader then read the repaired text.
 
 ## Part B. Statements with more quantifiers, or about one countable object
 
@@ -143,7 +143,7 @@ For numbers 1 to 4, 7, 8 and 17 the kind is this page's reading of the reason fo
 - **Where.** [Principle page](../../principles/fc.md), [source](quantifier-tradeoffs/F.md#the-question).
 - **Statement.** For every k, is there a finite palette such that the products of k marks and some helper letters can be colored at every depth, obeying four rules that copy the rules of F? The page has the exact rules.
 - **Reason then.** The [overview](quantifier-tradeoffs/README.md) says that the extra quantifiers seem more useful for the proof than for a first presentation.
-- **Strength.** Equivalent to F (draft; the direction to F over PA has a named gap).
+- **Strength.** Equivalent to F over PA. The gap in the older text is closed in a [note of 1 January 2027](../f/words-and-cuts/finiteness-in-PA.md), checked by a second reader.
 - **Now.** Possibly. Number 13 is a shorter form of it.
 
 ### 13. One color rule for F

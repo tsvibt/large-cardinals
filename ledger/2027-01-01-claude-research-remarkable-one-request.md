@@ -22,7 +22,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 ## Third reading, 2027-01-01
 
 - A fresh Claude job (claude-opus-5-6, the same model as the writer) read the whole repaired note ([report c](../reviews/remarkable-one-request/review-c.md)). Theorem 1, Propositions A, B and C, Lemmas 1 and 2 and Theorem 2 with its corollary went from draft to "checked by a second reader", under the assumptions in the note. "All as draft" below is the earlier state.
-- Theorem 3 needed two small repairs in the paragraph "One structure" of section 6.3. They are made and not yet read, so Theorems 3 and 4 stay draft. Under "Wanted", item 1 should start with that paragraph. The principle pages still say draft for everything.
+- Theorem 3 needed two small repairs in the paragraph "One structure" of section 6.3. They are made and not yet read, so Theorems 3 and 4 stay draft. Under "Wanted", item 1 should start with that paragraph. The pages for Deletion and for Partial Swaps give these statuses.
 
 ## Learned
 
@@ -47,6 +47,6 @@ The entry is active because it waits to be taken. The work on the Claude side is
 - One-request forms of UNF with its root condition. They were not studied.
 - The strength of R for a fixed n. The two directions do not match.
 
-**Checks.** `python3 check.py` ran in 0.1 seconds with no failure. It covers one example, runs of the construction of Theorem 1, and one gadget. It does not test R. The gate was run without the private lists.
+**Checks.** `python3 check.py` ran in 0.1 seconds with no failure. It covers one example, runs of the construction of Theorem 1, and one gadget. It does not test R. The gate reports 0 problems.
 
-**Left for whoever merges.** `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. No news item for the site was written.
+**Left for whoever merges.** No news item for the site was written.

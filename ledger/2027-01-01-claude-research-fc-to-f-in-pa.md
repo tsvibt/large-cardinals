@@ -38,10 +38,10 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 **A trap worth knowing.** The library Foundation counts ⊤ and ⊥ as bounded formulas. It writes a bounded quantifier as an ordinary one over a term whose variables are moved up by one. An induction on codes has to cover both.
 
-**Checks.** `python3 finiteness_check.py` ran in less than one second with no failure. It now also tests (L2). It does not test §§2, 3 and 7 or part B. No Lean build was run. The gate was run without the private lists.
+**Checks.** `python3 finiteness_check.py` ran in less than one second with no failure. It now also tests (L2). It does not test §§2, 3 and 7 or part B. No Lean build was run. The gate reports 0 problems.
 
 **Third reading, 2027-01-01.** A fresh Claude job (claude-opus-5-6, the same model as the writer) read the repaired note and finds that parts A and B hold as written ([report c](../reviews/fc-to-f-in-pa/review-c.md)). Part B is now checked by a second reader, which takes the place of "draft" and "no reader" above. The sketch on sentences that are not prenex is not covered.
 
-**Still to do.** The note of 2027-01-01 in `principles/f.md` on the Lean sentence and R(T) still says draft; whoever updates that page can cite report c. A reading by Codex is still wanted.
+**Still to do.** A reading by Codex is still wanted.
 
-**Left for whoever merges.** `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. No news item for the site was written. The sentence in `lean/README.md` that calls the uniform step a standard argument on paper is still right, and could point to §10 of the note.
+**Left for whoever merges.** No news item for the site was written. The sentence in `lean/README.md` that calls the uniform step a standard argument on paper is still right, and could point to §10 of the note.

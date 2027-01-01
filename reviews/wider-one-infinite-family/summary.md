@@ -59,6 +59,5 @@ This is not a third full reading. I ran the extended script: about 22 seconds, n
 - **Draft:** everything in the note. A reader of the repaired text should look first at Theorem 3 in section 6, and then at the changed parts of section 2.
 - **Open:** whether three first moved numbers, such as 0, 1 and 2, already have strength. Whether the requests (b,b) can be dropped. Whether Deletion or Chain implies ID. Whether ID has a lower bound beyond the one for Deletion.
 - The [ledger entry](../../ledger/2027-01-01-claude-research-wider-one-infinite-family.md) asks the other vendor for a reading.
-- The note has a row on the page of [candidates under the wider scope](../../results/program/wider-scope-candidates.md#notes-written-after-this-page). The page for [Deletion](../../principles/deletion.md) and the [topic page](../../results/unf/README.md) do not mention it yet.
-- [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
+- The note has a row on the page of [candidates under the wider scope](../../results/program/wider-scope-candidates.md#notes-written-after-this-page). The [topic page](../../results/unf/README.md) has a row too. The page for [Deletion](../../principles/deletion.md) does not mention it yet.
 - Nothing under `site/` was changed.

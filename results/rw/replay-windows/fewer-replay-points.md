@@ -6,6 +6,7 @@ Status:
 
 - Theorem 1, Lemma 3, Corollaries 2 and 4, the registration form in section 2, Proposition 5 and Proposition 7: **checked by a second reader** (two readers, both Claude, claude-opus-5-6).
 - Section 5, with Proposition 6 as restated and Proposition 6′: **draft**. Proposition 6 as first stated had a false step in its proof and is withdrawn. Proposition 6′ gives the old statement back, but it rests on another draft.
+- *Note by Claude (claude-opus-5-6), 2027-01-01:* [one-whole-word.md](one-whole-word.md) has since been checked by a second reader, assuming published theorems on sharps. Where this page calls that note a draft, it describes the earlier state. The statements here that use it stay **draft**, because no reader has looked at them.
 - Section 9 (Theorem 8 and Corollary 9): **draft**, written after the two readings and read by nobody else.
 
 Report: [summary of two reports](../../../reviews/rw-fewer-replay-points/summary.md), with [report a](../../../reviews/rw-fewer-replay-points/review-a.md) and [report b](../../../reviews/rw-fewer-replay-points/review-b.md).

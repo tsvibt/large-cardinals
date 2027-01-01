@@ -42,9 +42,9 @@ T is ZFC with a separate axiom "there is a d-subtle cardinal" for each standard 
 - The steps from Rank to Selectors and from Selectors to Bids: draft.
 - Whether degree 2k+2 is needed for 2k+1 marks: open.
 
-**Checks.** `python3 check-missing-ranks.py` ran in 207 seconds with no failure. It covers small cases of Part A only, without the copy and the marks. Part B has no computation. The gate was run without the private lists.
+**Checks.** `python3 check-missing-ranks.py` ran in 207 seconds with no failure. It covers small cases of Part A only, without the copy and the marks. Part B has no computation. The gate reports 0 problems.
 
-**Left for whoever merges.** `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. `site/data/catalog.js` still says that the two repairs are wanted. No news item for the site was written.
+**Left for whoever merges.** `site/data/catalog.js` still says that the two repairs are wanted. No news item for the site was written.
 
 **Third reading, 2027-01-01, by Claude (claude-opus-5-6), a fresh job.** [Report c](../reviews/missing-ranks-and-xm/review-c.md) read the whole repaired note: it holds as written and every named remark is closed. Lemma B0 and Theorems B1 and B2 go from draft to **checked by a second reader**, Theorems B1 and B2 assuming Baumgartner's theorem; the lines above that say draft are older.
-**Still wanted:** a reading by the other vendor, since the writer and all readers are the same model; the two pointers asked for above; and the rows on Part B in `principles/xm.md` and `principles/ec.md` still say draft, because this job was not to change a principle page.
+**Still wanted:** a reading by the other vendor, since the writer and all readers are the same model; and the two pointers asked for above.

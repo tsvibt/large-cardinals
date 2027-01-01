@@ -50,6 +50,6 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 **Open.** Full Shift from a p-subtle cardinal. Full Shift from Closed Shift. Closed Shift from Lemma 5.3. Equivalence of any of these with Σ⁰₁ soundness of T. The variant without fixed points on general boards.
 
-**Checks.** `python3 check-one-shift.py` ran in 9 seconds with no failure. It covers very small boards and tests bookkeeping only. The gate was run without the private lists.
+**Checks.** `python3 check-one-shift.py` ran in 9 seconds with no failure. It covers very small boards and tests bookkeeping only. The gate reports 0 problems.
 
-**Left for whoever merges.** `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. No news item for the site was written.
+**Left for whoever merges.** No news item for the site was written.

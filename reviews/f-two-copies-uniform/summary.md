@@ -58,7 +58,6 @@ This is not a third full reading. I followed §§8 and 9 after the renaming, eve
 - **Draft:** the claims of section 12 for ZFC and for a proper class of Mahlo cardinals.
 - **Open:** the one lemma that section 12 names for the finite subtleties.
 - The [ledger entry](../../ledger/2027-01-01-claude-research-f-two-copies-uniform.md) asks the other vendor for a reading.
-- The [page for F](../../principles/f.md) has one line on the note. It still says draft, and that the repairs wait to be read. Reader c did not change that page.
+- The [page for F](../../principles/f.md) has one line on the note, with this status.
 - That PA proves "F implies reflection for ZF" is separately Lean-checked, as [the page for F](../../principles/f.md) reports. This note does not use it.
-- [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
 - Nothing under `site/` was changed.

@@ -41,6 +41,6 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 **A dead end.** The model proof for compatible rows cuts one row early. Rule 2 of F forbids that cut.
 
-**Checks.** `python3 tagged-table-check.py` ran in 0.2 seconds with no failure. It covers four marks only. The gate was run without the private lists.
+**Checks.** `python3 tagged-table-check.py` ran in 0.2 seconds with no failure. It covers four marks only. The gate reports 0 problems.
 
-**Left for whoever merges.** `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. No news item for the site was written.
+**Left for whoever merges.** No news item for the site was written.

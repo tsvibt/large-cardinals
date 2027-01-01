@@ -44,6 +44,6 @@ The entry is active because it waits to be taken. The work on the Claude side is
 - Whether RW without resumption implies RW over PA. The first open depth is 3.
 - Whether anything is lost if a resumed word must differ from the old one.
 
-**Checks.** `python3 check-fewer-replay-points.py` ran in 24 seconds with no failure. It compares the rules on small boards that read only first bits, and plays the strategy of Theorem 8 on such boards. The gate was run without the private lists.
+**Checks.** `python3 check-fewer-replay-points.py` ran in 24 seconds with no failure. It compares the rules on small boards that read only first bits, and plays the strategy of Theorem 8 on such boards. The gate reports 0 problems.
 
-**Left for whoever merges.** The note links to one-whole-word.md and to `reviews/rw-one-whole-word/`, which belong to another item on this branch. If those are not on the branch yet, the links are dead until they are. `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. No news item for the site was written.
+**Left for whoever merges.** No news item for the site was written.

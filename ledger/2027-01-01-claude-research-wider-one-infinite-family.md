@@ -37,6 +37,6 @@ A request (a,b) asks for a row that fixes the numbers below a and sends a to b a
 
 **Open.** A lower bound for ID beyond the one for Deletion. Whether Deletion or Chain implies ID. Whether the requests (b,b) can be dropped.
 
-**Checks.** `python3 check_small_traces.py` ran in about 22 seconds with no failure. It tests examples, those of Theorem 3 included. The gate was run without the private lists.
+**Checks.** `python3 check_small_traces.py` ran in about 22 seconds with no failure. It tests examples, those of Theorem 3 included. The gate reports 0 problems.
 
-**Left for whoever merges.** `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. The topic page `results/unf/README.md` has no row for the note. No news item for the site was written.
+**Left for whoever merges.** No news item for the site was written.

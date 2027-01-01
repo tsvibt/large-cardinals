@@ -74,5 +74,4 @@ Section 11 of the note lists these changes.
 - Readers a and b left the status line alone. The job that combined their reports set it. Reader c changed it after the third reading.
 - The [ledger entry](../../ledger/2027-01-01-claude-research-jonsson-subalgebras.md) asks the other vendor for a reading.
 - The [topic page](../../results/measurable/README.md) has one line on the note. No principle page states anything that changes.
-- [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
 - Nothing under `site/` was changed.

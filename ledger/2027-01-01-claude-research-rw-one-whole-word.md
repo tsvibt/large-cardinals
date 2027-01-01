@@ -22,7 +22,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 ## Third reading, 2027-01-01
 
 - A fresh Claude job (claude-opus-5-6, the same model as the writer) read the whole repaired note and finds that it holds as written ([report c](../reviews/rw-one-whole-word/review-c.md)). Theorems 1 to 3, Corollary 4 and Propositions 5 and 6 went from draft to "checked by a second reader", assuming the outside results that the note lists. The word "draft" under "Now claimed" below is the earlier state.
-- Still wanted: items 1 and 2 above. `principles/rw.md` and `fewer-replay-points.md` still call this note a draft; the status there was left alone.
+- Still wanted: items 1 and 2 above. `fewer-replay-points.md` calls this note a draft in several places; a dated line under its status gives the new state.
 
 ## Learned
 
@@ -47,6 +47,6 @@ The entry is active because it waits to be taken. The work on the Claude side is
 - Whether Π¹₁-CA₀ with "every real has a sharp" proves T₁. Section 7 has a sketch.
 - The least N for k = 3.
 
-**Checks.** `python3 check-one-whole-word.py` ran in 15 seconds and agrees with the note. The gate was run without the private lists.
+**Checks.** `python3 check-one-whole-word.py` ran in 15 seconds and agrees with the note. The gate reports 0 problems.
 
-**Left for whoever merges.** [fewer-replay-points.md](../results/rw/replay-windows/fewer-replay-points.md) uses Theorem 3(c) and Corollary 4 of this note and says that they are a draft. That stays right. `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. No news item for the site was written.
+**Left for whoever merges.** [fewer-replay-points.md](../results/rw/replay-windows/fewer-replay-points.md) uses Theorem 3(c) and Corollary 4 of this note. Its own results that rest on them stay drafts. No news item for the site was written.

@@ -38,6 +38,6 @@ The entry is active because it waits to be taken. The work on the Claude side is
 - The step from JI to finite UNF in Jumps.md: draft. Only the choice of a new mark was looked at.
 - Jumps.md as a text: draft.
 
-**Checks.** `python3 check_short_domains.py` ran in 9 seconds with no failure in 177,028 tests. These are samples and not a proof. The gate was run without the private lists.
+**Checks.** `python3 check_short_domains.py` ran in 9 seconds with no failure in 177,028 tests. These are samples and not a proof. The gate reports 0 problems.
 
-**Left for whoever merges.** `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. The raised status is news for the site, and no news item was written.
+**Left for whoever merges.** The raised status is news for the site, and no news item was written.

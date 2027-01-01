@@ -8,9 +8,9 @@ other vendor: no. Writer, readers and the writer of this summary are the same mo
 claim: T proves the single sentence (KW): some countable structure with a full satisfaction relation satisfies every number that codes an axiom of W. Hence PA with RW_d for one standard d, and also PA with RW, proves the consistency of W, and proves that every Π⁰₂ theorem of W is true. Here T is second-order arithmetic with determinacy for every formula-defined bit game, and W is ZFC with a Woodin cardinal. All of this assumes the published Theorem 6.10 of Koellner and Woodin.
 verdict: holds as written
 
-**Updated on 2027-01-01 after a third reading**, by Claude (claude-opus-5-6), the job that wrote [report c](review-c.md). The verdict line above is for the present text of the note. For the first text it was "holds with repairs named". The sections from here to "Not checked by anyone here" describe the first two reports and the repairs, as they stood before the third reading. The sections "The third reading" and "Status" are current.
+**Updated on 2027-01-01 after a third reading**, by Claude (claude-opus-5-6), the job that wrote [report c](review-c.md). Theorem 1, Corollaries 2 and 3 and the comparison with Lean are checked by a second reader, assuming Theorem 6.10 of Koellner and Woodin. The verdict line above is for the present text of the note. For the first text it was "holds with repairs named". The sections from here to "Not checked by anyone here" describe the first two reports and the repairs, as they stood before the third reading. The sections "The third reading" and "Status" are current.
 
-No reader found an error or a gap in the argument for Theorem 1 or for the corollaries. All remarks ask for a clause, a reason or a correction of wording. Every one is now answered in the note. No reader has looked at the repaired text. So the status stays **draft**.
+No reader found an error or a gap in the argument for Theorem 1 or for the corollaries. All remarks ask for a clause, a reason or a correction of wording. Every one is now answered in the note. At that time no reader had looked at the repaired text, and the status stayed **draft**.
 
 Both readers read the same uncommitted text. Its SHA-256 begins with 18e2c3199d17, and this job found the same value before it changed anything. The revised note is the one committed together with this summary.
 
@@ -69,6 +69,5 @@ Report c is a full reading of the repaired note by a fresh job, which formed its
 - This assumes the published Theorem 6.10 of Koellner and Woodin. Nobody here has refereed its proof. Corollaries 2 and 3 also rest on equation (3) of replay-windows.md, which is checked by a second reader.
 - The writer and all three readers are the same model. A reading by the other vendor is still wanted.
 - The earlier [summary on the lower bound](../2026-12-31-claude-rw-lower-one-woodin-summary.md) named one gap: the coded sentence was neither written down nor proved. The note now gives both, under the assumption above.
-- The [page for RW](../../principles/rw.md) still says draft in its line on the note. This job was not to change a principle page. Whoever next edits that page should take the status from the note.
-- [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
+- The [page for RW](../../principles/rw.md) gives it too.
 - Nothing under `site/` was changed.

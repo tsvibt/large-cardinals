@@ -62,6 +62,5 @@ Set by the third reader.
 - **Draft, outline only:** Theorem 3b. The sentences of the note that deny a proof from Woodin cardinals rest on it.
 - **Open:** Theorem 3a without clause 2(b), and whether SA gives back the consistency of a Shelah cardinal.
 - A reading by the other vendor is wanted, and the [ledger entry](../../ledger/2027-01-01-claude-research-shelah-agreement.md) asks for it.
-- The [topic page](../../results/woodin/README.md) has the new status. The [definition page](../../definitions/shelah.md) and the [list of candidates](../../results/program/wider-scope-candidates.md) still say draft. They are left for a job that works on those pages.
-- [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
+- The [topic page](../../results/woodin/README.md), the [definition page](../../definitions/shelah.md) and the [list of candidates](../../results/program/wider-scope-candidates.md) give this status.
 - Nothing under `site/` was changed.

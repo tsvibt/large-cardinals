@@ -39,6 +39,6 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 **A dead end.** The six steps alone give nothing beyond 66, since simple level actions meet each of them with equality. The row B₂ cannot make the list of steps longer, because it sends X(c) to the top.
 
-**Checks.** `python3 search.py` ran in 10 seconds and 55 MB with no failure. After the reports it got a test of left distributivity on all triples, and a full list of the subalgebras of A_3, A_4 and A_5. The gate was run without the private lists.
+**Checks.** `python3 search.py` ran in 10 seconds and 55 MB with no failure. After the reports it got a test of left distributivity on all triples, and a full list of the subalgebras of A_3, A_4 and A_5. The gate reports 0 problems.
 
-**Left for whoever merges.** `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. No news item for the site was written.
+**Left for whoever merges.** No news item for the site was written.

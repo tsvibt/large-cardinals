@@ -60,5 +60,4 @@ Lemmas 0 to 4, Theorem 1, Theorem 2 and the corollary on least elements go from 
 - The readers left the status line alone. This job set it on the strength of their reports.
 - A reading by the other vendor is still wanted, and the [ledger entry](../../ledger/2027-01-01-claude-research-gw-first-letter.md) asks for it.
 - The [page for GW](../../principles/gw.md#review-notes) has one line on the result.
-- [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
 - Nothing under `site/` was changed.

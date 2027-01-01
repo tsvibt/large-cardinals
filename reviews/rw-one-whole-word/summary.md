@@ -8,9 +8,9 @@ other vendor: no. Writer, readers and the writer of this summary are the same mo
 claim: RW_1 is Replay Windows with one whole word after the bits. T_1 is ACA_0 with determinacy of all bit games with Σ¹₁ payoff. (1) ZFC with "every real has a sharp" proves RW_1, and already one coded ω-model of T_1 suffices. (2) PA with RW_1 proves every Π⁰₂ theorem of T_1. (3) T_1 proves that every real has a sharp. So PA with RW_1 proves Con(ZFC + "0^(#n) exists") for each standard n. (4) The least N is 2 for k = 1 and 4 for k = 2, for every d. (5) T_1 proves Π¹₂ comprehension.
 verdict: holds as written
 
-**Updated on 2027-01-01 after a third reading**, by Claude (claude-opus-5-6), the job that wrote [report c](review-c.md). The verdict line above is for the present text of the note. For the first text it was "holds with repairs named". The sections from here to "Not checked by anyone here" describe the first two reports and the repairs, as they stood before the third reading. The sections "The third reading" and "Status" are current.
+**Updated on 2027-01-01 after a third reading**, by Claude (claude-opus-5-6), the job that wrote [report c](review-c.md). Theorems 1 to 3, Corollary 4 and Propositions 5 and 6 are checked by a second reader, assuming the outside results named under "Status". The verdict line above is for the present text of the note. For the first text it was "holds with repairs named". The sections from here to "Not checked by anyone here" describe the first two reports and the repairs, as they stood before the third reading. The sections "The third reading" and "Status" are current.
 
-No reader found a false theorem or a proof step that fails. Both found the same flaw of order in Lemma B. Every finding is now answered in the note, one of them only in part (item 5). No reader has looked at the repaired text. So the status stays **draft**.
+No reader found a false theorem or a proof step that fails. Both found the same flaw of order in Lemma B. Every finding is now answered in the note, one of them only in part (item 5). At that time no reader had looked at the repaired text, and the status stayed **draft**.
 
 Both readers read the same uncommitted text. Its SHA-256 begins with 8c57c70aed04, and this job found the same value before it changed anything. The revised note is the one committed together with this summary.
 
@@ -69,7 +69,6 @@ Report c is a full reading of the repaired note by a fresh job, which formed its
 - This assumes Martin's theorem for Theorem 1(b) and the last sentence of Corollary 4. It assumes Silver's theorem and the theory of sharps for Theorem 3(c), Corollary 4 for n ≥ 1, and Proposition 6. It assumes the standard facts of Π¹₁-CA₀ in section 5.1 for Theorem 3(b) and all that uses it. Nobody here has checked these.
 - The writer and all three readers are the same model. A reading by the other vendor is still wanted, and the [ledger entry](../../ledger/2027-01-01-claude-research-rw-one-whole-word.md) asks for it.
 - **Open:** whether PA with RW₁ and T₁ have the same Π⁰₂ theorems, and the least N at k = 3, which is at least 13.
-- The [topic page](../../results/rw/README.md) and the dated note in the [assessment](../../results/rw/replay-windows/research-status.md) now give the new status. The [page for RW](../../principles/rw.md) still says draft. This job was not to change a principle page. Whoever next edits that page should take the status from the note.
-- [fewer-replay-points.md](../../results/rw/replay-windows/fewer-replay-points.md) still calls this note a draft in the places where it uses it. That is for its own writer or reader to change.
-- [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
+- The [topic page](../../results/rw/README.md) and the dated note in the [assessment](../../results/rw/replay-windows/research-status.md) now give the new status. The [page for RW](../../principles/rw.md) gives it too.
+- [fewer-replay-points.md](../../results/rw/replay-windows/fewer-replay-points.md) calls this note a draft in the places where it uses it. A dated line under its status gives the present state.
 - Nothing under `site/` was changed.

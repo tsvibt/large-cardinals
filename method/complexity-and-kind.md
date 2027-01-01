@@ -22,7 +22,7 @@ The class belongs to the wording. A statement may be equivalent to a simpler one
 **The kind** is one of two.
 
 - A **combinatorial statement** asks about finite objects such as tables, trees, games or colorings (for JI: one countable system) for their own sake.
-- A **model-fragment construction** mainly asks for, or encodes, pieces of a model of some theory. These words are the project's mark for a principle that is of less interest because it is less simple.
+- A **model-fragment construction** mainly asks for, or encodes, pieces of a model of some theory. These words are the project's mark for a principle that ranks lower in interest, for want of simplicity.
 
 The line between the two is a judgement. For example, [Greedy words](../principles/gw.md#known-problems-refutations-retractions) is listed as combinatorial, although its own notes say that it may be a model construction in disguise.
 
@@ -46,7 +46,7 @@ Two of the 72 are model-fragment constructions: **BM** and **ZM**. The other 70 
 | code | principle | class as written | proved or claimed lower class | kind | reason or source |
 |---|---|---|---|---|---|
 | F | [Full-domain triples](../principles/f.md) | Π⁰₂ | — | combinatorial statement | Cited: [f.md](../principles/f.md), [full-domain-triples/README.md](../results/f/full-domain-triples/README.md#the-finite-question). |
-| FC | [Expression colors](../principles/fc.md) | Π⁰₃ | Π⁰₂ over PA | combinatorial statement | The lower class comes from the draft equivalence with F, whose proof has a gap about the base theory PA. Cited: [fc.md](../principles/fc.md), [F.md](../results/program/quantifier-tradeoffs/F.md#the-question). Lower class: [F.md](../results/program/quantifier-tradeoffs/F.md), [fc.md](../principles/fc.md), [f.md](../principles/f.md). |
+| FC | [Expression colors](../principles/fc.md) | Π⁰₃ | Π⁰₂ over PA | combinatorial statement | The lower class comes from the equivalence with F. The older proof had a gap about the base theory PA; [a later proof](../results/f/words-and-cuts/finiteness-in-PA.md) stays inside PA and is checked by a second reader. Cited: [fc.md](../principles/fc.md), [F.md](../results/program/quantifier-tradeoffs/F.md#the-question). Lower class: [F.md](../results/program/quantifier-tradeoffs/F.md), [fc.md](../principles/fc.md), [f.md](../principles/f.md). |
 | PF | [Partial functions](../principles/pf.md) | Π⁰₂ | — | combinatorial statement | Cited: [partial-functions/README.md](../results/f/partial-functions/README.md#scope-and-context). |
 | Q | [Marked quadruples](../principles/q.md) | Π⁰₂ | — | combinatorial statement | Cited: [huge-P-variants.md](../results/f/full-domain-triples/drafts/huge-P-variants.md#1-the-questions), [Statements.lean](../lean/cardinals/Cardinals/Triples/Statements.lean). |
 | P | [Bare triples](../principles/p.md) | Π⁰₂ | — | combinatorial statement | Cited: [p.md](../principles/p.md), [2026-12-26-fixed-huge-candidates/README.md](../results/huge/overlapping-triples/2026-12-26-fixed-huge-candidates/README.md#1-the-question-on-its-own). |

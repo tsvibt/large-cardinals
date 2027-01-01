@@ -55,6 +55,5 @@ This is not a third full reading. I read the note once from start to end and com
 - **Part B, Lemma B0 and Theorems B1 and B2: checked by a second reader**, Theorems B1 and B2 assuming Baumgartner's theorem. Report c read the whole argument in its present text, and its job wrote no part of it. Its two small remarks are answered in the note, under "Changes after the third reading". They change no step.
 - The writer and all three readers are the same model. A reading by the other vendor is still wanted.
 - The job of the first summary set the status of Part A. The job of report c set that of Part B.
-- The statuses are repeated on the pages for [Crossed Matchings](../../principles/xm.md) and for [Exact and Cover](../../principles/ec.md). Those pages still call Part B a draft, because the job of report c was not to change a principle page. The header of the note is the reference. The older source notes stay draft.
-- [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
+- The statuses are repeated on the pages for [Crossed Matchings](../../principles/xm.md) and for [Exact and Cover](../../principles/ec.md). The header of the note is the reference. The older source notes stay draft.
 - Nothing under `site/` was changed.

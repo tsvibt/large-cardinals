@@ -66,6 +66,5 @@ Set by the third reader.
 - **Draft:** the remarks in §6 that use the walk criterion or the marks-only form, and the accounts of failed repairs there.
 - **Open:** whether V_r implies F, for any r ≥ 1. Also whether the test i ≤ x(b − 1) is as easy as P.
 - The [ledger entry](../../ledger/2027-01-01-claude-research-f-partial-domain.md) asks the other vendor for a reading.
-- The [page for F](../../principles/f.md) and the [topic page](../../results/f/README.md) have one line each on the note. The topic page has the new status. The page for F still says draft, because this job was not to raise a status on a page of a principle.
-- [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
+- The [page for F](../../principles/f.md) and the [topic page](../../results/f/README.md) have one line each on the note. Both give this status.
 - Nothing under `site/` was changed.

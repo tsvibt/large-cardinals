@@ -25,7 +25,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 **Now claimed.** All of it is draft. [Two reports](../reviews/f-partial-domain/summary.md) say "holds with repairs named" and found no false step in Theorems 1 to 6. The repairs are made and not yet read again.
 
 - **Later the same day, a third reading.** [Report c](../reviews/f-partial-domain/review-c.md), by a fresh job of the same model, read the whole repaired note and says "holds as written". Theorems 1 to 6 and Propositions 7 and 8 are now "checked by a second reader", Theorem 2 assuming the block construction, a draft. This replaces the word "draft" above for them. Two remarks were made exact (§11 of the note).
-- **Still to do after the third reading.** `principles/f.md` still says "draft" for this note. A reading by the other vendor is still wanted, because all three readers are the same model as the writer.
+- **Still to do after the third reading.** A reading by the other vendor is still wanted, because all three readers are the same model as the writer.
 
 The claims:
 
@@ -47,6 +47,6 @@ The claims:
 
 **A slip worth knowing.** "Equivalent to P over PA" does not mean "as easy as P". The first text of the note mixed the two.
 
-**Checks.** `python3 check.py` in the folder of the note ran in 3.5 seconds with no failure. The gate was run without the private lists.
+**Checks.** `python3 check.py` in the folder of the note ran in 3.5 seconds with no failure. The gate reports 0 problems.
 
-**Left for whoever merges.** `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. No news item for the site was written.
+**Left for whoever merges.** No news item for the site was written.

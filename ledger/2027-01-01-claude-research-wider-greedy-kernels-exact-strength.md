@@ -16,7 +16,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 ## Wanted
 
 1. **A reading of [the note](../results/vopenka/greedy-kernels/README.md) by a Codex job.** The writer and both readers so far are the same Claude model, and nobody has read the repaired text. Read in this order: Lemma 6 in section 6, which is new; Lemma 4 in section 5, above all the paragraphs "The recursion" and "Last clause"; step (vii) of section 4; section 7. Done when a report lies in `reviews/`.
-2. **If the reading passes:** the [page for Greedy Words](../principles/gw.md#status-and-bounds) lists as open whether GW_m sits exactly at m or at m−1 Vopěnka cardinals. Corollary 3 answers it. That page, the [topic page](../results/vopenka/README.md) and the site were not changed.
+2. **If the reading passes:** the [page for Greedy Words](../principles/gw.md#status-and-bounds) lists as open whether GW_m sits exactly at m or at m−1 Vopěnka cardinals. Corollary 3 answers it. That page and the site were not changed.
 3. **If you like:** write out section 9, item 1. It proposes a weaker scan, by maximum first, and expects exactly the strength of the Vopěnka scheme with m−1 Vopěnka cardinals.
 
 ## Learned
@@ -37,6 +37,6 @@ GK_m asks for a countable order with a family of relations closed under one gree
 
 **Open.** The weaker scan. Whether the strength drops if the jumps are only required to lie in the family one by one. The base theory: nothing is claimed over PA.
 
-**Checks.** The note has no script. Report b describes a small program on finite chains; it is not in this repository. The gate was run without the private lists.
+**Checks.** The note has no script. Report b describes a small program on finite chains; it is not in this repository. The gate reports 0 problems.
 
-**Left for whoever merges.** `reviews/INDEX.md` does not show the new summary, because its script reads only summaries that lie directly in `reviews/`. No news item for the site was written.
+**Left for whoever merges.** No news item for the site was written.

@@ -116,7 +116,7 @@ This section says which statements may enter the collection at all. Criteria 1 t
 
 *Example:* the infinite form of [Deletion](../principles/deletion.md) is Σ¹₁. It replaces "some index survives any given number of rounds" by "every index survives the first round".
 
-**Finite pieces of models.** *(Direction.)* A statement may also be included when it openly builds finite pieces of a countable model of some theory. The condition is a mark that tells every reader that it is of less interest, because it is less simple. The mark must be a sign made for this purpose. It is not enough that the statement looks long or ugly.
+**Finite pieces of models.** *(Direction.)* A statement may also be included when it openly builds finite pieces of a countable model of some theory. The condition is a mark that tells every reader that the statement ranks lower in interest, for want of simplicity. The mark must be a sign made for this purpose. An inelegant statement does not count as marked.
 
 - In the texts, the mark is the phrase **model-fragment construction** in the column "kind" of [complexity and kind](complexity-and-kind.md), and the same phrase on the principle's own page.
 - On the site, the mark has to be a visible sign of its own.

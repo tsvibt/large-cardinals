@@ -62,5 +62,4 @@ This is not a third full reading. I followed Theorem 1 with the new inner induct
 - The readers left the status line alone. This job set it on the strength of their reports.
 - A reading by the other vendor is still wanted, and the [ledger entry](../../ledger/2027-01-01-claude-research-rw-fewer-replay-points.md) asks for it.
 - The [page for RW](../../principles/rw.md), the [topic page](../../results/rw/README.md) and the [assessment](../../results/rw/replay-windows/research-status.md) have one line each on the result.
-- [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
 - Nothing under `site/` was changed.

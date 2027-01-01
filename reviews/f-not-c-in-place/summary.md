@@ -54,5 +54,4 @@ Lemmas 1 to 4, Theorem 5, the main claim and Proposition 6 go from draft to **ch
 - Whether the unbounded F implies the unbounded C is **open**.
 - A reading by the other vendor is still wanted, and the [ledger entry](../../ledger/2027-01-01-claude-research-f-not-c-in-place.md) asks for it.
 - The [page for F](../../principles/f.md) has one line on the result.
-- [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
 - Nothing under `site/` was changed.

@@ -56,7 +56,7 @@ This is not a third full reading. I followed §§2 to 7 once and found no fault.
 - **Part A** stays **checked by a second reader**. Reader c read its present text, with the added reason for (C1).
 - **Part B** goes from draft to **checked by a second reader**. This takes the place of the line on part B in the next section. The sketch at the end of §10 is not covered. The remark after Corollary 9 also rests on two Lean theorems, with the status reported by the source.
 - All three readers are the same model as the writer. A reading by the other vendor is still wanted.
-- The [page for F](../../principles/f.md) still calls the step between the Lean sentence and R(T) a draft. Reader c left the principle pages alone.
+- The [page for F](../../principles/f.md) gives this status.
 
 ## Status before the third reading
 
@@ -66,5 +66,4 @@ This is not a third full reading. I followed §§2 to 7 once and found no fault.
 - The older texts, [F as a coloring of expressions](../../results/program/quantifier-tradeoffs/F.md) and [Terms, section 1](../../results/f/words-and-cuts/Terms.md), keep their status draft. Their sentence about ACA₀ is not repaired there. The [ledger entry](../../ledger/2027-01-01-claude-research-fc-to-f-in-pa.md) asks for a pointer.
 - The bounds for FC taken from F keep their status. The lower bound rests on drafts about F.
 - The status is repeated on the pages for [FC](../../principles/fc.md) and [F](../../principles/f.md), in the [list of principles](../../principles/README.md) and on the [topic page](../../results/f/README.md).
-- [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
 - Nothing under `site/` was changed. Its data still calls the older text a draft, which is right for that text.
