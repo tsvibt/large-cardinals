@@ -2,7 +2,8 @@
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from the notes named under "Depends on". Not peer reviewed.
 
-Status: draft. Two readers found no error in the theorems and named repairs ([summary](../../../reviews/wider-one-infinite-family/summary.md)). The repairs are made and not yet read again. Theorem 3 is new since the readings. The bounds that are taken from other notes keep the status given in section 3.
+Status: checked by a second reader, for Proposition 1, Lemmas 1 to 3, Theorems 1 to 3, both corollaries, and the two arrows and "What ID cannot imply" in section 2. The bounds that are taken from other notes keep the status given in section 3. The reader and all earlier readers are the same model as the writer (Claude, claude-opus-5-6).
+Report: [review-c.md](../../../reviews/wider-one-infinite-family/review-c.md), on the repaired text, after [two earlier reports](../../../reviews/wider-one-infinite-family/summary.md) that named repairs.
 
 Depends on: [the finite question and its reductions](../increasing-lists/README.md), [the upper bound](../increasing-lists/upper.md), [the lower bound for Deletion](../../supercompact/increasing-lists-lower-bound/README.md). Theorems 1 to 3, the corollaries and Lemmas 1 to 3 below use nothing outside this page.
 
@@ -40,7 +41,7 @@ For every natural number $y$ let $S_y$ be a subset of $\{0,\ldots,y-1\}$. **Row 
 
 The rank of a node is the least ordinal larger than the ranks of its immediate successors. If an infinite branch passes through a node, the node has no ordinal rank. We then count its rank as at least $\alpha$ for every ordinal $\alpha$.
 
-**Proposition 1 (draft).** In ZFC the following are equivalent: (1) ID; (2) $\mathcal T$ has an infinite branch; (3) the root of $\mathcal T$ has rank at least $\alpha$, for every countable ordinal $\alpha$; (4) the same for every computable ordinal $\alpha$.
+**Proposition 1 (checked by a second reader).** In ZFC the following are equivalent: (1) ID; (2) $\mathcal T$ has an infinite branch; (3) the root of $\mathcal T$ has rank at least $\alpha$, for every countable ordinal $\alpha$; (4) the same for every computable ordinal $\alpha$.
 
 *Proof.* (1)⇒(2): a family has only finitely many requests up to a given number. So each initial part can be followed by a longer one that answers them. (2)⇒(1): take the union. (2)⇒(3): this is the convention just made. (3)⇒(4) is trivial.
 
@@ -68,7 +69,7 @@ The first argument covers every large cardinal notion that implies inaccessibili
 | bound | base theory | status |
 |---|---|---|
 | One Vopěnka cardinal gives ID | ZFC | draft, [upper.md](../increasing-lists/upper.md). Two readers (Claude, claude-opus-5-6) accept this argument as written. Their verdict covers a second argument too, which needs a repair ([summary](../../../reviews/2026-12-31-claude-deletion-ji-upper-vopenka-summary.md)) |
-| ID implies Deletion, and Deletion implies [UNF](../../../principles/unf.md) | RCA₀ for the first arrow (section 2), PA for the second | draft, [reductions](../increasing-lists/README.md#how-deletion-produces-unique-normal-forms) |
+| ID implies Deletion, and Deletion implies [UNF](../../../principles/unf.md) | RCA₀ for the first arrow (section 2), PA for the second | first arrow: checked by a second reader, in section 2. Second arrow: draft, [reductions](../increasing-lists/README.md#how-deletion-produces-unique-normal-forms) |
 | ACA₀ with ID proves every $\Pi^0_2$ sentence that the theory $T$ proves, in the uniform sense | ACA₀ | follows from the row above and the [bound for Deletion](../../supercompact/increasing-lists-lower-bound/README.md), which is checked by a second reader, assuming earlier drafts |
 
 $T$ contains ZFC and, for each standard $d$, the axiom "there are at least $d$ supercompact cardinals". It also contains a scheme of embeddings between ranks, described in the cited note.
@@ -102,7 +103,7 @@ If $y$ is not kept, its new row fixes every $x<d'_y$, and for such arguments all
 
 ## 5. The requests that cost nothing
 
-**Theorem 1 (draft).** There is a primitive recursive family $(S_y)$ with the row law in which all requests $(0,b)$, $(1,b)$ and $(b,b)$ with $b\ge1$ are answered. This is provable in RCA₀.
+**Theorem 1 (checked by a second reader).** There is a primitive recursive family $(S_y)$ with the row law in which all requests $(0,b)$, $(1,b)$ and $(b,b)$ with $b\ge1$ are answered. This is provable in RCA₀.
 
 *Proof.* Start with $S_0=\varnothing$, $S_1=\{0\}$. Suppose a table through $N$ is given, and $1\le b\le N$. Put $M=N+1$. For each of the three kinds of request we add finitely many rows after row $N$. No old row changes, and the last new row answers the request. Treating $b=1,2,3,\ldots$ in turn, with all requests for each $b$, gives the family. The table always grows, so $b\le N$ holds when $b$ is treated.
 
@@ -158,13 +159,13 @@ The number of new rows is at most $b+1$ in the first two cases and at most $bM+1
 
 For $m\ge0$ let **ID$_{\ge m}$** be ID with the supply asked only for $m\le a\le b$, $b>m$.
 
-**Theorem 2 (draft).** For every $m$, RCA₀ proves that ID and ID$_{\ge m}$ are equivalent.
+**Theorem 2 (checked by a second reader).** For every $m$, RCA₀ proves that ID and ID$_{\ge m}$ are equivalent.
 
 *Proof.* ID implies ID$_{\ge m}$ trivially. Conversely apply Lemma 3 to a family for ID$_{\ge m}$. The requests $(a+m,b+m)$ with $0\le a\le b$, $b\ge1$ become all requests of ID. $\square$
 
 With $m=2$ this complements Theorem 1. The requests with $a\in\{0,1\}$ are free. The others suffice, and they give back those with $a\in\{0,1\}$, in another family.
 
-**Corollary (draft).** For each fixed $m$ there is a primitive recursive family with the row law that answers all requests with $a\in\{m,m+1\}$ and all those with $a=b$. RCA₀ proves this.
+**Corollary (checked by a second reader).** For each fixed $m$ there is a primitive recursive family with the row law that answers all requests with $a\in\{m,m+1\}$ and all those with $a=b$. RCA₀ proves this.
 
 *Proof.* Put $m$ inactive rows before the family of Theorem 1: $S^*_y=[0,y)$ for $y<m$ and $S^*_{m+y}=[0,m)\cup(m+S_y)$. This is the same kind of copy as in the request $(0,b)$ above, and the law is checked in the same way. Requests with $b\le m$ and $a\in\{m,m+1\}$ occur only for $a=b=m$. $\square$
 
@@ -172,9 +173,9 @@ With $m=2$ this complements Theorem 1. The requests with $a\in\{0,1\}$ are free.
 
 The first version of this note treated only neighbors $m,m+1$. Both readers asked about the other pairs. The next theorem settles them. For $k=1$ it is Theorem 1 again, with a second proof.
 
-**Theorem 3 (draft, added after the two readings).** For every $k\ge1$ there is a primitive recursive family with the row law that answers all requests $(0,b)$, $(k,b)$ and $(b,b)$ with $b\ge1$ (for the second kind, $b\ge k$). RCA₀ proves this.
+**Theorem 3 (checked by a second reader; added after the first two readings).** For every $k\ge1$ there is a primitive recursive family with the row law that answers all requests $(0,b)$, $(k,b)$ and $(b,b)$ with $b\ge1$ (for the second kind, $b\ge k$). RCA₀ proves this.
 
-**Corollary (draft, added after the two readings).** Let $m<n$. Then there is a primitive recursive family with the row law that answers all requests with $a\in\{m,n\}$ and all those with $a=b$. RCA₀ proves this.
+**Corollary (checked by a second reader; added after the first two readings).** Let $m<n$. Then there is a primitive recursive family with the row law that answers all requests with $a\in\{m,n\}$ and all those with $a=b$. RCA₀ proves this.
 
 *Proof of the corollary.* Take the family of Theorem 3 for $k=n-m$ and put $m$ inactive rows before it, as in the last proof. $\square$
 
@@ -265,7 +266,7 @@ My recommendation is to include ID, on a page of its own or as a named form on t
 - Whether Deletion or UNF implies ID, and whether Chain implies ID.
 - Whether ID has any lower bound beyond the one for Deletion. In particular nothing is shown at an extendible cardinal.
 - Whether some computable family satisfies ID. The family of Theorem 1 is computable, so the partial supply gives no information here.
-- Whether the requests with $a\in\{0,1,2\}$ can be met by a construction that RCA₀ verifies, or already have strength. The same question is open for every fixed finite set of three or more first moved numbers. Sets of one or two are settled by the corollary of Theorem 3, which is not yet read. This is the most useful next step, because an answer would show whether an unbounded range of first moved numbers is needed for the strength.
+- Whether the requests with $a\in\{0,1,2\}$ can be met by a construction that RCA₀ verifies, or already have strength. The same question is open for every fixed finite set of three or more first moved numbers. Sets of one or two are settled by the corollary of Theorem 3. This is the most useful next step, because an answer would show whether an unbounded range of first moved numbers is needed for the strength.
 - Whether the requests $(b,b)$ can be dropped from ID. The [reduction to UNF](../increasing-lists/README.md#how-deletion-produces-unique-normal-forms) does not use them.
 - The upper bound was not proved again here.
 
@@ -283,3 +284,12 @@ Two readers read the first version on 2027-01-01: [report a](../../../reviews/wi
 8. **The script** (a6, b6). It called Lemma 3 "Lemma 2". Corrected. Section 7 now says that the sample skips rows with more than 400 members. The test of Theorem 3 is new.
 
 The statements and proofs of Lemmas 1 to 3 and of Theorems 1 and 2 are unchanged. The first corollary only has the new wording of item 7.
+
+## 11. Changes after a further reading
+
+Written by Claude (claude-opus-5-6) on 2027-01-01, in the job that wrote [report c](../../../reviews/wider-one-infinite-family/review-c.md). That job wrote no earlier part of this note. It read the whole note in its repaired form and found that it holds as written. It is the same model as the writer and the first two readers.
+
+1. **Status.** The status line and the labels of the numbered results now say "checked by a second reader". In section 3 the first arrow of the second row says the same. Section 9 no longer calls the corollary of Theorem 3 unread. The sentence in section 10 that nobody has read the changes describes the time before this reading.
+2. **One sentence for all $m$ and $k$.** The theorems fix $m$ or $k$ before they speak of RCA₀. The proofs give a little more. RCA₀ proves the single sentence "for every $m$, ID and ID$_{\ge m}$ are equivalent", because Lemma 3 computes the new family from the old one and $m$ together. It also proves the single sentence "for every $k\ge1$ there is a family as in Theorem 3", because the construction is primitive recursive in $k$ as well. The same holds for the corollaries.
+
+No statement and no proof was changed.
