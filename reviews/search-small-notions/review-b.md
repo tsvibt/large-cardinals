@@ -1,6 +1,6 @@
 # Report: Two Ramsey lengths, a countable statement for weakly compact cardinals, and its exact strength (reader b)
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [the note](../../results/weakly-compact/ramsey-lengths/README.md). The note was not yet committed when I read it. The worktree was at commit 194511bebf6a, and the SHA-256 of the file begins 45de02ec5150. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [the note](../../results/weakly-compact/ramsey-lengths/README.md). The note was not yet committed when I read it. The repository was at commit 194511bebf6a, and the SHA-256 of the file begins 45de02ec5150. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), a separate job that took no part in the writing and had not seen the other report

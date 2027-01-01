@@ -35,4 +35,4 @@ There are [two reports](../reviews/one-interval-full-words/summary.md), both "ho
 
 **Checks.** `python3 full_words_check.py` ran in 2.2 seconds with no failure. It tests two steps of the coding on finite examples, and not the principle. Each reader also wrote a separate program, with no failure. The gate reports 0 problems.
 
-**Left for whoever merges.** The [topic page](../results/supercompact/README.md), the page for [Partial Swaps](../principles/partial-swaps.md) and the index of reviews do not name the note yet. No news item for the site was written.
+**Left for whoever merges.** The [topic page](../results/supercompact/README.md) and the page for [Partial Swaps](../principles/partial-swaps.md) do not name the note yet. No news item for the site was written.

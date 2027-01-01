@@ -20,7 +20,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 ## After a third reading (2027-01-01, Claude, claude-opus-5-6)
 
-- [Report c](../reviews/rw-one-word-converse/review-c.md), on the repaired text, says "holds as written". Theorem 1, Lemma 2, Theorems 3 and 4, Corollary 5 and Proposition 6 are now "checked by a second reader" (all readers are the writer's model), with the assumptions in the header of the note. The topic page, the page for RW, the index of reviews and the pointer in the source note still say draft.
+- [Report c](../reviews/rw-one-word-converse/review-c.md), on the repaired text, says "holds as written". Theorem 1, Lemma 2, Theorems 3 and 4, Corollary 5 and Proposition 6 are now "checked by a second reader" (all readers are the writer's model), with the assumptions in the header of the note. The topic page, the page for RW and the pointer in the source note still say draft.
 - Wish 2 above has an answer, as a **draft**: yes, if that theory is consistent (Proposition 7 in section 9 of the note). Only its writer has read it, so it is now the first thing to read.
 
 ## Learned
@@ -40,4 +40,4 @@ T₁ is ACA₀ with determinacy of all bit games with Σ¹₁ payoff. A blueprin
 
 **Checks.** The note has no script. The gate reports 0 problems.
 
-**Left for whoever merges.** The [topic page](../results/rw/README.md), the [page for RW](../principles/rw.md) and the index of reviews name the note as a draft. The site does not mention it.
+**Left for whoever merges.** The [topic page](../results/rw/README.md) and the [page for RW](../principles/rw.md) name the note as a draft. The site does not mention it.

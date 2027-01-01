@@ -38,4 +38,4 @@ RL_m asks for one countable linear order with a countable family of relations, c
 
 **Checks.** The note has no script. The gate reports 0 problems for the files of this entry.
 
-**Left for whoever merges.** The [topic page](../results/weakly-compact/README.md) does not name the note yet. The [index of reports](../reviews/INDEX.md) has to be rebuilt. The site was not changed.
+**Left for whoever merges.** The [topic page](../results/weakly-compact/README.md) does not name the note yet. The site was not changed.

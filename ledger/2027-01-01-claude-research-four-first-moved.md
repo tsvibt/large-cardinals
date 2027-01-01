@@ -30,6 +30,6 @@ There are [two reports](../reviews/four-first-moved/summary.md), both "holds as 
 
 **Open.** For which infinite sets of first moved numbers the strength appears. Nothing new is known about ID itself.
 
-**Checks.** `check_finitely_many_first_moved.py` runs in about 16 seconds, with no failure. Each reader also wrote a separate program, with no failure. These are tests of examples. The gate, run without the private lists and without the history, reports no problem in these files.
+**Checks.** `check_finitely_many_first_moved.py` runs in about 16 seconds, with no failure. Each reader also wrote a separate program, with no failure. These are tests of examples. The repository check reports no problem in these files.
 
-**Left for whoever merges.** The [topic page](../results/unf/README.md), the page of [candidates under the wider scope](../results/program/wider-scope-candidates.md), the page for [Deletion](../principles/deletion.md), and the index of reviews do not yet name the note, and the site does not either.
+**Left for whoever merges.** The [topic page](../results/unf/README.md), the page of [candidates under the wider scope](../results/program/wider-scope-candidates.md), and the page for [Deletion](../principles/deletion.md) do not yet name the note, and the site does not either.

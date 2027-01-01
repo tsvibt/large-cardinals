@@ -61,4 +61,4 @@ This is not a third full reading. I read the note once from start to end. I comp
 - **Draft:** the sketch of a lower bound after Proposition 3.
 - **Open:** whether the form with largest letter first implies R over ZFC. The strength of P_m for a fixed m ≥ 2. Local words with many intervals.
 - The readers left the status line alone. This job set it on the strength of their reports.
-- The index of reviews, the topic page and the page for Partial Swaps do not yet name the result. The site was not changed.
+- The topic page and the page for Partial Swaps do not yet name the result. The site was not changed.

@@ -64,4 +64,4 @@ This is not a third full reading. I went through the changed passages and the st
 - **Draft:** Theorems 1 and 2, Corollary 3, Proposition 4, and the remark on Rec_d.
 - **Open:** how strong one Ramsey length above ω is when the whole order is only asked to be regular. Also open: a finite form.
 - Wanted: a reading of the repaired text, best by the other vendor. The [ledger entry](../../ledger/2027-01-01-claude-research-search-small-notions.md) asks for it.
-- The [list of candidates](../../results/program/wider-scope-candidates.md) has one new row for the note. The topic page, the index of reports and the site were not changed.
+- The [list of candidates](../../results/program/wider-scope-candidates.md) has one new row for the note. The topic page and the site were not changed.

@@ -1,6 +1,6 @@
 # Report: One interval and full words: the strength is that of "Ord is virtually Woodin" with long recursions
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from [the note](../../results/supercompact/one-request-deletion/one-interval-full-words.md) and [its script](../../results/supercompact/one-request-deletion/full_words_check.py), both not yet committed when read (working tree on top of commit 194511bebf6a; the note's SHA-256 begins `05ff8ee0c1ce`, the script's `0aad0f66951e`). Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from [the note](../../results/supercompact/one-request-deletion/one-interval-full-words.md) and [its script](../../results/supercompact/one-request-deletion/full_words_check.py), both not yet committed when read (on top of commit 194511bebf6a; the note's SHA-256 begins `05ff8ee0c1ce`, the script's `0aad0f66951e`). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), reader b of two, working without sight of the other report

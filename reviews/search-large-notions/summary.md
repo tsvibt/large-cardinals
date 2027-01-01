@@ -61,4 +61,4 @@ This is not a third full reading. I followed the passages that changed, Lemma 3,
 - **Draft:** the whole note, until somebody reads the repaired text. For Lemmas 1 to 4 and Theorems A to D two readers of the same model found that the proofs hold, and these proofs were not changed. Theorem E and Lemma 5 have had no reader in their present form.
 - **Open:** the least size for RE with eight elements, and whether a finite form that keeps some levels fixed gives more than LT.
 - Wanted: a reading by the other vendor. The [ledger entry](../../ledger/2027-01-01-claude-research-search-large-notions.md) asks for it.
-- The index of reviews, the topic page on Laver tables and the pages for LT and for rows one and two do not name the note yet. The site was not changed.
+- The topic page on Laver tables and the pages for LT and for rows one and two do not name the note yet. The site was not changed.

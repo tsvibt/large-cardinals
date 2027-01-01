@@ -31,6 +31,6 @@ There are [two reports](../reviews/search-large-notions/summary.md): "holds as w
 
 **Open.** Whether keeping some levels fixed over several steps gives more than LT. The least table for RE with eight elements; there is none up to 2^14.
 
-**Checks.** `python3 check_roots.py 14` ran in about 0.1 seconds with no failure. Each reader also wrote a separate program, with no failure. Finite checks say nothing about large tables. The gate ran without the private lists.
+**Checks.** `python3 check_roots.py 14` ran in about 0.1 seconds with no failure. Each reader also wrote a separate program, with no failure. Finite checks say nothing about large tables. The repository check reports no problem in these files.
 
-**Left for whoever merges.** The [topic page](../results/laver/README.md), the list of equivalent forms on the page for [LT](../principles/lt.md) and the index of reviews do not name the note yet. No news item for the site was written.
+**Left for whoever merges.** The [topic page](../results/laver/README.md) and the list of equivalent forms on the page for [LT](../principles/lt.md) do not name the note yet. No news item for the site was written.
