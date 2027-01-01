@@ -93,6 +93,21 @@ The mark is `app/github.svg`: `mark-github-16.svg` from GitHub's icon set Octico
 
 A tick stands at an end of a bar whose bound is checked, by a second AI reader or in Lean. In `data/catalog.js` a range says so with `checked: "upper"` or `checked: "both"`. An end that rests on an unproved hypothesis (`conditional`) is hollow and has no tick. The checks compare each tick with the record: every main bound of that kind at that end has to be checked. Change both in the same commit.
 
+## The glyph of a principle
+
+`app/art.js` draws one glyph for each principle, the same in every view. `features()` derives what it shows from the entry and from the index of the records in `data/site.json`. The drawing code judges nothing.
+
+| what it says | how | where it comes from |
+|---|---|---|
+| from this project, or from the literature | blue diamond, or yellow disc | an entry with a `status` is from the literature |
+| combinatorial statement, or model fragment | full-size outline, or two small grey pieces without a level of support | `nature` of the record |
+| best support for any one bound | full with a tick: Lean. Half full: proof on paper. Dot: claimed or announced. Empty: none | `checked` of the bounds whose `status` is `proved` |
+| especially simple and beautiful | a white spark | `beautiful` of the record |
+
+Shape says everything that colour says. The filling does not say that the exact strength is known. No record has the field `beautiful` today, so no glyph has a spark and the key does not mention it. The field is a judgement by the project's criteria, with its reason. Once a record has it, the spark, its line in the key and the reason in the panel appear by themselves.
+
+The key explains the glyphs, with the lines of `glyphKey()` in `app/art.js`. No other place explains them one by one. The word for a shape that `data/catalog.js` and `data/literature.js` give each principle is older and is not drawn any more. The code only uses it to tell a principle from a landmark.
+
 ## Publish a source
 
 Put the file in the repository, then set its row in `data/source-map.json`:

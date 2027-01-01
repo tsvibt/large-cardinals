@@ -7,7 +7,6 @@ import {
   sources, state, terms,
 } from "./core.js";
 import { principles, references, rows } from "../data/catalog.js";
-import { glyph } from "./art.js";
 import { pageScale } from "./panels.js";
 import { classTag } from "./record.js";
 
@@ -60,11 +59,6 @@ function guide() {
   for (const [h, text] of guideText) {
     const p = text.replace("{notes}", Object.values(sources).filter((s) => s.page).length);
     content.append(el("h3", "", h), el("p", "", p));
-    if (h.startsWith("Shapes")) {
-      const strip = div("related");
-      for (const shape of ["circle", "oct", "wave", "lump"]) strip.append(glyph(shape));
-      content.append(strip);
-    }
     if (leanFiles && text.includes("Lean is a program")) {
       const line = div("sources");
       line.append(link("All Lean files on GitHub", leanFiles));

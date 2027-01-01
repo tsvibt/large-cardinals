@@ -58,14 +58,14 @@ function main(list, more) {
 // ---- header ----
 
 function header(p) {
-  const { row = [], why = {}, line } = records[p.id] ?? {};
+  const { row = [], why = {}, line, beautiful } = records[p.id] ?? {};
   const head = div("principleHead");
   const back = button(state.view === "map" ? "↑ Map" : "↑ List", () => {
     $("#workspace").scrollIntoView();
     $("#stripDetails").focus({ preventScroll: true });
   }, "small return");
   const names = div("nameLine"), h2 = el("h2", "", p.name);
-  names.append(glyph(p.shape, 28), el("b", "code", p.id), h2, ...classTag(p.id));
+  names.append(glyph(p.features, 28), el("b", "code", p.id), h2, ...classTag(p.id));
   if (row.length) {
     const nav = el("nav", "familyRow");
     nav.setAttribute("aria-label", "Variants and equivalents");
@@ -90,6 +90,10 @@ function header(p) {
     from.append(literatureTag(), a, badge(p.status));
     if (p.extra?.status === "issue" && p.status !== "issue") from.append(badge("issue"));
     head.append(from);
+  }
+  if (beautiful) {
+    head.append(texts("quiet", "Recorded as especially simple and beautiful: " + beautiful.reason +
+      " (" + beautiful.by + ", " + beautiful.date + ")"));
   }
   return head;
 }

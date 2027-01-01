@@ -72,10 +72,6 @@
 .principle .memberId:hover { background: var(--soft); text-decoration: none; }
 .memberId[aria-current],
 .principle .memberId[aria-current]:hover { background: var(--lit); color: #10151a; }
-.nameLine svg {
-  flex: none;
-  color: var(--accent);
-}
 .nameLine h2 {
   flex: 0 1 auto;
   min-width: 0;

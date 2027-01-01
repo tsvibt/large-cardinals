@@ -9,7 +9,7 @@ import { conclusions } from "./inference.js";
 import { kinds } from "./relations.js";
 import { groups, inScope } from "./layout.js";
 import { principles } from "../data/catalog.js";
-import { icon } from "./art.js";
+import { glyph, glyphKey, glyphNote, icon } from "./art.js";
 import { classTag } from "./record.js";
 
 for (const name of [...views, "find", "help"]) $("#" + name).prepend(icon(name));
@@ -122,7 +122,14 @@ function mapKey() {
     keyItem(el("span", "hatchSample", "↝"), "", "off scale: placed by topic, and its height means nothing"),
     keyItem(classSample(), "", "the form of a statement as written: Π begins with “for all” and Σ with “there is”. The lower number counts the unbounded quantifiers that alternate. The raised 0 says that they range over finite objects, and 1 over infinite sets"),
   );
+  const glyphs = div("glyphLines");
+  for (const [shown, name, meaning] of glyphKey(principles.some((p) => p.features.beautiful))) {
+    const sample = el("span", "glyphSample");
+    sample.append(...shown.map((f) => glyph(f, 19)));
+    glyphs.append(keyItem(sample, name, meaning));
+  }
   key.append(
+    section("Glyphs of the principles", "keyGlyphs", glyphs, el("p", "", glyphNote)),
     section(
       "How to read a bar",
       "keyBars",

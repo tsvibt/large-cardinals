@@ -266,14 +266,11 @@
   bottom: calc(100% - var(--step) / 2 + 21px);
 }
 .head > svg {
-  color: #afc4df;
   width: 22px;
   height: 22px;
 }
 .head.active,
-.interval:hover .head,
-.interval:hover .head > svg,
-.head.active > svg {
+.interval:hover .head {
   color: var(--accent);
 }
 .head > .classTag { display: none; }
@@ -484,7 +481,7 @@
   height: 36px;
   padding-top: 14px;
 }
-.head[class*="lit-"] > svg { color: var(--lit); width: 19px; height:19px; }
+.head[class*="lit-"] > svg { width: 19px; height:19px; }
 .head[class*="lit-"].active, .head[class*="lit-"]:hover { box-shadow: 0 0 0 1px var(--accent); }
 .head.groupHead {
   font-size: 11px;

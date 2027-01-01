@@ -76,7 +76,7 @@ function entry(p, twin) {
   };
   if (selected) a.setAttribute("aria-current", "true");
   const name = el("span", "listName"), ranges = el("span", "listRanges");
-  name.append(glyph(p.shape, 24), el("small", "listCode", p.id), el("strong", "", p.name), ...classTag(p.id));
+  name.append(glyph(p.features, 24), el("small", "listCode", p.id), el("strong", "", p.name), ...classTag(p.id));
   ranges.append(...visible(p).map((r) => range(p, r)));
   if (twin) ranges.append(el("span", "listTwin", "same range as " + twin.name));
   a.append(name, ranges);

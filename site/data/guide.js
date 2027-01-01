@@ -49,8 +49,8 @@ export const guide = [
     "Con(T) rules out coded contradictions. R(T) is uniform arithmetic Σ₁ reflection, requiring witnesses for proved existential numerical statements. Π⁰₂ reflection concerns universal-existential numerical statements. A theorem for ordinary naturals can leave an internal derivation in the theory open.",
   ],
   [
-    "Shapes are editorial",
-    "Regular figures denote short rules. Ripples suggest more interacting rules or extra data. The irregular outline marks a principle close to constructing finite fragments of models. This is a judgment about the statement, independent of strength or proof quality.",
+    "The glyph of a principle",
+    "Every principle has one small glyph, the same in every view. It says where the principle comes from, how well a bound on its strength is supported, and whether the principle asks for finite fragments of models. The last is a judgment about the statement, independent of strength or proof quality. The key above the map shows each glyph with its meaning.",
   ],
   [
     "How to follow an implication",

@@ -94,7 +94,7 @@ function groupList(members, label) {
         status.append(evidence);
       }
     }
-    row.append(glyph(p.shape, 29), text, status);
+    row.append(glyph(p.features, 29), text, status);
     content.append(row);
   }
 }
@@ -135,7 +135,7 @@ function singleHead(p) {
     hint(head, head.dataset.hint + "\nAlso: conjecture");
   }
   // The class has room only where the columns are wide. map.css leaves it out elsewhere, for all labels alike.
-  head.append(glyph(p.shape, 29), el("span", "", p.id), ...classTag(p.id));
+  head.append(glyph(p.features, 29), el("span", "", p.id), ...classTag(p.id));
   if (p.status) head.append(literatureTag());
   return head;
 }

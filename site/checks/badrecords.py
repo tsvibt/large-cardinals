@@ -29,6 +29,8 @@ def cases(good):
     yield change("a web address", "history_md", lambda r: r.update(history_md="See https://example.org/."))
     yield change("a script address", "", lambda r: r.update(history_md="See [this](javascript:alert)."))
     yield change("an unknown field", "unknown field", lambda r: r.update(comment="x"))
+    yield change("a beautiful principle without a reason", "missing", lambda r: r.update(beautiful={"by": "x", "date": "x"}))
+    yield change("a beautiful principle with an empty reason", "needs a reason", lambda r: r.update(beautiful={"reason": " ", "by": "x", "date": "x"}))
     yield change("a missing field", "missing", lambda r: r.pop("history_md"))
     yield change("a wrong type", "wrong type", lambda r: r["bounds"][0].update(main="yes"))
     yield change("a missing file", "no file", lambda r: r["bounds"][0]["sources"].append("results/f/none.md"))

@@ -276,7 +276,6 @@ html:has(.newsOver) { overflow: hidden; }
 .groupEntry:last-child { border: 0; }
 .groupEntry:is(:hover,:focus-visible) { background: var(--soft); }
 .groupEntry[aria-current] { background: #9ae7cf0d; box-shadow: inset 3px 0 var(--accent); }
-.groupEntry svg { color: var(--lit); }
 .groupEntry strong { font-weight: 550; }
 .groupEntry small { display: block; color: var(--secondary); }
 .entryStatus {

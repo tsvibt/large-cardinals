@@ -7,7 +7,7 @@ import { kinds } from "./relations.js";
 import { reviewIds, statusLabels, statusMarks } from "../data/literature.js";
 import { groups, inScope, secondary } from "./layout.js";
 import { principles, references, rows } from "../data/catalog.js";
-import { glyph, icon } from "./art.js";
+import { features, glyph, icon } from "./art.js";
 
 export const $ = (s) => document.querySelector(s);
 export const el = (tag, cls = "", txt = "") => {
@@ -49,6 +49,8 @@ export function useSite(site) {
   ({ sources, pages, news: newsSlugs, terms, records, lean, leanFiles } = site);
   // A record has the name without the code of another principle in front.
   for (const [id, record] of Object.entries(records)) if (record.name) ids[id].name = record.name;
+  // What the glyph of a principle shows.
+  for (const p of principles) p.features = features(p, records[p.id]);
 }
 // Every address is built from this file's own place, so the site works under any path.
 export const data = (name) => new URL("../data/" + name, import.meta.url);
@@ -261,7 +263,7 @@ export function node(id) {
   const item = ids[id];
   if (!item) return el("span", "muted", id);
   const b = button(item.name, () => select(id), "small" + (state.id === id ? " active" : ""));
-  if (item.shape) b.prepend(glyph(item.shape, 28));
+  if (item.shape) b.prepend(glyph(item.features, 28));
   if (item.status) b.prepend(literatureTag());
   return b;
 }

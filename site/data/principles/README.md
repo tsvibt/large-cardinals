@@ -47,6 +47,10 @@ Some statements from the literature are false as printed, or true for a trivial 
 - `readings_not_displayed`: not shown on the site. Where a source leaves a point open, the reading that was chosen. An empty list does not prove that the source is clear on every point.
 - `written_by`: who wrote the record, and when. The panel shows it under "Data and files".
 
+## The one optional field of a record
+
+`beautiful` marks a principle as especially simple and beautiful by the criteria of the project: `{"reason": "...", "by": "...", "date": "..."}`, with all three. It is a judgement that somebody made and signed. No record has it today. The glyph of the principle then carries a white spark, and the panel shows the reason.
+
 ## Changing a record
 
 Change the page or the write-up first, then the record. Never state a bound more strongly than its source does. Formulas use the TeX that `site/texmath.py` can read.

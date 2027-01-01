@@ -19,7 +19,7 @@ TEXT, LIST, MAYBE = (str,), (list,), (str, type(None))
 FIELDS = dict(code=TEXT, name=TEXT, kind=TEXT, family=MAYBE, buttons=LIST, statement_md=TEXT, statement_status=TEXT, statement_note=TEXT,
               statement_source=LIST, statement_basis=TEXT, complexity=(dict,), nature=TEXT, defined_terms=LIST, bounds=LIST, problems=LIST,
               open_questions=LIST, related=LIST, history_md=TEXT, repo_path=MAYBE, source_line=TEXT, reference=MAYBE, review=LIST,
-              written_by=TEXT, second_reader=TEXT, readings_not_displayed=LIST)
+              written_by=TEXT, second_reader=TEXT, readings_not_displayed=LIST) | {"beautiful?": (dict,)}
 # The fields of the objects inside. A question mark stands behind a field that may be absent.
 PARTS = {
     "buttons": {"code": TEXT, "reason": TEXT, "how?": TEXT, "checked?": TEXT},
@@ -33,6 +33,7 @@ PARTS = {
     "review": {"claim": TEXT, "verdict": TEXT, "summary": TEXT},
     "lower": {"class": TEXT, "over": TEXT, "source": LIST},
     "lean": {"file": TEXT, "name": TEXT, "line": (int,)},
+    "beautiful": {"reason": TEXT, "by": TEXT, "date": TEXT},
 }
 HOW = {"paper argument": ("draft", "checked by a second reader"), "Lean-checked": ("Lean-checked",), "announced in the literature": ("announced",),
        "proved in the literature": ("published", "claimed in a manuscript")}
@@ -137,7 +138,10 @@ def load(folder, tools):
     index, files = {}, {}
     for code, (stem, record, stop) in raw.items():
         row, reasons = buttons(code, raw, stop)
-        index[code] = {"file": stem, "name": record["name"], "row": row, "why": reasons}
+        index[code] = {"file": stem, "name": record["name"], "row": row, "why": reasons, "nature": record["nature"],
+                       "support": sorted({b["checked"] for b in record["bounds"] if b["status"] == "proved"})}
+        if "beautiful" in record:
+            index[code]["beautiful"] = record["beautiful"]
         if record["complexity"]["written"]:
             index[code]["class"] = record["complexity"]["written"]
         if record["source_line"]:
@@ -180,6 +184,10 @@ def shape(record, stop):
     lower = record["complexity"]["lower"]
     if lower:
         fields(lower, PARTS["lower"], "complexity.lower.")
+    if "beautiful" in record:
+        fields(record["beautiful"], PARTS["beautiful"], "beautiful.")
+        if not all(text.strip() for text in record["beautiful"].values()):
+            stop("beautiful", "needs a reason, a judge and a date")
     for name in (record["complexity"]["written"], lower and lower["class"]):
         if name and not CLASSES.match(name):
             stop("complexity", f"{name!r} is not a class such as Pi^0_2")

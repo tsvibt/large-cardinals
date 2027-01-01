@@ -1,4 +1,5 @@
 // Written by OpenAI Codex (GPT model), 29-31 December 2026. Ported to a static site by Claude (claude-opus-5-6).
+// The glyphs of the principles are by Claude (claude-opus-5-6), 1 January 2027.
 const svgNS = "http://www.w3.org/2000/svg";
 function part(type, values, parent) {
   const el = document.createElementNS(svgNS, type);
@@ -31,49 +32,82 @@ export function icon(name) {
   part("path", { d: paths[name] }, s);
   return s;
 }
-// Nested contour drawings. The model-heavy example has an asymmetric outline.
-export function glyph(shape, size = 42) {
+
+// ---- the glyph of a principle ----
+// The outline says where a principle comes from, the filling how well a bound on its strength is supported. A model
+// fragment is two small grey pieces. Shape says everything that colour says. The key (bar.js) explains it once.
+
+// The words of a record for a proved bound, as levels. A word that is not here counts for nothing.
+const levels = {
+  "Lean-checked": "lean",
+  "checked by a second reader": "paper",
+  "draft": "paper",
+  "published": "paper",
+  "claimed in a manuscript": "claimed",
+  "announced": "claimed",
+};
+// What a glyph shows, from the entry of a principle and its line in the index of the records (records.py). Nothing is
+// judged here: without a record, a proved bound or a recorded reason, the glyph shows the least.
+export function features(p, { nature, support = [], beautiful } = {}) {
+  const found = support.map((word) => levels[word]);
+  return {
+    kind: nature === "model-fragment construction" ? "fragment" : "statement",
+    origin: p.status ? "literature" : "ours",
+    support: ["lean", "paper", "claimed"].find((level) => found.includes(level)) ?? "open",
+    beautiful: Boolean(beautiful?.reason && beautiful.by),
+  };
+}
+
+const ink = { ours: "#58d5f5", literature: "#ffc94d", fragment: "#98a2ae", spark: "#ffffff", dark: "#0d1014" };
+// The box is 24 units wide. At 16 pixels a pixel is 1.5 units, so no line is thinner than 2 units and no gap under 3.
+const outlines = {
+  ours: { whole: "M0-10.6L10.6 0 0 10.6-10.6 0Z", low: "M-10.6 0H10.6L0 10.6Z", dot: 3.9 },
+  literature: { whole: "M0-9.8A9.8 9.8 0 0 1 0 9.8 9.8 9.8 0 0 1 0-9.8Z", low: "M-9.8 0H9.8A9.8 9.8 0 0 1-9.8 0Z", dot: 3.9 },
+};
+const pieces = {
+  ours: ["M-2.7-6.4V6.4L-9.1 0Z", "M2.7-6.4V6.4L9.1 0Z"],
+  literature: ["M-2.7-6.2V6.2A6.2 6.2 0 0 1-2.7-6.2Z", "M2.7-6.2V6.2A6.2 6.2 0 0 0 2.7-6.2Z"],
+};
+export function glyph({ kind, origin, support, beautiful }, size = 42) {
   const svg = part("svg", {
-    viewBox: "-25 -25 50 50",
+    viewBox: "-12 -12 24 24",
     width: size,
     height: size,
     "aria-hidden": true,
-    stroke: "currentColor",
-    "stroke-linejoin": "round",
     fill: "none",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
   });
-  const sides = { tri: 3, square: 4, diamond: 4, pent: 5, hex: 6, hex2: 6, oct: 8 }[shape];
-  const steps = sides || 128;
-  function pt(i, depth) {
-    const t = 2 * Math.PI * i / steps;
-    let theta = t - Math.PI / 2;
-    if (["square", "hex2", "oct"].includes(shape)) theta += Math.PI / steps;
-    if (["diamond", "tri", "pent", "oct", "hex2"].includes(shape)) theta += depth * .14;
-    let r = (sides === 3 ? 24 : 21) - depth * 2.75;
-    if (shape === "wave") r *= .88 + .14 * Math.cos(5 * t + depth * .24);
-    if (shape === "wave2") r *= .88 + .14 * Math.sin(7 * t - depth * .22);
-    if (shape === "petal") r *= .89 + .1 * Math.sin(4 * t + depth * .3);
-    if (shape === "lump") {
-      r *= .84 + .15 * Math.sin(5 * t) + .12 * Math.sin(8 * t + .4) +
-        .08 * Math.sin(13 * t - depth * .2);
-    }
-    return [r * Math.cos(theta), r * Math.sin(theta) + (sides === 3 ? 4 : 0)].map((x) => x.toFixed(2))
-      .join(",");
+  const fragment = kind === "fragment", color = ink[fragment ? "fragment" : origin], outline = outlines[origin];
+  if (fragment) {
+    for (const d of pieces[origin]) part("path", { d, fill: color, stroke: color, "stroke-width": 1.4 }, svg);
+  } else {
+    part("path", { d: outline.whole, fill: support === "lean" ? color : "none", stroke: color, "stroke-width": 2.3 }, svg);
+    if (support === "lean") part("path", { d: "M-4.6.6L-1.3 3.9 4.8-3.4", stroke: ink.dark, "stroke-width": 3.1 }, svg);
+    if (support === "paper") part("path", { d: outline.low, fill: color }, svg);
+    if (support === "claimed") part("circle", { r: outline.dot, fill: color }, svg);
   }
-  for (let d = 0; d < 6; d++) {
-    const points = Array.from({ length: steps }, (_, i) => pt(i, d)).join(" ");
-    part("polygon", {
-      points,
-      fill: "none",
-      stroke: "currentColor",
-      opacity: 1 - d * .105,
-      "stroke-width": d ? 1.08 : 1.9,
-    }, svg);
-  }
-  if (sides) {
-    for (let i = 0; i < steps; i++) {
-      part("path", { d: "M" + pt(i, 0) + "L" + pt(i, 5), opacity: .7 }, svg);
-    }
+  if (beautiful) {
+    const d = "M8.3-12Q8.7-8.7 12-8.3 8.7-7.9 8.3-4.6 7.9-7.9 4.6-8.3 7.9-8.7 8.3-12Z";
+    part("path", { d, fill: ink.spark, stroke: ink.dark, "stroke-width": 2.6 }, svg);
+    part("path", { d, fill: ink.spark, stroke: ink.spark, "stroke-width": .6 }, svg);
   }
   return svg;
 }
+
+// The lines of the key: the glyphs to show, a name, and what it means. The spark has a line only once a record has one.
+export function glyphKey(sparkInUse) {
+  const both = (more) => ["ours", "literature"].map((origin) => ({ kind: "statement", origin, support: "open", ...more }));
+  const [ours, literature] = both();
+  return [
+    [[ours], "Blue diamond", "from this project"],
+    [[literature], "Yellow disc", "from the literature"],
+    [both({ kind: "fragment" }), "Two grey pieces", "a model fragment. It asks for finite pieces of a model, or codes truth or proofs; all others are combinatorial statements. The panel has its support"],
+    [both({ support: "lean" }), "Full, with a tick", "at least one bound is reported as checked in Lean"],
+    [both({ support: "paper" }), "Half full", "at least one bound has a proof on paper: published, or written in this project, drafts included"],
+    [both({ support: "claimed" }), "Dot", "a bound is announced, or claimed in a manuscript"],
+    [both(), "Empty", "no bound is proved or claimed here"],
+    ...(sparkInUse ? [[both({ support: "paper", beautiful: true }), "White spark", "recorded as especially simple and beautiful; the record gives the reason"]] : []),
+  ];
+}
+export const glyphNote = "The filling shows the best support for any one bound on the strength. It does not say that the exact strength is known.";

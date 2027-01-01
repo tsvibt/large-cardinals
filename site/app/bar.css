@@ -148,23 +148,30 @@
 .keyColumns {
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(0,2.4fr) minmax(0,.9fr);
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
   gap: 10px 26px;
 }
-.keyMarks { grid-area: 1 / 2 / span 2; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-content: start; gap: 0 26px; }
+.keyGlyphs { grid-area: 1 / 1 / auto / -1; }
+.glyphLines { columns: 4; column-gap: 26px; }
+.keyGlyphs .glyphLines .keyItem { margin: 0 0 7px; }
+.glyphSample { display: flex; gap: 5px; }
+.keyPart.keyGlyphs .keySample { min-width: 43px; }
+.keyMarks { grid-area: 2 / 2 / span 2; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-content: start; gap: 0 26px; }
 .keyMarks h3 { grid-column: 1/-1; }
-.keyBars { grid-area: 1 / 1 / span 2; }
+.keyBars { grid-area: 2 / 1 / span 2; }
 .keyColors, .keyArrows { grid-column: 3; }
 @container workspace (max-width:960px) {
   .keyColumns { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: none; }
-  .keyBars { grid-area: 1 / 1 / span 2; }
+  .glyphLines { columns: 2; }
+  .keyBars { grid-area: 2 / 1 / span 2; }
   .keyColors, .keyArrows { grid-column: 2; }
-  .keyMarks { grid-area: 3 / 1 / auto / span 2; }
+  .keyMarks { grid-area: 4 / 1 / auto / span 2; }
 }
 @container workspace (max-width:560px) {
   .keyColumns { display: block; }
   .keyPart { margin-bottom: 14px; }
   .keyMarks { display: block; }
+  .glyphLines { columns: auto; }
 }
 .keyPart h3 {
   margin-bottom: 4px;

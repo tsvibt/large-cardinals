@@ -28,7 +28,8 @@ const { findings } = await module("data/news.js");
 const { compose, conclusions, premises } = await module("app/inference.js");
 const { arrange, groups } = await module("app/layout.js");
 const { kinds, relations, visibleEdges } = await module("app/relations.js");
-const { sources, pages, news: slugs } = await (await serve(base + "data/site.json")).json();
+const { features, glyph, glyphKey } = await module("app/art.js");
+const { sources, pages, news: slugs, records: recordIndex } = await (await serve(base + "data/site.json")).json();
 function check(v, msg) {
   if (!v) throw Error(msg);
 }
@@ -450,6 +451,33 @@ for (const scope of ["all", "project", "literature", "review"]) {
       check(!$("#legend").children.length, "nothing below the map");
     }
   }
+}
+// A glyph shows what the record says and no more. The key has every glyph in use, and each line of it once.
+{
+  const drawn = (f) => JSON.stringify(glyph(f, 20).children.map((c) => c.attributes));
+  const lines = glyphKey(principles.some((p) => p.features.beautiful)), inKey = new Set(lines.flatMap(([shown]) => shown.map(drawn)));
+  check(new Set(lines.map(([, name]) => name)).size === lines.length, "each line of the glyph key once");
+  load("#map/F");
+  const part = $("#mapKey").all().filter((n) => n.matches(".keyGlyphs"));
+  check(part.length === 1 && part[0].all().filter((n) => n.matches(".glyphSample")).length === lines.length, "glyphs in the key");
+  for (const p of principles) {
+    const record = recordIndex[p.id], f = p.features, has = (word) => record.support.includes(word);
+    check(record?.nature, p.id + " has a record for its glyph");
+    check(f.origin === (p.status ? "literature" : "ours"), p.id + " glyph: origin");
+    check((f.kind === "fragment") === (record.nature === "model-fragment construction"), p.id + " glyph: kind");
+    check((f.support === "lean") === has("Lean-checked"), p.id + " glyph: full only after a check in Lean");
+    check((f.support === "open") === !record.support.length, p.id + " glyph: empty without a proved bound");
+    check(f.beautiful === !!record.beautiful, p.id + " glyph: a spark only from the record");
+    check(f.beautiful || inKey.has(drawn(f)), p.id + " glyph is in the key");
+  }
+  const every = ["ours", "literature"].flatMap((origin) => [
+    { kind: "fragment", origin },
+    ...["lean", "paper", "claimed", "open"].map((support) => ({ kind: "statement", origin, support })),
+  ]);
+  const form = (f) => JSON.stringify(glyph(f).children.map((c) => [c.attributes.d, c.attributes.r, c.attributes.fill === "none"]));
+  check(new Set(every.map(form)).size === every.length, "ten glyphs that differ without their colours");
+  check(features({}).support === "open" && !features({}, { beautiful: { by: "x" } }).beautiful, "a glyph without a record shows the least");
+  check(features({}, { beautiful: { reason: "x", by: "x" } }).beautiful, "a recorded judgement lights the spark");
 }
 // The key opens on a press, and Escape or another view closes it.
 $("#keyToggle").onclick();

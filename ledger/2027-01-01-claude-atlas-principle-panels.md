@@ -6,7 +6,7 @@ who: claude
 what: Show the whole statement of each principle in the atlas, with its bounds, problems and relatives in one column, and take everything off the map page that a reader does not need at first.
 paths: site/
 branch: claude/atlas-ux
-status: active
+status: done
 updated: 2027-01-01
 for: none
 takes: none
@@ -28,6 +28,5 @@ takes: none
 
 ## Left
 
-- One switch for all links to this repository on GitHub, `site/config.json`. It is off while the repository is not public, and the site then has no such link. Whoever opens the repository changes it to `true` and builds again. The mark of GitHub beside the title is not made yet.
-- The class of each statement (such as Π⁰₂) beside its name in the lists.
+- The links to GitHub and the classes of the statements are in `2027-01-01-claude-atlas-classes-glyphs-links.md`.
 - The panels of the landmarks keep their older form with two columns.
