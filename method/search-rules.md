@@ -105,4 +105,4 @@ The conditions are in [criteria.md](criteria.md#scope-since-1-january-2027), whi
 46. **Keep a model fragment, and mark it.** (D) A statement that builds finite pieces of a countable model may be kept in the collection. It must carry a visible mark of its own, which says that it ranks lower in interest for want of simplicity. Rule 14 still holds for statements meant to be simple.
 47. **Record class and kind with every principle.** (S) Give the class as written, any lower class that is proved with its base theory and source, and the kind: combinatorial statement or model-fragment construction. Add a line to [complexity-and-kind.md](complexity-and-kind.md).
 
-**A search by these rules that retired both of its candidates:** [finite threads and closed lifts, from subcompact cardinals](../results/supercompact/subcompact-search/README.md) (draft).
+**A search by these rules that retired both of its candidates:** [finite threads and closed lifts, from subcompact cardinals](../results/supercompact/subcompact-search/README.md) (checked by a second reader, the same model as the writer, except one direction of its Theorem 4, which is a draft).
