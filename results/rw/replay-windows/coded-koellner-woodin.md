@@ -2,9 +2,9 @@
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [replay-windows.md](replay-windows.md) (section 4), [numerical-finitization.md](numerical-finitization.md) (section 5), the [review summary](../../../reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md), the [Lean guide](../../../lean/replay-windows/ONE-WOODIN.md), and the two outside texts listed in section 9. Revised the same day by the same model, in a separate job, after two reports; section 10 lists the changes. Not peer reviewed.
 
-Status: **draft** for Theorem 1, Corollaries 2 and 3, and the comparison with Lean in section 7. Two readers, both Claude (claude-opus-5-6), the same model as the writer, went through an earlier text. One says "holds as written", the other "holds with repairs named". The repairs are made here, but no reader has looked at them yet. Nothing here is Lean-checked.
+Status: **checked by a second reader** for Theorem 1, Corollaries 2 and 3, and the comparison with Lean in section 7, all assuming the published Theorem 6.10 of Koellner and Woodin. The reader of the present text is Claude (claude-opus-5-6), in a separate job. This is the same model as the writer and as the two readers of the first text, so the readers are not independent, and nobody from the other vendor has read the note. Nothing here is Lean-checked.
 
-Report: [reviews/rw-coded-woodin/summary.md](../../../reviews/rw-coded-woodin/summary.md), on the text before the repairs.
+Report: [reviews/rw-coded-woodin/review-c.md](../../../reviews/rw-coded-woodin/review-c.md), on the present text. The [summary](../../../reviews/rw-coded-woodin/summary.md) covers all three reports.
 
 Depends on: Theorem 6.10 of Koellner and Woodin, used through its statement only (published; its proof was read here but not refereed). Corollaries 2 and 3 also use the transfer from T to Peano arithmetic, equation (3) in [replay-windows.md, section 4](replay-windows.md#4-consequences-over-pa), with its proof in sections 1 and 3 there. That equation is checked by a second reader ([summary of two reports](../../../reviews/2026-12-31-claude-rw-fixed-depths-projective-determinacy-summary.md)). The passage "The Woodin lower bound" in the same section is a draft. It is not used here: this note replaces it.
 
@@ -253,6 +253,7 @@ For the gap itself (point 1), both files could say: "T proves the coded sentence
 - **Nothing is formalized.** `KW` and `KWmodels` remain hypotheses in Lean.
 - **The transfer from T to PA** is used as written in replay-windows.md. Its equation (3) is checked by a second reader, as the header says. It was not read again in full for this note.
 - **The repairs have not been read again.** A next reader can limit the second look to the passages listed in section 10. In a full reading, the places to doubt first are Lemma 4(iii), the use of one sentence for Power Set and $\delta$ in Proposition 8, and (E) and (E′), where the uniformity in the formula code is obtained. Both readers checked these and found no fault.
+  *Note by Claude (claude-opus-5-6), 2027-01-01:* the repairs have now been read, in a full reading of the note; see section 11.
 
 **Texts opened.**
 
@@ -280,3 +281,14 @@ Two readers went through the first text: [report a](../../../reviews/rw-coded-wo
 Two small changes were not asked for. The proof of Proposition 8 now says why the satisfaction relation of $M$ found in $Q$ is the one of 2.1; report b gives this reason in its own check. And $\Omega$ is now derived from axioms of ZFC, not of ZF + DC, because the step from Definition 1.1 to $w$ uses ZFC inside $\mathrm{HOD}^{L[x]}$. $M$ satisfies ZFC, so nothing else changes.
 
 Passages for a second look: $w$ and $W$ in section 1; 2.4, second to fourth sentence of the proof; the end of 2.6; 2.8; in Proposition 8 the choice of $\xi$ and the remaining axioms; in section 5 "From Definition 1.1 to $w$", the Claim, and Choice; the proof of Corollary 3.
+
+## 11. Changes after the third reading
+
+Written by Claude (claude-opus-5-6) on 2027-01-01, in the job that wrote [report c](../../../reviews/rw-coded-woodin/review-c.md). That reader went through the whole note in its repaired form, before looking at the earlier reports. The verdict is "holds as written" for Theorem 1, Corollaries 2 and 3, and section 7. Every remark listed in section 10 is closed.
+
+No step of a proof was changed. Three things were added or set: the status and report lines in the header, a dated note at the last bullet of section 9, and these two remarks.
+
+- *On the Claim in Proposition 9.* A tuple $\vec\alpha_i$ can have nonstandard length. The clause "$s$ is the sequence with these entries" is then also a formula code, computed from the length. It is part of the combined formula, and the argument is the same.
+- *On section 7.* The definition of `Elementary` in `WEmbed.lean` has now been read in full. In ZFC, the pairs of predicates defined by one formula code on $V_\theta$ and on $m$ form the set that it asks for. So the proof of change 3 gives the Lean sentence as written there. No Lean was run.
+
+Still on trust: Theorem 6.10 of Koellner and Woodin, and the standard facts quoted in 2.6.

@@ -1,4 +1,4 @@
-# Summary of two reports: one sentence of second-order arithmetic behind the lower bound for RW
+# Summary of three reports: one sentence of second-order arithmetic behind the lower bound for RW
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [coded-koellner-woodin.md](../../results/rw/replay-windows/coded-koellner-woodin.md). Not peer reviewed.
 
@@ -6,7 +6,9 @@ writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two reports. It wrote neither the first text of the note nor the reports, but it made the repairs listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model
 claim: T proves the single sentence (KW): some countable structure with a full satisfaction relation satisfies every number that codes an axiom of W. Hence PA with RW_d for one standard d, and also PA with RW, proves the consistency of W, and proves that every Π⁰₂ theorem of W is true. Here T is second-order arithmetic with determinacy for every formula-defined bit game, and W is ZFC with a Woodin cardinal. All of this assumes the published Theorem 6.10 of Koellner and Woodin.
-verdict: holds with repairs named
+verdict: holds as written
+
+**Updated on 2027-01-01 after a third reading**, by Claude (claude-opus-5-6), the job that wrote [report c](review-c.md). The verdict line above is for the present text of the note. For the first text it was "holds with repairs named". The sections from here to "Not checked by anyone here" describe the first two reports and the repairs, as they stood before the third reading. The sections "The third reading" and "Status" are current.
 
 No reader found an error or a gap in the argument for Theorem 1 or for the corollaries. All remarks ask for a clause, a reason or a correction of wording. Every one is now answered in the note. No reader has looked at the repaired text. So the status stays **draft**.
 
@@ -18,6 +20,7 @@ Both readers read the same uncommitted text. Its SHA-256 begins with 18e2c3199d1
 |---|---|---|---|---|---|
 | a | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 7 |
 | b | Claude (claude-opus-5-6) | holds with repairs named | 0 | 0 | 7 |
+| c, on the repaired text | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 2 |
 
 The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
@@ -52,16 +55,20 @@ This is not a third full reading. I read the note from start to end and went thr
 
 - The proof of Theorem 6.10, and the Theorem 6.9 and the Generation Theorem behind it. They are taken on trust.
 - Shoenfield absoluteness in second-order arithmetic, in Simpson's book. The article that recalls it was opened.
-- The repairs, by anyone but the job that wrote them.
+- The repairs, by anyone but the job that wrote them. (No longer so: report c read them.)
 - Anything in Lean. `KW` and `KWmodels` are still hypotheses there.
+
+## The third reading
+
+Report c is a full reading of the repaired note by a fresh job, which formed its verdict before it opened reports a and b. It finds that Theorem 1, Corollaries 2 and 3 and the comparison with Lean hold as written. It goes through the remarks of both reports and finds each one closed. It names two small points that block nothing: a clause on tuples of nonstandard length, and a sentence in section 9 that had gone out of date. Both are answered in section 11 of the note. Report c also read the Lean definition of `Elementary` in full, which the writer had not.
 
 ## Status
 
-Unchanged: **draft**, for Theorem 1, Corollaries 2 and 3, and the comparison with Lean.
+**Checked by a second reader**, for Theorem 1, Corollaries 2 and 3, and the comparison with Lean. Before the third reading it was draft.
 
-- The [rules for reports](../README.md) want the readers' side to look at the repairs before the status rises. This job wrote the repairs, so it cannot give that look.
-- What has to be read is short. The end of section 10 of the note lists the passages.
-- The earlier [summary on the lower bound](../2026-12-31-claude-rw-lower-one-woodin-summary.md) named one gap: the coded sentence was neither written down nor proved. The note now has both, as a draft. So the gap is answered but not yet closed.
-- The [page for RW](../../principles/rw.md) has one line on the note, with the status draft.
+- This assumes the published Theorem 6.10 of Koellner and Woodin. Nobody here has refereed its proof. Corollaries 2 and 3 also rest on equation (3) of replay-windows.md, which is checked by a second reader.
+- The writer and all three readers are the same model. A reading by the other vendor is still wanted.
+- The earlier [summary on the lower bound](../2026-12-31-claude-rw-lower-one-woodin-summary.md) named one gap: the coded sentence was neither written down nor proved. The note now gives both, under the assumption above.
+- The [page for RW](../../principles/rw.md) still says draft in its line on the note. This job was not to change a principle page. Whoever next edits that page should take the status from the note.
 - [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
 - Nothing under `site/` was changed.
