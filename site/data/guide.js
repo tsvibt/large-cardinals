@@ -1,0 +1,67 @@
+// Provenance: ported 2026-12-31 into the public repository from the project's local atlas, file app.js.
+// Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
+// Changes at the port: moved out of the code, a section on authorship added, the section on coverage restated.
+// [heading, text]. {notes} becomes the number of notes.
+export const guide = [
+  [
+    "Who made this",
+    "The principles, drafts and summaries were written by AI systems, OpenAI Codex (GPT models) and Anthropic Claude models, under the direction of Tsvi Benson-Tilsen. Nothing here is peer reviewed. Drafts are for checking.",
+  ],
+  [
+    "Reading the map",
+    "Paper spans run from narrowest on the left to widest on the right, measured in visible rows. One-sided bounds come last. Disjoint ranges may share space. All visible evidence counts when checking for collisions. Changing the folds can change the order.",
+  ],
+  [
+    "Numbered boxes",
+    "A count such as ×3 groups entries with matching visible tracks. Shared bounds alone do not imply equivalence. Project and literature entries stay separate. Hover for names, then click a box or bar to choose an entry. The IDs above its title switch between group members. Evidence filters change the groups.",
+  ],
+  [
+    "Literature",
+    "Gold LIT tabs identify external principles. Solid, dashed and dotted borders mark publications, manuscript proof claims and announcements. A question mark flags an additional conjecture and ! flags an issue in the text. Status filters include secondary reports. Published records provenance only. On Strength, Expanded review includes the local star and descent variants. Literature lists the external sources, including unplaced checks.",
+  ],
+  [
+    "Variants",
+    "Use + beside a family to show its variants. Endpoints stay visible when folded. Search includes hidden rows. Entries marked ↝ are filed by topic only. Their height implies no comparison. In particular, Berkeley and Reinhardt are stated without Choice. Only labelled arrows state implications.",
+  ],
+  [
+    "Notation",
+    "V is the universe, Vα the sets of rank below α. The critical point of an elementary embedding is the first ordinal it moves. A club is a closed unbounded set. A stationary set meets every club. Class-many means unbounded in the ordinals of the indicated universe.",
+  ],
+  [
+    "Evidence",
+    "Select an icon or a bar for the statement, bounds and sources. Select a row for definitions and implications. R₁ denotes uniform Σ₁ soundness and R₂ denotes uniform Π⁰₂ reflection. A label at a shared lower endpoint applies to both colors. The order follows broad strength landmarks. Spacing carries no numerical meaning and nearby rows need not be adjacent in strength.",
+  ],
+  [
+    "Endpoints can measure different things",
+    "The stronger end names a sufficient hypothesis. The weaker end names a consequence, often over Peano arithmetic (PA). A bar pairs two claims. It does not assert strictness, equivalence or a value at the midpoint. Some pins mark a named consequence of a more specific theory described in the panel.",
+  ],
+  [
+    "Marks and checks",
+    "Blue circles mark paper arguments, including drafts. Green squares mark Lean results as reported by the project. A hollow lower pin needs an external input. A tick indicates a documented review or formal audit. Read the scope in the panel. A short cap shows only an upper result on this scale. A double ring means equivalence. Amber diamonds mark open targets, without assuming anyone endorses a conjecture.",
+  ],
+  [
+    "What is being compared?",
+    "Con(T) rules out coded contradictions. R(T) is uniform arithmetic Σ₁ reflection, requiring witnesses for proved existential numerical statements. Π⁰₂ reflection concerns universal-existential numerical statements. A theorem for ordinary naturals can leave an internal derivation in the theory open.",
+  ],
+  [
+    "Shapes are editorial",
+    "Regular figures denote short rules. Ripples suggest more interacting rules or extra data. The irregular outline marks a principle close to constructing finite fragments of models. This is a judgment about the statement, independent of strength or proof quality.",
+  ],
+  [
+    "How to follow an implication",
+    "The map shows selected arrows and can skip folded intermediates. Select a landmark and choose Implications. From lists consequences and To reverses the query. Click a result for a shortest recorded chain with sources. Colours separate ordinary implication, a proper class inside Vκ, and a proper class in V. Some results occur in more than one group.",
+  ],
+  [
+    "What the computation uses",
+    "Only listed rules enter the calculation. A witness at the same κ preserves unboundedness. A smaller witness need not. An internal chain stays in Vκ unless the target has a local test absolute to V. The explorer distinguishes this case. A second cut to a smaller universe cannot simply be erased. Missing paths do not establish independence. Catalogue retains additional comparisons including draft and model arguments.",
+  ],
+  [
+    "Implications and origins",
+    "Implications distinguish a property of the same cardinal, smaller witnesses and properties true inside a rank. Origins arrows go from an inspiration or earlier rule to its descendant. A strengthening can imply its parent in the opposite direction.",
+  ],
+  [
+    "Evidence and coverage",
+    "A selection of the project's work as of 30 December 2026. It cites {notes} notes, first written in the project's private working repository. Each is shown from its copy in the public repository. The first lines of a copy say where it came from and what was changed. A note without a public copy is marked as not yet published. The atlas summarizes what the drafts and Lean notes report. It does not independently certify them. Reviewer identity and model diversity are shown only when recorded. No human-plus-AI review is inferred. External references open separately.",
+  ],
+];
+export const guideSources = ["archive", "guide", "intro", "rw", "jumps"];

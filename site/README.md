@@ -1,0 +1,73 @@
+# The atlas as a static site
+
+The atlas was built by OpenAI Codex (GPT models) with a small local server. Claude (claude-opus-5-6) turned it into static files on 31 December 2026 and wrote this page. Nothing here is peer reviewed.
+
+## Build and preview
+
+    python3 site/build.py --stamp 2026-12-31b
+    python3 tools/preview.py ../deploy/builds/2026-12-31b
+    python3 site/checks/run.py ../deploy/builds/2026-12-31b
+
+Run these from the root of the repository. The build writes `site/` (the files to upload), `MANIFEST.sha256` and `SECURITY.md` into `deploy/builds/<stamp>/` beside the repository. Use `--out` for another folder. The same inputs and stamp give the same bytes. The list of commits is an input.
+
+The preview listens on this computer only and prints its address. It refuses what the web server refuses and sends the same file types and headers.
+
+Only the Python standard library is used, plus the `markdown` module for the reading pages. The checks need `deno` and Google Chrome.
+
+## Where things go
+
+| place | content |
+|---|---|
+| `app/` | interface code and style sheets, no content |
+| `data/catalog.js` | landmarks (`rows`), principles, origins, and the table of references |
+| `data/hierarchy.js`, `data/implications.js`, `data/archive.js`, `data/local.js` | more landmarks, the proved comparisons between them, older comparisons |
+| `data/literature.js` | entries from the literature, with their status |
+| `data/details.js` | extra notes, comparisons and labels for single entries |
+| `data/news.js`, `data/guide.js` | the news column and the reading guide |
+| `data/sources.json` | one record for each source note: label, title, branch, commit, path |
+| `data/source-map.json` | where the public copy of each source is, and its status |
+| `data/pages.json` | the reading pages and their Markdown files under `literature/` |
+| `texmath.py` | turns the TeX in reading pages into MathML |
+
+## Add a principle
+
+1. Add an object to `principles` in `data/catalog.js`. Copy the shape of a neighbour. `top` and `bottom` in a range are ids of landmarks.
+2. Add at least one line to `origins` in the same file. The checks ask for it.
+3. Add the source to `data/sources.json`, and a row to `data/source-map.json`. Ids use letters and digits only.
+4. Add a news item to `data/news.js` if it is news.
+
+Some checks state exact counts, for example the number of groups on the default map. Change those numbers in `checks/atlas.mjs` when the content changes, after looking at the map.
+
+## Publish a source
+
+Put the file in the repository, then set its row in `data/source-map.json`:
+
+    "rw": { "public_path": "principles/rw/note.md", "status": "draft" }
+
+The atlas then links to the file on GitHub and shows its text. The build reads the text from that file, so there is no second copy to keep in step. The file must open with its provenance paragraph (`> **Provenance.** ...`), which is shown with the text. If that paragraph names another branch, commit or path than `data/sources.json`, the dialog names both versions. While `public_path` is `null`, the atlas says "source text not yet published" and the build contains no text for it. Use these status words: draft, Lean-checked, checked by a second reader, open, refuted, retracted.
+
+A reading page is made from its Markdown file under `literature/`. Without that file its links are hidden. Links to other files of this repository go to GitHub. A formula that `texmath.py` cannot read is shown as TeX, and the build prints a note.
+
+## The checks
+
+`checks/run.py` starts the preview and runs four checks.
+
+- `routes.py`: every file, byte for byte, with the exact headers and types. Paths outside the folder and other methods are refused. Sources, links and sections agree.
+- `atlas.mjs`: the built scripts with a stand-in for the browser page. It tests the data, every entry, grouping, filters, dialogs, news and panels.
+- `laver.py`: two finite tests on small Laver tables.
+- `browser.mjs`: Chrome visits every view and entry and reports errors, policy violations and outside requests. It also looks for formulas that are cut off and pages wider than the window, at 1440 and 414 pixels. The result is `BROWSER.md` in the build folder, with a summary at the end of `SECURITY.md`. Skip it with `--no-browser`.
+
+Run `tools/check.py` as well before a push.
+
+## What must never be added
+
+- Inline scripts, event handler attributes, `style` attributes, `<base>`, forms or frames in HTML. Setting `element.style.x` from a script is fine.
+- `eval`, `new Function`, `innerHTML`, service workers, cookies.
+- Anything loaded from another server: scripts, fonts, images, analytics, widgets.
+- Absolute addresses for our own files. The site must work under any folder.
+- Storage keys without the prefix `cardinals:`. It keeps the atlas's keys apart from any others on the same host.
+- Links to a folder without a slash at the end, or to a folder without `index.html`: the server answers neither.
+- File types other than html css js mjs json svg png jpg webp woff2 txt md pdf ico. Names start with a letter or digit and use only letters, digits, dot, underscore and dash.
+- Private material: see `AGENTS.md`.
+
+`build.py` refuses most of these.

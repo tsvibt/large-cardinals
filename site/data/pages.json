@@ -1,0 +1,7 @@
+{
+  "finitary-search": { "source": "literature/finitary-search.md", "entry": "GT", "view": "literature", "scope": "review", "date": "30 Dec 2026" },
+  "finite-stars": { "source": "literature/finite-stars.md", "entry": "DS", "view": "map", "scope": "review", "date": "30 Dec 2026" },
+  "citation-index": { "source": "literature/citation-index.md", "entry": "GT", "view": "literature", "scope": "review", "date": "30 Dec 2026" },
+  "finitary-audit": { "source": "literature/finitary-audit.md", "entry": "WS", "view": "literature", "scope": "review", "date": "30 Dec 2026" },
+  "finitary-literature": { "source": "literature/finitary-literature.md", "entry": "FB", "view": "literature", "scope": "all", "date": "30 Dec 2026" }
+}

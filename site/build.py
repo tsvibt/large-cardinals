@@ -1,0 +1,433 @@
+"""Build the static atlas. Standard library only (the markdown module is needed once reading pages exist).
+
+    python3 site/build.py --stamp 2026-12-31a [--out FOLDER]
+
+Writes FOLDER/site/ (the files to upload), FOLDER/MANIFEST.sha256 and FOLDER/SECURITY.md. Without --out the folder is
+deploy/builds/<stamp>/ beside the repository. The same inputs and stamp give the same bytes. The build stops with a
+message when the data is inconsistent or when a file breaks one of the rules in site/README.md.
+
+Written by Claude (claude-opus-5-6), 31 December 2026. It replaces the local server of the first version of the atlas.
+"""
+import argparse
+import hashlib
+import html
+import json
+import posixpath
+import re
+import shutil
+import subprocess
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+SITE = Path(__file__).resolve().parent
+REPO = SITE.parent
+sys.path[:0] = [str(SITE), str(REPO / "tools")]
+sys.dont_write_bytecode = True
+import check  # noqa: E402
+import texmath  # noqa: E402
+
+GITHUB = "https://github.com/tsvibt/large-cardinals/"
+TYPES = set("html css js mjs json svg png jpg webp woff2 txt md pdf ico".split())
+NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")      # what the web server accepts, for files and folders
+SOURCE_ID = re.compile(r"[A-Za-z0-9]+\Z")
+
+
+def stop(message):
+    raise SystemExit("build.py: " + message)
+
+
+def read(path):
+    if path.is_symlink() or not path.is_file():
+        stop(f"not a regular file: {path}")
+    return path.read_text(encoding="utf-8")
+
+
+def read_json(path):
+    try:
+        return json.loads(read(path))
+    except json.JSONDecodeError as error:
+        stop(f"{path.name}: {error}")
+
+
+def dump(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
+def repo_file(name):
+    """A file of this repository named by a relative path, or None."""
+    parts = Path(name).parts
+    if name.startswith("/") or ".." in parts or ".git" in parts:
+        stop(f"path leaves the repository: {name}")
+    path = REPO / name
+    return path if path.is_file() and not path.is_symlink() and REPO in path.resolve().parents else None
+
+
+def origin(path, text):
+    """Branch, commit and path of the original, from the provenance paragraph that opens every imported note."""
+    first = text.split("\n\n", 1)[0]
+    if not first.startswith("> **Provenance.**"):
+        stop(f"{path}: the file does not open with its provenance paragraph")
+    found = re.search(r"\bbranch cardinals/([\w.-]+), commit ([0-9a-f]{12,40}), path (\S+) in ", first)
+    return dict(zip(("branch", "commit", "path"), found.groups())) if found else None
+
+
+# ---- content ---------------------------------------------------------------------------------------------------------
+
+def load_sources():
+    """data/sources.json joined with data/source-map.json: what the page knows, and the text file of each source.
+
+    The text is the public copy named by public_path, whole and unchanged, with its provenance paragraph. An entry
+    gets "copy" when that copy was made from another commit than the one the atlas entry was written from.
+    """
+    sources, where = read_json(SITE / "data/sources.json"), read_json(SITE / "data/source-map.json")
+    if set(sources) != set(where):
+        stop("sources.json and source-map.json list different ids: " + ", ".join(sorted(set(sources) ^ set(where))))
+    public, files = {}, {}
+    for key, source in sources.items():
+        if not SOURCE_ID.match(key):
+            stop(f"source id {key!r}: letters and digits only")
+        for later in source.get("later", []):
+            if later not in sources:
+                stop(f"source {key}: unknown later source {later}")
+        has_note = source.get("note", True)
+        path = where[key].get("public_path")
+        entry = dict(source, note=has_note, text=False)
+        entry.pop("copy", None)
+        record = {"id": key, "title": source["title"], "status": where[key]["status"], "text": None}
+        if path is not None:
+            file = repo_file(path)
+            if not file:
+                stop(f"source {key}: {path} is not a file of this repository")
+            entry["url"] = GITHUB + "blob/main/" + path
+            if has_note:
+                record["text"], entry["text"] = read(file), True
+                made_from = origin(path, record["text"])
+                pin = {k: source.get(k, "") for k in ("branch", "commit", "path")}
+                if made_from and not (made_from["branch"] == pin["branch"] and made_from["path"] == pin["path"] and pin["commit"].startswith(made_from["commit"])):
+                    entry["copy"] = made_from
+        public[key], files[key] = entry, record
+    return public, files
+
+
+def activity():
+    """Commits of this public repository, newest first. Never any other repository."""
+    run = subprocess.run(["git", "-C", str(REPO), "log", "--no-merges", "--max-count=250", "--format=%H%x09%ct%x09%s"],
+                         capture_output=True, encoding="utf-8", errors="replace")
+    commits = []
+    for line in run.stdout.splitlines():
+        sha, epoch, subject = line.split("\t", 2)
+        commits.append({"sha": sha, "time": int(epoch), "title": subject[:500]})
+    return {"commits": commits}
+
+
+# ---- reading pages ---------------------------------------------------------------------------------------------------
+
+class Checked(HTMLParser):
+    """Refuses everything in a rendered page that is not plain text markup."""
+    TAGS = set("""article h1 h2 h3 h4 h5 h6 p a strong em code pre ul ol li table thead tbody tr th td blockquote hr br sup sub
+        span div math semantics annotation mrow mi mo mn mtext msub msup msubsup mfrac mspace msqrt mover mtable mtr mtd""".split())
+    ATTRS = set("href id class display encoding mathvariant stretchy width linethickness start rel".split())
+
+    def __init__(self, name):
+        super().__init__()
+        self.name, self.ids, self.links = name, set(), []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.TAGS:
+            stop(f"reading page {self.name}: tag <{tag}>")
+        for key, value in attrs:
+            if key not in self.ATTRS:
+                stop(f"reading page {self.name}: attribute {key} on <{tag}>")
+            if key == "id":
+                self.ids.add(value)
+            if key == "href":
+                self.links.append(value)
+
+
+def render(slug, page, text, present):
+    """One reading page from Markdown with $TeX$. Raw HTML in the source is shown as text."""
+    import markdown
+    from markdown.extensions.tables import TableExtension
+    from markdown.extensions.toc import TocExtension
+    stash, unknown = [], []
+
+    def keep(fragment):
+        stash.append(fragment)
+        return f"\ue000{len(stash) - 1}\ue001"  # private-use characters: the markdown module has its own use for control characters
+
+    def math(match):
+        block = match[1] is not None
+        tex = match[1] if block else match[2]
+        try:
+            made = texmath.mathml(tex, block)
+            return keep(f'<span class="formula">{made}</span>' if block else made)
+        except texmath.Unsupported as error:
+            unknown.append(f"{error}")
+            return keep('<code class="tex">' + html.escape(tex.strip()) + "</code>")
+
+    # Code is set aside first, so that a dollar sign in it is left alone.
+    pieces = re.split(r"(^```.*?^```[^\n]*$|`[^`\n]+`)", text, flags=re.S | re.M)
+    pieces[::2] = [re.sub(r"\$\$(.+?)\$\$|(?<![\\\w])\$([^$\n]+?)\$", math, part, flags=re.S) for part in pieces[::2]]
+    tool = markdown.Markdown(extensions=["fenced_code", "sane_lists", TableExtension(use_align_attribute=True), TocExtension(permalink="¶", permalink_class="hlink", permalink_title="")],
+                             output_format="html")
+    tool.preprocessors.deregister("html_block")
+    tool.inlinePatterns.deregister("html")
+    body = tool.convert("".join(pieces))
+    body = re.sub(r'<(t[hd]) align="(left|center|right)">', r'<\1 class="\2">', body)  # the policy allows no style attributes
+
+    def target(match):
+        address, label = html.unescape(match[1]), match[2]
+        parts = urlsplit(address)
+        if parts.scheme == "https":
+            return f'<a href="{html.escape(address)}" rel="noopener noreferrer">{label}</a>'
+        if not parts.scheme and not parts.netloc:
+            anchor = "#" + parts.fragment if parts.fragment else ""
+            name = re.sub(r"^\d{4}-\d\d-\d\d-", "", posixpath.basename(parts.path)).removesuffix(".md")
+            if not parts.path:
+                return f'<a href="{html.escape(anchor)}">{label}</a>'
+            if name in present:
+                return f'<a href="{name}.html{html.escape(anchor)}">{label}</a>'
+            inside = posixpath.normpath(posixpath.join(posixpath.dirname(page["source"]), parts.path))
+            if not inside.startswith("..") and repo_file(inside):
+                return f'<a href="{GITHUB}blob/main/{html.escape(inside + anchor)}" rel="noopener noreferrer">{label}</a>'
+        return label
+    body = body.replace(chr(92) + "$", "$")  # an escaped dollar sign
+    body = re.sub(r'<a href="([^"]*)"(?: title="[^"]*")?>(.*?)</a>', target, body, flags=re.S)
+    body = re.sub(r'<a class="hlink" href="(#[^"]*)" title="">', r'<a class="hlink" href="\1">', body)
+    if [int(n) for n in re.findall("\ue000(\\d+)\ue001", body)] != list(range(len(stash))):
+        stop(f"reading page {slug}: a formula was lost on the way")
+    body = re.sub("\ue000(\\d+)\ue001", lambda m: stash[int(m[1])], body)
+    article = f"<article>{body}</article>"
+    seen = Checked(slug)
+    seen.feed(article)
+    title = re.search(r"^# (.+)$", text, re.M)
+    scope = "review/review" if page["scope"] == "review" else "all/all"
+    nav = "".join(f'\n<a href="{s}.html">{html.escape(t)}</a>' for s, t in
+                  [("finitary-search", "Review"), ("finite-stars", "Star argument"), ("citation-index", "Citation index")] if s in present)
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script src="../app/zoom.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title[1] if title else slug)} · Large cardinal atlas</title>
+<link rel="icon" href="../app/mark.svg">
+<link rel="stylesheet" href="../app/reading.css"></head>
+<body><nav><a href="../#{page['view']}/{page['entry']}/bounds/down/plg/-/dra/{scope}">← Atlas · {page['entry']}</a>{nav}<span>{html.escape(page['date'])}</span></nav>
+{article}</body></html>
+""", seen, unknown
+
+
+def reading_pages(extra):
+    """The pages of data/pages.json whose Markdown source is in the repository (or in the test folder `extra`)."""
+    pages, texts = read_json(SITE / "data/pages.json"), {}
+    for slug, page in pages.items():
+        path = extra / Path(page["source"]).name if extra else repo_file(page["source"])
+        if path and path.is_file():
+            texts[slug] = read(path)
+            origin(page["source"], texts[slug])
+    out, seen = {}, {}
+    for slug, text in texts.items():
+        out[slug], seen[slug], unknown = render(slug, pages[slug], text, texts)
+        if unknown:
+            print(f"note: {slug}: {len(unknown)} formulas shown as TeX source: {', '.join(sorted(set(unknown)))}")
+    for slug, page in seen.items():
+        for link in page.links:
+            parts = urlsplit(link)
+            if not parts.scheme and parts.fragment and parts.fragment not in seen[parts.path.removesuffix(".html") or slug].ids:
+                stop(f"reading page {slug}: no section {link}")
+    for slug, anchor in re.findall(r'"review/([a-z-]+)\.html(?:#([^"]+))?"', read(SITE / "data/catalog.js")):
+        if slug not in pages:
+            stop(f"catalog.js: reading page {slug} is not in pages.json")
+        if slug in seen and anchor and anchor not in seen[slug].ids:
+            stop(f"catalog.js: {slug} has no section #{anchor}")
+    return out
+
+
+# ---- what is checked before anything is written out ------------------------------------------------------------------
+
+FORBIDDEN = {
+    "eval": r"\beval\s*\(", "new Function": r"\bFunction\s*\(", "HTML from text": r"\b(?:innerHTML|outerHTML|insertAdjacentHTML|srcdoc)\b|document\.write",
+    "style attribute": r"setAttribute\(\s*[\"']style|cssText", "timer from text": r"set(?:Timeout|Interval)\(\s*[\"'`]",
+    "service worker": r"serviceWorker", "cookie": r"\bcookie\b", "other storage": r"sessionStorage|indexedDB|\bcaches\b",
+    "other requests": r"XMLHttpRequest|WebSocket|EventSource|sendBeacon|\bWorker\s*\(|importScripts|RTCPeer", "dynamic import": r"\bimport\s*\(",
+    "window messages": r"postMessage|window\.open|\bopener\b",
+}
+
+
+class Page(HTMLParser):
+    def __init__(self, name):
+        super().__init__()
+        self.name, self.loads, self.links, self.problems, self.script = name, [], [], [], False
+
+    def handle_starttag(self, tag, attrs):
+        given = dict(attrs)
+        self.script = tag == "script"
+        bad = [k for k in given if k.startswith("on") or k in ("style", "srcdoc", "action", "formaction", "ping")]
+        if bad or tag in ("style", "base", "iframe", "object", "embed", "form", "frame") or "http-equiv" in given:
+            self.problems.append(f"{self.name}: <{tag} {' '.join(bad)}>")
+        if tag == "script" and not given.get("src"):
+            self.problems.append(f"{self.name}: inline script")
+        for key in ("src", "href", "srcset", "data", "poster"):
+            if key in given and (tag != "a"):
+                self.loads.append(given[key])
+        if tag == "a" and given.get("href"):
+            self.links.append(given["href"])
+
+    def handle_data(self, data):
+        if self.script and data.strip():
+            self.problems.append(f"{self.name}: inline script")
+
+    def handle_endtag(self, tag):
+        self.script = False
+
+
+def inspect(files):
+    """Check the finished files. Returns (problems, facts for SECURITY.md)."""
+    problems, loads, fetches, imports, storage, hosts = [], [], [], [], [], {}
+    for name, body in files.items():
+        kind = name.rsplit(".", 1)[-1]
+        if kind not in TYPES or not all(NAME.match(part) for part in name.split("/")):
+            problems.append(f"{name}: type or name not served")
+        if any(other.startswith(name + "/") for other in files):
+            problems.append(f"{name}: a file and a folder with one name")
+        if len(body) == 0:
+            problems.append(f"{name}: empty file")
+        if kind in ("png", "jpg", "webp", "woff2", "pdf", "ico"):
+            continue
+        text = body.decode("utf-8")
+
+        def inside(address):
+            parts = urlsplit(address)
+            path = posixpath.normpath(posixpath.join(posixpath.dirname(name), parts.path))
+            if parts.scheme or parts.netloc or address.startswith("/") or path not in files:
+                problems.append(f"{name}: loads {address}")
+            return path
+        if kind == "html":
+            page = Page(name)
+            page.feed(text)
+            problems += page.problems
+            loads += [f"{name} loads {inside(a)}" for a in page.loads]
+            for address in page.links:
+                parts = urlsplit(address)
+                if parts.scheme == "https" or not parts.scheme and not parts.netloc and not parts.path:
+                    continue
+                goal = posixpath.normpath(posixpath.join(posixpath.dirname(name), parts.path)) if not parts.scheme and not parts.netloc else ""
+                # The server answers a folder address only with a slash at its end, and only when the folder has an index.html.
+                if parts.path.endswith("/"):
+                    goal = posixpath.normpath(goal + "/index.html")
+                if not goal or address.startswith("/") or goal not in files:
+                    problems.append(f"{name}: links to {address}")
+        if kind == "svg" and re.search(r"<script|\son\w+=|javascript:|<foreignObject|href=", text, re.I):
+            problems.append(f"{name}: active content in an image")
+        if kind == "css":
+            if re.search(r"url\(|@import|@font-face|expression\(", text, re.I):
+                problems.append(f"{name}: a style sheet loads something")
+        if kind in ("js", "mjs"):
+            for rule, pattern in FORBIDDEN.items():
+                problems += [f"{name}: {rule}: {m[0]}" for m in re.finditer(pattern, text)]
+            imports += [f"{name} imports {inside(a)}" for a in re.findall(r'^(?:import|export)\b[^;]*?\bfrom\s+"([^"]+)"', text, re.M)]
+            for m in re.finditer(r"\bfetch\s*\(.*", text):
+                fetches.append(f"{name}: `{m[0].strip()}`")
+                if not m[0].startswith("fetch(data("):
+                    problems.append(f"{name}: request not built by data(): {m[0]}")
+            storage += [f"{name}: `{line.strip()}`" for line in text.splitlines() if "localStorage" in line]
+            if "localStorage" in text and '"cardinals:' not in text:
+                problems.append(f"{name}: storage key without the prefix cardinals:")
+        if check.LOCAL_PATH.search(text) or check.OTHER_REPO.search(text) or check.CREDENTIAL.search(text) or any(check.emails(text)):
+            problems.append(f"{name}: private address")
+        for host in re.findall(r"https?://([A-Za-z0-9.-]+)", text):
+            hosts[host] = hosts.get(host, 0) + 1
+        if re.search(r"\bhttp://(?!www\.w3\.org/)", text) and kind in ("js", "html"):
+            problems.append(f"{name}: plain http address")
+    return problems, dict(loads=loads, fetches=fetches, imports=imports, storage=storage, hosts=hosts)
+
+
+def security(stamp, files, facts, sources, pages):
+    kinds = {}
+    for name, body in files.items():
+        kind = name.rsplit(".", 1)[-1]
+        count, size = kinds.get(kind, (0, 0))
+        kinds[kind] = (count + 1, size + len(body))
+    first = [n for n in files if n == "index.html" or n.startswith("app/") and not n.endswith("reading.css") or n.startswith("data/") and "/sources/" not in n]
+    lines = [f"# What was checked in build {stamp}", "",
+             "Written by `site/build.py`. The build fails when one of these checks fails, so this file is a list of passed checks.",
+             "Loading the pages in a browser is a separate check, made by `site/checks/run.py`. It adds its result at the end of this file, and the full list to `BROWSER.md`. Without that section the check was not run on this build.", "",
+             "## Files", "", f"{len(files)} files, {sum(map(len, files.values())):,} bytes. First visit loads at most {sum(len(files[n]) for n in first):,} bytes before compression.", "",
+             "| type | files | bytes |", "|---|---|---|"]
+    lines += [f"| {k} | {n} | {size:,} |" for k, (n, size) in sorted(kinds.items())]
+    lines += ["", "What one page loads, in bytes before compression:", "", "| page | bytes |", "|---|---|",
+              f"| index.html, with its scripts, styles and data | {sum(len(files[n]) for n in first):,} |",
+              f"| the text of a source, on a click | {min(len(b) for n, b in files.items() if '/sources/' in n):,} to {max(len(b) for n, b in files.items() if '/sources/' in n):,} |"]
+    lines += [f"| {n}, with zoom.js, reading.css and mark.svg | {len(b) + sum(len(files[x]) for x in ('app/zoom.js', 'app/reading.css', 'app/mark.svg')):,} |" for n, b in files.items() if n.startswith("review/")]
+    lines += ["", "No other type is present. Every file and folder name starts with a letter or digit and uses only letters, digits, dot, underscore and dash. No link between the files goes to a folder without an `index.html`.",
+              "", "## Every address the pages and scripts can request", "",
+              "Loaded by the HTML pages (all relative, all present in the build):", ""] + [f"- {x}" for x in facts["loads"]]
+    lines += ["", "Imported by the scripts:", ""] + [f"- {x}" for x in facts["imports"]]
+    lines += ["", "Requested by the scripts, in full:", ""] + [f"- {x}" for x in facts["fetches"]]
+    lines += ["", '`data(name)` is `new URL("../data/" + name, import.meta.url)`, so the requests are `data/site.json`, `data/activity.json` and '
+              f"`data/sources/<id>.json` for the {len(sources)} ids in `data/site.json`. The ids come from that file and from the code, never from the address bar.",
+              "", "## Searches with no result", "",
+              "Inline scripts, event handler attributes, `style` attributes, `<style>`, `<base>`, frames, forms, `http-equiv`, active content in SVG, `url(` or `@import` in style sheets."]
+    lines += ["", "In the scripts:", ""] + [f"- {rule}: `{pattern}`" for rule, pattern in FORBIDDEN.items()]
+    lines += ["", "## Storage", "", "Local storage only, no cookies. Every key starts with `cardinals:` and no other key is read. The places:", ""] + [f"- {x}" for x in facts["storage"]]
+    lines += ["", "Keys kept: `cardinals:layers`, `cardinals:families`, `cardinals:arrows`, `cardinals:order`, `cardinals:news`, `cardinals:panelWidths`, "
+              "`cardinals:panelWidthsWithNews`, `cardinals:selectionWidths` (display choices) and `cardinals:zoom:<page path>` (zoom level in percent).",
+              "", "## Other hosts named in the files", "",
+              "Nothing is loaded from them. They occur as links that the visitor can click, opened with `rel=\"noopener noreferrer\"`, as text in the notes, or as the SVG namespace name.", ""]
+    lines += [f"- {host} ({n})" for host, n in sorted(facts["hosts"].items())]
+    shown = sum(s["text"] for s in sources.values())
+    lines += ["", "## Sources", "", f"{len(sources)} sources, {shown} with their text in this build, {sum('url' not in s for s in sources.values())} marked as not yet published. "
+              f"Reading pages in this build: {', '.join(pages) or 'none (their text is not in the repository yet)'}.", ""]
+    return "\n".join(lines)
+
+
+def main():
+    options = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    options.add_argument("--stamp", required=True)
+    options.add_argument("--out", type=Path)
+    options.add_argument("--test-pages", type=Path, help="folder with Markdown sources of the reading pages, for testing only")
+    args = options.parse_args()
+    if not NAME.match(args.stamp):
+        stop("the stamp may use letters, digits, dot, underscore and dash")
+    out = (args.out or REPO.parent / "deploy/builds" / args.stamp).resolve()
+    if out == REPO or REPO in out.parents:
+        stop("the output folder must be outside the repository")
+
+    files = {}
+    for path in sorted((SITE / "app").iterdir()) + sorted((SITE / "data").glob("*.js")):
+        if path.name.startswith(".") or path.name == "index.html":
+            continue
+        files[path.parent.name + "/" + path.name] = read(path).encode()
+    files["index.html"] = re.sub(r'\b(href|src)="([a-z]+\.(?:js|css|svg))"', r'\1="app/\2"', read(SITE / "app/index.html")).encode()
+    sources, texts = load_sources()
+    pages = reading_pages(args.test_pages)
+    for slug, page in pages.items():
+        files[f"review/{slug}.html"] = page.encode()
+    for key, record in texts.items():
+        files[f"data/sources/{key}.json"] = dump(record).encode()
+    files["data/site.json"] = dump({"stamp": args.stamp, "sources": sources, "pages": list(pages)}).encode()
+    files["data/activity.json"] = dump(activity()).encode()
+    files["data/health.json"] = dump({"ok": True, "stamp": args.stamp, "files": len(files) + 1}).encode()
+    files = dict(sorted(files.items()))
+
+    problems, facts = inspect(files)
+    if problems:
+        stop("\n  ".join(["not built:"] + problems))
+    site = out / "site"
+    if site.is_symlink() or out.is_symlink():
+        stop("the output folder is a link")
+    if site.exists():
+        shutil.rmtree(site)
+    for name, body in files.items():
+        path = site / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(body)
+    (out / "MANIFEST.sha256").write_text("".join(f"{hashlib.sha256(body).hexdigest()}  site/{name}\n" for name, body in files.items()))
+    (out / "SECURITY.md").write_text(security(args.stamp, files, facts, sources, pages))
+    print(f"{out}: {len(files)} files, {sum(map(len, files.values())):,} bytes, {len(pages)} reading pages, "
+          f"{sum(s['text'] for s in sources.values())} of {len(sources)} sources with text")
+
+
+if __name__ == "__main__":
+    main()

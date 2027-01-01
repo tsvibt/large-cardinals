@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="zoom.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101316">
+<title>Large cardinals</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="mark.svg" width="34" height="34" alt=""><h1>Large cardinals</h1></div>
+  <nav><button id="map">Strength</button><button id="literature">Literature</button><button id="implications">Implications</button><button id="origins">Origins</button></nav>
+  <div class="tools"><button id="toggleNews" aria-controls="news">News</button><button id="find" aria-label="Search" title="Search">Search <kbd>/</kbd></button><button id="help" aria-label="Reading guide" title="Reading guide"></button></div>
+</header>
+<main>
+  <section id="workspace">
+    <div class="bar">
+      <div id="layers" aria-label="Evidence filters"></div>
+      <div id="mapKey" aria-label="Source and literature status"></div>
+      <div class="tools"><button id="fold"></button><button id="flip"></button></div>
+    </div>
+    <div id="arrows"></div>
+    <div id="chart"></div>
+    <div id="legend"></div>
+  </section>
+  <div class="splitter" aria-label="Chart width" aria-controls="workspace"></div>
+  <aside id="detail" aria-label="Selection"></aside>
+  <div id="newsSplitter" class="splitter" aria-label="Selection width" aria-controls="detail" hidden></div>
+  <aside id="news" aria-label="News" hidden>
+    <div class="newsTop"><h2>News</h2><div id="newsFilters"></div></div>
+    <div id="newsList"></div>
+  </aside>
+</main>
+<dialog id="dialog"><div class="modalhead"><h2></h2><button id="close" aria-label="Close">×</button></div><div id="content"></div></dialog>
+<div id="tip" role="tooltip" hidden></div>
+</body>
+</html>

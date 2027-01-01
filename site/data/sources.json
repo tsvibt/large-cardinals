@@ -1,0 +1,459 @@
+{
+  "rootNote": {
+    "label": "Finite schemes",
+    "title": "Extenders, structural reflection and finite square-root descent",
+    "branch": "dd-laver-paired-transports",
+    "commit": "4d6977b2d22bf5d61d5692480166f91ffd141c9c",
+    "path": "jobs/2026-12-25-cardinals/large-cardinals-and-root-descent.md"
+  },
+  "guide": {
+    "label": "Research guide",
+    "title": "How much large-cardinal strength survives in a finite operation?",
+    "branch": "research-guide-and-manifest",
+    "commit": "07c04853ff3b540b3fb3a010f44bf368ecc9c2f4",
+    "path": "jobs/2026-12-25-cardinals-research-guide/cardinals-summary.md"
+  },
+  "bare": {
+    "label": "Construction",
+    "title": "The huge-cardinal triple principle has a primitive recursive construction",
+    "branch": "huge-elementary",
+    "commit": "9f28ae89a5b29b90b57b430ce4d1c6b374f18d28",
+    "path": "jobs/2026-12-26-huge-elementary-8/README.md"
+  },
+  "f": {
+    "label": "F statement",
+    "title": "F — Full-Domain Triples",
+    "branch": "full-domain-triples-program",
+    "commit": "4407ff324c48cb16f221b3a9e9e639b0b52ed21a",
+    "path": "jobs/2026-12-26-full-domain-triples/README.md"
+  },
+  "variants": {
+    "label": "Four variants",
+    "title": "Four ways to strengthen the huge-cardinal triple principle",
+    "branch": "full-domain-triples-program",
+    "commit": "4407ff324c48cb16f221b3a9e9e639b0b52ed21a",
+    "path": "jobs/2026-12-26-full-domain-triples/drafts/huge-P-variants.md"
+  },
+  "upper": {
+    "label": "Upper review",
+    "title": "Upper referee report on full-domain triples",
+    "branch": "full-domain-triples-program",
+    "commit": "4407ff324c48cb16f221b3a9e9e639b0b52ed21a",
+    "path": "jobs/2026-12-26-full-domain-triples/reports/F-upper-bound-audit.md"
+  },
+  "lower": {
+    "label": "Lower review",
+    "title": "Referee report on the lower bound for full-domain triples",
+    "branch": "full-domain-triples-program",
+    "commit": "4407ff324c48cb16f221b3a9e9e639b0b52ed21a",
+    "path": "jobs/2026-12-26-full-domain-triples/reports/F-lower-bound-audit.md"
+  },
+  "intro": {
+    "label": "F and hugeness",
+    "title": "F, hugeness and the Laver tables",
+    "branch": "f-and-hugeness-explained",
+    "commit": "fd8a8a8af9806580bfaa865f4fa31f15e7d42f9c",
+    "path": "jobs/2026-12-27-f-and-hugeness-explained/README.md"
+  },
+  "high": {
+    "label": "Lean · reflection",
+    "title": "Full-Domain Triples and reflection over iterated power sets",
+    "branch": "lean-f-one-pair",
+    "commit": "5c26e297e29bc41efe2916b7c82de612ec749577",
+    "path": "jobs/2026-12-27-cardinals-lean/HIGHER-REFLECTION.md"
+  },
+  "two": {
+    "label": "Lean · 2-huge",
+    "title": "Full-domain triples in Lean",
+    "branch": "lean-f-one-pair",
+    "commit": "5c26e297e29bc41efe2916b7c82de612ec749577",
+    "path": "jobs/2026-12-27-cardinals-lean/TRIPLES.md"
+  },
+  "mahloNote": {
+    "label": "Lean · Mahlo",
+    "title": "Full-Domain Triples imply arithmetic soundness for a Mahlo iteration",
+    "branch": "lean-f-internalize-20261229-retry-results",
+    "commit": "5e396bf954976a50d870dab6d07f6b807555c494",
+    "path": "jobs/2026-12-27-cardinals-lean/MAHLO.md"
+  },
+  "internal": {
+    "label": "Lean state",
+    "title": "F lower bound in Lean · Current state and open steps",
+    "branch": "lean-f-internalize-20261229-retry-results",
+    "commit": "5e396bf954976a50d870dab6d07f6b807555c494",
+    "path": "jobs/2026-12-27-cardinals-lean/HANDOFF.md"
+  },
+  "rankOverview": {
+    "label": "Exact and Cover",
+    "title": "Exact and Cover · Research checkpoint",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/README.md"
+  },
+  "rankBoard": {
+    "label": "Rank boards",
+    "title": "Exact and Cover with ordinary ranks",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/Rank-Exact-Cover.md",
+    "later": [
+      "strength"
+    ]
+  },
+  "returns": {
+    "label": "Return maps",
+    "title": "Can a copy keep its scores when its inverse joins the game?",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/Return-maps.md",
+    "later": [
+      "strength"
+    ]
+  },
+  "strength": {
+    "label": "Finite subtlety",
+    "title": "How strong are Exact and Cover?",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/Strength.md"
+  },
+  "price": {
+    "label": "Team Prices",
+    "title": "Team prices on a complex",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/team-prices.md",
+    "later": [
+      "weaker"
+    ]
+  },
+  "weaker": {
+    "label": "Improved bounds",
+    "title": "Weaker upper bounds for Team Prices and common-source copies",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/Weaker-bounds.md"
+  },
+  "common": {
+    "label": "Common source",
+    "title": "Every subset is a copy",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/common-source.md",
+    "later": [
+      "weaker",
+      "srcExact",
+      "srcCover"
+    ]
+  },
+  "srcCover": {
+    "label": "Cover proof",
+    "title": "Common-source Cover from an ω-Erdős partition property",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/source-cover.md"
+  },
+  "srcExact": {
+    "label": "Exact proof",
+    "title": "Common-source Exact from an ω-Erdős partition property",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/source-exact.md"
+  },
+  "bids": {
+    "label": "Bids and Selectors",
+    "title": "One rank expression",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/One-rank-expression.md",
+    "later": [
+      "strength"
+    ]
+  },
+  "crossed": {
+    "label": "Crossed matchings",
+    "title": "When the copying map enters the competition",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/crossed-matchings.md",
+    "later": [
+      "strength"
+    ]
+  },
+  "blocks": {
+    "label": "Blocks and Cuts",
+    "title": "Copying jumps in blocks",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/Block-jumps.md"
+  },
+  "games": {
+    "label": "Rank games",
+    "title": "Two games for Rank Exact and Rank Cover",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/rank-games.md"
+  },
+  "sharedRules": {
+    "label": "Owner restrictions",
+    "title": "Shared offers and the high coordinate of the owner",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/shared-combinatorics.md"
+  },
+  "sharedModels": {
+    "label": "Weaker marks",
+    "title": "Full Shared with commitments on arbitrary ordinal segments",
+    "branch": "rank-exact-cover",
+    "commit": "7c345ed10832f5013cfefafb26d1a55f63460b92",
+    "path": "jobs/2026-12-30-rank-exact-cover/shared-models.md"
+  },
+  "quant": {
+    "label": "Quantifier tradeoffs",
+    "title": "What extra quantifiers buy",
+    "branch": "quantifiers-and-simple-matrices",
+    "commit": "027c76eb8746957ac060504280735ed1166d0dbc",
+    "path": "jobs/2026-12-30-quantifier-tradeoffs/README.md"
+  },
+  "exceptions": {
+    "label": "Uniform exceptions",
+    "title": "Replace exact exceptions with a uniform bound",
+    "branch": "quantifiers-and-simple-matrices",
+    "commit": "027c76eb8746957ac060504280735ed1166d0dbc",
+    "path": "jobs/2026-12-30-quantifier-tradeoffs/Bounds.md"
+  },
+  "jumpSystem": {
+    "label": "Infinite jumps",
+    "title": "One system of jumps on the natural numbers",
+    "branch": "quantifiers-and-simple-matrices",
+    "commit": "027c76eb8746957ac060504280735ed1166d0dbc",
+    "path": "jobs/2026-12-30-quantifier-tradeoffs/Jumps.md"
+  },
+  "integerRW": {
+    "label": "Integer game",
+    "title": "Replay Windows with one coloring of the integers",
+    "branch": "quantifiers-and-simple-matrices",
+    "commit": "027c76eb8746957ac060504280735ed1166d0dbc",
+    "path": "jobs/2026-12-30-quantifier-tradeoffs/RW.md",
+    "later": [
+      "scale",
+      "pile",
+      "trees"
+    ]
+  },
+  "expressions": {
+    "label": "Expression colors",
+    "title": "F as a coloring of expressions",
+    "branch": "quantifiers-and-simple-matrices",
+    "commit": "027c76eb8746957ac060504280735ed1166d0dbc",
+    "path": "jobs/2026-12-30-quantifier-tradeoffs/F.md"
+  },
+  "scale": {
+    "label": "Scale last",
+    "title": "Replay Windows with the scale chosen last",
+    "branch": "rw-choose-scale-last",
+    "commit": "aedc9a664cf57b6b176a31673807eb59d8ff2abf",
+    "path": "jobs/2026-12-30-rw-choose-scale-last/README.md",
+    "later": [
+      "pile",
+      "trees"
+    ]
+  },
+  "pile": {
+    "label": "Finite pile",
+    "title": "A finite pile game without computability",
+    "branch": "rw-finite-pile",
+    "commit": "97827b5b38025e5c0493ecaaf46ed674deb7cc8a",
+    "path": "jobs/2026-12-30-rw-finite-pile/README.md"
+  },
+  "trees": {
+    "label": "Extremal trees",
+    "title": "Replay Windows as an extremal theorem about finite trees",
+    "branch": "rw-extremal-trees",
+    "commit": "e384828838621e0f9d53c2270eb049ceb3aa1a56",
+    "path": "jobs/2026-12-30-rw-extremal-trees/README.md"
+  },
+  "staticRW": {
+    "label": "Other static forms",
+    "title": "Other ways to remove the game",
+    "branch": "rw-extremal-trees",
+    "commit": "e384828838621e0f9d53c2270eb049ceb3aa1a56",
+    "path": "jobs/2026-12-30-rw-extremal-trees/Alternatives.md"
+  },
+  "leftmost": {
+    "label": "Leftmost Paths",
+    "title": "One board, one strategy, and the first surviving path",
+    "branch": "measurable-grid-and-path-windows",
+    "commit": "c7341864933b1a23d85479e62273184b861084f7",
+    "path": "jobs/2026-12-28-measurable-grid/One-board-leftmost-paths.md"
+  },
+  "joint": {
+    "label": "Joint review",
+    "title": "Independent adversarial review of the two proposed bounds for F",
+    "branch": "f-exact-structural-reflection",
+    "commit": "2b086f6185142c873630094557324f127a857bd7",
+    "path": "jobs/2026-12-27-f-exact-structural-reflection/F-new-bounds-referee.md"
+  },
+  "almost": {
+    "label": "Upper draft",
+    "title": "Full-domain triples from an almost 2-huge cardinal",
+    "branch": "f-exact-structural-reflection",
+    "commit": "2b086f6185142c873630094557324f127a857bd7",
+    "path": "jobs/2026-12-27-f-exact-structural-reflection/F-almost-2-huge-upper.md"
+  },
+  "columns": {
+    "label": "Later lower bounds",
+    "title": "Full-domain triples, one column and the next lower bound",
+    "branch": "f-columns-and-reflection",
+    "commit": "8a0b2425228a3ee6eb4c26a90000dcf7ca1a6006",
+    "path": "jobs/2026-12-27-f-columns-and-reflection/README.md"
+  },
+  "gap": {
+    "label": "Huge gap",
+    "title": "Full-Domain Triples ‒ counting the maps, rank factorization and longer rows",
+    "branch": "f-rank-and-extensions",
+    "commit": "6f4d14151a99deac245ddf640c61e91e009952fa",
+    "path": "jobs/2026-12-28-f-rank-and-extensions/README.md"
+  },
+  "pf": {
+    "label": "PF proof",
+    "title": "F via partial functions on a finite ordinal",
+    "branch": "f-partial-functions",
+    "commit": "f073087088bdd7232b5366779c6a934525e5d23d",
+    "path": "jobs/2026-12-27-f-partial-functions/README.md"
+  },
+  "pfcheck": {
+    "label": "AI review",
+    "title": "Adversarial review and finite checks",
+    "branch": "f-partial-functions",
+    "commit": "f073087088bdd7232b5366779c6a934525e5d23d",
+    "path": "jobs/2026-12-27-f-partial-functions/REVIEW.md"
+  },
+  "jumps": {
+    "label": "UNF handoff",
+    "title": "Vopěnka cardinals and copying jumps",
+    "branch": "vopenka-copying-jumps",
+    "commit": "14730b01e7697942c7590408ec4af07683a559c9",
+    "path": "jobs/2026-12-28-vopenka-copying-jumps/README.md"
+  },
+  "gw": {
+    "label": "Greedy words",
+    "title": "Greedy words and Vopěnka cardinals",
+    "branch": "vopenka-copying-jumps",
+    "commit": "14730b01e7697942c7590408ec4af07683a559c9",
+    "path": "jobs/2026-12-28-vopenka-copying-jumps/Vopenka-greedy-words.md"
+  },
+  "unf": {
+    "label": "Jump systems",
+    "title": "Copying jumps with unique normal forms",
+    "branch": "vopenka-copying-jumps",
+    "commit": "14730b01e7697942c7590408ec4af07683a559c9",
+    "path": "jobs/2026-12-28-vopenka-copying-jumps/Normal-forms.md"
+  },
+  "squares": {
+    "label": "Two collapses",
+    "title": "Two successive collapses from UNF",
+    "branch": "vopenka-copying-jumps",
+    "commit": "14730b01e7697942c7590408ec4af07683a559c9",
+    "path": "jobs/2026-12-28-vopenka-copying-jumps/UNF-squares.md"
+  },
+  "jonssonNote": {
+    "label": "J(n) · UNF",
+    "title": "Consecutive definably Jónsson cardinals in a model with Choice",
+    "branch": "vopenka-copying-jumps",
+    "commit": "14730b01e7697942c7590408ec4af07683a559c9",
+    "path": "jobs/2026-12-28-vopenka-copying-jumps/UNF-definable-jonsson.md"
+  },
+  "ordered": {
+    "label": "Variants",
+    "title": "Variants of copying jumps with unique normal forms",
+    "branch": "unf-variants",
+    "commit": "a87919a0b174a3d0bf9d8b57cdbebde49f327431",
+    "path": "jobs/2026-12-29-unf-variants/README.md"
+  },
+  "rw": {
+    "label": "RW statement",
+    "title": "Replay Windows",
+    "branch": "rw-woodin-towers",
+    "commit": "19499fdd71acebd9f83d5fbf7512f4fddff62227",
+    "path": "jobs/2026-12-27-replay-windows/README.md"
+  },
+  "steel": {
+    "label": "Lean · upper",
+    "title": "Replay Windows from infinitely many Woodin cardinals",
+    "branch": "rw-woodin-towers",
+    "commit": "19499fdd71acebd9f83d5fbf7512f4fddff62227",
+    "path": "jobs/2026-12-27-replay-windows/lean/steel/README.md"
+  },
+  "one": {
+    "label": "Lean · lower",
+    "title": "One Woodin from Replay Windows",
+    "branch": "rw-woodin-towers",
+    "commit": "19499fdd71acebd9f83d5fbf7512f4fddff62227",
+    "path": "jobs/2026-12-27-replay-windows/lean/ONE-WOODIN.md"
+  },
+  "rwlean": {
+    "label": "Formal results",
+    "title": "Replay Windows in Lean",
+    "branch": "rw-woodin-towers",
+    "commit": "19499fdd71acebd9f83d5fbf7512f4fddff62227",
+    "path": "jobs/2026-12-27-replay-windows/lean/README.md"
+  },
+  "single": {
+    "label": "One game",
+    "title": "One public game is provable in ZFC",
+    "branch": "rw-woodin-towers",
+    "commit": "19499fdd71acebd9f83d5fbf7512f4fddff62227",
+    "path": "jobs/2026-12-27-replay-windows/one-game-investigation.md"
+  },
+  "prec": {
+    "label": "Precursors",
+    "title": "How the question changed",
+    "branch": "rw-woodin-towers",
+    "commit": "19499fdd71acebd9f83d5fbf7512f4fddff62227",
+    "path": "jobs/2026-12-27-replay-windows/precursors/README.md"
+  },
+  "bm": {
+    "label": "Matrix copies",
+    "title": "How far can a graph copy its own Boolean matrices?",
+    "branch": "rw-woodin-towers",
+    "commit": "19499fdd71acebd9f83d5fbf7512f4fddff62227",
+    "path": "jobs/2026-12-27-replay-windows/precursors/woodin-matrix-copies.md"
+  },
+  "matrix": {
+    "label": "One column",
+    "title": "One column",
+    "branch": "rw-three-colors",
+    "commit": "640fcc1b1ecb425e84ae0804eb86a6e4bdd762cd",
+    "path": "jobs/2026-12-27-rw-three-colors/MATRIX.md"
+  },
+  "questions": {
+    "label": "Reductions",
+    "title": "Three questions",
+    "branch": "rw-three-colors",
+    "commit": "640fcc1b1ecb425e84ae0804eb86a6e4bdd762cd",
+    "path": "jobs/2026-12-27-rw-three-colors/QUESTIONS.md"
+  },
+  "game": {
+    "label": "Game rules",
+    "title": "Three Questions and Irrelevant Arguments",
+    "branch": "rw-three-colors",
+    "commit": "640fcc1b1ecb425e84ae0804eb86a6e4bdd762cd",
+    "path": "jobs/2026-12-27-rw-three-colors/STATEMENTS.md"
+  },
+  "woodins": {
+    "label": "Woodin connection",
+    "title": "How Three Questions comes from Woodin cardinals",
+    "branch": "rw-three-colors",
+    "commit": "640fcc1b1ecb425e84ae0804eb86a6e4bdd762cd",
+    "path": "jobs/2026-12-27-rw-three-colors/WOODINS.md"
+  },
+  "archive": {
+    "label": "Original hierarchy · 12 arrows",
+    "title": "Original hierarchy diagram · 12 arrows",
+    "branch": "laver-wholeness-thread",
+    "commit": "3debc8beab2e5a1074be7334935e662a0688593d",
+    "path": "jobs/2026-12-25-laver-wholeness-thread/working/cardmap/make.py",
+    "note": false
+  }
+}
