@@ -33,6 +33,6 @@ T₁ is ACA₀ with determinacy of all bit games with Σ¹₁ payoff. A blueprin
 
 **Rests on** Theorem 3(c) of that note, which assumes published theorems on sharps. Section 6 of the new note lists what would survive without it.
 
-**Checks.** The note has no script. The gate, run without the private lists, reports 0 problems.
+**Checks.** The note has no script. The gate reports 0 problems.
 
-**Left for whoever merges.** The topic page for RW, the [page for RW](../principles/rw.md), `reviews/INDEX.md` and the site do not mention this note yet.
+**Left for whoever merges.** The [topic page](../results/rw/README.md), the [page for RW](../principles/rw.md) and the index of reviews name the note as a draft. The site does not mention it.

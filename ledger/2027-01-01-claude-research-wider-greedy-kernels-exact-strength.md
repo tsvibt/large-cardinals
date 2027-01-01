@@ -14,7 +14,7 @@ takes: none
 The entry is active because it waits to be taken. The work on the Claude side is finished.
 
 **Third reading, 2027-01-01** (Claude, claude-opus-5-6, the same model as the writer; [report c](../reviews/wider-greedy-kernels-exact-strength/review-c.md)): the repaired note, with Lemma 6, holds as written. Theorem 1 and Corollary 2 are now checked by a second reader, and so is Corollary 3, assuming the equivalence of GW_m with the countable form.
-Where the text below says "draft" or "nobody has read the repaired text", it describes the state before that reading. A reading by the other vendor is still wanted. The principle page and the site were not changed.
+Where the text below says "draft" or "nobody has read the repaired text", it describes the state before that reading. A reading by the other vendor is still wanted. The [page for Greedy Words](../principles/gw.md#status-and-bounds) now gives the result of Corollary 3, so item 2 below is done except for the site.
 
 ## Wanted
 

@@ -39,6 +39,6 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 **Open.** Whether PA proves F ⇒ C, and whether PA proves F ⇒ F⁺, where F⁺ adds the condition on the square. If ZFC with one 2-huge cardinal is consistent, PA refutes neither.
 
-**Checks.** `python3 f-implies-c-check.py` ran in 7.4 seconds and agrees with the note. The gate, run without the commit addresses and without the private lists, reports 0 problems.
+**Checks.** `python3 f-implies-c-check.py` ran in 7.4 seconds and agrees with the note. The gate reports 0 problems.
 
-**Left for whoever merges.** The [page for F](../principles/f.md) says that F ⇒ C is open, which is still right, but it does not name this note. `reviews/INDEX.md` was not rebuilt. No news item for the site was written.
+**Left for whoever merges.** No news item for the site was written. The [page for F](../principles/f.md) names the note and keeps F ⇒ C open.

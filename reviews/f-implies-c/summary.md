@@ -63,4 +63,4 @@ This is not a third full reading. I followed the passages that changed, and the 
 
 - **Open:** whether PA proves that F implies C. Also open: whether PA proves that F implies F⁺.
 - Wanted: a reading of the repaired text, by the other vendor if possible. The [ledger entry](../../ledger/2027-01-01-claude-research-f-implies-c.md) asks for it.
-- The [source note](../../results/f/full-domain-triples/F-without-C-in-place.md) has one new line that points to this note. The page for F, the index of reports and the site were not changed.
+- The [source note](../../results/f/full-domain-triples/F-without-C-in-place.md) has one new line that points to this note. The [page for F](../../principles/f.md) names it as a draft. The site was not changed.

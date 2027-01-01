@@ -55,4 +55,4 @@ This is not a third full reading. I went through the proof of Theorem 3 from 1-c
 
 - Wanted: a reading of the repaired text, by the other vendor if possible. The [ledger entry](../../ledger/2027-01-01-claude-research-rw-one-word-converse.md) asks for it.
 - **Open:** whether T₁ with Σ¹₃ induction proves more Π⁰₂ sentences than ACA₀ with "for every n there is a chain of n blueprints". Nothing is claimed for three or more whole words.
-- The source note has one new line that points to this note. The topic page, the page for RW, the index of reports and the site were not changed.
+- The source note has one new line that points to this note. The [topic page](../../results/rw/README.md) and the [page for RW](../../principles/rw.md) name it as a draft. The site was not changed.

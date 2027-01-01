@@ -28,6 +28,6 @@ There are [two reports](../reviews/three-first-moved/summary.md), both "holds as
 
 **Open.** Four or more first moved numbers. Whether any finite set of them has strength.
 
-**Checks.** `check_three_first_moved.py` runs in about 84 seconds. Both readers ran it with no failure. Each reader also wrote a separate program, with no failure. These are tests of examples. The gate was run without the private lists and without the history of commits.
+**Checks.** `check_three_first_moved.py` runs in about 84 seconds. Both readers ran it with no failure. Each reader also wrote a separate program, with no failure. These are tests of examples. The gate reports 0 problems.
 
-**Left for whoever merges.** The [topic page](../results/unf/README.md), the page of [candidates under the wider scope](../results/program/wider-scope-candidates.md), the page for [Deletion](../principles/deletion.md), `reviews/INDEX.md` and the site do not mention this note yet.
+**Left for whoever merges.** The [topic page](../results/unf/README.md), the page of [candidates under the wider scope](../results/program/wider-scope-candidates.md), the page for [Deletion](../principles/deletion.md), and the index of reviews name the note. The site does not.

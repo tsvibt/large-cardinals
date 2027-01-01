@@ -60,7 +60,7 @@ This is not a third full reading. I ran the extended script: about 22 seconds, n
 
 - **Checked by a second reader:** Proposition 1, Lemmas 1 to 3, Theorems 1 to 3, both corollaries, and ID ⇒ Chain ⇒ Deletion. Report c read the whole argument in its present text, and its job wrote no part of it. The writer and all three readers are the same model. A reading by the other vendor is still wanted.
 - **Unchanged:** the bounds that the note takes from other notes. ID from one Vopěnka cardinal and Deletion ⇒ UNF are drafts. The lower bound for Deletion is checked by a second reader, assuming earlier drafts.
-- **Open:** whether three first moved numbers, such as 0, 1 and 2, already have strength. Whether the requests (b,b) can be dropped. Whether Deletion or Chain implies ID. Whether ID has a lower bound beyond the one for Deletion.
+- **Open:** whether four first moved numbers, such as 0, 1, 2 and 3, already have strength (three do not, by [a later note](../../results/unf/one-infinite-family/three-first-moved.md)). Whether the requests (b,b) can be dropped. Whether Deletion or Chain implies ID. Whether ID has a lower bound beyond the one for Deletion.
 - The [ledger entry](../../ledger/2027-01-01-claude-research-wider-one-infinite-family.md) asks the other vendor for a reading.
-- The note has a row on the page of [candidates under the wider scope](../../results/program/wider-scope-candidates.md#notes-written-after-this-page). The [topic page](../../results/unf/README.md) has a row too. The page for [Deletion](../../principles/deletion.md) does not mention it yet.
+- The note has a row on the page of [candidates under the wider scope](../../results/program/wider-scope-candidates.md#notes-written-after-this-page). The [topic page](../../results/unf/README.md) has a row too. The page for [Deletion](../../principles/deletion.md) gives the result too.
 - Nothing under `site/` was changed.

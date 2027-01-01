@@ -78,5 +78,5 @@ Report d covers Theorem 3 with its whole proof, and Theorem 4. Its reader formed
 - **Checked by a second reader:** Theorems 1 to 4, Propositions A, B and C, Lemmas 1 and 2, and the corollary of Theorem 2. Lemmas 1 and 2, Theorems 2 to 4 and Proposition C assume the published results they cite. The corollary and Proposition C also assume the cited results on Partial Swaps.
 - **Open:** the strength of Partial Swaps with one interval and full words, and whether some law on rows alone gives one-request Deletion strength beyond ZFC.
 - The writer and all four readers are the same model. The [ledger entry](../../ledger/2027-01-01-claude-research-remarkable-one-request.md) asks the other vendor for a reading.
-- The [topic page](../../results/supercompact/README.md) and the page for [Partial Swaps](../../principles/partial-swaps.md) still give the status before the fourth reading, with the lower bound as a draft.
+- The [topic page](../../results/supercompact/README.md) and the page for [Partial Swaps](../../principles/partial-swaps.md) give the status after the fourth reading.
 - Nothing under `site/` was changed.

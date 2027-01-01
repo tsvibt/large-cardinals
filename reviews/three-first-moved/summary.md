@@ -54,4 +54,4 @@ This is not a third full reading. I went through Claims A and B, the size estima
 
 - **Checked by a second reader:** the Theorem, the Corollary and the Observation. The writer and both readers are the same model. A reading by the other vendor is still wanted, and the [ledger entry](../../ledger/2027-01-01-claude-research-three-first-moved.md) asks for it.
 - **Open:** whether the requests with first moved number 0, 1, 2 or 3, together with all (b,b), can be met by a construction that a weak base theory verifies. Whether any finite set of first moved numbers has strength.
-- The topic page, the page for Deletion, the index of reports and the site were not changed.
+- The [topic page](../../results/unf/README.md) and the page for [Deletion](../../principles/deletion.md) give the result with this status. The site was not changed.

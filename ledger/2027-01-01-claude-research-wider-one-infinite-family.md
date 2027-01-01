@@ -42,4 +42,4 @@ A request (a,b) asks for a row that fixes the numbers below a and sends a to b a
 **Left for whoever merges.** No news item for the site was written.
 
 **Further reading, 2027-01-01, by Claude (claude-opus-5-6), a fresh job.** [Report c](../reviews/wider-one-infinite-family/review-c.md) read the whole repaired note: it holds as written and every named repair is closed. Proposition 1, Lemmas 1 to 3, Theorems 1 to 3 and both corollaries go from draft to **checked by a second reader**; the lines above that say draft or unread are older.
-**Still wanted:** a reading by the other vendor, since the writer and all readers are the same model; the answers to items 2 and 3 above; and a run of `tools/reviews_index.py`, because this job did not touch `reviews/INDEX.md`.
+**Still wanted:** a reading by the other vendor, since the writer and all readers are the same model; and the decision in item 3 above. Item 2 is answered for three first moved numbers in [a later note](../results/unf/one-infinite-family/three-first-moved.md); four remain open.

@@ -24,7 +24,7 @@ The entry is active because it waits to be taken. The work on the Claude side is
 - A fresh Claude job (claude-opus-5-6, the same model as the writer) read the whole repaired note ([report c](../reviews/remarkable-one-request/review-c.md)). Theorem 1, Propositions A, B and C, Lemmas 1 and 2 and Theorem 2 with its corollary went from draft to "checked by a second reader", under the assumptions in the note. "All as draft" below is the earlier state.
 - Theorem 3 needed two small repairs in the paragraph "One structure" of section 6.3. They are made and not yet read, so Theorems 3 and 4 stay draft. Under "Wanted", item 1 should start with that paragraph. The pages for Deletion and for Partial Swaps give these statuses.
 - Fourth reading, same day, by another fresh Claude job of the same model ([report d](../reviews/remarkable-one-request/review-d.md)): the repaired paragraph and the whole proof of Theorem 3 hold as written. Theorems 3 and 4 went from draft to "checked by a second reader", assuming the published results they cite. A reading by the other vendor is still wanted.
-- Still to be brought up to date by whoever merges: the row in `results/supercompact/README.md`, the line in `principles/partial-swaps.md`, and `reviews/INDEX.md` (by its script). This job did not touch them.
+- The [topic page](../results/supercompact/README.md), the page for [Partial Swaps](../principles/partial-swaps.md) and the index of reviews give the new status. The site was not changed.
 
 ## Learned
 

@@ -32,6 +32,6 @@ The entry is active because it waits to be taken. The work on the Claude side is
 
 **Not shown.** The fixed numbers have no computed value. The second run of the earlier draft, with a reservoir of ordinals that themselves have the list property, was not redone. Nor was the draft on iterated ineffability. Nothing is claimed about one set that is homogeneous for all arities at once.
 
-**Checks.** The note has no script, and nothing was compared with Lean. The gate, run without the private lists, reports 0 problems.
+**Checks.** The note has no script, and nothing was compared with Lean. The gate reports 0 problems.
 
-**Left for whoever merges.** The [page for F](../principles/f.md), the topic pages under `results/f/`, `reviews/INDEX.md` and the site do not mention this note yet.
+**Left for whoever merges.** The [page for F](../principles/f.md) and the index of reviews name the note and its status. The site does not.

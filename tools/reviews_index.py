@@ -37,6 +37,7 @@ EXTRA = {
     "nearby-versions-refuted": ["arrows", "et"],
     "rw-below-laver-periods": ["lt"],
     "rw-equivalent-forms": ["3q", "et", "fp"],
+    "three-first-moved": ["deletion"],
 }
 
 

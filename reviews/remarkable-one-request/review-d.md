@@ -2,7 +2,7 @@
 
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [the note](../../results/supercompact/one-request-deletion/README.md) at commit be9a0c8f9da8 (SHA-256 beginning aa7143329cd9). Not peer reviewed.
 
-writer: Anthropic Claude (claude-opus-5-6), for the first text and for both rounds of repairs, in separate jobs
+writer: Anthropic Claude (claude-opus-5-6), for the first text and for both sets of repairs, in separate jobs
 reader: Anthropic Claude (claude-opus-5-6), a separate job that wrote no part of the note and no earlier report. It formed its own view before it opened the earlier reports
 other vendor: no. The writer and all four readers are the same model, so they can share blind spots
 claim: (1) Theorem 3: ZFC proves that Local Partial Swaps without its size bound (R⁻) implies, for every r, the consistency of ZFC with at least r remarkable cardinals. (2) Theorem 4: ZFC proves that R, R⁻ and the consistency of ZFC with at least r remarkable cardinals (one axiom for each standard r) are equivalent.

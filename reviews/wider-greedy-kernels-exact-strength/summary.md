@@ -66,7 +66,7 @@ This is not a third full reading. I read the note once from start to end. I read
 
 - **Checked by a second reader** (reader c, the same model as the writer): Theorem 1, Lemmas 4, 5 and 6, Corollary 2, and Corollary 3 assuming the equivalence of GW_m with the countable form.
 - **Draft:** section 9, item 1, a sketch. **Open:** section 9, item 2.
-- The line "exactly at m or at m−1 Vopěnka cardinals" on the [page for Greedy Words](../../principles/gw.md#status-and-bounds) has an answer: at neither, if ZFC with m Vopěnka cardinals is consistent. That page was not changed.
+- The line "exactly at m or at m−1 Vopěnka cardinals" on the [page for Greedy Words](../../principles/gw.md#status-and-bounds) has an answer: at neither, if ZFC with m Vopěnka cardinals is consistent. That page now says so.
 - A reading by the other vendor is wanted, and the [ledger entry](../../ledger/2027-01-01-claude-research-wider-greedy-kernels-exact-strength.md) asks for it.
 - The [list of candidates](../../results/program/wider-scope-candidates.md#notes-written-after-this-page) has a row for the note.
 - Nothing under `site/` was changed.

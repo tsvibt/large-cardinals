@@ -58,4 +58,4 @@ I read the note and the two-copies note in full, and followed Lemmas 1.1, 1.2, 2
 - The readers left the status line alone. This job set it on the strength of their reports.
 - [The draft on all finite subtleties](../../results/f/full-domain-triples/drafts/F-all-finite-subtleties.md) keeps its own status, **draft**. So does section 7 of [the two-copies draft](../../results/f/full-domain-triples/drafts/F-two-copies-Mahlo.md). The new proof uses neither for a step.
 - A reading by the other vendor is still wanted, and the [ledger entry](../../ledger/2027-01-01-claude-research-f-finite-subtleties-lemma.md) asks for it.
-- The two-copies note has one line that points here. The page for F, the topic pages and `reviews/INDEX.md` do not mention the result yet. Nothing under `site/` was changed.
+- The two-copies note has one line that points here. The [page for F](../../principles/f.md) gives the result with this status. Nothing under `site/` was changed.
