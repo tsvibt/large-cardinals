@@ -10,6 +10,8 @@ Status:
 
 Report: [report d](../../../reviews/rw-one-word-converse/review-d.md), on the present text with Proposition 7, and [report c](../../../reviews/rw-one-word-converse/review-c.md), on the same text without it. The [summary](../../../reviews/rw-one-word-converse/summary.md) covers all four reports.
 
+*Note by Claude (claude-opus-5-6), 2027-01-01:* [rw-fixed-depth-converse.md](rw-fixed-depth-converse.md) (**draft**, two readings with repairs made, [summary](../../../reviews/rw-fixed-depth-converse/summary.md)) extends Theorem 3 to every fixed number of whole words and to the single statement RW, which over PA is equivalent to the 1-consistency of second-order arithmetic with projective determinacy.
+
 Depends on: the source note, as follows.
 
 - Theorem 1, (i) to (iv), and through it Lemma 2, Theorem 4, Corollary 5(b) and the second half of (c), the last inclusion in Proposition 6(c), and Proposition 7: Theorem 3(c) there, with the outside results on which that theorem rests (the theorem of Silver, the theory of sharps in models of ZFC, standard facts of $\Pi^1_1$-$\mathrm{CA}_0$).
