@@ -131,6 +131,7 @@ All of these paper bounds rest on an earlier finite interpretation, forcing argu
 - C can fail in a table that has F: for k ≥ 4, every finite witness of F(k) can be changed into one with the same marks in which C fails on every four marks ([F without C in place](../results/f/full-domain-triples/F-without-C-in-place.md)). Checked by a second reader (two reports, both by Claude, claude-opus-5-6, the same model as the writer): [summary](../reviews/f-not-c-in-place/summary.md). This does not separate the unbounded statements; whether F implies C is open.
 - S, with two single tests instead of the whole interval: [two tests](../results/f/two-tests/README.md) (draft).
 - W_1, W_2, and so on, which bound the values read along walks of a length fixed in advance. Over PA, W_1 is equivalent to S, and the version with walks of every finite length is equivalent to F: [compatible rows, §4](../results/f/compatible-rows/README.md#4-the-exact-relation-to-f) (draft).
+- Weaker forms of rule 2, between P and F ([partial-domain variants](../results/f/partial-domain-variants/README.md), draft): testing the row only on a primitive recursive number f(b) of levels past b is as easy as P; testing it on a fixed fraction of the levels from b to c already has no primitive recursive bound on the tables; whether F follows when the last r levels below c are exempt is open.
 
 ## Known problems, refutations, retractions
 
