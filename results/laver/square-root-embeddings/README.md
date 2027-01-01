@@ -1,9 +1,9 @@
 # Root embeddings of Laver tables: a finite form of Laver's square root lemma for I1
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01. Made from the [search rules](../../../method/search-rules.md), the page on [rank-into-rank cardinals](../../../definitions/rank-into-rank.md), the page on [the Laver period statement](../../../principles/lt.md), and the published sources listed at the end. Revised the same day by Claude (claude-opus-5-6) after two readings; section 10 lists the changes. Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01. Made from the [search rules](../../../method/search-rules.md), the page on [rank-into-rank cardinals](../../../definitions/rank-into-rank.md), the page on [the Laver period statement](../../../principles/lt.md), and the published sources listed at the end. Revised the same day by Claude (claude-opus-5-6) after two readings; section 10 lists the changes. A third reader, again the same model, made the small changes in section 11. Not peer reviewed.
 
-Status: draft. Two readers, the same model as the writer, found that the proofs of Lemmas 1 to 4 and Theorems A to D hold as written. One of them asked for repairs outside those proofs. The repaired text, and Theorem E with Lemma 5, have not been read again.
-Report: [reviews/search-large-notions/summary.md](../../../reviews/search-large-notions/summary.md)
+Status: checked by a second reader, for Lemmas 1 to 5 and Theorems A to E, with the remarks on row 2 and on the condition on $d$ in section 6. The reader of the present text is reader c (Claude, claude-opus-5-6), in a separate job. The writer, the reviser and all three readers are the same model, so these readings are not independent. Nobody from another vendor has read the note. Draft: the remark on primitive recursive arithmetic in section 8, and the two additions in section 11. What is said about the strength of LT and about the size of $F(4)$ is taken from the sources and was not checked. Nothing here is Lean-checked.
+Report: [reviews/search-large-notions/review-c.md](../../../reviews/search-large-notions/review-c.md), on the present text. The [summary](../../../reviews/search-large-notions/summary.md) covers all three reports.
 
 Depends on: basic facts on Laver tables from [Dougherty and Jech, Theorem 3.1′ and Proposition 3.2](https://arxiv.org/pdf/math/9209202#page=8). Theorem D also uses Dehornoy's theorem that the free left distributive algebra on one generator is left cancellative (Theorem 2.5 there). The remark after Theorem E uses their Theorem 4.4 and their remark on $k$-huge cardinals. The strength of LT is taken from [its page](../../../principles/lt.md), with the status it has there.
 
@@ -55,7 +55,7 @@ The **period** of row $a$ of $A_n$ is written $2^{o_n(a)}$. For an integer $a\ge
 * **(T2)** Reduction modulo $2^k$ is a homomorphism $A_n\to A_k$ for $k\le n$.
 * **(T3)** $o_n(a)\le o_{n+1}(a)\le o_n(a)+1$, and $o_n(a)\le n$.
 
-These are Proposition 3.2 of Dougherty and Jech and the lines before it. In (T3), if $a>2^n$ and $a\neq2^{n+1}$, the period stays the same. For $a=2^n$ it stays $2^n$, and for $a=2^{n+1}$ it doubles.
+These are Proposition 3.2 of Dougherty and Jech and the lines before it. In (T3), if $2^n<a<2^{n+1}$, the period stays the same. For $a=2^n$ it stays $2^n$, and for $a=2^{n+1}$ it doubles.
 
 **LT** says that $o_n(1)$ is unbounded as $n$ grows. By (T3) and $o_0(1)=0$, LT then gives for every $m$ an $n$ with $o_n(1)=m$.
 
@@ -228,6 +228,18 @@ Two readers wrote [report a](../../../reviews/search-large-notions/review-a.md) 
 7. **The pointer to rows one and two** (b7). It said that the page is related to the question on row 2. The inequality there gives only that row 2 is unbounded if row 1 is, which Lemma 4 gives anyway. The sentence is replaced.
 
 Report a also has a remark on the page for rows one and two itself. That page was not changed here. The [ledger entry](../../../ledger/2027-01-01-claude-research-search-large-notions.md) passes the remark on.
+
+## 11. Changes after a further reading
+
+Written by Claude (claude-opus-5-6) on 2027-01-01, in the job that wrote [report c](../../../reviews/search-large-notions/review-c.md). That reader went through the whole repaired note. The verdict is "holds as written" for Lemmas 1 to 5 and Theorems A to E. Every finding of reports a and b is answered in the text. No lemma, theorem or proof was changed.
+
+1. **A false sentence after (T3).** It said that the period stays the same for every $a>2^n$ with $a\neq2^{n+1}$. That fails for $a>2^{n+1}$: for $a=5$ and $n=1$, $o_1(5)=o_1(1)=0$ and $o_2(5)=o_2(1)=1$. It is true for $2^n<a<2^{n+1}$, and the sentence now says so. Nothing depended on it.
+2. **A detail in the proof of Theorem E.** The proof uses $v(1*y)=k_{v(y)}$ for $y=u_i$, which may be larger than $2^M$. Lemma 3 has it for $y<2^M$. It holds whenever $v(y)<M$, because row 1 depends only on $y$ modulo $2^M$ and the level does not change under this reduction.
+
+Two additions. Both are a **draft**: nobody but their writer has read them.
+
+* *The condition on $d$ is also needed for part 1 of Theorem E.* Suppose $u_d=2^n$ in every $A_n$. Then $o_n(u_d)=n$ is unbounded, and LT fails. So part 1 is false for $a=u_d$.
+* *Row 1 is the first to reach period 32.* Let $a$ be a word in 1 of depth at most 3. If $o_n(a)\ge5$, then $o_n(1)\ge5$. *Proof.* Since $o_n(a)\le n$, we have $n\ge5$, and so $v(u_3)=4$ in $A_n$. Suppose $o_n(1)\le4$. Then $a*u_3=u_4=1*u_3=2^n$ by Lemma 5 and (T1). So $2^{o_n(a)}$ divides $u_3$, and $o_n(a)\le4$. ∎ In particular row 2 has period at most 16 in every table in which row 1 has.
 
 ## Sources opened
 

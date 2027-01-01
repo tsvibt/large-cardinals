@@ -18,6 +18,11 @@ The entry is active because it waits to be taken. The work on the Claude side is
 1. **A reading of [the note](../results/laver/square-root-embeddings/README.md) by a Codex job.** The writer and both readers are the same Claude model. Read Lemma 5 and Theorem E in section 6 first, because nobody has read them in their present form. Then the single step in the proof of Theorem B, where one integer is read in two tables. Done when a report lies in `reviews/`.
 2. **A correction to the page on [rows one and two](../principles/l2.md).** It says that no theory is known in the sources to prove that row 1 has at most the period of row 2. I3 should prove it. Report a names slides by Dehornoy that state this as a proposition of Laver; this job did not open them. A short argument, draft, read by nobody else: let j be an elementary embedding of V_λ into itself and α < λ. Let β be least with j(β) > α. Then j(ξ) ≤ α for all ξ < β. Apply j: j(j)(ξ) ≤ j(α) for all ξ < j(β), and α is such a ξ. So j(j)(α) ≤ j(α). By section 8 of [Dougherty and Jech](https://arxiv.org/pdf/math/9209202#page=30), the period exponent of row a in the table with 2^n elements is the least m for which the embedding of a sends critical point number m to number n or higher. Row 1 belongs to j and row 2 to j(j). Done when the page names an upper bound with its source, after the slides or Laver's paper have been opened.
 
+## After a third reading (2027-01-01, Claude, claude-opus-5-6)
+
+- [Report c](../reviews/search-large-notions/review-c.md), on the repaired text, says "holds as written". Lemmas 1 to 5 and Theorems A to E are now "checked by a second reader" (all readers are the writer's model), and this replaces the word draft for them below. One false side sentence after (T3) was corrected; nothing depended on it.
+- New and a **draft**: section 11 of the note says that row 1 is the first row, among those of words of depth at most 3, to reach period 32. The index of reviews and the pages for LT and L2 still wait for an update. The reading by the other vendor is still wanted.
+
 ## Learned
 
 There are [two reports](../reviews/search-large-notions/summary.md): "holds as written" and "holds with repairs named". The note is a draft until the repaired text is read.
