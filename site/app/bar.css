@@ -71,7 +71,7 @@
 #arrows:not(:empty) {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 5px 16px;
   flex-wrap: wrap;
   padding: 6px 14px;
   border-bottom: 1px solid var(--line);
@@ -105,32 +105,139 @@
   }
 }
 
-/* The gold book identifies an external principle independently of its evidence. */
-#mapKey, .sourceKey, .statusKey, .sourceExample, .plainSample {
+/* The key. The button and the line beside it stay. Folded, the rest of the key and the kinds of arrow are hidden. */
+#keyHead {
   display: flex;
   align-items: center;
-}
-#mapKey, .sourceKey, .statusKey {
-  flex-wrap: wrap;
-}
-#mapKey {
-  color: var(--secondary);
+  gap: 6px 12px;
+  width: 100%;
   font-size: 12px;
-  gap: 8px 18px;
+  color: var(--secondary);
 }
-.sourceKey { gap: 6px 16px; }
-.sourceExample { gap: 7px; }
-.sourceExample { white-space: nowrap; }
+#keyToggle {
+  flex: none;
+  padding: 5px 9px;
+  font-weight: 550;
+  color: var(--secondary);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+#keyToggle::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+#keyToggle[aria-expanded=true]::after { transform: translateY(1px) rotate(225deg); }
+#keyToggle[aria-expanded=true] { color: var(--accent); border-color: #87e7cd55; }
+.narrowOnly, #chosenFilters { display: none; }
+#briefKey {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  line-height: 1.35;
+}
+.bar:not(.folded) #briefKey { display: none; }
+main.mapping .bar.folded #mapKey,
+main.mapping .bar.folded + #arrows { display: none; }
+#mapKey {
+  width: 100%;
+  max-height: calc(34dvh / var(--zf, 1));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--secondary);
+}
+.keyColumns { columns: 205px; column-gap: 22px; }
+.keyPart { margin-bottom: 12px; }
+.keyPart h3 {
+  margin-bottom: 4px;
+  font: 600 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color: var(--ink);
+  break-after: avoid;
+}
+.keyPart p {
+  margin: 4px 0;
+  font-size: 12px;
+  break-inside: avoid;
+}
+.keyItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  break-inside: avoid;
+}
+.keyPart .keyItem { align-items: flex-start; margin: 5px 0; }
+.keyItem b, .barEnds b { font-weight: 600; color: var(--ink); }
+.keySample {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 17px;
+}
+.keyPart .keySample { min-width: 46px; }
+.keyPart.statusKey .keySample { min-width: 98px; }
+/* A small bar with its two labels. The pins and the stem are those of the map. */
+.barKey {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding-left: 7px;
+  break-inside: avoid;
+}
+.barEnds { display: flex; flex-direction: column; }
+.keyPart .barKey { padding-left: 18px; gap: 25px; }
+.keyPart .barEnds { gap: 12px; }
+.sampleBar, .samplePin { position: relative; flex: none; color: var(--c); }
+.sampleBar { width: 11px; margin-block: 7px; min-height: 15px; }
+.sampleBar .stem { top: 0; height: 100%; }
+.samplePin { width: 17px; height: 17px; }
+.samplePin .pin { top: 50%; }
+.samplePin.mini .pin { transform: translate(-50%,-50%) scale(.6); }
+.samplePin.mini.goal .pin { transform: translate(-50%,-50%) rotate(45deg) scale(.6); }
 .plainSample {
+  display: flex;
+  align-items: center;
   gap: 3px;
   color: #d0dce9;
   font: 600 12px var(--mono);
 }
-.plainSample svg { color: #afc4df; }
-.statusKey {
-  gap: 6px;
-  border-left: 1px solid var(--line);
-  padding-left: 18px;
+.keySample svg { color: #afc4df; }
+.keySample .literatureTag svg { color: inherit; }
+.keyItem .tagSample { font: 600 12px/17px var(--mono); color: var(--paper); }
+.keyItem .countSample {
+  font: 700 11px/15px var(--mono);
+  padding-inline: 3px;
+  color: #10151a;
+  background: #b5c9dd;
+  border-radius: 4px;
+}
+.keyItem .foldSample {
+  font: 11px/17px var(--mono);
+  padding-inline: 6px;
+  color: var(--accent);
+  border: 1px solid #87e7cd25;
+  border-radius: 5px;
+}
+.hatchSample {
+  width: 32px;
+  text-align: center;
+  color: #ceb3ef;
+  background: repeating-linear-gradient(135deg,transparent 0 5px,#c6a4ff30 5px 6px);
+}
+.mixedSample { --lit: #d5dfea; --border: dotted; border-style: dotted dashed; }
+.arrowNote {
+  flex: 1 1 260px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--secondary);
 }
 .keyTitle {
   font-size: 11px;
@@ -140,17 +247,34 @@
   text-transform: uppercase;
 }
 #layers .keyTitle { margin: 0 2px 0 9px; }
-@container workspace (max-width: 1370px) {
-  #mapKey {
-    width: 100%;
-    order: 3;
-    padding-top: 8px;
-    border-top: 1px solid var(--line);
-  }
-}
 @container workspace (max-width: 800px) {
-  .statusKey { padding-left: 0; border: 0; }
   .keyTitle { display: none; }
-  #mapKey, .sourceKey { gap: 6px 12px; }
+}
+/* Where the page scrolls, an open key has its full height, and the map keeps a screen of its own below it. */
+@container atlas (max-width:1030px) {
+  #workspace:has(.bar:not(.folded) > #mapKey:not([hidden])) { height: auto; }
+  #workspace:has(.bar:not(.folded) > #mapKey:not([hidden])) #chart {
+    flex: none;
+    height: calc(100dvh / var(--zf, 1) - 190px);
+    min-height: 380px;
+  }
+  #mapKey { max-height: none; overflow: visible; }
+}
+/* Narrow: one button for the key and the controls, and one line that says what is chosen. */
+@container atlas (max-width:775px) {
+  main.mapping .bar.folded :is(#layers,.tools) { display: none; }
+  #keyHead { order: -1; }
+  .narrowOnly { display: inline; }
+  #keyToggle { padding-inline: 11px; }
+  #briefKey { display: none; }
+  #chosenFilters { display: flex; flex-wrap: wrap; gap: 0 8px; line-height: 1.35; }
+  #chosenFilters span { display: inline-flex; align-items: center; gap: 4px; color: var(--c); }
+  #keyToggle, #fold, #flip, .scope, #layers button, .edgeKey { min-height: 36px; }
+}
+@media (pointer:coarse) {
+  #keyToggle, #fold, #flip, .scope, #layers button, .edgeKey { min-height: 36px; }
+}
+@container atlas (max-width:600px) {
+  main.mapping:not(.railed) .arrowNote { display: none; }
 }
 .scope { font: inherit; font-size: 12px; background: #191e25; padding: 5px 6px; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }

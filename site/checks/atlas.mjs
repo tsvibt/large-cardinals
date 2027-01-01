@@ -404,6 +404,30 @@ events.hashchange();
 checkHeads(principles.filter((p) => !p.status), "project filter");
 check(!query(".literatureTag").length && !$("#mapKey").querySelector(".statusKey"), "project only");
 check($("#detail").querySelector(".originLabel").textContent.includes("Our project"), "project detail");
+// The key explains the marks that are on the map, and no others.
+for (const scope of ["all", "project", "literature", "review"]) {
+  for (const kinds of ["plg", "p", "l", "g"]) {
+    for (const way of ["down", "up"]) {
+      load("#map/" + { literature: "FB", review: "GT" }[scope] + "/bounds/" + way + "/" + kinds + "/-/dra/" + scope);
+      const key = $("#mapKey"), where = [scope, kinds, way].join(" ");
+      const same = (mark, sample, shown = query(mark).length > 0) => check(!!key.querySelector(sample ?? mark) === shown, `key: ${mark} in ${where}`);
+      same(".literatureTag");
+      same(".groupCount", ".countSample");
+      for (const type of ["exact", "conditional", "review", "solo"]) same(".pin." + type);
+      same(".stem");
+      same(".badge", ".statusKey", query(".literatureTag").length > 0);
+      for (const status of ["published", "claim", "announced", "mixed"]) {
+        same(".head.lit-" + status, status === "mixed" ? ".mixedSample" : ".badge.lit-" + status);
+      }
+      same(".head.hasIssue", ".issueMark");
+      same(".side", ".hatchSample");
+      same(".foldone", ".foldSample");
+      same("project entries", ".plainSample", query(".head").some((h) => headIds(h).some((id) => !literature.some((p) => p.id === id))));
+      const ends = key.querySelector(".barEnds");
+      if (ends) check(ends.children[way === "up" ? 1 : 0].textContent === "this assumption proves it", "key: direction " + where);
+    }
+  }
+}
 load("#origins/F/history");
 check(query(".tree").length === origins.length, "history");
 load("#implications/e/from/down/plg/-/dra");

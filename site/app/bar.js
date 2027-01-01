@@ -7,8 +7,8 @@ import {
 } from "./core.js";
 import { conclusions } from "./inference.js";
 import { kinds } from "./relations.js";
-import { literature, statusLabels } from "../data/literature.js";
-import { groups, inScope } from "./layout.js";
+import { statusLabels } from "../data/literature.js";
+import { arrange, consequence, families, groups, inScope } from "./layout.js";
 import { principles } from "../data/catalog.js";
 import { glyph, icon } from "./art.js";
 
@@ -40,48 +40,204 @@ $("#flip").onclick = () => {
   go({ reverse: !state.reverse });
 };
 
-function mapKey() {
-  const key = $("#mapKey");
-  key.replaceChildren();
-  key.hidden = state.view !== "map";
-  if (key.hidden) return;
-  const sourceKey = div("sourceKey");
-  const project = el("span", "sourceExample", "Our project");
-  const sample = el("span", "plainSample", "F");
-  sample.prepend(glyph(ids.F.shape, 20));
-  project.prepend(sample);
-  const external = el("span", "sourceExample", "From the literature");
-  external.prepend(literatureTag());
-  sourceKey.append(
-    hint(project, "Plain icon · A project entry. The shape suggests how involved the rule is."),
-    hint(
-      external,
-      "Gold book · The principle comes from an external source. Select it for authors and references.",
-    ),
-  );
-  key.append(sourceKey);
-  if (state.scope === "project" || !state.enabled.includes("paper")) return;
-  const status = div("statusKey");
-  status.append(el("span", "keyTitle", "Literature frames"));
-  for (
-    const [name, explanation] of [
-      ["published", "Solid frame · The cited result is published."],
-      ["claim", "Dashed frame · A manuscript claims a proof of the displayed bound."],
-      ["announced", "Dotted frame · The source announces the result or sketches an argument."],
-    ]
-  ) status.append(hint(el("span", "badge lit-" + name, statusLabels[name]), explanation));
-  if (literature.some((p) => inScope(p, state.scope) && p.ranges.length && p.extra?.status === "conjecture")) {
-    const extra = el("span", "sourceExample", "Additional conjecture");
-    extra.prepend(el("span", "questionMark", "?"));
-    status.append(hint(extra, "A pink question mark flags a separate conjecture. The frame describes the plotted bound."));
-  }
-  const warning = el("span", "sourceExample", "Issue in text");
-  warning.prepend(el("span", "issueMark", "!"));
-  status.append(hint(warning, "A gap affects a cited proof step. See the conditional endpoint and the version check."));
-  key.append(status);
+// The key. It explains only the marks that the map shows now, and it writes each meaning out.
+const evidenceMeaning = {
+  paper: "a written argument, drafts included",
+  lean: "reported as checked in Lean",
+  goal: "an open question",
+};
+const evidenceShape = { paper: "Blue circle", lean: "Green square", goal: "Amber diamond" };
+const consequenceMeaning = {
+  Con: ["consistency", "no contradiction can be derived"],
+  "R₁": ["Σ₁ reflection", "provable statements that some number exists are true"],
+  "R₂": ["Π⁰₂ reflection", "provable statements “for every number there is a number such that …” are true"],
+  "⊬": ["", "not provable in the theory at the lower end"],
+};
+const frameMeaning = {
+  published: "the cited result is published",
+  claim: "a manuscript claims a proof",
+  announced: "announced, or argued only in outline",
+};
+const shapeMeaning = [
+  ["Regular icon", "a short rule", (shape) => !["wave", "wave2", "petal", "lump"].includes(shape)],
+  ["Rippled icon", "more rules that interact", (shape) => ["wave", "wave2", "petal"].includes(shape)],
+  ["Irregular icon", "close to building finite pieces of models", (shape) => shape === "lump"],
+];
+
+// What the map shows with the present filters and folds.
+function onScreen() {
+  const { shown, lanes } = arrange(state);
+  const boxes = lanes.flat();
+  const ranges = boxes.flatMap(({ p, ranges }) => ranges.map((r) => ({ ...r, consequence: consequence(p, r) })));
+  const members = boxes.flatMap((box) => box.members);
+  const singles = boxes.filter((box) => box.members.length === 1).map((box) => box.p);
+  return {
+    shown, boxes, ranges, singles,
+    bar: ranges.find((r) => r.bottom && r.bottom !== r.top),
+    kinds: controls.filter((kind) => ranges.some((r) => r.kind === kind)),
+    project: members.find((p) => p.id === "F") ?? members.find((p) => !p.status),
+    literature: members.some((p) => p.status),
+    count: boxes.find((box) => box.members.length > 1)?.members.length,
+  };
 }
+
+// The samples are drawn with the map's own pins, so they change with the map.
+function samplePin(kind, type = "") {
+  const sample = el("span", "samplePin " + kind);
+  sample.append(el("i", "pin " + type));
+  return sample;
+}
+function sampleBar(kind) {
+  const sample = el("span", "sampleBar " + kind), top = el("i", "pin"), bottom = el("i", "pin");
+  top.style.top = "0";
+  bottom.style.top = "100%";
+  sample.append(el("i", "stem"), top, bottom);
+  return sample;
+}
+function barKey(kind) {
+  const key = div("barKey"), ends = div("barEnds");
+  const proves = ["this assumption proves it"], implies = ["it implies consistency or reflection of this"];
+  for (const [place, text] of [["top: ", state.reverse ? implies : proves], ["bottom: ", state.reverse ? proves : implies]]) {
+    const end = el("span", "", text[0]);
+    end.prepend(el("b", "", place));
+    ends.append(end);
+  }
+  key.append(sampleBar(kind), ends);
+  return key;
+}
+function keyItem(sample, name, meaning) {
+  const item = div("keyItem"), text = el("span", "", (name ? ": " : "") + meaning);
+  if (name) text.prepend(el("b", "", name));
+  const place = el("span", "keySample");
+  place.append(sample);
+  item.append(place, text);
+  return item;
+}
+function section(name, ...items) {
+  const part = div("keyPart");
+  part.append(el("h3", "", name), ...items);
+  return part;
+}
+
+function mapKey() {
+  const frame = $("#mapKey"), brief = $("#briefKey"), key = div("keyColumns");
+  frame.replaceChildren(key);
+  brief.replaceChildren();
+  frame.hidden = $("#keyHead").hidden = state.view !== "map";
+  if (frame.hidden) return;
+  const { shown, boxes, ranges, singles, bar, kinds, project, literature, count } = onScreen();
+  const has = (test) => ranges.find(test);
+
+  if (bar) brief.append(barKey(bar.kind));
+  else for (const kind of kinds) brief.append(keyItem(samplePin(kind), "", evidenceMeaning[kind]));
+  if (literature) brief.append(keyItem(literatureTag(), "", "from the literature"));
+
+  const bars = section("Bars");
+  if (bar) bars.append(barKey(bar.kind), el("p", "", "The two ends are separate claims. Nothing is claimed about the levels between them."));
+  for (const kind of kinds) bars.append(keyItem(samplePin(kind), evidenceShape[kind], evidenceMeaning[kind]));
+  const conditional = has((r) => r.conditional), review = has((r) => r.review), exact = has((r) => r.exact), solo = has((r) => !r.bottom);
+  if (conditional) bars.append(keyItem(samplePin(conditional.kind, "conditional"), "Hollow end", "needs something that is not proved there"));
+  if (review) bars.append(keyItem(samplePin(review.kind, "review"), "Tick", "a recorded review or audit; the panel says of what"));
+  if (exact) bars.append(keyItem(samplePin(exact.kind, "exact"), "Double ring", "equivalent to consistency or reflection at this level"));
+  if (solo) bars.append(keyItem(samplePin(solo.kind, "solo"), "Short cap", "proved from this; no lower end is shown"));
+  key.append(bars);
+
+  const tags = Object.keys(consequenceMeaning).filter((tag) => has((r) => r.consequence === tag));
+  if (tags.length) {
+    key.append(section(
+      "What is implied at the lower end",
+      ...tags.map((tag) => keyItem(el("b", "tagSample", tag), ...consequenceMeaning[tag])),
+      el("p", "", "Derived and provable mean: from the theory at the lower end."),
+    ));
+  }
+
+  const entries = section("Entries");
+  if (project) {
+    const sample = el("span", "plainSample", project.id);
+    sample.prepend(glyph(project.shape, 20));
+    entries.append(keyItem(sample, "", "an entry of this project"));
+  }
+  if (literature) entries.append(keyItem(literatureTag(), "", "from the literature"));
+  if (count) {
+    entries.append(keyItem(el("b", "countSample", "×" + count), "", "entries whose bars look the same share a box; they need not be equivalent"));
+  }
+  const shapes = shapeMeaning.flatMap(([name, meaning, fits]) => {
+    const p = singles.find((p) => fits(p.shape));
+    return p ? [keyItem(glyph(p.shape, 20), name, meaning)] : [];
+  });
+  if (shapes.length) entries.append(...shapes, el("p", "", "The shape is a judgment about the rule, not about strength or proof."));
+  key.append(entries);
+
+  if (literature) {
+    const outside = boxes.filter((box) => box.p.status);
+    const frames = outside.map((box) => new Set(box.members.map((p) => p.status)));
+    const status = section("Frames of literature entries");
+    status.classList.add("statusKey");
+    for (const [name, meaning] of Object.entries(frameMeaning)) {
+      if (frames.some((set) => set.size === 1 && set.has(name))) {
+        status.append(keyItem(el("span", "badge lit-" + name, statusLabels[name]), "", meaning));
+      }
+    }
+    if (frames.some((set) => set.size > 1)) {
+      status.append(keyItem(el("span", "badge mixedSample", "Mixed"), "", "entries with different statuses in one box"));
+    }
+    const extra = (name) => outside.some((box) => box.members.some((p) => p.extra?.status === name));
+    if (extra("conjecture")) {
+      status.append(keyItem(el("span", "questionMark", "?"), "", "the source also states a conjecture; the frame is about the bound drawn here"));
+    }
+    if (extra("issue")) status.append(keyItem(el("span", "issueMark", "!"), "", "a gap affects a step of the cited proof"));
+    key.append(status);
+  }
+
+  const places = section("Places on the map",
+    el("p", "", (state.reverse ? "Lower" : "Higher") + " means a stronger assumption. The spacing has no numerical meaning."),
+    el("p", "", "Left to right is only the order from a narrow range on paper to a wide one" + (solo ? ", then entries with an upper end only." : ".")));
+  const family = (open) => shown.find((r) => families[r.id] && state.open.includes(r.id) === open);
+  const folded = family(false), unfolded = family(true);
+  if (folded) places.append(keyItem(el("b", "foldSample", "+" + families[folded.id].length), "", "number of variants of this cardinal that are not shown"));
+  if (unfolded) places.append(keyItem(el("b", "foldSample", "−" + families[unfolded.id].length), "", "number of variants shown beside this cardinal"));
+  if (shown.some((r) => r.side)) {
+    places.append(keyItem(el("span", "hatchSample", "↝"), "Off scale", "hatched rows are placed by topic; their height means nothing"));
+  }
+  const end = ids[state.id].ranges?.find((r) => state.enabled.includes(r.kind));
+  if (end) places.append(keyItem(samplePin(end.kind + " mini"), "", "beside a cardinal: an end of a bar of " + state.id));
+  key.append(places);
+}
+
+// Folded, the key is one line, and on a narrow screen it takes the filters with it. bar.css does the hiding.
+// The choice is remembered, except on a narrow screen, where an open key would cover the first screen.
+const narrow = () => document.body?.clientWidth <= 775;
+function showKey(open) {
+  $(".bar").classList.toggle("folded", !open);
+  $("#keyToggle").setAttribute("aria-expanded", String(open));
+}
+let keyOpen = !narrow() && prefs.getItem("key") === "open";
+showKey(keyOpen);
+$("#keyToggle").onclick = () => {
+  keyOpen = !keyOpen;
+  if (!narrow()) prefs.setItem("key", keyOpen ? "open" : "closed");
+  showKey(keyOpen);
+};
+
+// The chosen source and evidence in words, for the folded bar on a narrow screen.
+function chosenFilters() {
+  const line = $("#chosenFilters");
+  line.replaceChildren(el("span", "", sourceScopes[state.scope]));
+  if (["literature", "review"].includes(state.scope)) return;
+  if (state.enabled.length === controls.length) {
+    line.append(el("span", "", "· all evidence"));
+    return;
+  }
+  for (const kind of state.enabled) {
+    const item = el("span", kind, labels[kind]);
+    item.prepend(el("i", "key"));
+    line.append(item);
+  }
+}
+
 export function toolbar() {
   mapKey();
+  chosenFilters();
   const fold = $("#fold");
   fold.hidden = state.view !== "map";
   fold.textContent = state.open.length === groups.length ? "Collapse all" : "Expand all";
@@ -154,4 +310,10 @@ export function edgeButtons() {
     b.setAttribute("aria-pressed", state.activeArrows.includes(kind));
     $("#arrows").append(b);
   }
+  if (state.view !== "map") return;
+  $("#arrows").append(el(
+    "p",
+    "arrowNote",
+    "An arrow goes from a cardinal to one that it implies, or that it gives a proper class of, inside Vκ or in V. The map draws a selection of them.",
+  ));
 }

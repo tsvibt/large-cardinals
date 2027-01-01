@@ -254,24 +254,5 @@ export function map() {
   }
   plot.append(axis, body);
   chart.append(plot);
-  for (
-    const [s, t] of [
-      ["✓", "Reviewed"],
-      ["○", "Conditional lower"],
-      ["◎", "Equivalent"],
-      ["━", "Upper only"],
-      ["Con", "Consistency"],
-      ...(state.scope !== "project" && state.enabled.includes("paper")
-        ? [["⊬", "Unprovable in lower theory"]]
-        : []),
-      ["R₁", "Σ₁ soundness"],
-      ["R₂", "Π₂ reflection"],
-      ["↝", "Off scale"],
-    ]
-  ) {
-    const entry = el("span", "", t);
-    entry.prepend(el("b", "", s));
-    $("#legend").append(entry);
-  }
   return selectedGroup;
 }
