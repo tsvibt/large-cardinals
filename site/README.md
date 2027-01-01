@@ -101,18 +101,27 @@ A tick stands at an end of a bar whose bound is checked, by a second AI reader o
 
 ## The glyph of a principle
 
-`app/art.js` draws one glyph for each principle, the same in every view. `features()` derives what it shows from the entry and from the index of the records in `data/site.json`. The drawing code judges nothing.
+`app/art.js` draws one glyph for each principle, the same in every view. `features()` collects what it shows from the entry, from the index of the records in `data/site.json`, and from two functions of `app/layout.js`. The drawing code judges nothing.
 
-| what it says | how | where it comes from |
+| mark | what it says | where it comes from |
 |---|---|---|
-| from this project, or from the literature | blue diamond, or yellow disc | an entry with a `status` is from the literature |
-| combinatorial statement, or model fragment | full-size outline, or two small grey pieces without a level of support | `nature` of the record |
-| best support for any one bound | full with a tick: Lean. Half full: proof on paper. Dot: claimed or announced. Empty: none | `checked` of the bounds whose `status` is `proved` |
-| especially simple and beautiful | a white spark | `beautiful` of the record |
+| picture and its color | what the principle was drawn from: one of eight groups of cardinals and theories | `drawnFrom()`: back along `origins` in `data/catalog.js`, by the first line that leads to the entry, to a landmark. The groups are made of the families of `rows` |
+| outline | the form of the statement: round Π⁰₁, square Π⁰₂, hexagon Π⁰₃, octagon from Π⁰₄, diamond for any other class, arch for none | `complexity.written` of the record |
+| solid or open | from this project, or from the literature | an entry with a `status` is from the literature |
+| sign at the lower corner | best support for any one bound. Tick: Lean. Dot: published, or checked by a second reader. Ring: draft, claimed or announced. No sign: none | `checked` of the bounds whose `status` is `proved` |
+| scale at the right edge | the first bar that is no open question, strongest at the top, also when the map is turned. A cap has no lower end | `onScale()`: the `ranges` of the entry, measured in families |
+| grey, with a broken outline | a model fragment | `nature` of the record |
+| white spark | especially simple and beautiful | `beautiful` of the record |
 
-Shape says everything that colour says. The filling does not say that the exact strength is known. No record has the field `beautiful` today, so no glyph has a spark and the key does not mention it. The field is a judgement by the project's criteria, with its reason. Once a record has it, the spark, its line in the key and the reason in the panel appear by themselves.
+Shape says everything that color says. The sign does not say that the exact strength is known. A new principle gets its picture from its line in `origins`; the checks stop if that line leads to no landmark. An idea there that is no entry needs a family in the table `ideas` of `app/layout.js`. No record has the field `beautiful` today, so no glyph has a spark and the key does not mention it. The field is a judgement by the project's criteria, with its reason. Once a record has it, the spark, its line in the key and the reason in the panel appear by themselves.
 
-The key explains the glyphs, with the lines of `glyphKey()` in `app/art.js`. No other place explains them one by one. The word for a shape that `data/catalog.js` and `data/literature.js` give each principle is older and is not drawn any more. The code only uses it to tell a principle from a landmark.
+The key explains the marks, with the lines of `glyphKey()` in `app/art.js`. The word for a shape that `data/catalog.js` and `data/literature.js` give each principle is older and is not drawn any more. The code only uses it to tell a principle from a landmark.
+
+## The filter by the form of a statement
+
+The row above the map and the list has one button for each class among the entries of that view and source, made from the records. Each button hides or shows its class, like the buttons for the evidence. When the last one goes off, all come back. With Shift only the pressed class stays. "All" brings every class back.
+
+The tenth part of an address names the hidden classes, such as `p01,s11`, or `-`. An address without it uses the last choice, kept as `cardinals:hiddenClasses`. So a class that is new in the data is shown. An address, a link or the search can ask for an entry of a hidden class: the class is then shown again. The search and the view Literature are not filtered.
 
 ## Publish a source
 

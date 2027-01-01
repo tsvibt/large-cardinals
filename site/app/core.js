@@ -5,7 +5,7 @@
 import { conclusions } from "./inference.js";
 import { kinds } from "./relations.js";
 import { reviewIds, statusLabels, statusMarks } from "../data/literature.js";
-import { groups, inScope, secondary } from "./layout.js";
+import { drawnFrom, formOf, groups, inScope, onScale, secondary } from "./layout.js";
 import { principles, references, rows } from "../data/catalog.js";
 import { features, glyph, icon } from "./art.js";
 
@@ -52,12 +52,15 @@ export const controls = Object.keys(labels);
 // records: for each principle the name, the row of buttons and the file of its record. lean: the state of the Lean builds.
 // leanFiles: the address of the Lean packages on GitHub, or null while the repository is not public.
 export let sources, pages, newsSlugs, newsTexts, terms, records, lean, leanFiles;
+export let forms = [];
 export function useSite(site) {
   ({ sources, pages, news: newsSlugs, newsTexts, terms, records, lean, leanFiles } = site);
   // A record has the name without the code of another principle in front.
   for (const [id, record] of Object.entries(records)) if (record.name) ids[id].name = record.name;
   // What the glyph of a principle shows.
-  for (const p of principles) p.features = features(p, records[p.id]);
+  for (const p of principles) p.features = features(p, records[p.id], drawnFrom(p.id), onScale(p));
+  // The classes that occur, Π before Σ and the simplest first, and last "none" for a principle whose record gives no class.
+  forms = [...new Set(principles.map(formOf))].sort((a, b) => (a === "none") - (b === "none") || a.at(-3) - b.at(-3) || (a < b ? -1 : 1));
 }
 // Every address is built from this file's own place, so the site works under any path.
 export const data = (name) => new URL("../data/" + name, import.meta.url);
@@ -118,7 +121,7 @@ export const arrowKinds = Object.keys(kinds);
 export const newsItem = () => location.hash.match(/^#news(?:\/|$)(.*)/)?.[1] ?? null;
 
 function read() {
-  const [view, code, tab, sort, filter, folds, arrows, scope, status] =
+  const [view, code, tab, sort, filter, folds, arrows, scope, status, hiding] =
     (newsItem() === null ? location.hash.slice(1) : "").split("/");
   const enabled = controls.filter((k) => (filter || prefs.getItem("layers") || "plg").includes(k[0]));
   const raw = folds ?? prefs.getItem("families") ?? "-";
@@ -133,12 +136,18 @@ function read() {
   const open = groups.filter((g) =>
     raw === "all" || raw.split(",").includes(g) || (item?.id && secondary(item) && item.family === g)
   );
+  // The address and the saved setting name the classes that are hidden, so a class that is new in the data is shown. An
+  // entry that an address, a link or the search asks for is never hidden by its class.
+  const hidden = (hiding ?? prefs.getItem("hiddenClasses") ?? "-").split(",");
+  const asked = selected?.shape && ["map", "list"].includes(library ? "literature" : view || "map") && formOf(selected);
+  const shownForms = forms.filter((form) => form === asked || !hidden.includes(formKey(form)));
   const activeArrows = arrowKinds.filter((k) =>
     (arrows ?? prefs.getItem("arrows") ?? "dra").includes(k[0])
   );
   return {
     open,
     activeArrows,
+    classes: shownForms.length ? shownForms : forms,
     scope: subset,
     status: Object.hasOwn(reportFilters, status) && matchesStatus(selected, status) ? status : "all",
     view: library ? "literature" : views.includes(view) ? view : "map",
@@ -156,6 +165,9 @@ function read() {
       : controls,
   };
 }
+// A class in an address: p02 for Pi^0_2, s11 for Sigma^1_1.
+export const formKey = (form) => form === "none" ? form : form[0].toLowerCase() + form.replace(/\D/g, "");
+export const hiddenForms = (classes) => forms.filter((form) => !classes.includes(form)).map(formKey).join(",") || "-";
 // Older addresses name a part of the panel in the third place. New ones do so only under Implications.
 export function hash(s) {
   return "#" +
@@ -169,6 +181,7 @@ export function hash(s) {
       s.activeArrows.map((k) => k[0]).join("") || "-",
       s.scope,
       s.status,
+      hiddenForms(s.classes),
     ].join("/");
 }
 // Take the state from the address. Returns the one before.

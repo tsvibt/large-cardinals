@@ -270,6 +270,7 @@ const tests = {
   barBound: "from 1031 px up: pressing a bar marks its bound in the panel and brings it into view; below, the page stays at the map",
   repository: "the link to the repository on GitHub follows the switch. On: the mark beside the title has its name and its place to press, covers nothing and keeps the header as it was, and the panels, the guide, the key and the notes link to it. Off: nothing of this, and no gap",
   classes: "the form of a principle, such as \u03a0\u2070\u2082, is beside its name in the panel, and no label on the map is wider than its column or leaves its place, also beside the open news",
+  classFilter: "map: a button for each form of statement, all seen and on at first. Pressing two hides their entries and keeps every control on screen, nothing in a button is cut off, they are at least 36 px on touch screens, and the next visit remembers the choice",
   differences: "the marking of what differs in a variant is on at first, its button turns it off and on without moving the text, and the choice is kept at the next visit",
   touch24: "touch screens: nothing to press is under 24 px wide or high",
   touch36: "touch screens: nothing to press is under 36 px wide or high (advice only)",
@@ -278,7 +279,7 @@ const tests = {
 // Whoever repairs a test adds its screens, or "all". touch36 stays advice.
 const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"], columns: ["all"], news: ["all"], mapTouch: ["all"], strip: ["all"], oneTap: ["all"],
   inSight: ["all"], key: ["all"], mapTop: ["all"], newsKeeps: ["all"], newsRemembered: ["all"], newsAddress: ["all"], links36: ["all"],
-  panel: ["all"], parts: ["all"], barBound: ["all"], repository: ["all"], classes: ["all"], differences: ["all"] };
+  panel: ["all"], parts: ["all"], barBound: ["all"], repository: ["all"], classes: ["all"], classFilter: ["all"], differences: ["all"] };
 const screens = [
   ...[360, 414, 768].map((width) => ({ name: String(width), width, touch: true })),
   ...[1024, 1280, 1440, 1920, 3440].map((width) => ({ name: String(width), width })),
@@ -714,6 +715,37 @@ async function panelTest(screen, view, visit) {
     await picture(`w${screen.name}-labels`);
   }
 
+  // The filter by the form of the statement. On a phone it is behind the button of the key, which then names what is shown.
+  await visit("", view);
+  const filterMiss = (first) => evaluate(looking + `const miss = [], $ = (s) => document.querySelector(s), classes = () => all(".classButton"), on = (b) => b.getAttribute("aria-pressed") === "true";
+    const phone = !$("#layers").offsetHeight, zoom = globalThis.pageZoom?.() ?? 1, touch = matchMedia("(pointer: coarse)").matches;
+    if (phone) { if (!${first} && !all("#chosenFilters .chosenClass").length) miss.push("the closed filters do not say what is shown"); $("#keyToggle").click(); await wait(100); }
+    const seenAll = (when) => {
+      for (const b of all("#layers button, #layers select, .bar > .tools > *")) {
+        const r = b.getBoundingClientRect();
+        if (r.left < 0 || r.right > $(".bar").getBoundingClientRect().right + 1 || !label(b)) miss.push(when + ", not seen: " + b.textContent);
+        if (b.matches(".classes *") && (b.scrollWidth > b.clientWidth + 1 || Math.min(r.width, r.height) / zoom + .5 < (touch ? 36 : 24))) miss.push(when + ", cut off or too small: " + b.textContent);
+      }
+      if (document.documentElement.scrollWidth > document.documentElement.clientWidth) miss.push(when + ", the page is too wide");
+    };
+    seenAll("at first");
+    if (${first}) {
+      if (classes().length < 5 || !classes().every(on) || $(".allClasses").getAttribute("aria-disabled") !== "true") miss.push("not all on at first");
+      const before = all(".head").length, place = () => ["#keyToggle", "#chart"].map((s) => { const r = $(s).getBoundingClientRect(); return [r.left, r.top].map(Math.round).join(); }).join(" "), old = place();
+      for (const i of [0, 2]) { classes()[i].click(); await wait(120); }
+      if (all(".head").length >= before) miss.push("nothing is hidden");
+      if (place() !== old) miss.push("the controls move: " + old + " to " + place());
+      seenAll("two off");
+    }
+    if (classes().map(on).join() !== classes().map((_, i) => ![0, 2].includes(i)).join() || $(".allClasses").getAttribute("aria-disabled") !== "false") miss.push("the wrong buttons are off");
+    return miss;`);
+  miss = await filterMiss(true);
+  await picture(`w${screen.name}-classes-off`);
+  await open("");
+  miss.push(...await filterMiss(false));
+  where = `${view} at ${screen.name}`;
+  result(screen, view, "classFilter", !miss.length, miss.slice(0, 8).join("; "));
+
   // What differs from the first of the family.
   await visit("#map/P/-/down/plg/-/dra/all", view);
   const marks = (wanted, press) => evaluate(panelLook + `const miss = [], $ = (s) => document.querySelector(s);
@@ -826,7 +858,7 @@ for (const screen of screens) {
       result(screen, view, "names", begin.names.length, count(begin));
       if (screen.width >= 1440 && !screen.zoom) result(screen, view, "columns", begin.columns >= 9, begin.columns + " columns");
       const high = await evaluate(looking + `await wait(50); const $ = (s) => document.querySelector(s), miss = [], zoom = globalThis.pageZoom?.() ?? 1, width = document.body.clientWidth;
-        const parts = [...all("#layers > .scope, #layers .evidence > *"), ...all(".bar > :not(#layers, .tools)"), ...all(".bar > .tools > *")].filter((e) => e.offsetHeight);
+        const parts = [...all("#layers > .scope, #layers :is(.evidence, .classes) > *"), ...all(".bar > :not(#layers, .tools)"), ...all(".bar > .tools > *")].filter((e) => e.offsetHeight);
         const middles = [...new Set(parts.map((e) => { const r = e.getBoundingClientRect(); return Math.round((r.top + r.bottom) / 2 / zoom / 8); }))].sort((a, b) => a - b);
         const rows = middles.filter((m, i) => !i || m - middles[i - 1] > 1).length, deep = Math.round($("#intro p").getBoundingClientRect().height / zoom / parseFloat(getComputedStyle($("#intro p")).lineHeight));
         if (rows > (width > 1030 ? 1 : 2)) miss.push(rows + " rows of controls");

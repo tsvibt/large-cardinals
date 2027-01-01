@@ -1,8 +1,8 @@
 // The list of the project's own principles: name and bounds, in the order of their strength.
 // Written by Claude (claude-opus-5-6), 1 January 2027.
 import { $, chart, div, el, hash, ids, labels, prefs, select, state, title } from "./core.js";
-import { evidenceButtons } from "./bar.js";
-import { consequence, ticked } from "./layout.js";
+import { classButtons, evidenceButtons, nothingLeft } from "./bar.js";
+import { consequence, ofClass, ticked } from "./layout.js";
 import { principles, rows } from "../data/catalog.js";
 import { glyph } from "./art.js";
 import { classTag } from "./record.js";
@@ -22,7 +22,7 @@ const span = (p) => JSON.stringify(visible(p).map((r) => [r.kind, r.top, r.botto
 // The first range shown places the entry: the one on paper, if the filters leave it.
 // An entry without the end that is asked for comes last in both directions. Entries with the same ends stay together.
 function sorted(by) {
-  const shown = project.filter((p) => visible(p).length);
+  const shown = project.filter((p) => visible(p).length && ofClass(p, state.classes));
   if (by === "name") return shown.sort((a, b) => a.name.localeCompare(b.name));
   const ends = by === "upper" ? ["top", "bottom"] : ["bottom", "top"];
   const first = new Map();
@@ -79,7 +79,7 @@ function entry(p, twin) {
   };
   if (selected) a.setAttribute("aria-current", "true");
   const name = el("span", "listName"), ranges = el("span", "listRanges");
-  name.append(glyph(p.features, 24), el("small", "listCode", p.id), el("strong", "", p.name), ...classTag(p.id));
+  name.append(glyph(p.features, 27), el("small", "listCode", p.id), el("strong", "", p.name), ...classTag(p.id));
   ranges.append(...visible(p).map((r) => range(p, r)));
   if (twin) ranges.append(el("span", "listTwin", "same range as " + twin.name));
   a.append(name, ranges);
@@ -126,5 +126,7 @@ export function projectList() {
   };
   $("#layers").append(order);
   evidenceButtons();
+  classButtons(project);
   draw();
+  if (!body.children.length) body.append(nothingLeft());
 }

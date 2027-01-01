@@ -7,6 +7,7 @@ import {
   sources, state, terms,
 } from "./core.js";
 import { principles, references, rows } from "../data/catalog.js";
+import { glyph } from "./art.js";
 import { pageScale } from "./panels.js";
 import { classTag } from "./record.js";
 
@@ -134,6 +135,7 @@ function find() {
       if (item.shape) b.append(...classTag(item.id));
       if (reason) b.append(el("small", "", reason));
       if (item.status) b.prepend(literatureTag());
+      if (item.shape) b.prepend(glyph(item.features, 24));
       list.append(b);
     }
     if (!list.children.length) list.textContent = "No matching entry.";

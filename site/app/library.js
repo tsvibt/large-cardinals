@@ -69,7 +69,7 @@ export function libraryView() {
     };
     if (selected) b.setAttribute("aria-current", "page");
     const icon = el("span", "reportIcon");
-    icon.append(glyph(p.features, 33), el("b", "", p.id));
+    icon.append(glyph(p.features, 34), el("b", "", p.id));
     const main = el("span", "reportMain"), line = el("span", "reportTitle");
     line.append(el("strong", "", p.name), ...classTag(p.id), badge(p.status));
     if (p.extra && p.extra.status !== p.status) line.append(badge(p.extra.status));

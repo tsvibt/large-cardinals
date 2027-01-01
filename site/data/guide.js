@@ -2,6 +2,7 @@
 // Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
 // Changes at the port: moved out of the code, a section on authorship added, the section on coverage restated.
 // Changed on 2027-01-01 by Claude (claude-opus-5-6): what “reported as checked in Lean” means, where the key is, what a tick marks, and where the notes are.
+// Changed on 2027-01-01 by Claude (claude-opus-5-6): the glyphs, and the buttons for the form of a statement.
 // [heading, text]. {notes} becomes the number of notes.
 export const guide = [
   [
@@ -14,7 +15,7 @@ export const guide = [
   ],
   [
     "Numbered boxes",
-    "A count such as ×3 groups entries with matching visible tracks. Shared bounds alone do not imply equivalence. Project and literature entries stay separate. Hover for names, then click a box or bar to choose an entry. The buttons above its name lead to variants and equivalent statements. Evidence filters change the groups.",
+    "A count such as ×3 groups entries with matching visible tracks. Shared bounds alone do not imply equivalence. Project and literature entries stay separate. Hover for names, then click a box or bar to choose an entry. The buttons above its name lead to variants and equivalent statements. The filters change the groups.",
   ],
   [
     "Literature",
@@ -30,7 +31,7 @@ export const guide = [
   ],
   [
     "Forms such as Π⁰₂",
-    "The small frame beside a name gives the form of the statement by its quantifiers, exactly as it is written here. Π⁰₁ means “for all numbers”, followed by something that a finite check decides. Π⁰₂ means “for every number there is another”, followed by a finite check. Σ begins with “there is”. A raised 1 in place of the 0 stands for a quantifier over infinite sets. A quantifier with a computable bound does not count. Some statements are equivalent to one of a simpler form. The panel says so under “Data and files”, with the theory in which that is argued. It also says why an entry has no such frame.",
+    "The small frame beside a name gives the form of the statement by its quantifiers, exactly as it is written here. Π⁰₁ means “for all numbers”, followed by something that a finite check decides. Π⁰₂ means “for every number there is another”, followed by a finite check. Σ begins with “there is”. A raised 1 in place of the 0 stands for a quantifier over infinite sets. A quantifier with a computable bound does not count. Some statements are equivalent to one of a simpler form. The panel says so under “Data and files”, with the theory in which that is argued. It also says why an entry has no such frame.\n\nThe buttons with these forms above the map and the list hide and show the entries of each form. “none” stands for the entries without a form. Pressing one with the Shift key shows that form alone, and All brings every form back. The search finds hidden entries as well, and choosing one shows its form again.",
   ],
   [
     "Evidence",
@@ -50,7 +51,7 @@ export const guide = [
   ],
   [
     "The glyph of a principle",
-    "Every principle has one small glyph, the same in every view. It says where the principle comes from, how well a bound on its strength is supported, and whether the principle asks for finite fragments of models. The last is a judgment about the statement, independent of strength or proof quality. The key above the map shows each glyph with its meaning.",
+    "Every principle has one glyph, the same in every view, with five marks. The picture, with its color, says which large cardinal or theory the principle was drawn from. This follows the arrows under Origins and is not a bound. The outline gives the form of the statement: round for Π⁰₁, and more corners for more quantifiers. A solid glyph is from this project, an open one from the literature. The sign at the lower corner says how well the best supported bound is checked. The scale at the right edge repeats the bar of the map, with the strongest assumptions at the top. A grey glyph with a broken outline is a model fragment: the principle asks for finite fragments of models. This is a judgment about the statement, independent of strength or proof quality. The key above the map shows each mark with its meaning.",
   ],
   [
     "How to follow an implication",

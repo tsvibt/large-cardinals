@@ -9,6 +9,7 @@
   --fold: 30px;
   --fold-height: 19px;
   --head: 22px;
+  --glyph: 24px;
   --track: 14px;
   --above: 32px;
   --narrowest: 56px;
@@ -265,9 +266,10 @@
 .reversed .interval.tagAbove .head {
   bottom: calc(100% - var(--step) / 2 + 21px);
 }
+/* The glyph is 28 units wide and 24 high. --glyph is its height. */
 .head > svg {
-  width: 22px;
-  height: 22px;
+  width: calc(var(--glyph) * 7 / 6);
+  height: var(--glyph);
 }
 .head.active,
 .interval:hover .head {
@@ -275,7 +277,7 @@
 }
 .head > .classTag { display: none; }
 @container atlas (min-width:1890px) {
-  main { --narrowest: 66px; }  /* room for the class, also when the news is open or the map is made narrow */
+  main { --narrowest: 72px; --lane: 74px; }  /* room for the class, also when the news is open or the map is made narrow */
   .head > .classTag { display: block; padding: 0; border: 0; line-height: normal; font-size: 11px; }
 }
 .head.active > svg {
@@ -395,7 +397,8 @@
 }
 @container atlas (width > 1030px) {
   main.mapping {
-    --map-width: max(400px, calc(var(--axis) + var(--tracks) * var(--lane) + 2px));
+    /* At least as wide as the row of controls, also when the filters leave few columns. */
+    --map-width: max(870px, calc(var(--axis) + var(--tracks) * var(--lane) + 2px));
     grid-template-columns: minmax(0,min(var(--map-width),calc(100% - 352px))) var(--grip) minmax(0,1fr);
   }
 }
@@ -481,7 +484,7 @@
   height: 36px;
   padding-top: 14px;
 }
-.head[class*="lit-"] > svg { width: 19px; height:19px; }
+.head[class*="lit-"] > svg { width: calc(20px * 7 / 6); height: 20px; }
 .head[class*="lit-"].active, .head[class*="lit-"]:hover { box-shadow: 0 0 0 1px var(--accent); }
 .head.groupHead {
   font-size: 11px;
@@ -543,6 +546,7 @@
     --rail: 0px;
     --axis: 118px;
     --narrowest: 54px;
+    --glyph: 22px;
   }
   main.railed {
     --rail: 47px;

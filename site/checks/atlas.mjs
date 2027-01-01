@@ -28,7 +28,7 @@ const { findings } = await module("data/news.js");
 const { compose, conclusions, premises } = await module("app/inference.js");
 const { arrange, groups } = await module("app/layout.js");
 const { kinds, relations, visibleEdges } = await module("app/relations.js");
-const { features, glyph, glyphKey } = await module("app/art.js");
+const { features, glyph, glyphKey, outlineOf } = await module("app/art.js");
 const { sources, pages, news: slugs, records: recordIndex } = await (await serve(base + "data/site.json")).json();
 function check(v, msg) {
   if (!v) throw Error(msg);
@@ -488,32 +488,110 @@ for (const scope of ["all", "project", "literature", "review"]) {
     }
   }
 }
-// A glyph shows what the record says and no more. The key has every glyph in use, and each line of it once.
+// A glyph shows what the data say and no more. The key has a line for everything that a glyph in use can show.
 {
-  const drawn = (f) => JSON.stringify(glyph(f, 20).children.map((c) => c.attributes));
-  const lines = glyphKey(principles.some((p) => p.features.beautiful)), inKey = new Set(lines.flatMap(([shown]) => shown.map(drawn)));
-  check(new Set(lines.map(([, name]) => name)).size === lines.length, "each line of the glyph key once");
+  const drawn = (f) => JSON.stringify(glyph(f, 20).all().map((n) => n.attributes)), parts = glyphKey(principles.some((p) => p.features.beautiful));
+  const values = (of) => parts.filter((part) => part.of === of).flatMap((part) => part.lines.map((line) => line.value));
+  for (const { of, lines } of parts) check(values(of).length === lines.length && new Set(values(of)).size === lines.length, "each line of the glyph key once: " + of);
   load("#map/F");
-  const part = $("#mapKey").all().filter((n) => n.matches(".keyGlyphs"));
-  check(part.length === 1 && part[0].all().filter((n) => n.matches(".glyphSample")).length === lines.length, "glyphs in the key");
+  const key = $("#mapKey").all().filter((n) => n.matches(".keyGlyphs"));
+  check(key.length === 1 && key[0].all().filter((n) => n.matches(".glyphSample")).length === parts.flatMap((part) => part.lines).length, "glyphs in the key");
+  const onBar = (scale) => !scale ? "none" : scale.bottom === null ? "cap" : scale.bottom === scale.top ? "point" : "bar";
   for (const p of principles) {
-    const record = recordIndex[p.id], f = p.features, has = (word) => record.support.includes(word);
+    const record = recordIndex[p.id], f = p.features, has = (...words) => words.some((word) => record.support.includes(word));
     check(record?.nature, p.id + " has a record for its glyph");
     check(f.origin === (p.status ? "literature" : "ours"), p.id + " glyph: origin");
     check((f.kind === "fragment") === (record.nature === "model-fragment construction"), p.id + " glyph: kind");
-    check((f.support === "lean") === has("Lean-checked"), p.id + " glyph: full only after a check in Lean");
-    check((f.support === "open") === !record.support.length, p.id + " glyph: empty without a proved bound");
+    check(f.support === (has("Lean-checked") ? "lean" : has("checked by a second reader", "published") ? "checked" : record.support.length ? "draft" : "open"), p.id + " glyph: support");
+    check(f.form === (record.class ?? null), p.id + " glyph: form");
     check(f.beautiful === !!record.beautiful, p.id + " glyph: a spark only from the record");
-    check(f.beautiful || inKey.has(drawn(f)), p.id + " glyph is in the key");
+    const bar = p.ranges.find((r) => r.kind !== "goal");
+    check(!f.scale === !bar && (!bar || (f.scale.bottom === null) === !bar.bottom && f.scale.top >= 0 && f.scale.top <= (f.scale.bottom ?? 1) && (f.scale.bottom ?? 1) <= 1), p.id + " glyph: scale");
+    for (const [of, value] of [["source", f.source], ["support", f.support], ["scale", onBar(f.scale)], ["origin", f.origin]]) check(values(of).includes(value), p.id + " glyph is in the key: " + of);
+    check(values("form").some((form) => outlineOf(form) === outlineOf(f.form)), p.id + " glyph is in the key: outline");
   }
-  const every = ["ours", "literature"].flatMap((origin) => [
-    { kind: "fragment", origin },
-    ...["lean", "paper", "claimed", "open"].map((support) => ({ kind: "statement", origin, support })),
-  ]);
-  const form = (f) => JSON.stringify(glyph(f).children.map((c) => [c.attributes.d, c.attributes.r, c.attributes.fill === "none"]));
-  check(new Set(every.map(form)).size === every.length, "ten glyphs that differ without their colours");
+  for (const [id, source] of Object.entries({ RW: "woodin", F: "huge", DD: "rank", UNF: "vopenka", "LP+": "measurable", DS: "subtle", ZM: "mahlo", ETW: "arithmetic" })) {
+    check(ids(id).features.source === source, id + " was drawn from " + ids(id).features.source);
+  }
+  function ids(id) { return principles.find((p) => p.id === id); }
+  // Without the colours every value of every mark still makes another drawing.
+  const plain = (f) => JSON.stringify(glyph(f).all().map(({ attributes: a }) => [a.d, a.transform, a["stroke-width"], a.fill === "none", a.fill === "#0d1014"]));
+  const base = { kind: "statement", origin: "ours", support: "open", source: "huge", form: "Pi^0_2", scale: null, beautiful: false };
+  const differs = (name, list) => check(new Set(list.map((value) => plain({ ...base, [name]: value }))).size === list.length, "told apart without color: " + name);
+  differs("kind", ["statement", "fragment"]);
+  differs("origin", ["ours", "literature"]);
+  differs("support", ["lean", "checked", "draft", "open"]);
+  differs("source", values("source"));
+  differs("form", ["Pi^0_1", "Pi^0_2", "Pi^0_3", "Pi^0_4", "Sigma^1_1", null]);
+  differs("scale", [null, { top: .5, bottom: null }, { top: .5, bottom: .5 }, { top: .2, bottom: .5 }]);
+  differs("beautiful", [false, true]);
+  check(outlineOf("Pi^1_1") === "diamond" && outlineOf("Sigma^0_1") === "diamond" && outlineOf("Pi^0_7") === "octagon", "outlines of other classes");
+  const own = principles.filter((p) => !p.status), different = (list) => new Set(list.map((p) => drawn(p.features))).size;
+  check(different(principles) >= 40 && different(own) >= 16, `glyphs that differ: ${different(principles)}, ${different(own)} of them in the project`);
   check(features({}).support === "open" && !features({}, { beautiful: { by: "x" } }).beautiful, "a glyph without a record shows the least");
   check(features({}, { beautiful: { reason: "x", by: "x" } }).beautiful, "a recorded judgement lights the spark");
+  glyph(features({})); // an entry with nothing recorded can be drawn
+}
+// The filter by the class of the statement. Each view has one button for each class among its entries.
+{
+  const buttons = () => $("#layers").all().filter((b) => b.matches(".classButton")), bring = () => $("#layers").all().find((b) => b.matches(".allClasses") && String(b.attributes["aria-disabled"]) === "false");
+  const press = (b, event) => { b.onclick(event); events.hashchange(); };
+  const classOf = (p) => recordIndex[p.id].class ?? "none", onMap = principles.filter((p) => p.ranges.length);
+  const offered = (list) => ["Pi^0_1", "Pi^0_2", "Pi^0_3", "Pi^0_4", "Sigma^1_1", "none"].filter((form) => list.some((p) => classOf(p) === form));
+  const on = () => buttons().filter((b) => b.attributes["aria-pressed"] === true || b.attributes["aria-pressed"] === "true").length;
+  const but = (...forms) => onMap.filter((p) => !forms.includes(classOf(p)));
+  storage.delete("cardinals:hiddenClasses");
+  load("#map/F/-/down/plg/-/dra/all/all");
+  check(new Set(principles.map(classOf)).size === offered(principles).length, "the order of the classes has every class of the data");
+  check(buttons().length === offered(onMap).length && on() === buttons().length && !bring(), "one button for each class, and all on");
+  check(location.hash.split("/").length === 9, "an older address, without the classes");
+  checkHeads(onMap, "all classes");
+  press(buttons()[0]);
+  check(location.hash.endsWith("/p01") && storage.get("cardinals:hiddenClasses") === "p01" && on() === buttons().length - 1 && bring(), "the first class off");
+  checkHeads(but("Pi^0_1"), "without the first class");
+  check(location.hash.startsWith("#map/F/"), "an entry that is still shown stays selected");
+  press(buttons()[1]);
+  checkHeads(but("Pi^0_1", "Pi^0_2"), "two classes off");
+  check(!location.hash.startsWith("#map/F/") && query(".head.active").length === 1, "another entry is selected when the filter hides the selected one");
+  load("#map/F");
+  check(query(".head.active").length === 1, "the address of an entry shows its class");
+  checkHeads(but("Pi^0_1"), "the address of an entry keeps the other classes as they were");
+  press(buttons()[2], { shiftKey: true });
+  checkHeads(onMap.filter((p) => classOf(p) === "Pi^0_3"), "one class alone");
+  press(buttons()[2]);
+  checkHeads(onMap, "the last class off brings all back");
+  press(buttons()[0]);
+  press(bring());
+  checkHeads(onMap, "all back");
+  check(location.hash.endsWith("/-") && !bring(), "no class is hidden in the address");
+  load("#map/F/-/down/plg/-/dra/all/all/p01,p02,p03,p04,s11,none");
+  checkHeads(onMap.filter((p) => classOf(p) === "Pi^0_2"), "an address that hides every class shows that of its entry");
+  // With the other filters. Nothing may be left, and then a cardinal is selected and the map says so.
+  load("#map/F/-/down/l/-/dra/all/all/-");
+  press(buttons()[0], { shiftKey: true });
+  check(!query(".head").length && query(".nothingLeft").length === 1 && query(".row.active").length === 1, "nothing passes the filters");
+  press(bring());
+  check(query(".head").length && !query(".nothingLeft").length, "and back");
+  // The search is not filtered, and what is chosen there is shown.
+  load("#map/w/-/down/plg/-/dra/all/all/p02");
+  $("#find").onclick();
+  const found = $("#content").all().filter((b) => b.matches(".jump"));
+  check(found.length === principles.length + rows.length && found.filter((b) => b.children[0].tag === "svg").length === principles.length, "the search has every entry, principles with their glyph");
+  found[principles.findIndex((p) => p.id === "RW")].onclick();
+  events.hashchange();
+  check(query(".head.active").length === 1 && location.hash.startsWith("#map/RW/"), "an entry from the search is shown");
+  for (const [scope, id] of [["project", "F"], ["literature", "FB"], ["review", "GT"]]) {
+    load("#map/" + id + "/-/down/plg/-/dra/" + scope + "/all/-");
+    const inside = onMap.filter((p) => scope === "project" ? !p.status : scope === "literature" ? p.status : atlasIds.has(p.id));
+    check(buttons().length === offered(inside).length, "the classes of " + scope);
+  }
+  load("#list/F/-/down/plg/-/dra/all/all/p02");
+  check(buttons().length === offered(principles.filter((p) => !p.status)).length && on() === buttons().length, "the list shows its entry");
+  press(buttons()[0]);
+  check(query(".listed").length === 3 && query(".listed.active").length === 1, "the list without its largest class");
+  press(bring());
+  check(query(".listed").length === 24, "the whole list");
+  storage.delete("cardinals:hiddenClasses");
 }
 // The key opens on a press, and Escape or another view closes it.
 $("#keyToggle").onclick();

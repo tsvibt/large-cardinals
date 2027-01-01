@@ -32,6 +32,14 @@
 #layers button:hover {
   filter: brightness(1.28);
 }
+/* The classes stand close together, as one group. One that is off is struck through. */
+.classes { display: flex; flex-wrap: wrap; gap: 2px; }
+#layers .classes button { position: relative; min-width: 26px; padding: 5px; --c: var(--ink); }
+#layers .classes button[aria-pressed=false] { color: var(--faint); background: linear-gradient(to top left,transparent calc(50% - .8px),#8995a3a0 calc(50% - .6px) calc(50% + .6px),transparent calc(50% + .8px)); }
+#layers .classes button[aria-pressed=false] > * { opacity: .85; }
+#layers .classes .allClasses { color: var(--accent); }
+#layers .classes .allClasses[aria-disabled=true] { color: #66727f; box-shadow: none; cursor: default; filter: none; }
+.nothingLeft { position: relative; z-index: 5; margin: 0; padding: 14px 18px; color: var(--secondary); }
 #layers button[aria-pressed=false] .key {
   background: none;
   border: 1px solid;
@@ -153,9 +161,12 @@
 }
 .keyGlyphs { grid-area: 1 / 1 / auto / -1; }
 .glyphLines { columns: 4; column-gap: 26px; }
-.keyGlyphs .glyphLines .keyItem { margin: 0 0 7px; }
+.glyphGroup { break-inside: avoid; margin-bottom: 9px; }
+.glyphGroup h4 { margin: 0 0 3px; font-size: 12px; font-weight: 550; color: var(--accent); }
+.keyGlyphs .glyphLines .keyItem { margin: 0 0 2px; }
+.glyphSample { min-height: 20px; align-items: center; }
 .glyphSample { display: flex; gap: 5px; }
-.keyPart.keyGlyphs .keySample { min-width: 43px; }
+.keyPart.keyGlyphs .keySample { min-width: 22px; }
 .keyMarks { grid-area: 2 / 2 / span 2; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-content: start; gap: 0 26px; }
 .keyMarks h3 { grid-column: 1/-1; }
 .keyBars { grid-area: 2 / 1 / span 2; }
@@ -257,7 +268,7 @@
 .narrowOnly, #chosenFilters { display: none; }
 @media (pointer:coarse) {
   #keyToggle, #fold, #flip, .scope, .landmark, #layers button, .edgeKey { min-height: 36px; }
-  #layers button { min-width: 36px; }
+  #layers button, #layers .classes button { min-width: 36px; }
   .keyArrows .edgeKey { margin-block: 0; }
 }
 /* On a phone one button holds the key and the controls, and beside it stands what is filtered away. */

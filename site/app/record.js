@@ -42,15 +42,19 @@ export function classOf(name) {
   const [, letter, upper, lower] = name.match(/^(\w+)\^(\d)_(\d)$/);
   return build([["math", {}, ["msubsup", {}, ["mi", { mathvariant: "normal" }, letters[letter]], ["mn", {}, lower], ["mn", {}, upper]]]]);
 }
+export function spokenClass(name) {
+  const [letter, upper, lower] = name.split(/[\^_]/);
+  return [letter, spoken[upper], spoken[lower]].join(" ");
+}
 // The same as a small frame beside the name of a principle, wherever principles are listed by name. Nothing for an entry
 // whose record gives no class.
 export function classTag(id) {
   const name = records[id]?.class;
   if (!name) return [];
-  const tag = el("span", "classTag"), [letter, upper, lower] = name.split(/[\^_]/);
+  const tag = el("span", "classTag");
   tag.append(...classOf(name));
   tag.setAttribute("role", "img");
-  tag.setAttribute("aria-label", [letter, spoken[upper], spoken[lower]].join(" "));
+  tag.setAttribute("aria-label", spokenClass(name));
   return [tag];
 }
 

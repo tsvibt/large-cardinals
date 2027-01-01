@@ -34,80 +34,178 @@ export function icon(name) {
 }
 
 // ---- the glyph of a principle ----
-// The outline says where a principle comes from, the filling how well a bound on its strength is supported. A model
-// fragment is two small grey pieces. Shape says everything that colour says. The key (bar.js) explains it once.
+// Five independent marks, each with one meaning: the picture (and its colour), the outline, solid or open, the sign at the
+// lower corner, and the scale at the right edge. A model fragment is grey, with a broken outline. Shape says everything that
+// colour says. The key (bar.js) explains it once.
 
 // The words of a record for a proved bound, as levels. A word that is not here counts for nothing.
 const levels = {
   "Lean-checked": "lean",
-  "checked by a second reader": "paper",
-  "draft": "paper",
-  "published": "paper",
-  "claimed in a manuscript": "claimed",
-  "announced": "claimed",
+  "checked by a second reader": "checked",
+  "published": "checked",
+  "draft": "draft",
+  "claimed in a manuscript": "draft",
+  "announced": "draft",
 };
-// What a glyph shows, from the entry of a principle and its line in the index of the records (records.py). Nothing is
-// judged here: without a record, a proved bound or a recorded reason, the glyph shows the least.
-export function features(p, { nature, support = [], beautiful } = {}) {
+// What a glyph shows, from the entry of a principle, its line in the index of the records (records.py), the notion that it
+// was drawn from and the ends of its bar (both from layout.js). Nothing is judged here: what is not recorded is not drawn.
+export function features(p, { nature, support = [], beautiful, class: form = null } = {}, source = null, scale = null) {
   const found = support.map((word) => levels[word]);
   return {
     kind: nature === "model-fragment construction" ? "fragment" : "statement",
     origin: p.status ? "literature" : "ours",
-    support: ["lean", "paper", "claimed"].find((level) => found.includes(level)) ?? "open",
+    support: ["lean", "checked", "draft"].find((level) => found.includes(level)) ?? "open",
+    source,
+    form,
+    scale,
     beautiful: Boolean(beautiful?.reason && beautiful.by),
   };
 }
 
-const ink = { ours: "#58d5f5", literature: "#ffc94d", fragment: "#98a2ae", spark: "#ffffff", dark: "#0d1014" };
-// The box is 24 units wide. At 16 pixels a pixel is 1.5 units, so no line is thinner than 2 units and no gap under 3.
+const ink = { fragment: "#a3adb8", plain: "#b9c4cf", sign: "#ffffff", dark: "#0d1014", rule: "#5d6a77" };
+// The pictures lie in a box of 11 units around the middle. `line` is drawn with a pen, `area` is filled.
+const pictures = {
+  rank: { name: "Rank into rank", color: "#d99bff", line: "M4.3-2.4A5 5 0 1 0 5 .6M5.2-5.2V-1.6H1.6" },
+  huge: { name: "Huge, n-huge", color: "#ff8a8a", line: "M-4.6.4L0-4.4 4.6.4M-4.6 5L0 .2 4.6 5" },
+  vopenka: {
+    name: "Vopěnka to supercompact",
+    color: "#ffb054",
+    area: "M-5.4 2.4A2.5 2.5 0 1 0-.4 2.4 2.5 2.5 0 1 0-5.4 2.4ZM-1.6-2.1A3.4 3.4 0 1 0 5.2-2.1 3.4 3.4 0 1 0-1.6-2.1Z",
+  },
+  woodin: { name: "Woodin, strong", color: "#7fdc78", line: "M0 5.4V1L-4.4-4.6M0 1L4.4-4.6M0 1V-5" },
+  measurable: { name: "Measurable, Ramsey", color: "#4fd8cc", line: "M-5-3.6V3.8H5V-3.6M-1.7 3.8V.4M1.7 3.8V.4" },
+  subtle: { name: "Subtle, ineffable", color: "#6fb6ff", line: "M-5-4.2H-1.4M-5 0H1.8M-5 4.2H5" },
+  mahlo: {
+    name: "Mahlo, inaccessible",
+    color: "#f49ac8",
+    line: "M0-4.7A4.7 4.7 0 0 1 0 4.7 4.7 4.7 0 0 1 0-4.7Z",
+    area: "M0-1.7A1.7 1.7 0 0 1 0 1.7 1.7 1.7 0 0 1 0-1.7Z",
+  },
+  arithmetic: { name: "Arithmetic", color: "#e8dc9a", line: "M-4.4-4.4V4.4M0-4.4V4.4M4.4-4.4V4.4" },
+};
+// More corners, more quantifiers.
 const outlines = {
-  ours: { whole: "M0-10.6L10.6 0 0 10.6-10.6 0Z", low: "M-10.6 0H10.6L0 10.6Z", dot: 3.9 },
-  literature: { whole: "M0-9.8A9.8 9.8 0 0 1 0 9.8 9.8 9.8 0 0 1 0-9.8Z", low: "M-9.8 0H9.8A9.8 9.8 0 0 1-9.8 0Z", dot: 3.9 },
+  round: "M0-9.4A9.4 9.4 0 0 1 0 9.4 9.4 9.4 0 0 1 0-9.4Z",
+  square: "M-8.5-8.5H8.5V8.5H-8.5Z",
+  hexagon: "M0-10L9.1-5V5L0 10-9.1 5V-5Z",
+  octagon: "M-4-9.4H4L9.4-4V4L4 9.4H-4L-9.4 4V-4Z",
+  diamond: "M0-10.9L10.9 0 0 10.9-10.9 0Z",
+  arch: "M-8.5 8.5V-.9A8.5 8.5 0 0 1 8.5-.9V8.5Z",
 };
-const pieces = {
-  ours: ["M-2.7-6.4V6.4L-9.1 0Z", "M2.7-6.4V6.4L9.1 0Z"],
-  literature: ["M-2.7-6.2V6.2A6.2 6.2 0 0 1-2.7-6.2Z", "M2.7-6.2V6.2A6.2 6.2 0 0 0 2.7-6.2Z"],
-};
-export function glyph({ kind, origin, support, beautiful }, size = 42) {
-  const svg = part("svg", {
-    viewBox: "-12 -12 24 24",
-    width: size,
+export function outlineOf(form) {
+  if (!form) return "arch";
+  const [, letter, upper, lower] = form.match(/^(\w+)\^(\d)_(\d)$/);
+  return letter === "Pi" && upper === "0" && lower > 0 ? ["round", "square", "hexagon", "octagon"][Math.min(lower, 4) - 1] : "diamond";
+}
+
+// left, top, width and height of the part that is shown, and the height in pixels
+const drawing = ([left, top, width, height], size) =>
+  part("svg", {
+    viewBox: [left, top, width, height].join(" "),
+    width: size * width / height,
     height: size,
     "aria-hidden": true,
     fill: "none",
     "stroke-linecap": "round",
     "stroke-linejoin": "round",
   });
-  const fragment = kind === "fragment", color = ink[fragment ? "fragment" : origin], outline = outlines[origin];
-  if (fragment) {
-    for (const d of pieces[origin]) part("path", { d, fill: color, stroke: color, "stroke-width": 1.4 }, svg);
-  } else {
-    part("path", { d: outline.whole, fill: support === "lean" ? color : "none", stroke: color, "stroke-width": 2.3 }, svg);
-    if (support === "lean") part("path", { d: "M-4.6.6L-1.3 3.9 4.8-3.4", stroke: ink.dark, "stroke-width": 3.1 }, svg);
-    if (support === "paper") part("path", { d: outline.low, fill: color }, svg);
-    if (support === "claimed") part("circle", { r: outline.dot, fill: color }, svg);
+function picture(source, color, parent) {
+  const { line, area } = pictures[source] ?? {};
+  if (line) part("path", { d: line, stroke: color, "stroke-width": 2.1 }, parent);
+  if (area) part("path", { d: area, fill: color }, parent);
+}
+// The sign at the lower corner, around a point.
+function sign(support, parent) {
+  const at = (values) => part("path", { transform: "translate(6.8 7.8)", ...values }, parent);
+  const disc = (r) => `M0-${r}A${r} ${r} 0 0 1 0 ${r} ${r} ${r} 0 0 1 0-${r}Z`;
+  if (support === "lean") {
+    for (const [stroke, width] of [[ink.dark, 5.4], [ink.sign, 2.4]]) at({ d: "M-3 0L-.8 2.4 3.2-2.4", stroke, "stroke-width": width });
+  } else if (support !== "open") {
+    at({ d: disc(4.1), fill: ink.dark });
+    at(support === "checked" ? { d: disc(2.8), fill: ink.sign } : { d: disc(2.1), stroke: ink.sign, "stroke-width": 1.5 });
   }
+}
+// The bar of the map on a small scale, with the strongest notions at the top. 0 is the top and 1 the bottom.
+function ruler(scale, parent) {
+  const y = (share) => Math.round(10 * (-9.3 + 18.6 * share)) / 10, line = (d, stroke, width, more) => part("path", { d, stroke, "stroke-width": width, ...more }, parent);
+  line("M13.6-10.6V10.6", ink.rule, 1.3);
+  if (!scale) return;
+  if (scale.bottom === null) line(`M11.6 ${y(scale.top)}H15.6`, ink.sign, 2.3, { "stroke-linecap": "butt" });
+  else line(`M13.6 ${y(scale.top)}V${y(scale.bottom) + .01}`, ink.sign, 3.6);
+}
+export function glyph({ kind, origin, support, source, form, scale, beautiful }, size = 42) {
+  const svg = drawing([-12, -12, 28, 24], size), body = part("g", { transform: "translate(-1.2 -.8)" }, svg);
+  const fragment = kind === "fragment", solid = origin === "ours", color = fragment ? ink.fragment : pictures[source]?.color ?? ink.plain;
+  part("path", { d: outlines[outlineOf(form)], fill: solid ? color : ink.dark, stroke: color, "stroke-width": 1.9 }, body);
+  if (fragment) part("path", { d: "M0-12V-7M0 12V7", stroke: ink.dark, "stroke-width": 5.4, "stroke-linecap": "butt" }, body);
+  picture(source, solid ? ink.dark : color, body);
+  ruler(scale, svg);
+  sign(support, svg);
   if (beautiful) {
-    const d = "M8.3-12Q8.7-8.7 12-8.3 8.7-7.9 8.3-4.6 7.9-7.9 4.6-8.3 7.9-8.7 8.3-12Z";
-    part("path", { d, fill: ink.spark, stroke: ink.dark, "stroke-width": 2.6 }, svg);
-    part("path", { d, fill: ink.spark, stroke: ink.spark, "stroke-width": .6 }, svg);
+    const d = "M-8.3-12Q-7.9-8.7-4.6-8.3-7.9-7.9-8.3-4.6-8.7-7.9-12-8.3-8.7-8.7-8.3-12Z";
+    part("path", { d, fill: ink.sign, stroke: ink.dark, "stroke-width": 2.6 }, svg);
+    part("path", { d, fill: ink.sign, stroke: ink.sign, "stroke-width": .6 }, svg);
   }
   return svg;
 }
 
-// The lines of the key: the glyphs to show, a name, and what it means. The spark has a line only once a record has one.
+// One mark of the glyph alone, for the key.
+const samples = {
+  picture(source) {
+    const svg = drawing([-7, -7, 14, 14], 18);
+    picture(source, pictures[source].color, svg);
+    return svg;
+  },
+  outline(form, { solid, broken } = {}) {
+    const svg = drawing([-12, -12, 24, 24], 19), color = broken ? ink.fragment : ink.plain;
+    part("path", { d: outlines[outlineOf(form)], fill: solid ? color : "none", stroke: color, "stroke-width": 1.9 }, svg);
+    if (broken) part("path", { d: "M0-12V-7M0 12V7", stroke: "#14191f", "stroke-width": 5.4, "stroke-linecap": "butt" }, svg);
+    return svg;
+  },
+  sign(support) {
+    const svg = drawing([1.8, 2.8, 10, 10], 16);
+    sign(support, svg);
+    return svg;
+  },
+  ruler(scale) {
+    const svg = drawing([9.6, -12, 8, 24], 21);
+    ruler(scale, svg);
+    return svg;
+  },
+};
+// The parts of the key, each a heading and its lines: the samples, a name and what it means. A name such as Pi^0_2 is
+// printed by bar.js. `value` is what a glyph has in the field `of`. The spark has a part only once a record has one.
 export function glyphKey(sparkInUse) {
-  const both = (more) => ["ours", "literature"].map((origin) => ({ kind: "statement", origin, support: "open", ...more }));
-  const [ours, literature] = both();
+  const { picture, outline, sign, ruler } = samples, line = (value, sample, name, meaning = "") => ({ value, samples: [sample].flat(), name, meaning });
+  const shapes = { "Pi^0_1": "round", "Pi^0_2": "4 corners", "Pi^0_3": "6 corners", "Pi^0_4": "8 corners", "Sigma^1_1": "on its tip; so is any other class" };
   return [
-    [[ours], "Blue diamond", "from this project"],
-    [[literature], "Yellow disc", "from the literature"],
-    [both({ kind: "fragment" }), "Two grey pieces", "a model fragment. It asks for finite pieces of a model, or codes truth or proofs; all others are combinatorial statements. The panel has its support"],
-    [both({ support: "lean" }), "Full, with a tick", "at least one bound is reported as checked in Lean"],
-    [both({ support: "paper" }), "Half full", "at least one bound has a proof on paper: published, or written in this project, drafts included"],
-    [both({ support: "claimed" }), "Dot", "a bound is announced, or claimed in a manuscript"],
-    [both(), "Empty", "no bound is proved or claimed here"],
-    ...(sparkInUse ? [[both({ support: "paper", beautiful: true }), "White spark", "recorded as especially simple and beautiful; the record gives the reason"]] : []),
+    { of: "source", title: "Picture: what it was drawn from", lines: Object.keys(pictures).map((key) => line(key, picture(key), pictures[key].name)) },
+    { of: "form", title: "Outline: the form of the statement", lines: [
+      ...Object.entries(shapes).map(([form, meaning]) => line(form, outline(form), form, meaning)),
+      line(null, outline(null), "Arch", "no form is recorded"),
+    ] },
+    { of: "support", title: "Corner: the best bound so far", lines: [
+      line("lean", sign("lean"), "Tick", "a bound is reported as checked in Lean"),
+      line("checked", sign("checked"), "Dot", "a bound is published, or checked by a second reader"),
+      line("draft", sign("draft"), "Ring", "only drafts, claims or announcements"),
+      line("open", sign("open"), "Nothing", "no bound is proved or claimed here"),
+    ] },
+    { of: "scale", title: "Right edge: its bar on the map", lines: [
+      line("bar", ruler({ top: .2, bottom: .75 }), "Bar", "from the upper to the lower bound, strongest at the top"),
+      line("point", ruler({ top: .45, bottom: .45 }), "Point", "both bounds are close to one level"),
+      line("cap", ruler({ top: .45, bottom: null }), "Cap", "an upper bound only"),
+      line("none", ruler(null), "Bare line", "no place on the map"),
+    ] },
+    { of: "origin", title: "Filling: whose it is", lines: [
+      line("ours", outline("Pi^0_2", { solid: true }), "Solid", "from this project"),
+      line("literature", outline("Pi^0_2"), "Open", "from the literature"),
+    ] },
+    { of: "kind", title: "Grey and broken: a model fragment", lines: [
+      line("fragment", [outline("Pi^0_2", { solid: true, broken: true }), outline("Pi^0_1", { broken: true })], "", "it asks for finite pieces of a model, or codes truth or proofs; all others are combinatorial statements"),
+    ] },
+    ...(sparkInUse ? [{ of: "beautiful", title: "White spark", lines: [
+      line(true, glyph({ kind: "statement", origin: "ours", support: "open", form: "Pi^0_2", beautiful: true }, 19), "", "recorded as especially simple and beautiful; the record gives the reason"),
+    ] }] : []),
   ];
 }
-export const glyphNote = "The filling shows the best support for any one bound on the strength. It does not say that the exact strength is known.";
+export const glyphNote = "“Drawn from” follows the first line that leads to an entry under Origins, back to a cardinal or a theory. It is not a bound. The corner does not say that the exact strength is known.";

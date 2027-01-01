@@ -65,7 +65,7 @@ function header(p) {
     $("#stripDetails").focus({ preventScroll: true });
   }, "small return");
   const names = div("nameLine"), h2 = el("h2", "", p.name);
-  names.append(glyph(p.features, 28), el("b", "code", p.id), h2, ...classTag(p.id));
+  names.append(glyph(p.features, 34), el("b", "code", p.id), h2, ...classTag(p.id));
   if (row.length) {
     const nav = el("nav", "familyRow");
     nav.setAttribute("aria-label", "Variants and equivalents");

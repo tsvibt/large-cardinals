@@ -3,14 +3,14 @@
 // (claude-opus-5-6).
 import {
   $, arrowKinds, badge, button, controls, div, el, escapeCloses, explore, go, hint, ids, labels, leanFiles, link, literatureTag,
-  openReports, prefs, sourceScopes, state, toggleFamily, views,
+  openReports, prefs, sourceScopes, state, toggleFamily, views, forms, hiddenForms,
 } from "./core.js";
 import { conclusions } from "./inference.js";
 import { kinds } from "./relations.js";
-import { groups, inScope } from "./layout.js";
+import { formOf, groups, inScope, ofClass } from "./layout.js";
 import { principles } from "../data/catalog.js";
-import { glyph, glyphKey, glyphNote, icon } from "./art.js";
-import { classTag } from "./record.js";
+import { glyphKey, glyphNote, icon } from "./art.js";
+import { classOf, classTag, spokenClass } from "./record.js";
 
 for (const name of [...views, "find", "help"]) $("#" + name).prepend(icon(name));
 
@@ -87,8 +87,9 @@ function barKey() {
   return key;
 }
 function keyItem(sample, name, meaning) {
-  const item = div("keyItem"), text = el("span", "", (name ? ": " : "") + meaning);
-  if (name) text.prepend(el("b", "", name));
+  const item = div("keyItem"), text = el("span", "", (name && meaning ? ": " : "") + meaning);
+  if (/^\w+\^\d_\d$/.test(name)) text.prepend(...classOf(name));
+  else if (name) text.prepend(el("b", "", name));
   const place = el("span", "keySample");
   place.append(sample);
   item.append(place, text);
@@ -123,10 +124,15 @@ function mapKey() {
     keyItem(classSample(), "", "the form of a statement as written: Π begins with “for all” and Σ with “there is”. The lower number counts the unbounded quantifiers that alternate. The raised 0 says that they range over finite objects, and 1 over infinite sets"),
   );
   const glyphs = div("glyphLines");
-  for (const [shown, name, meaning] of glyphKey(principles.some((p) => p.features.beautiful))) {
-    const sample = el("span", "glyphSample");
-    sample.append(...shown.map((f) => glyph(f, 19)));
-    glyphs.append(keyItem(sample, name, meaning));
+  for (const { title, lines } of glyphKey(principles.some((p) => p.features.beautiful))) {
+    const group = div("glyphGroup");
+    group.append(el("h4", "", title));
+    for (const { samples, name, meaning } of lines) {
+      const sample = el("span", "glyphSample");
+      sample.append(...samples);
+      group.append(keyItem(sample, name, meaning));
+    }
+    glyphs.append(group);
   }
   key.append(
     section("Glyphs of the principles", "keyGlyphs", glyphs, el("p", "", glyphNote)),
@@ -185,11 +191,20 @@ function chosenFilters() {
   line.replaceChildren();
   if (state.view !== "map") return;
   if (state.scope !== "all") line.append(el("span", "", sourceScopes[state.scope]));
-  if (["literature", "review"].includes(state.scope) || state.enabled.length === controls.length) return;
-  for (const kind of state.enabled) {
-    const item = el("span", kind, labels[kind]);
-    item.prepend(el("i", "key"));
-    line.append(item);
+  if (!["literature", "review"].includes(state.scope) && state.enabled.length < controls.length) {
+    for (const kind of state.enabled) {
+      const item = el("span", kind, labels[kind]);
+      item.prepend(el("i", "key"));
+      line.append(item);
+    }
+  }
+  const offered = formsOf(mapped()), shown = offered.filter((form) => state.classes.includes(form));
+  if (shown.length < offered.length) {
+    for (const form of shown) {
+      const item = el("span", "chosenClass");
+      item.append(...formLabel(form));
+      line.append(item);
+    }
   }
 }
 
@@ -232,9 +247,51 @@ export function toolbar() {
   if (state.scope === "literature" || state.scope === "review") {
     const review = state.scope === "review";
     layers.append(button(review ? "Review entries ›" : "All reports ›", () => openReports(review), "exploreTab"));
-    return;
+  } else evidenceButtons();
+  classButtons(mapped());
+}
+
+// The selected entry stays selected while the filters show it. Otherwise the first one that they show is selected, and a
+// cardinal if they show none.
+function stillChosen(enabled, classes) {
+  const shown = (p) => inScope(p, state.scope) && ofClass(p, classes) && p.ranges.some((r) => enabled.includes(r.kind));
+  const chosen = ids[state.id];
+  return chosen.shape && !shown(chosen) ? { id: principles.find(shown)?.id ?? chosen.ranges[0]?.top ?? "h", tab: "bounds" } : {};
+}
+export const nothingLeft = () => el("p", "nothingLeft", "No principle passes all the filters above.");
+
+// The filter by the class of the statement: one button for each class among the entries of this view, and one that brings
+// all of them back.
+const mapped = () => principles.filter((p) => p.ranges.length && inScope(p, state.scope));
+const formsOf = (list) => forms.filter((form) => list.some((p) => formOf(p) === form));
+const formLabel = (form) => form === "none" ? [el("span", "", "none")] : classOf(form);
+export function classButtons(list) {
+  const offered = formsOf(list), group = div("classes");
+  if (offered.length < 2) return;
+  const show = (classes) => {
+    prefs.setItem("hiddenClasses", hiddenForms(classes));
+    go({ classes, ...stillChosen(state.enabled, classes) });
+  };
+  const whole = offered.every((form) => state.classes.includes(form));
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", "Form of the statement");
+  for (const form of offered) {
+    const b = button("", (event) => {
+      if (event?.shiftKey) return show([form]);
+      const classes = forms.filter((x) => state.classes.includes(x) !== (x === form));
+      show(offered.some((x) => classes.includes(x)) ? classes : forms);
+    }, "classButton");
+    b.append(...formLabel(form));
+    const n = list.filter((p) => formOf(p) === form).length, entries = n + (n === 1 ? " entry" : " entries");
+    hint(b, (form === "none" ? "No form recorded" : spokenClass(form)) + " · " + entries + "\nPress to hide or show. With Shift: only these.");
+    b.setAttribute("aria-pressed", state.classes.includes(form));
+    group.append(b);
   }
-  evidenceButtons();
+  // Always there, so that nothing moves when the first class goes off. It rests while there is nothing to bring back.
+  const all = hint(button("All", () => whole || show(forms), "allClasses"), "Show every form of statement");
+  all.setAttribute("aria-disabled", whole);
+  group.append(all);
+  $("#layers").append(group);
 }
 
 // The evidence filters, for the map and for the list of the project's principles.
@@ -252,14 +309,7 @@ export function evidenceButtons() {
       const enabled = controls.filter((x) => state.enabled.includes(x) !== (x === k));
       const set = enabled.length ? enabled : controls;
       prefs.setItem("layers", set.map((x) => x[0]).join(""));
-      const stillVisible = (p) => inScope(p, state.scope) && p.ranges.some((r) => set.includes(r.kind));
-      const chosen = ids[state.id];
-      go({
-        enabled: set,
-        ...(chosen.shape && !stillVisible(chosen)
-          ? { id: principles.find(stillVisible).id, tab: "bounds" }
-          : {}),
-      });
+      go({ enabled: set, ...stillChosen(set, state.classes) });
     }, k);
     b.prepend(el("i", "key"));
     hint(b, labels[k] + " · " + evidence[k]);

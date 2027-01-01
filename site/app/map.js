@@ -11,6 +11,7 @@ import { rail } from "./relations.js";
 import { statusLabels } from "../data/literature.js";
 import { arrange, consequence, families, secondary, ticked } from "./layout.js";
 import { glyph } from "./art.js";
+import { nothingLeft } from "./bar.js";
 import { pageScale } from "./panels.js";
 import { showBound } from "./principle.js";
 import { classTag, classText } from "./record.js";
@@ -94,7 +95,7 @@ function groupList(members, label) {
         status.append(evidence);
       }
     }
-    row.append(glyph(p.features, 29), text, status);
+    row.append(glyph(p.features, 32), text, status);
     content.append(row);
   }
 }
@@ -135,7 +136,7 @@ function singleHead(p) {
     hint(head, head.dataset.hint + "\nAlso: conjecture");
   }
   // The class has room only where the columns are wide. map.css leaves it out elsewhere, for all labels alike.
-  head.append(glyph(p.features, 29), el("span", "", p.id), ...classTag(p.id));
+  head.append(glyph(p.features, 24), el("span", "", p.id), ...classTag(p.id));
   if (p.status) head.append(literatureTag());
   return head;
 }
@@ -286,5 +287,6 @@ export function map() {
     body.append(lane);
   }
   plot.append(axis, body);
+  if (!lanes.length) chart.append(nothingLeft());
   chart.append(plot);
 }
