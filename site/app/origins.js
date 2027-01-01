@@ -1,8 +1,7 @@
 // The origins of each principle.
 // Written by OpenAI Codex (GPT model), 29-31 December 2026. Ported to a static site, and split by view, by Claude
 // (claude-opus-5-6).
-import { button, chart, div, el, ids, link, node, reference, state, title } from "./core.js";
-import { note } from "./dialogs.js";
+import { chart, div, el, ids, link, node, noteLink, reference, state, title } from "./core.js";
 import { origins, references } from "../data/catalog.js";
 
 export function originList() {
@@ -11,7 +10,7 @@ export function originList() {
     const line = div("tree" + ([from, to].includes(state.id) ? " active" : ""));
     line.append(node(from), div("arrow", label), node(to));
     const ref = !references[key]
-      ? button(explanation + " ↗", () => note(key))
+      ? noteLink(key, explanation + " ›")
       : reference(key)
       ? link(explanation, reference(key)[1])
       : el("span", "", explanation);

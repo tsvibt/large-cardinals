@@ -384,9 +384,6 @@ dialog::backdrop {
   background: #04070bc9;
   backdrop-filter: blur(4px);
 }
-dialog.source {
-  width: min(1050px,calc(94vw / var(--zf, 1)));
-}
 .modalhead {
   padding: 14px 18px;
   border-bottom: 1px solid var(--line);
@@ -417,18 +414,6 @@ dialog.source {
   background: #0c1117;
   padding: 12px;
   margin-bottom: 10px;
-}
-pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font: 13px/1.65 var(--mono);
-  color: #d2ddea;
-}
-.path {
-  overflow-wrap: anywhere;
-  margin: 10px 0 18px;
-  font: 12px/1.5 var(--mono);
-  color: var(--faint);
 }
 @container atlas (min-width:1700px) {
   p {

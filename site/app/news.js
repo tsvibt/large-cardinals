@@ -2,10 +2,9 @@
 // Written by OpenAI Codex (GPT model), 29-31 December 2026. Ported to a static site, and split by view, by Claude
 // (claude-opus-5-6).
 import {
-  $, button, controls, div, el, escapeCloses, go, hash, hint, ids, link, newsItem, newsSlugs, prefs, reference, sources,
+  $, button, controls, div, el, escapeCloses, go, hash, hint, ids, link, newsItem, newsSlugs, noteLink, prefs, reference, sources,
   stacked, state,
 } from "./core.js";
-import { note } from "./dialogs.js";
 import { findings } from "../data/news.js";
 import { selectedInView, showSelected } from "./map.js";
 import { references } from "../data/catalog.js";
@@ -109,7 +108,7 @@ function drawNews() {
     lastDay = day;
     const item = el("article", "finding " + kind.toLowerCase());
     const read = sources[source]
-      ? button("Read note", () => note(source))
+      ? noteLink(source, "Read note")
       : Object.hasOwn(references, source)
       ? (reference(source) ? link(...reference(source)) : el("span"))
       : el("span");

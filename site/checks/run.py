@@ -80,7 +80,7 @@ def main():
     base = f"http://{preview.HOST}:{args.port}{preview.PREFIX}"
     try:
         print("\n".join(routes.run(args.port, build)), flush=True)
-        print(badrecords.run(), flush=True)
+        print(badrecords.run(), badrecords.switch(), sep="\n", flush=True)
         with tempfile.TemporaryDirectory(prefix="atlas-modules-") as folder:
             folder = str(Path(folder).resolve())
             subprocess.run(DENO + [f"--allow-read={folder}", f"--allow-write={folder}", str(HERE / "atlas.mjs"), base, Path(folder).as_uri()], check=True, timeout=300)

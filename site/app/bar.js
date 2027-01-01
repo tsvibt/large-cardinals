@@ -122,7 +122,7 @@ function mapKey() {
       el("p", "", "The two ends are separate claims. Nothing is claimed about the levels between them. " +
         (state.reverse ? "Lower" : "Higher") + " on the map means a stronger assumption. The distance has no meaning."),
       keyItem(samplePin("paper", "conditional"), "Hollow end", "needs something that is not proved there"),
-      keyItem(samplePin("paper", "review"), "Tick", "a recorded review or audit; the panel says of what"),
+      keyItem(samplePin("paper", "checked"), "Tick", "the bound at this end is checked, by a second AI reader or in Lean"),
       keyItem(samplePin("paper", "exact"), "Double ring", "equivalent to consistency or reflection at this level"),
       keyItem(samplePin("paper", "solo"), "Short cap", "proved from this; no lower end is known here"),
       keyItem(samplePin("paper mini"), "Small dot beside a name", "an end of a bar of the selected entry"),

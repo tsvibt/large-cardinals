@@ -9,7 +9,7 @@ import { modal } from "./dialogs.js";
 import { edgeInfo } from "./implications.js";
 import { rail } from "./relations.js";
 import { statusLabels } from "../data/literature.js";
-import { arrange, consequence, families, secondary } from "./layout.js";
+import { arrange, consequence, families, secondary, ticked } from "./layout.js";
 import { glyph } from "./art.js";
 import { pageScale } from "./panels.js";
 import { showBound } from "./principle.js";
@@ -20,7 +20,7 @@ function track(p, r, at, group) {
     "\n" + r.label + "\n" +
     (r.exact ? "⇔ " : "") +
     title(r.top) + (r.bottom && t !== b ? " to " + title(r.bottom) : "") +
-    (r.conditional ? " · conditional lower" : "") + (r.review ? "\n" + r.audit : "");
+    (r.conditional ? " · conditional lower" : "") + (r.checked ? "\n" + r.audit : "");
   const node = hint(
     button("", group?.open ?? ((event) => {
       select(p.id);
@@ -43,7 +43,7 @@ function track(p, r, at, group) {
     stem.style.top = Math.min(t, b) + "%";
     stem.style.height = Math.abs(t - b) + "%";
     node.append(stem);
-    pin(b, r.conditional ? "conditional" : r.review ? "review" : "");
+    pin(b, r.conditional ? "conditional" : ticked(r, "lower") ? "checked" : "");
     const label = consequence(p, r);
     if (
       label &&
@@ -54,7 +54,8 @@ function track(p, r, at, group) {
       node.append(tag);
     }
   }
-  pin(t, !r.bottom ? (r.review ? "solo review" : "solo") : r.exact ? "exact" : r.review ? "review" : "");
+  const tick = ticked(r, "upper") ? "checked" : "";
+  pin(t, !r.bottom ? "solo " + tick : r.exact ? "exact" : tick);
   return node;
 }
 

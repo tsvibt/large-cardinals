@@ -147,9 +147,14 @@ expect(await press(`$("#help").click(); return $("#dialog").open && $("#content"
 await picture("guide");
 expect(await press(`$("#close").click(); $("#find").click(); const i = $("#content input"); i.value = "woodin"; i.dispatchEvent(new Event("input")); return all("#content .jump").length > 1`), "search");
 await picture("search");
-expect(await press(`$("#close").click(); location.hash = "#map/w/-/down/plg/-/dra/all"; await wait(200); $("#detail .sources button").click(); await wait(300); return $("#dialog").open && $("#content").textContent.length > 20 && !$("#content").textContent.includes("Loading")`), "source dialog");
+expect(await press(`$("#close").click(); location.hash = "#map/w/-/down/plg/-/dra/all"; await wait(200); const a = $("#detail .sources a[href^='note/']"); a.click(); return !!a`), "link to a source note");
+await sleep(800);
+expect(await evaluate(`return /\\/note\\/\\w+\\.html$/.test(location.pathname) && document.querySelector("article .provenance") && !document.body.textContent.includes("$$") ? 1 : 0`), "the page of a source note");
 await picture("source");
-expect(await press(`$("#close").click(); all(".edge")[0].dispatchEvent(new MouseEvent("click", { bubbles: true })); return $("#dialog").open && !!$("#content .proofStep")`), "arrow dialog");
+await evaluate(`history.back()`);
+await sleep(800);
+expect(await press(`return location.hash.startsWith("#map/w/") && $("#detail h2").textContent === "Woodin" && !!$("#detail .sources")`), "back from a source note to the same entry");
+expect(await press(`all(".edge")[0].dispatchEvent(new MouseEvent("click", { bubbles: true })); return $("#dialog").open && !!$("#content .proofStep")`), "arrow dialog");
 await picture("arrow");
 expect(await press(`$("#close").click(); all(".groupHead")[0].click(); return all("#content .groupEntry").length > 1`), "group dialog");
 await picture("group");

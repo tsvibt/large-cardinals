@@ -1,9 +1,9 @@
-// The dialog window and what opens in it: source notes, the reading guide and the search. Also the hover text.
+// The dialog window and what opens in it: the reading guide and the search. Lists of sources. Also the hover text.
 // Written by OpenAI Codex (GPT model), 29-31 December 2026. Ported to a static site, and split by view, by Claude
 // (claude-opus-5-6).
 import { guide as guideText, guideSources } from "../data/guide.js";
 import {
-  $, button, content, controls, data, describe, dialog, div, el, go, hint, link, literatureTag, reference,
+  $, button, content, controls, describe, dialog, div, el, go, hint, link, literatureTag, noteLink, reference,
   sources, state, terms,
 } from "./core.js";
 import { principles, references, rows } from "../data/catalog.js";
@@ -45,33 +45,11 @@ dialog.onclick = (e) => {
     (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
   ) dialog.close();
 };
-export async function note(key) {
-  const src = sources[key];
-  modal(src.title, "source");
-  if (src.later) content.append(el("h3", "", "Later results"), refs(src.later));
-  content.append(
-    src.url ? link("Open in the public repository", src.url) : el("span", "pending", "source text not yet published"),
-    div("path", "Private working repository · cardinals/" + src.branch + " · " + src.commit.slice(0, 9) + " · " + src.path),
-  );
-  if (src.copy) {
-    content.append(div("path", "The entry was written from that version. The text below was copied from another one: cardinals/" + src.copy.branch +
-      " · " + src.copy.commit.slice(0, 9) + " · " + src.copy.path));
-  }
-  if (!src.text) return;
-  const pre = el("pre", "", "Loading…");
-  content.append(pre);
-  try {
-    const response = await fetch(data("sources/" + key + ".json"));
-    if (!response.ok) throw Error("Source unavailable");
-    pre.textContent = (await response.json()).text;
-  } catch (err) {
-    pre.textContent = err.message;
-  }
-}
 export function refs(keys) {
   const box = div("sources");
   for (const k of keys) {
-    if (!references[k]) box.append(hint(button(sources[k].label + " ↗", () => note(k), "pill"), sources[k].title));
+    if (sources[k]?.page) box.append(hint(noteLink(k, sources[k].label), sources[k].title));
+    else if (sources[k]) box.append(noteLink(k, sources[k].label));
     else if (reference(k)) box.append(link(...reference(k)));
   }
   return box;
@@ -79,7 +57,7 @@ export function refs(keys) {
 function guide() {
   modal("How to read the atlas");
   for (const [h, text] of guideText) {
-    const p = text.replace("{notes}", Object.values(sources).filter((s) => s.note).length);
+    const p = text.replace("{notes}", Object.values(sources).filter((s) => s.page).length);
     content.append(el("h3", "", h), el("p", "", p));
     if (h.startsWith("Shapes")) {
       const strip = div("related");

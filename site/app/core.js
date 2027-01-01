@@ -29,6 +29,14 @@ export function link(label, url) {
   a.rel = "noopener noreferrer";
   return a;
 }
+// A link to the page of a source note, or its name alone where the note has no page. The ways back lead to the same entry.
+export function noteLink(key, label, cls = "pill") {
+  const { page } = sources[key];
+  if (!page) return el("span", "pending", label + " (not yet published)");
+  const a = el("a", cls, label);
+  a.href = page;
+  return a;
+}
 export const ids = Object.fromEntries([...rows, ...principles].map((x) => [x.id, x]));
 export const title = (id) => ids[id]?.name || id;
 export const labels = { paper: "Paper", lean: "Lean", goal: "Open" };

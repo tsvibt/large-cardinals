@@ -29,7 +29,7 @@ Only the Python standard library is used, plus the `markdown` module for the rea
 | `app/strip.js`, `strip.css` | the selected entry in short, over the chart on screens up to 1030 px wide |
 | `app/list.js`, `list.css` | the list of the project's principles: a table, or cards where the list is narrow |
 | `app/implications.js`, `origins.js`, `library.js`, `news.js`, `lists.css` | the other views, and the news: closed at first at every width, a column behind a tab at the right edge, and a page of its own up to 1030 pixels |
-| `app/dialogs.js` | source notes, reading guide, search, and the hover text |
+| `app/dialogs.js` | reading guide, search, lists of sources, and the hover text |
 | `app/app.js` | starts the atlas and draws it again when the address changes |
 | `data/catalog.js` | landmarks (`rows`), principles, origins, and the table of references |
 | `data/hierarchy.js`, `data/implications.js`, `data/archive.js`, `data/local.js` | more landmarks, the proved comparisons between them, older comparisons |
@@ -39,6 +39,7 @@ Only the Python standard library is used, plus the `markdown` module for the rea
 | `data/details.js` | extra notes, comparisons and labels for single entries |
 | `data/news.js`, `data/guide.js` | the news column and the reading guide |
 | `data/sources.json` | one record for each source note: label, title, branch, commit, path |
+| `config.json` | the one switch for links to the repository on GitHub: `"repo_public"` is `true` or `false` |
 | `data/source-map.json` | where the public copy of each source is, and its status |
 | `data/pages.json` | the reading pages and their Markdown files under `literature/` |
 | `records.py` | checks the records and typesets them. `build.py` calls it |
@@ -70,7 +71,15 @@ The panel shows what stands in `data/principles/<code>.json`. The name of the fi
 - The buttons above the name follow from equivalence and equal strength in `related`. Both records of a pair have to say the same.
 - The build stops at an unknown or missing field, a word that is not allowed, a file that does not exist and a formula it cannot read, and names the record. `checks/badrecords.py` tests this.
 
-The build writes each record as `data/principles/<code>.json` in the form of nested lists, which the panel turns into elements. Files of the repository get a link to GitHub only when `site/config.json` says `"repo_public": true`. Until then the panel names them without a link.
+The build writes each record as `data/principles/<code>.json` in the form of nested lists, which the panel turns into elements.
+
+## Links to the repository on GitHub
+
+`site/config.json` says whether the repository is public. While `"repo_public"` is `false`, no file of a build has an address of the repository: the panels, the notes and the reading pages name its files without a link, and a page that does so says it at its foot. The build stops if such an address is left. With `true` the same places become links. Nothing else decides about them, and `checks/routes.py` looks for them in every build.
+
+## Ticks on the map
+
+A tick stands at an end of a bar whose bound is checked, by a second AI reader or in Lean. In `data/catalog.js` a range says so with `checked: "upper"` or `checked: "both"`. An end that rests on an unproved hypothesis (`conditional`) is hollow and has no tick. The checks compare each tick with the record: every main bound of that kind at that end has to be checked. Change both in the same commit.
 
 ## Publish a source
 
@@ -78,16 +87,16 @@ Put the file in the repository, then set its row in `data/source-map.json`:
 
     "rw": { "public_path": "principles/rw/note.md", "status": "draft" }
 
-The atlas then links to the file on GitHub and shows its text. Add `"entry": "RW"` to name the entry that the note belongs to. The build also makes a typeset page `note/<id>.html`, with the status under the title and the provenance in plain words at the foot. Links between notes lead to these pages. In `data/site.json` its address is `page`. The build reads the text from that file, so there is no second copy to keep in step. The file must open with its provenance paragraph (`> **Provenance.** ...`), which is shown with the text. If that paragraph names another branch, commit or path than `data/sources.json`, the dialog names both versions. While `public_path` is `null`, the atlas says "source text not yet published" and the build contains no text for it. Use these status words: draft, Lean-checked, checked by a second reader, open, refuted, retracted.
+Add `"entry": "RW"` to name the entry that the note belongs to. The build makes a typeset page `note/<id>.html`, with the status under the title and the provenance in plain words at the foot. Links between notes lead to these pages. In `data/site.json` its address is `page`. Every mention of the source in the atlas leads there. The build reads the text from that file, so there is no second copy to keep in step. The file must open with its provenance paragraph (`> **Provenance.** ...`), which is shown with the text. If that paragraph names another branch, commit or path than `data/sources.json`, the foot names both versions. While `public_path` is `null`, the atlas names the source with "(not yet published)" and the build contains no text for it. Use these status words: draft, Lean-checked, checked by a second reader, open, refuted, retracted.
 
-A reading page is made from its Markdown file under `literature/`. Without that file its links are hidden. Links to other files of this repository go to GitHub. A formula that `texmath.py` cannot read is shown as TeX, and the build prints a note. The checks allow at most 30 of them in all pages.
+A reading page is made from its Markdown file under `literature/`. Without that file its links are hidden. Links to other files of this repository follow the switch described above. A formula that `texmath.py` cannot read is shown as TeX, and the build prints a note. The checks allow at most 30 of them in all pages.
 
 ## The checks
 
 `checks/run.py` starts the preview and runs five checks.
 
 - `routes.py`: every file, byte for byte, with the exact headers and types. Paths outside the folder and other methods are refused. Sources, links and sections agree.
-- `badrecords.py`: the build refuses records that break a rule.
+- `badrecords.py`: the build refuses records that break a rule. With the switch for GitHub off there is no link to the repository, and with it on there are.
 - `atlas.mjs`: the built scripts with a stand-in for the browser page. It tests the data, every entry, grouping, filters, dialogs, news and panels.
 - `laver.py`: two finite tests on small Laver tables.
 - `browser.mjs`: Chrome visits every view and entry and reports errors, policy violations and outside requests. It also looks for formulas that are cut off and pages wider than the window, at 1440 and 414 pixels. Then it opens every view as a first visit on screens from 360 to 3440 pixels wide, with touch below 1024, and looks for missing cardinal names, overlaps and small touch targets. It tests the panel of six principles at every width, and with the panel dragged to its largest and smallest. At 360 and 1440 pixels it tests all of them. These tests only report, unless the table `enforced` in the file names them: then a miss makes the run fail. The result is `BROWSER.md` in the build folder, with a summary at the end of `SECURITY.md`. Skip it with `--no-browser`.

@@ -36,6 +36,7 @@ summary { cursor: pointer; color: #9ac6ff; }
 .entry { margin-left: auto; }
 article > h1:first-child { margin-top: .3em; }
 article > .status { margin: 0 0 1.5rem; color: #e9d8a0; }
+article > .later { margin: -1rem 0 1.5rem; }
 article > .provenance { margin: 3.5rem 0 0; padding-top: 1rem; border-top: 1px solid #303a44; font-size: .78em; line-height: 1.5; color: #9fb0ba; }
 .center { text-align: center; }
 .right { text-align: right; }

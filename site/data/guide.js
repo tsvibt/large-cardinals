@@ -1,7 +1,7 @@
 // Provenance: ported 2026-12-31 into the public repository from the project's local atlas, file app.js.
 // Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
 // Changes at the port: moved out of the code, a section on authorship added, the section on coverage restated.
-// Changed on 2027-01-01 by Claude (claude-opus-5-6): what “reported as checked in Lean” means, and where the key is.
+// Changed on 2027-01-01 by Claude (claude-opus-5-6): what “reported as checked in Lean” means, where the key is, what a tick marks, and where the notes are.
 // [heading, text]. {notes} becomes the number of notes.
 export const guide = [
   [
@@ -38,7 +38,7 @@ export const guide = [
   ],
   [
     "Marks and checks",
-    "Blue circles mark paper arguments, including drafts. Green squares mark Lean results as reported by the project. A hollow lower pin needs an external input. A tick indicates a documented review or formal audit. Read the scope in the panel. A short cap shows only an upper result on this scale. A double ring means equivalence. Amber diamonds mark open targets, without assuming anyone endorses a conjecture.",
+    "Blue circles mark paper arguments, including drafts. Green squares mark Lean results as reported by the project. A hollow lower pin needs an external input. A tick stands at an end whose bound is checked, by a second AI reader or in Lean. The panel says by whom, and what the bound assumes. A paper end of the project without a tick is a draft, or rests on one. A short cap shows only an upper result on this scale. A double ring means equivalence. Amber diamonds mark open targets, without assuming anyone endorses a conjecture.",
   ],
   [
     "What is being compared?",
@@ -62,7 +62,7 @@ export const guide = [
   ],
   [
     "Evidence and coverage",
-    "A selection of the project's work as of 30 December 2026. It cites {notes} notes, first written in the project's private working repository. Each is shown from its copy in the public repository. The first lines of a copy say where it came from and what was changed. A note without a public copy is marked as not yet published. The atlas summarizes what the drafts and Lean notes report. It does not independently certify them. Reviewer identity and model diversity are shown only when recorded. No human-plus-AI review is inferred. External references open separately.",
+    "A selection of the project's work as of 30 December 2026. It cites {notes} notes, first written in the project's private working repository. Each has a page on this site. The last lines of the page say where the text came from and what was changed. A note without a page is marked as not yet published. The atlas summarizes what the drafts and Lean notes report. It does not independently certify them. Reviewer identity and model diversity are shown only when recorded. No human-plus-AI review is inferred. External references open separately.",
   ],
 ];
 export const guideSources = ["archive", "guide", "intro", "rw", "jumps"];

@@ -255,13 +255,11 @@ class Texts:
     def tree(self, field, text, allowed=None):
         if re.search(r"^#|<[a-zA-Z/!]|^\s*```|!\[|^\||https?://", re.sub(r"\$\$.+?\$\$|\$[^$\n]+\$", "", text, flags=re.S), re.M):
             self.stop(field, "headings, HTML, images, tables, code and web addresses are not allowed")
-        html, _, unknown = self.tools.typeset("data/principles", "", text, self.near)
+        html, _, unknown, _ = self.tools.typeset("data/principles", "", text, self.near)
         if unknown:
             self.stop(field, "formula: " + "; ".join(unknown))
         # An address in the program has one part after #. A section of such a page has none of its own.
         html = re.sub(r'href="(#[^"#]+)#[^"]*"', r'href="\1"', html)
-        if not self.tools.github:
-            html = re.sub(r'<a href="https://github\.com/tsvibt/[^"]*"[^>]*>(.*?)</a>', r"\1", html, flags=re.S)
         parser = Tree(allowed)
         try:
             parser.feed(html)

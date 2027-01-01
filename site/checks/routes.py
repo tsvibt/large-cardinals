@@ -4,6 +4,7 @@ Follows verify.py of the first version (OpenAI Codex, GPT model). Rewritten for 
 Claude (claude-opus-5-6), 31 December 2026.
 """
 import hashlib
+import html
 import http.client
 import json
 import posixpath
@@ -22,6 +23,25 @@ MIME = {"html": "text/html", "css": "text/css", "js": "application/javascript", 
 def check(value, message):
     if not value:
         raise AssertionError(message)
+
+
+REPOSITORY = "https://github.com/tsvibt/large-cardinals"
+
+
+def github(served):
+    """The links to the repository on GitHub: none while site/config.json says that it is not public. Otherwise each goes
+    to a file or folder of this repository."""
+    public = json.loads((SITE / "config.json").read_text())["repo_public"]
+    found = [(name, m) for name, body in served.items() if name.endswith((".html", ".json", ".js"))
+             for m in re.findall(re.escape(REPOSITORY) + r"[^\s\"'<>\\]*", body.decode())]
+    if not public:
+        check(not found, f"{len(found)} links to a repository that is not public, the first in {found[:1]}")
+        return "no link to the repository on GitHub, which is not public"
+    for name, address in found:
+        kind, path = (re.match(r"/(blob|tree)/main/([^#]+)", html.unescape(address.removeprefix(REPOSITORY))) or ["", "", ""])[1:3]
+        place = SITE.parent / path
+        check(address == REPOSITORY or path and (place.is_file() if kind == "blob" else place.is_dir()), f"{name}: {address}")
+    return f"{len(found)} links to the repository on GitHub, each to a file or folder that is there"
 
 
 def run(port, build):
@@ -58,7 +78,7 @@ def run(port, build):
         check(kinds[PREFIX + name.removeprefix("site/")].split(";")[0] == MIME[name.rsplit(".", 1)[-1]], name + ": content type")
     check(get(PREFIX) == served["index.html"], "the folder address gives index.html")
     for path in ["/", "/index.html", PREFIX + "../MANIFEST.sha256", PREFIX + "%2e%2e/MANIFEST.sha256", PREFIX + "app/../../SECURITY.md",
-                 PREFIX + ".hidden", PREFIX + "app/", PREFIX + "app", PREFIX + "review/", PREFIX + "review", PREFIX + "note/", PREFIX + "note", PREFIX + "note/unknown.html", PREFIX + "index.html/", PREFIX + "data/sources/unknown.json",
+                 PREFIX + ".hidden", PREFIX + "app/", PREFIX + "app", PREFIX + "review/", PREFIX + "review", PREFIX + "note/", PREFIX + "note", PREFIX + "note/unknown.html", PREFIX + "index.html/", PREFIX + "data/sources", PREFIX + "data/principles/unknown.json",
                  PREFIX + "/etc/hosts", PREFIX + "app%2fapp.js%00", "/_cardinalsx/index.html"]:
         get(path, 404)
     for method in ["POST", "PUT", "DELETE", "PATCH", "OPTIONS"]:
@@ -72,22 +92,17 @@ def run(port, build):
     check(set(where) == set(site["sources"]), "source ids")
     with_text = 0
     for key, entry in where.items():
-        record, source = json.loads(served[f"data/sources/{key}.json"]), site["sources"][key]
-        check(record["id"] == key and record["status"] == entry["status"], key)
+        source = site["sources"][key]
         if entry["public_path"] is None:
-            check(record["text"] is None and not source["text"] and "url" not in source, key + ": not published, so no text and no address")
+            check("page" not in source, key + ": not published, so no page")
         else:
-            check(source["url"] == "https://github.com/tsvibt/large-cardinals/blob/main/" + entry["public_path"], key + ": address")
-            check(source["text"] == bool(record["text"]), key + ": text")
-            if record["text"]:
-                with_text += 1
-                check((SITE.parent / entry["public_path"]).read_text(encoding="utf-8") == record["text"], key + ": text differs from the public copy")
-                check(source.get("page") == f"note/{key}.html" and source["page"] in served, key + ": page")
-                page = served[source["page"]].decode()
-                check(page.count('class="provenance"') == 1 and "**Provenance" not in page and page.count("not peer reviewed.") >= 1, key + ": status and provenance of the page")
-            else:
-                check("page" not in source, key + ": a page without a text")
-    report.append(f"{len(where)} sources, {with_text} with text")
+            with_text += 1
+            check(source.get("page") == f"note/{key}.html" and source["page"] in served, key + ": page")
+            page = served[source["page"]].decode()
+            check(page.count('class="provenance"') == 1 and "**Provenance" not in page and page.count("not peer reviewed.") >= 1, key + ": status and provenance of the page")
+            check(page.count('class="later"') == ("later" in source), key + ": later results")
+    report.append(f"{len(where)} sources, {with_text} with a page")
+    report.append(github(served))
 
     zoom = '<script src="../app/zoom.js"></script>'
     check(served["index.html"].index(b"zoom.js") < served["index.html"].index(b"app/app.js"), "zoom first")

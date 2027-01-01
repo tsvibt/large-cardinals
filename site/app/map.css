@@ -322,7 +322,7 @@
 .lean .pin {
   border-radius: 2px;
 }
-.pin.review:after {
+.pin.checked:after {
   content: "";
   width: 5px;
   height: 2.5px;
@@ -347,7 +347,7 @@
   width: 15px;
   border-radius: 2px;
 }
-.pin.solo.review {
+.pin.solo.checked {
   height: 9px;
 }
 .consequence {

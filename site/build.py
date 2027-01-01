@@ -83,15 +83,16 @@ def origin(path, text):
 # ---- content ---------------------------------------------------------------------------------------------------------
 
 def load_sources():
-    """data/sources.json joined with data/source-map.json: what the page knows, and the text file of each source.
+    """data/sources.json joined with data/source-map.json: what the page knows, and the text of each source by its id.
 
-    The text is the public copy named by public_path, whole and unchanged, with its provenance paragraph. An entry
-    gets "copy" when that copy was made from another commit than the one the atlas entry was written from.
+    The text is the copy named by public_path, whole and unchanged, with its provenance paragraph. An entry with a text
+    has the address of its typeset page. It gets "copy" when that copy was made from another commit than the one the
+    atlas entry was written from.
     """
     sources, where = read_json(SITE / "data/sources.json"), read_json(SITE / "data/source-map.json")
     if set(sources) != set(where):
         stop("sources.json and source-map.json list different ids: " + ", ".join(sorted(set(sources) ^ set(where))))
-    public, files = {}, {}
+    public, texts = {}, {}
     for key, source in sources.items():
         if not SOURCE_ID.match(key):
             stop(f"source id {key!r}: letters and digits only")
@@ -100,23 +101,21 @@ def load_sources():
                 stop(f"source {key}: unknown later source {later}")
         has_note = source.get("note", True)
         path = where[key].get("public_path")
-        entry = dict(source, note=has_note, text=False)
+        entry = dict(source, note=has_note)
         entry.pop("copy", None)
-        record = {"id": key, "title": source["title"], "status": where[key]["status"], "text": None}
         if path is not None:
             file = repo_file(path)
             if not file:
                 stop(f"source {key}: {path} is not a file of this repository")
-            entry["url"] = GITHUB + "blob/main/" + path
             if has_note:
-                record["text"], entry["text"] = read(file), True
-                made_from = origin(path, record["text"])
+                texts[key] = read(file)
+                made_from = origin(path, texts[key])
                 pin = {k: source.get(k, "") for k in ("branch", "commit", "path")}
                 if made_from and not (made_from["branch"] == pin["branch"] and made_from["path"] == pin["path"] and pin["commit"].startswith(made_from["commit"])):
                     entry["copy"] = made_from
                 entry["page"] = f"note/{key}.html"
-        public[key], files[key] = entry, record
-    return public, files
+        public[key] = entry
+    return public, texts
 
 
 # ---- news and search -------------------------------------------------------------------------------------------------
@@ -197,15 +196,21 @@ def same_section(a, b):
     return plain(a) == plain(b)
 
 
+def github(path, kind="blob"):
+    """The address of a file of this repository on GitHub, or None while the repository is not public."""
+    return f"{GITHUB}{kind}/main/{path}" if repo_public() else None
+
+
 def typeset(slug, source, text, near):
     """Markdown with $TeX$ as an <article>. Raw HTML in the source is shown as text.
 
     `source` is the path of the Markdown file, `near(path)` the address of the page made from a file of this repository,
-    or None. Returns (article, what Checked saw, formulas that stay TeX source)."""
+    or None. A file without such a page is linked on GitHub, or named without a link while the repository is not
+    public. Returns (article, what Checked saw, formulas that stay TeX source, the files named without a link)."""
     import markdown
     from markdown.extensions.tables import TableExtension
     from markdown.extensions.toc import TocExtension
-    stash, unknown = [], []
+    stash, unknown, unlinked = [], [], []
 
     def keep(fragment):
         stash.append(fragment)
@@ -242,6 +247,9 @@ def typeset(slug, source, text, near):
         address, label = html.unescape(match[1]), match[2]
         parts = urlsplit(address)
         if parts.scheme == "https":
+            if address.startswith(GITHUB.rstrip("/")) and not repo_public():
+                unlinked.append(address)
+                return label
             return f'<a href="{html.escape(address)}" rel="noopener noreferrer">{label}</a>'
         if not parts.scheme and not parts.netloc:
             anchor = "#" + parts.fragment if parts.fragment else ""
@@ -252,7 +260,10 @@ def typeset(slug, source, text, near):
             if page:
                 return f'<a href="{page}{html.escape(anchor)}">{label}</a>'
             if not inside.startswith("..") and repo_file(inside):
-                return f'<a href="{GITHUB}blob/main/{html.escape(inside + anchor)}" rel="noopener noreferrer">{label}</a>'
+                there = github(inside + anchor)
+                if there:
+                    return f'<a href="{html.escape(there)}" rel="noopener noreferrer">{label}</a>'
+                unlinked.append(inside)
         return label
     body = body.replace(chr(92) + "$", "$")  # an escaped dollar sign
     body = re.sub(r'<a href="([^"]*)"(?: title="[^"]*")?>(.*?)</a>', target, body, flags=re.S)
@@ -265,12 +276,18 @@ def typeset(slug, source, text, near):
     article = f"<article>{body}</article>"
     seen = Checked(slug)
     seen.feed(article)
-    return article, seen, unknown
+    return article, seen, unknown, unlinked
+
+
+# At the foot of a page that names such files.
+UNLINKED = "Some files that this text names are not pages of this site, and stand here without a link."
 
 
 def render(slug, page, text, near, present):
     """One of the reading pages under review/."""
-    article, seen, unknown = typeset(slug, page["source"], text, near)
+    article, seen, unknown, unlinked = typeset(slug, page["source"], text, near)
+    if unlinked:
+        article = article.removesuffix("</article>") + f'<p class="provenance">{UNLINKED}</p></article>'
     title = re.search(r"^# (.+)$", text, re.M)
     scope = "review/review" if page["scope"] == "review" else "all/all"
     nav = "".join(f'\n<a href="{s}.html">{html.escape(t)}</a>' for s, t in
@@ -285,10 +302,11 @@ def long_date(day):
     return f"{int(number)} {calendar.month_name[int(month)]} {year}"
 
 
-def note(key, where, source, record, near):
+def note(key, where, sources, text, near):
     """The page of one source note. Its status stands under the title, its provenance in plain words at the foot."""
-    head, text = record["text"].split("\n\n", 1)
-    article, seen, unknown = typeset(key, where["public_path"], text, near)
+    source = sources[key]
+    head, text = text.split("\n\n", 1)
+    article, seen, unknown, unlinked = typeset(key, where["public_path"], text, near)
     said, status = HEADER.match(head), where["status"]
     day = long_date(said[3]) if said else ""
     if said and not said[5].startswith(status):
@@ -300,8 +318,13 @@ def note(key, where, source, record, near):
     if "copy" in source:
         small += f" The atlas entry was written from another version: branch cardinals/{source['branch']}, commit {source['commit'][:12]}, path {source['path']}."
     under = f'<p class="status">{html.escape(first)}</p>'
-    foot = (f'<p class="provenance">{html.escape(small)} '
-            f'<a href="{html.escape(source["url"])}" rel="noopener noreferrer">This text on GitHub</a></p>')
+    if source.get("later"):
+        under += '<p class="later">Later results: ' + ", ".join(f'<a href="../{sources[k]["page"]}">{html.escape(sources[k]["title"])}</a>' for k in source["later"]) + "</p>"
+    there = github(where["public_path"])
+    if unlinked:
+        small += " " + UNLINKED
+    foot = (f'<p class="provenance">{html.escape(small)} ' + (f'<a href="{html.escape(there)}" rel="noopener noreferrer">This text on GitHub</a>' if there
+            else f'In the repository: {html.escape(where["public_path"])}') + "</p>")
     article, count = re.subn(r"</h1>", lambda m: m[0] + under, article, count=1)
     if not count:
         stop(f"source {key}: the note has no title")
@@ -314,7 +337,7 @@ def note(key, where, source, record, near):
     return shell(source["title"], nav, article), seen, unknown
 
 
-def all_pages(extra, sources, records):
+def all_pages(extra, sources, notes):
     """Every typeset page: (reading pages by slug, notes by source id)."""
     where = read_json(SITE / "data/source-map.json")
     catalog = read(SITE / "data/catalog.js") + read(SITE / "data/literature.js")
@@ -340,7 +363,7 @@ def all_pages(extra, sources, records):
     for key, source in sources.items():
         if "page" in source:
             name = source["page"]
-            out[name], found[name], unknown = note(key, where[key], source, records[key], near)
+            out[name], found[name], unknown = note(key, where[key], sources, notes[key], near)
             report(key, unknown)
     for name, page in found.items():
         for link in set(page.links):
@@ -371,9 +394,8 @@ def report(name, unknown):
 # ---- records of the principles ---------------------------------------------------------------------------------------
 
 def repo_public():
-    """Whether the pages may link to the repository on GitHub. config.json says so; without the file they may not."""
-    path = SITE / "config.json"
-    value = read_json(path).get("repo_public") if path.is_file() else False
+    """Whether the pages may link to the repository on GitHub. config.json says so, and nothing else does."""
+    value = read_json(SITE / "config.json").get("repo_public")
     if not isinstance(value, bool):
         stop("config.json: repo_public is true or false")
     return value
@@ -504,6 +526,8 @@ def inspect(files):
             hosts[host] = hosts.get(host, 0) + 1
         if re.search(r"\bhttp://(?!www\.w3\.org/)", text) and kind in ("js", "html"):
             problems.append(f"{name}: plain http address")
+        if not repo_public() and GITHUB.rstrip("/").encode() in body:
+            problems.append(f"{name}: an address of the repository on GitHub, which is not public")
     return problems, dict(loads=loads, fetches=fetches, imports=imports, storage=storage, hosts=hosts)
 
 
@@ -513,7 +537,7 @@ def security(stamp, files, facts, sources, pages):
         kind = name.rsplit(".", 1)[-1]
         count, size = kinds.get(kind, (0, 0))
         kinds[kind] = (count + 1, size + len(body))
-    first = [n for n in files if n == "index.html" or n.startswith("app/") and not n.endswith("reading.css") or n.startswith("data/") and "/sources/" not in n and "/principles/" not in n]
+    first = [n for n in files if n == "index.html" or n.startswith("app/") and not n.endswith("reading.css") or n.startswith("data/") and "/principles/" not in n]
     lines = [f"# What was checked in build {stamp}", "",
              "Written by `site/build.py`. The build fails when one of these checks fails, so this file is a list of passed checks.",
              "Loading the pages in a browser is a separate check, made by `site/checks/run.py`. It adds its result at the end of this file, and the full list to `BROWSER.md`. Without that section the check was not run on this build.", "",
@@ -522,7 +546,6 @@ def security(stamp, files, facts, sources, pages):
     lines += [f"| {k} | {n} | {size:,} |" for k, (n, size) in sorted(kinds.items())]
     lines += ["", "What one page loads, in bytes before compression:", "", "| page | bytes |", "|---|---|",
               f"| index.html, with its scripts, styles and data | {sum(len(files[n]) for n in first):,} |",
-              f"| the text of a source, on a click | {min(len(b) for n, b in files.items() if '/sources/' in n):,} to {max(len(b) for n, b in files.items() if '/sources/' in n):,} |",
               f"| the record of a principle, when it is chosen | {min(len(b) for n, b in files.items() if '/principles/' in n):,} to {max(len(b) for n, b in files.items() if '/principles/' in n):,} |"]
     lines += [f"| {n}, with zoom.js, math.css, reading.css and mark.svg | {len(b) + sum(len(files[x]) for x in ('app/zoom.js', 'app/math.css', 'app/reading.css', 'app/mark.svg')):,} |" for n, b in files.items() if n.startswith("review/")]
     notes = [len(b) for n, b in files.items() if n.startswith("note/")]
@@ -533,8 +556,8 @@ def security(stamp, files, facts, sources, pages):
               "Loaded by the HTML pages (all relative, all present in the build):", ""] + [f"- {x}" for x in facts["loads"]]
     lines += ["", "Imported by the scripts:", ""] + [f"- {x}" for x in facts["imports"]]
     lines += ["", "Requested by the scripts, in full:", ""] + [f"- {x}" for x in facts["fetches"]]
-    lines += ["", '`data(name)` is `new URL("../data/" + name, import.meta.url)`, so the requests are `data/site.json`, `data/principles/<file>.json` for the files named there, and '
-              f"`data/sources/<id>.json` for the {len(sources)} ids in `data/site.json`. The ids come from that file and from the code, never from the address bar.",
+    lines += ["", '`data(name)` is `new URL("../data/" + name, import.meta.url)`, so the requests are `data/site.json` and `data/principles/<file>.json` for the files named there. '
+              "The names come from that file, never from the address bar.",
               "", "## Searches with no result", "",
               "Inline scripts, event handler attributes, `style` attributes, `<style>`, `<base>`, frames, forms, `http-equiv`, active content in SVG, `url(` or `@import` in style sheets."]
     lines += ["", "In the scripts:", ""] + [f"- {rule}: `{pattern}`" for rule, pattern in FORBIDDEN.items()]
@@ -544,8 +567,9 @@ def security(stamp, files, facts, sources, pages):
               "", "## Other hosts named in the files", "",
               "Nothing is loaded from them. They occur as links that the visitor can click, opened with `rel=\"noopener noreferrer\"`, as text in the notes, or as the SVG namespace name.", ""]
     lines += [f"- {host} ({n})" for host, n in sorted(facts["hosts"].items())]
-    shown = sum(s["text"] for s in sources.values())
-    lines += ["", "## Sources", "", f"{len(sources)} sources, {shown} with their text in this build, {sum('url' not in s for s in sources.values())} marked as not yet published. "
+    shown = sum("page" in s for s in sources.values())
+    lines += ["", "## Links to the repository on GitHub", "", "On: `site/config.json` says that the repository is public." if repo_public() else "Off: `site/config.json` says that the repository is not public. No file of the build has its address."]
+    lines += ["", "## Sources", "", f"{len(sources)} sources, {shown} with a page in this build, {len(sources) - shown} marked as not yet published. "
               f"Reading pages in this build: {', '.join(pages) or 'none (their text is not in the repository yet)'}.", ""]
     return "\n".join(lines)
 
@@ -572,8 +596,6 @@ def main():
     made, pages = all_pages(args.test_pages, sources, texts)
     for name, page in made.items():
         files[name] = page.encode()
-    for key, record in texts.items():
-        files[f"data/sources/{key}.json"] = dump(record).encode()
     index, panels = load_records(sources, made)
     files |= {name: dump(panel).encode() for name, panel in panels.items()}
     lean = records.build_state(SITE / "data/lean.json", read(REPO / "lean/README.md"), stop)
@@ -597,7 +619,7 @@ def main():
     (out / "MANIFEST.sha256").write_text("".join(f"{hashlib.sha256(body).hexdigest()}  site/{name}\n" for name, body in files.items()))
     (out / "SECURITY.md").write_text(security(args.stamp, files, facts, sources, pages))
     print(f"{out}: {len(files)} files, {sum(map(len, files.values())):,} bytes, {len(pages)} reading pages, {len(made) - len(pages)} note pages, "
-          f"{sum(s['text'] for s in sources.values())} of {len(sources)} sources with text")
+          f"{len(texts)} of {len(sources)} sources with text")
 
 
 if __name__ == "__main__":

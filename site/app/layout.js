@@ -26,11 +26,13 @@ export function consequence(p, r) {
   if (!r.bottom || (r.top === r.bottom && !r.exact)) return null;
   return r.tag ?? projectConsequences[p.id] ?? null;
 }
+// Whether the bound at one end of a bar, "upper" or "lower", is checked. The data says so, in agreement with the records.
+export const ticked = (r, side) => r.checked === side || r.checked === "both";
 function displayKey(p, ranges) {
   // The book tab separates literature from project work. Within each source
   // compare the actual landmarks, even if nearby rows have been folded.
   return JSON.stringify([Boolean(p.status), ranges.map((r) => [
-    r.kind, r.top, r.bottom, consequence(p, r), !!r.exact, !!r.conditional, !!r.review,
+    r.kind, r.top, r.bottom, consequence(p, r), !!r.exact, !!r.conditional, ticked(r, "upper"), ticked(r, "lower"),
   ])]);
 }
 export function arrange(state) {

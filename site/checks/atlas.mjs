@@ -182,7 +182,7 @@ const reviewPins = principles.filter((p) => atlasIds.has(p.id) && p.ranges.lengt
 check(reviewPins.length === 11, "nine literature placements and two project variants");
 for (const id of ["GT", "DS"]) {
   const r = principles.find((p) => p.id === id).ranges[0];
-  check(r.conditional && !r.review && !r.exact && r.top === "usub" && r.bottom === "tsub", id + " conditional");
+  check(r.conditional && r.checked === (id === "DS" ? "upper" : undefined) && !r.exact && r.top === "usub" && r.bottom === "tsub", id + " conditional");
 }
 for (const [id, target] of [["FR","srp"], ["K4","srp"], ["SR","srp"], ["IX","mahScheme"]]) {
   const p = literature.find((p) => p.id === id);
@@ -204,7 +204,7 @@ events.hashchange();
 check(query(".report").length === reviewIds.size, "return to expanded review");
 load("#map/F/bounds/down/plg/-/dra/all");
 checkHeads(principles.filter((p) => p.ranges.length), "default view");
-check(query(".lane").length === 16, "compact default map");
+check(query(".lane").length === 17, "compact default map");
 function load(hash) {
   location.hash = hash;
   events.hashchange();
@@ -285,7 +285,7 @@ for (const p of literature) {
     );
   }
   check(
-    p.ranges.every((r) => r.kind === "paper" && !r.review && (!r.exact || (r.tag && r.top === r.bottom))),
+    p.ranges.every((r) => r.kind === "paper" && !r.checked && (!r.exact || (r.tag && r.top === r.bottom))),
     p.id,
   );
   load("#literature/" + p.id + "/statement");
@@ -318,7 +318,7 @@ for (const direction of ["up", "down"]) {
   checkHeads(principles.filter((p) => p.ranges.length), "all entries after grouping");
   check(query(".literatureTag").length === placed.length - 17, "one book per visible literature box");
   const expectedGroups = ["FR K4 SR IC IM KG UK", "FE AP BR IX", "PH KM GS HY EW",
-    "ET FP 3Q", "EC XM", "FB FD WS", "TD LS KS"];
+    "ET FP 3Q", "FC PF", "FB FD WS", "TD LS KS"];
   check(query(".groupHead").length === expectedGroups.length, "all matching tracks grouped");
   for (const head of query(".head")) {
     if (head.dataset.members) {
@@ -381,15 +381,16 @@ for (const direction of ["up", "down"]) {
   check(members().map((a) => a.textContent).join(" ") === "FR K4 SR IC IM KG UK" && members().find((a) => a.attributes["aria-current"]).textContent === "IM", "the row above the name");
   members().find((a) => a.textContent === "UK").onclick();
   events.hashchange();
-  check(location.hash.startsWith("#map/UK/-/" + direction) && query(".lane").length === 16, "switch member in place");
+  check(location.hash.startsWith("#map/UK/-/" + direction) && query(".lane").length === 17, "switch member in place");
   interval("ET").querySelector(".track").onclick();
   $("#content").children[2].onclick();
   events.hashchange();
   check(location.hash.startsWith("#map/3Q/-/") && members().length === 5, "project bar opens picker");
   load("#map/RW/bounds/" + direction + "/p/-/dra/all");
   check(interval("RW") === interval("ET") && members().length === 5, "paper-only RW");
-  check(interval("F") === interval("PF") && interval("FC") !== interval("F"), "review check distinguishes otherwise matching pins");
-  check(interval("F").querySelector(".pin.review"), "keep reviewed marker");
+  // F has a checked upper end. The bounds of PF and FC are drafts at both ends.
+  check(interval("PF") === interval("FC") && interval("PF") !== interval("F"), "a tick distinguishes otherwise matching pins");
+  check(query(".pin.checked").length && !interval("PF").querySelector(".pin.checked") && interval("F").all().filter((n) => n.matches(".pin.checked")).length === 1, "the ticks of F and PF");
   $("#layers").querySelector(".lean").onclick();
   events.hashchange();
   check(interval("RW") !== interval("ET") && interval("RW").querySelector(".head.active"), "Lean restores separate RW");
@@ -429,7 +430,7 @@ for (const scope of ["all", "project", "literature", "review"]) {
       const once = (mark, sample = mark, n = samples(sample)) => check(!query(mark).length || n === 1, `key: ${mark} explained ${n} times in ${where}`);
       once(".literatureTag");
       once(".groupCount", ".countSample");
-      for (const type of ["exact", "conditional", "review", "solo"]) once(".pin." + type);
+      for (const type of ["exact", "conditional", "checked", "solo"]) once(".pin." + type);
       once(".stem");
       for (const status of ["published", "claim", "announced", "mixed"]) once(".head.lit-" + status, status === "mixed" ? ".mixedSample" : ".badge.lit-" + status);
       once(".head.hasIssue", ".issueMark");
@@ -916,30 +917,33 @@ globalThis.pageZoomSync();
 check(globalThis.pageZoom() === 1.25 && zoomKey("0") && !storage.has("cardinals:zoom:/"), "reset map");
 console.error("Independent zoom levels and zoomed panel drag passed");
 
-// Every source dialog, opened from a button where the app offers one: a link to the public repository when the
-// source has one, a plain statement when it has none.
+// Every source note of a landmark is a link to its typeset page, or plain words where there is no page. Nothing opens a
+// window with the text as it was typed.
 events.hashchange = render;
-const opened = new Set();
-const settle = () => new Promise((done) => setTimeout(done, 15));
-for (const id of entries) {
-  load("#map/" + id + "/bounds/down/plg/-/dra/all");
-  for (const b of $("#detail").all().filter((n) => n.tag === "button" && n.matches(".pill") && n.textContent?.endsWith(" ↗"))) {
-    b.onclick();
-    const key = Object.keys(sources).find((k) => sources[k].title === $(".modalhead h2").textContent);
-    check(key, "source of " + b.textContent);
-    if (opened.has(key)) continue;
-    opened.add(key);
-    await settle();
-    const shown = $("#content").all();
-    const address = shown.find((n) => n.href)?.href;
-    check(sources[key].url ? address === sources[key].url : !address, key + " link");
-    check(sources[key].url || shown.some((n) => n.textContent === "source text not yet published"), key + " status");
-    const text = shown.find((n) => n.tag === "pre");
-    check(sources[key].text ? text.textContent.length > 20 && text.textContent !== "Loading…" : !text, key + " text");
+const offered = new Set(), isNote = (key, n) => sources[key].page ? n.tag === "a" && n.href === sources[key].page : n.tag === "span" && !n.href && n.textContent.endsWith("(not yet published)");
+for (const row of rows) {
+  load("#map/" + row.id + "/bounds/down/plg/-/dra/all");
+  const list = $("#detail").querySelector(".sources").children, keys = row.refs.filter((k) => sources[k]);
+  for (const key of keys) {
+    check(list.some((n) => n.textContent.startsWith(sources[key].label) && isNote(key, n)), row.id + ": source " + key);
+    offered.add(key);
   }
+  check(!list.some((n) => n.tag === "button"), row.id + ": a source that is a button");
 }
-const offered = new Set(rows.flatMap((x) => x.refs).filter((k) => sources[k]));
-check([...offered].every((k) => opened.has(k)), "source dialogs not reached: " + [...offered].filter((k) => !opened.has(k)));
+check(Object.values(sources).filter((s) => !s.page).length === 1 && Object.values(sources).every((s) => !s.url && s.text === undefined), "one note without a page");
+load("#origins/F");
+for (const [, , , explanation, key] of origins) {
+  if (sources[key]) check(query(".note").some((n) => n.textContent.startsWith(explanation) && isNote(key, n)), "origin: " + explanation);
+}
+$("#toggleNews").onclick();
+$("#newsFilters").children[0].onclick();
+for (const [i, n] of newsItems(".newsRead").entries()) {
+  const key = findings[i][4];
+  check(!sources[key] || isNote(key, n), "note of the news " + slugs[i]);
+}
+$("#help").onclick();
+check($("#content").all().filter((n) => n.href?.startsWith("note/")).length === 4, "notes in the guide");
+$("#close").onclick();
 check([...storage.keys()].every((k) => k.startsWith("cardinals:")), "storage keys");
 for (const [key, [label, url]] of Object.entries(references)) {
   check(label && (/^https:\/\//.test(url) || /^review\/[a-z-]+\.html/.test(url)), "address of " + key);
@@ -984,6 +988,11 @@ for (const p of principles) {
   for (const r of p.ranges) {
     for (const [side, at] of [["upper", r.top], ["lower", r.bottom]]) {
       check(!at || told.some(([kind, s, place]) => kind === r.kind && [side, "exact"].includes(s) && place === at), `${p.id}: the ${side} end of its ${r.kind} bar at ${at} is not in its record`);
+      // A tick stands where every main bound of that kind is checked, unless the end is hollow. Elsewhere there is none.
+      const main = bounds.filter((b) => b.main && b.status === "proved" && b.at === at && [side, "exact"].includes(b.side) && (b.how === "Lean-checked") === (r.kind === "lean"));
+      const sure = r.kind !== "goal" && main.length > 0 && main.every((b) => ["checked by a second reader", "Lean-checked"].includes(b.checked));
+      const hollow = side === "lower" && r.conditional;
+      if (!p.status) check((r.checked === side || r.checked === "both") === (!!at && sure && !hollow), `${p.id}: the tick at the ${side} end of its ${r.kind} bar does not agree with its record`);
     }
   }
   const row = panel().filter((n) => n.matches(".memberId")), codes = row.map((a) => a.textContent).join(" ");
@@ -1053,4 +1062,4 @@ for (const bad of [["script", {}], ["p", { onclick: "x" }], ["p", { style: "x" }
   check(refused, "refused: " + JSON.stringify(bad));
 }
 console.error("Panels of principles: order, rows, bounds, missing records, slow and failed answers passed");
-console.error({ sourceDialogs: opened.size, sources: Object.keys(sources).length, readingPages: pages.length });
+console.error({ notesOfLandmarks: offered.size, sources: Object.keys(sources).length, readingPages: pages.length });
