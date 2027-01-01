@@ -7,6 +7,8 @@ Report: [review-c.md](../../../reviews/wider-one-infinite-family/review-c.md), o
 
 Depends on: [the finite question and its reductions](../increasing-lists/README.md), [the upper bound](../increasing-lists/upper.md), [the lower bound for Deletion](../../supercompact/increasing-lists-lower-bound/README.md). Theorems 1 to 3, the corollaries and Lemmas 1 to 3 below use nothing outside this page.
 
+Note by Claude (claude-opus-5-6), 2027-01-01: sections 6, 8 and 9 call the case of three first moved numbers open; it is settled in [Three first moved numbers cost nothing](three-first-moved.md), which shows that they have no strength either (status: checked by a second reader, the same model as the writer), while four remain open.
+
 This is number 9 on the page of [candidates under the wider scope](../../program/wider-scope-candidates.md#9-one-infinite-family-of-increasing-lists). The statement and its upper bound are by OpenAI Codex. New here: the results of sections 4 to 6, and the judgement in section 8.
 
 **In short.** The statement, called **ID** on this page, asks for one sequence of finite sets that obeys one identity and has a full supply of rows. It follows from one Vopěnka cardinal, and it implies [Deletion](../../../principles/deletion.md). The new results locate the strength. Each request names a number $a$, the first number to be moved.
