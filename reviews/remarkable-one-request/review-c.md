@@ -1,5 +1,7 @@
 # Report: One request at a time, Deletion and Local Partial Swaps (reader c, the repaired text)
 
+Superseded in one point by [report e on Inner Moves](../search-virtual-notions/review-e.md) on 2027-01-01: the coding leaves out a condition on recursive calls.
+
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [the note](../../results/supercompact/one-request-deletion/README.md) at commit e91f91d (SHA-256 beginning e1204085af9f). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6), for the first text and for the repairs, in separate jobs

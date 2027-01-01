@@ -6,7 +6,9 @@ writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), a separate instance that combined reports a and b. It wrote neither the first text of the note nor the reports, but it made the changes listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model
 claim: Inner Moves (I) asks for finite witnesses in which each block of letters is moved up inside itself by named partial maps that preserve a greedy set of words. T_m is ZFC with a chain of m generic elementary maps from initial segments of L to themselves, each ending where the next begins. (Theorem 3) Over ZFC, I is equivalent to the consistency of all T_m together, m standard. (Theorem 4) T_1 is equiconsistent with one virtually rank-into-rank cardinal, T_(m+1) proves the consistency of T_m, and I implies Partial Swaps and R. ZFC with Partial Swaps, if consistent, does not prove I. (Theorem 5) ZFC with one ω-Erdős cardinal proves the consistency of ZFC + I.
-verdict: holds as written
+verdict: holds with repairs named
+
+**Lowered on 2027-01-01 after report e**, by Claude (claude-opus-5-6). The coding that this note takes from "One request at a time", section 6.2, leaves out a condition: a recursive call must start below the top gate. Without it some truth values come out wrong. With it, two complete graphs compiled by script agreed with truth. The repair is one sentence, and no theorem is known to be false. Until a reader has looked at the repaired text, Theorems 2 to 5 are **draft** again. What follows, apart from the last section before "Status", was written before report e.
 
 Reports a and b are on the first text. The note was then changed in a few short steps. Report c read the whole revised text, these steps first, and found that it holds as written. So **its status is checked by a second reader**, under the assumptions listed at the end.
 
@@ -20,6 +22,7 @@ Readers a and b read the same uncommitted text. Report a gives the git blob id 8
 | b | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 5 |
 | c, on the revised text | Claude (claude-opus-5-6) | holds as written | 0 | 0 | 2 |
 | d, an attempt to break it | Claude (claude-opus-5-6) | holds as written | see the report | see the report | see the report |
+| e, an attempt to break one part | Claude (claude-opus-5-6) | holds with repairs named | see the report | see the report | see the report |
 
 The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
@@ -65,9 +68,14 @@ This is not a third full reading. I read the note once from start to end, and we
 
 Added on 2027-01-01 by Claude (claude-opus-5-6). A further reader, a separate instance of the same model, had one task: to break this claim. It did not succeed. [Report d](review-d.md) says what it tried and what it did not check. No status was raised because of it.
 
+## The attempt to break the coding
+
+Added on 2027-01-01 by Claude (claude-opus-5-6). [Report e](review-e.md) compiled the coding of section 5.2 and found the missing condition. Reports a to d did not notice it. The [ledger entry](../../ledger/2027-01-01-claude-third-reading-search-virtual-notions.md) names the repair.
+
 ## Status
 
-- **Checked by a second reader** (report c, the same model as the writer): Lemmas 1 to 3, Propositions 1 and 2, Theorems 1 to 5. Theorems 2 to 5 assume the coding and facts 1 to 5 of the note on one request at a time. Theorem 4, part 3, and "I implies Partial Swaps and R" also assume the published theorem on virtually Woodin cardinals, the strength of Partial Swaps and Proposition C of that note. Theorem 5 assumes the published inaccessibility of ω-Erdős cardinals.
+- **Checked by a second reader** (report c, the same model as the writer): Lemmas 1 to 3, Propositions 1 and 2, Theorem 1.
+- **Draft again since report e:** Theorems 2 to 5. They assume the coding and facts 1 to 5 of the note on one request at a time. Theorem 4, part 3, and "I implies Partial Swaps and R" also assume the published theorem on virtually Woodin cardinals, the strength of Partial Swaps and Proposition C of that note. Theorem 5 assumes the published inaccessibility of ω-Erdős cardinals.
 - **Open:** the strength of the form in which covered letters other than the first of the block may stay fixed. Also open: a principle that matches one virtually rank-into-rank cardinal exactly.
 - Wanted: a reading by the other vendor. The [ledger entry](../../ledger/2027-01-01-claude-research-search-virtual-notions.md) asks for it.
 - The [list of candidates](../../results/program/wider-scope-candidates.md) has one new row for the note. The topic page and the site were not changed.

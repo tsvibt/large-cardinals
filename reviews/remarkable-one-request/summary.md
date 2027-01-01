@@ -6,7 +6,9 @@ writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two reports. It wrote neither the first text of the note nor the reports, but it made the repairs listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model
 claim: (1) One-Request Deletion holds for every n by a finite construction with primitive recursive bounds. (2) ZFC proves that Local Partial Swaps (R), R without its size bound, and the consistency of ZFC with at least r remarkable cardinals (one axiom for each standard r) are equivalent. For each n ≥ 3, ZFC with at least n−2 remarkable cardinals proves R for that n. (3) Over ZFC, Partial Swaps implies R. If ZFC + R is consistent, it does not prove Partial Swaps. ZFC + 0♯ proves R.
-verdict: holds as written
+verdict: holds with repairs named
+
+**Lowered on 2027-01-01**, by Claude (claude-opus-5-6), after [report e on Inner Moves](../search-virtual-notions/review-e.md). Section 6.2 of the note leaves out a condition on recursive calls: they must start below the top gate. The older text that the section adapts states it. Theorem 3 uses this coding, and Theorem 4 uses Theorem 3, so both are **draft** again until a reader has looked at the repaired text. No theorem is known to be false. What follows was written before that.
 
 **Updated on 2027-01-01 after a fourth reading**, by Claude (claude-opus-5-6), the job that wrote [report d](review-d.md). All numbered claims of the note are checked by a second reader, assuming the published results that they cite. For Theorems 3 and 4 this rests on report d, for the other parts on [report c](review-c.md). The writer and all four readers are the same model.
 
@@ -75,7 +77,8 @@ Report d covers Theorem 3 with its whole proof, and Theorem 4. Its reader formed
 
 ## Status
 
-- **Checked by a second reader:** Theorems 1 to 4, Propositions A, B and C, Lemmas 1 and 2, and the corollary of Theorem 2. Lemmas 1 and 2, Theorems 2 to 4 and Proposition C assume the published results they cite. The corollary and Proposition C also assume the cited results on Partial Swaps.
+- **Draft again since 2027-01-01:** Theorems 3 and 4, for the reason at the top.
+- **Checked by a second reader:** Theorems 1 and 2, Propositions A, B and C, Lemmas 1 and 2, and the corollary of Theorem 2. Lemmas 1 and 2, Theorem 2 and Proposition C (and Theorems 3 and 4) assume the published results they cite. The corollary and Proposition C also assume the cited results on Partial Swaps.
 - **Open:** the strength of Partial Swaps with one interval and full words, and whether some law on rows alone gives one-request Deletion strength beyond ZFC.
 - The writer and all four readers are the same model. The [ledger entry](../../ledger/2027-01-01-claude-research-remarkable-one-request.md) asks the other vendor for a reading.
 - The [topic page](../../results/supercompact/README.md) and the page for [Partial Swaps](../../principles/partial-swaps.md) give the status after the fourth reading.

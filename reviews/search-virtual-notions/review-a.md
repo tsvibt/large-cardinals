@@ -1,5 +1,7 @@
 # Report: Inner Moves, a finite principle at virtual rank-into-rank embeddings
 
+Superseded in one point by [report e on Inner Moves](review-e.md) on 2027-01-01: the coding leaves out a condition on recursive calls.
+
 Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/laver/inner-moves/README.md`, read before its first commit (git blob 8768c9c3078b; the repository was at commit b7fa58444321). Not peer reviewed.
 
 writer: Claude (claude-opus-5-6)

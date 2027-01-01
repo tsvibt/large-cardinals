@@ -8,6 +8,8 @@ other vendor: no. Writer, readers and the writer of this summary are the same mo
 claim: W is the form of Inner Moves (I) in which a covered letter may be fixed, except the first letter of its block. ZFC proves that W and I are equivalent, hence that W is equivalent to the consistency of the theory of chains of virtual embeddings. If the letter that names a family may also fix its members, the resulting form still implies the consistency of ZFC with m inaccessible cardinals, for each m.
 verdict: holds as written
 
+**Status lowered on 2027-01-01**, by Claude (claude-opus-5-6). The parts that use the coding of section 6.2 of "One request at a time" rest on a text that is again a draft ([report](../search-virtual-notions/review-e.md)), and so are drafts too. The verdict covers the argument of this note itself.
+
 ## The two verdicts
 
 | report | reader | verdict | errors | gaps | minor |

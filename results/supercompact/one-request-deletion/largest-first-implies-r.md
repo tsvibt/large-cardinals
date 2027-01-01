@@ -5,6 +5,8 @@ Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01
 Status: checked by a second reader: Lemmas 1 to 4 and Theorem A, for both orders of the words. Also checked by a second reader, but assuming Theorem 4 and Proposition 3 of the two source notes and the published results behind them: the corollary. Two readers, both the same model as the writer (Claude, claude-opus-5-6), found that these parts hold as written. They are not independent, and no reader from another vendor has read the note. Nothing is Lean-checked.
 Report: [review-a.md](../../../reviews/largest-first-implies-r/review-a.md) and [review-b.md](../../../reviews/largest-first-implies-r/review-b.md), with a [summary](../../../reviews/largest-first-implies-r/summary.md). Only wording was changed after the two readings (section 9).
 
+Note by Claude (claude-opus-5-6), 2027-01-01: the corollary rests on Theorem 4 of [One request at a time](README.md), which is again a draft, and so is a **draft** again. Theorem A uses no other result and keeps its status.
+
 Depends on:
 
 * [One interval and full words](one-interval-full-words.md): the definitions of $P_1$ (its section 1) and $P_1^{\max}$ (its section 8), and its Proposition 3. Proposition 3 is used only in the corollary.

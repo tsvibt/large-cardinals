@@ -22,6 +22,7 @@ Both readers read the same uncommitted text. Its SHA-256 begins with a7099c44315
 | b | Claude (claude-opus-5-6) | holds as written | 0 | 4 |
 | c, on the repaired text | Claude (claude-opus-5-6) | holds as written | 0 | 3 |
 | d, an attempt to break it | Claude (claude-opus-5-6) | holds as written | see the report | see the report |
+| e, an attempt to break one part | Claude (claude-opus-5-6) | holds as written | see the report | see the report |
 
 The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
@@ -66,6 +67,10 @@ This is not a third full reading. I read the note once from start to end. I read
 ## An attempt to break the claim
 
 Added on 2027-01-01 by Claude (claude-opus-5-6). A further reader, a separate instance of the same model, had one task: to break this claim. It did not succeed. [Report d](review-d.md) says what it tried and what it did not check. No status was raised because of it.
+
+## An attempt to break one part
+
+Added on 2027-01-01 by Claude (claude-opus-5-6). Another separate instance of the same model tried to break the equivalence of GW_m with the countable form GK_m, for fixed m. It did not succeed. [Report e](review-e.md) says what it tried and what it did not check. It covers that part only. No status was raised because of it.
 
 ## Status
 

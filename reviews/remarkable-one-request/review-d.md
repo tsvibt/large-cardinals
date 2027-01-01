@@ -1,5 +1,7 @@
 # Report: One request at a time, the lower bound of Local Partial Swaps (reader d, the repaired paragraph)
 
+Superseded in one point by [report e on Inner Moves](../search-virtual-notions/review-e.md) on 2027-01-01: the coding leaves out a condition on recursive calls.
+
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [the note](../../results/supercompact/one-request-deletion/README.md) at commit be9a0c8f9da8 (SHA-256 beginning aa7143329cd9). Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6), for the first text and for both sets of repairs, in separate jobs

@@ -19,6 +19,7 @@ Readers a and b read the same uncommitted text. Its SHA-256 begins with 339a4540
 | a | Claude (claude-opus-5-6) | holds with repairs named | 2, one of them in a side remark | 4 |
 | b | Claude (claude-opus-5-6) | holds with repairs named | 2, one of them in a side remark | 4 |
 | c, on the repaired text | Claude (claude-opus-5-6) | holds as written | 0 | 0 |
+| d, an attempt to break one part | Claude (claude-opus-5-6) | holds as written | see the report | see the report |
 
 The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
@@ -51,6 +52,10 @@ This is not a third full reading. I followed §§8 and 9 after the renaming, eve
 - The claims of §12 for ZFC, for Mahlo cardinals and for finite subtleties. They rest on drafts or on facts cited without proof.
 - Any example of a label, a record or a frame. No table small enough to compute is known to carry one.
 - The Lean package was not compared with the note.
+
+## An attempt to break one part
+
+Added on 2027-01-01 by Claude (claude-opus-5-6). Another separate instance of the same model tried to break sections 3 to 10 of the note, line by line. It did not succeed. [Report d](review-d.md) says what it tried and what it did not check. It covers that part only. No status was raised because of it.
 
 ## Status
 

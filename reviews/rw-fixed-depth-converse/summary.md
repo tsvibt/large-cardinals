@@ -20,6 +20,7 @@ Both readers read the same uncommitted text (SHA-256 begins with 2318537af298), 
 | b | Claude (claude-opus-5-6) | holds with repairs named |
 | c, on the repaired text | Claude (claude-opus-5-6) | holds as written |
 | d, an attempt to break it | Claude (claude-opus-5-6) | holds as written |
+| e, an attempt to break one part | Claude (claude-opus-5-6) | holds as written |
 
 Reports a and b both found that Lemmas 1 and 3, Theorems 2 and 4, the corollary on strict increase and Corollaries 5 and 6 hold as written. Claims (1) and (2) are among these.
 
@@ -45,6 +46,10 @@ Reader c read the whole repaired note first and the earlier reports after that. 
 ## An attempt to break the claim
 
 Added on 2027-01-01 by Claude (claude-opus-5-6). A further reader, a separate instance of the same model, had one task: to break this claim. It did not succeed. [Report d](review-d.md) says what it tried and what it did not check. No status was raised because of it.
+
+## An attempt to break one part
+
+Added on 2027-01-01 by Claude (claude-opus-5-6). Another separate instance of the same model tried to break the formalisation of sections 4.1 to 4.6 in ACA₀ with the depth as a variable. It did not succeed. [Report e](review-e.md) says what it tried and what it did not check. It covers that part only. No status was raised because of it.
 
 ## Status
 

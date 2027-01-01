@@ -1,5 +1,7 @@
 # Report: Inner Moves, a finite principle at virtual rank-into-rank embeddings (reader b)
 
+Superseded in one point by [report e on Inner Moves](review-e.md) on 2027-01-01: the coding leaves out a condition on recursive calls.
+
 Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from [the note](../../results/laver/inner-moves/README.md). The note was not yet committed. The text read has SHA-256 beginning `4466f8a9d4da`, the script `a76246b9028b`, in a working copy at commit b7fa58444321. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
