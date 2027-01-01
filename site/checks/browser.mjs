@@ -190,12 +190,13 @@ const tests = {
   names: "map, first load: at least one complete cardinal name is on screen",
   namesRight: "map, scrolled to the far right: a complete cardinal name and the label of an entry are on screen",
   overlap: "map, first load and scrolled right: no two cardinal names overlap",
+  mapTouch: "touch screens, map: every row, fold button and entry label is at least 36 px wide and high",
   touch24: "touch screens: nothing to press is under 24 px wide or high",
   touch36: "touch screens: nothing to press is under 36 px wide or high (advice only)",
 };
 // A miss is a line in the report. It makes the run fail only on the screens named here.
 // Whoever repairs a test adds its screens, or "all". touch36 stays advice.
-const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"] };
+const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"], mapTouch: ["all"] };
 const screens = [
   ...[360, 414, 768].map((width) => ({ name: String(width), width, touch: true })),
   ...[1024, 1280, 1440, 1920, 3440].map((width) => ({ name: String(width), width })),
@@ -298,6 +299,11 @@ for (const screen of screens) {
       const overlaps = [...new Set([...begin.overlaps, ...right.overlaps])];
       result(screen, view, "overlap", begin.rows && !overlaps.length, begin.rows ? `${overlaps.length} pairs: ${overlaps.slice(0, 4).join("; ")}` : "no names found");
       if (right.moved) await picture(`w${screen.name}-${view}-right`);
+    }
+    if (screen.touch && view === "strength") {
+      const tight = await evaluate(`return [...document.querySelectorAll("#chart :is(.row, .foldone, .head)")].filter((e) => {
+        const r = e.getBoundingClientRect(); return Math.min(r.width, r.height) < 35.5; }).map((e) => e.textContent)`);
+      result(screen, view, "mapTouch", !tight.length, `${tight.length} too small: ${tight.slice(0, 4).join("; ")}`);
     }
     if (screen.touch) await touchTargets(screen, view);
   }

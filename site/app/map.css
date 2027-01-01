@@ -1,9 +1,16 @@
 /* The strength map: column widths, cardinal names, arrows at the left, principles and their bars.
    Written by OpenAI Codex (GPT model), 29-31 December 2026, as part of style.css. Split by Claude (claude-opus-5-6). */
 /* --step: height of a row. --lane: width of an entry column. --axis: width of the name column, with the arrows.
-   --rail: width of the arrows. --narrowest: width an entry column keeps when the map has to scroll sideways. */
+   --rail: width of the arrows. --narrowest: width an entry column keeps when the map has to scroll sideways.
+   --fold, --fold-height: size of a fold button. --head: height of the label of a project entry. --track: width to
+   press around a bar. --above: room above the first row. Rows are tight for a mouse, and tall for a finger. */
 :root {
   --step: 25px;
+  --fold: 30px;
+  --fold-height: 19px;
+  --head: 22px;
+  --track: 14px;
+  --above: 32px;
   --narrowest: 56px;
   --lane: clamp(58px,calc(3.5vw / var(--zf, 1)),68px);
   --rail: 82px;
@@ -32,11 +39,32 @@
     --axis: 267px;
   }
 }
+/* The same sizes twice: for every narrow screen, and for touch at any width. */
+@container atlas (max-width:775px) {
+  header, main {
+    --step: 36px;
+    --fold: 40px;
+    --fold-height: 100%;
+    --head: 36px;
+    --track: 24px;
+    --above: 42px;
+  }
+}
+@media (pointer:coarse) {
+  header, main {
+    --step: 36px;
+    --fold: 40px;
+    --fold-height: 100%;
+    --head: 36px;
+    --track: 24px;
+    --above: 42px;
+  }
+}
 #chart:has(.plot) {
   background: linear-gradient(90deg,#171d24 var(--axis),#10151a var(--axis));
 }
 .plot {
-  padding-block: 32px 8px;
+  padding-block: var(--above) 8px;
   display: grid;
   /* As wide as its columns. Were it only as wide as its frame, the name column would scroll away with it. */
   min-width: calc(var(--axis) + var(--count) * var(--narrowest));
@@ -79,7 +107,7 @@
 }
 .twig,
 .foldone {
-  width: 30px;
+  width: var(--fold);
   flex: none;
 }
 .twig:after {
@@ -92,6 +120,7 @@
   margin: auto;
 }
 .foldone {
+  height: var(--fold-height);
   font: 11px/17px var(--mono);
   color: var(--accent);
   border-radius: 5px;
@@ -230,7 +259,7 @@
   letter-spacing: .05px;
   gap: 4px;
   z-index: 2;
-  height: 22px;
+  height: var(--head);
   border-radius: 5px;
 }
 .reversed .interval.tagAbove .head {
@@ -253,10 +282,10 @@
 .track {
   height: 100%;
   position: relative;
-  width: 14px;
+  flex: 0 1 var(--track);
+  min-width: 14px;
   color: var(--c);
   display: block;
-  flex: none;
   border-radius: 6px;
 }
 .track:hover,
@@ -322,15 +351,15 @@
   height: 9px;
 }
 .consequence {
-  transform: translate(-50%,8px);
-  font: 600 10px/11px var(--mono);
+  transform: translate(-50%,7px);
+  font: 600 11px/11px var(--mono);
   color: var(--c);
   padding: 0 1px;
   background: #10151a;
   border-radius: 2px;
 }
 .reversed .consequence {
-  transform: translate(-50%,-19px);
+  transform: translate(-50%,-18px);
 }
 @container atlas (min-width:1700px) {
   .row {
@@ -352,15 +381,11 @@
   }
   .rowname {
     white-space: normal;
-    max-height: 24px;
+    max-height: 36px;
   }
   .minor .row {
     font-size: 11px;
     padding-left: 4px;
-  }
-  .twig,
-  .foldone {
-    width: 26px;
   }
   .line {
     gap: 1px;
@@ -488,6 +513,14 @@
   top: -4px;
   right: -2px;
 }
+/* The mark sits beside the LIT tab, which gives up the room for it. */
+.head:is(.hasConjecture,.hasIssue) > .literatureTag {
+  right: 15px;
+  gap: 2px;
+  letter-spacing: .2px;
+}
+.head:is(.hasConjecture,.hasIssue) > .literatureTag svg { width: 11px; }
+.head:is(.hasConjecture,.hasIssue):has(> .literatureTag)::after { top: -1px; right: -1px; }
 .questionMark, .head.hasConjecture::after, .issueMark, .head.hasIssue::after {
   text-align: center;
   border-radius:50%;
@@ -505,14 +538,13 @@
 /* Narrow screens: a slim name column with names on two lines. The arrows are off until the switch turns them on. */
 @container atlas (max-width:600px) {
   header, main {
-    --step: 28px;
     --rail: 0px;
-    --axis: 116px;
+    --axis: 118px;
     --narrowest: 54px;
   }
   main.railed {
     --rail: 47px;
-    --axis: 163px;
+    --axis: 165px;
   }
   main.mapping:not(.railed) :is(.rail,.edgeKey) {
     display: none;
@@ -544,30 +576,25 @@
   }
   .line,
   .axis:not(:has(.rail)) .line {
-    padding: 0 2px 0 calc(var(--rail) + 4px);
+    gap: 0;
+    padding: 0 0 0 calc(var(--rail) + 3px);
   }
   .row,
   .minor .row {
     position: relative;
     font-size: 11px;
-    padding: 0 1px;
+    letter-spacing: -.2px;
+    padding: 0;
     gap: 2px;
   }
   .minor .row {
     padding-left: 5px;
   }
-  .row:has(.marks) {
-    padding-right: 8px;
-  }
-  .foldone {
-    width: 25px;
-    height: 24px;
-    font-size: 10.5px;
-  }
+  /* Under the name, so that a long name keeps the whole width. */
   .marks {
     position: absolute;
-    right: 0;
-    flex-direction: column;
-    gap: 1px;
+    right: 3px;
+    bottom: 2px;
+    gap: 3px;
   }
 }
