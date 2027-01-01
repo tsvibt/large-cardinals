@@ -1,25 +1,25 @@
 # Jónsson cardinals and boards with a shifted copy inside
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from the pages on [Jónsson cardinals](../../../definitions/README.md), [CS](../../../principles/cs.md) and [DS](../../../principles/ds.md), the note [Strength](../../supercompact/exact-and-cover/Strength.md) and Friedman's 1998 paper. Revised the same day by a second Claude job (same model) after two reports; the changes are in [section 10](#10-changes-after-review). Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from the pages on [Jónsson cardinals](../../../definitions/README.md), [CS](../../../principles/cs.md) and [DS](../../../principles/ds.md), the note [Strength](../../supercompact/exact-and-cover/Strength.md) and Friedman's 1998 paper. Revised the same day by a second Claude job (same model) after two reports; the changes are in [section 10](#10-changes-after-review). Read a third time the same day by another Claude job (same model), which made the small changes in [section 11](#11-changes-after-the-third-reading). Not peer reviewed.
 
-Status: **checked by a second reader** for the implications, the example and the chain of closed sets in section 2, Lemma 1, Theorem 2 (a) to (c) with its consequences for Closed Shift, Theorem 3, and Theorem 4 (two readers, both Claude, claude-opus-5-6, the same model as the writer). **Draft** for Theorem 2 (d) and everything that uses it, for Proposition 5, for everything that uses the step from F₃ to Con(T), for the remark on CS in section 7, and for two small additions (the example in section 1 and the ZFC theorem at the start of section 2). The questions in section 9 are **open**.
+Status: **checked by a second reader** for the example in section 1, all of section 2, Lemma 1, Theorem 2 (a) to (d) with its consequences for Closed Shift and Full Shift, Theorem 3, Theorem 4 and Proposition 5. The readers are three Claude jobs (claude-opus-5-6), the same model as the writer. Theorem 2 (d), Proposition 5, the example in section 1 and the ZFC theorem at the start of section 2 were read by the third one only. The first argument for (d) and for Proposition 5 is due to the second reader. **Draft** for everything that uses the step from F₃ to Con(T), and for the remark on CS in section 7. The questions in section 9 are **open**.
 
-Report: [summary](../../../reviews/jonsson-subalgebras/summary.md), [report a](../../../reviews/jonsson-subalgebras/review-a.md), [report b](../../../reviews/jonsson-subalgebras/review-b.md). Both say "holds with repairs named". Both say that Lemma 1 and the proofs of Theorems 2 (a) to (c), 3 and 4 hold as written. Theorem 2 (d) comes from report b.
+Report: [summary](../../../reviews/jonsson-subalgebras/summary.md), [report a](../../../reviews/jonsson-subalgebras/review-a.md), [report b](../../../reviews/jonsson-subalgebras/review-b.md), [report c](../../../reviews/jonsson-subalgebras/review-c.md). Reports a and b read the first version and say "holds with repairs named". Report c read the revised text and says that every theorem holds as written; it repairs two side sentences. Reports a and b both say that Lemma 1 and the proofs of Theorems 2 (a) to (c), 3 and 4 hold as written. Theorem 2 (d) comes from report b.
 
 Depends on: Friedman's published proof that the statement of his Lemma 5.3 gives Con(T), used only for the consistency consequence of section 5. That step is a draft in this repository too. The remark on CS in section 7 uses "Reduction over PA" in [common-source.md](../../supercompact/exact-and-cover/common-source.md#reduction-over-pa) (checked by a second reader) and the paragraph "Lower bound with attribution" in [Strength, §6](../../supercompact/exact-and-cover/Strength.md#6-consequences-and-logical-accounting) (draft). Sections 3, 4 and 6, and the equivalence in section 5, use nothing beyond the definitions and standard facts.
 
 ## 1. Outcome
 
-A Jónsson cardinal κ gives, for every structure on κ, a closed part that omits a value and has the same size. Number that part in increasing order. If the operations of the structure are determined by the order alone, as the scores below are, then the structure has a copy of itself inside itself, and the first omitted value is the first point that moves. I looked for a finite question that keeps this.
+A Jónsson cardinal κ gives, for every structure on κ, a closed part that omits a value and has the same size. Number that part in increasing order. Suppose the operations of the structure are computed from the order by a recursion that the closed part also obeys, as the scores below are. Then the structure has a copy of itself inside itself, and the first omitted value is the first point that moves. I looked for a finite question that keeps this.
 
 For an arbitrary structure this is false. The numbering carries a structure from the closed part back to κ, and that need not be the original one. Example: let κ be measurable, hence Jónsson, and let the structure on κ be a copy of (V_κ, ∈) with Skolem functions. A proper copy of it inside itself would give an elementary map i from V_κ to V_κ that is not the identity. The critical sequence of i has a limit λ < κ, because κ is regular and uncountable. Then i(λ) = λ, and i restricted to V_{λ+2} contradicts Kunen's theorem.
 
 1. **Operations given in advance do not work.** One operation, the predecessor, refutes the naive version (section 2).
-2. **Operations computed on the board do work.** This gives two short statements, Full Shift and the weaker Closed Shift (section 2). A Jónsson cardinal proves both directly, and so does an ω-Erdős cardinal. One p-subtle cardinal proves Closed Shift with p steps. One 2p-subtle cardinal proves Full Shift with p steps (section 4; the last one is a draft).
+2. **Operations computed on the board do work.** This gives two short statements, Full Shift and the weaker Closed Shift (section 2). A Jónsson cardinal proves both directly, and so does an ω-Erdős cardinal. One p-subtle cardinal proves Closed Shift with p steps. One 2p-subtle cardinal proves Full Shift with p steps (section 4).
 3. **Both are at least as strong as Friedman's finite statement about regressive functions.** One shift of one sequence already gives back his Lemma 5.3, by an elementary argument (section 5).
 4. **Omitting values alone is provable in ZFC. Agreement alone is trivial.** The strength appears only when the two are joined (section 6).
 
-**Judgement.** Both statements lie in the region of Friedman's results on subtle cardinals, not near Jónsson or Rowbottom cardinals. Their restriction to the marks is equivalent to his Lemma 5.3. That Full Shift lies there rests on Theorem 2 (d), which is a draft. An earlier version of this note called it open whether finite subtlety proves Full Shift.
+**Judgement.** Both statements lie in the region of Friedman's results on subtle cardinals, not near Jónsson or Rowbottom cardinals. Their restriction to the marks is equivalent to his Lemma 5.3. That Full Shift lies there rests on Theorem 2 (d). An earlier version of this note called it open whether finite subtlety proves Full Shift.
 
 ## 2. Statements
 
@@ -90,7 +90,7 @@ Finally number the points of A by natural numbers in increasing order. ∎
 - (a) A Jónsson cardinal implies Full Shift. So does a [Rowbottom](../../../definitions/README.md) cardinal.
 - (b) An [ω-Erdős cardinal](../../../definitions/omega-erdos.md) implies Full Shift.
 - (c) If there is a [p-subtle](../../../definitions/n-ineffable-and-n-subtle.md) cardinal, then Closed Shift holds for this p and all k, t, D.
-- (d) If there is a 2p-subtle cardinal, then Full Shift holds for this p and all k, t, D. (Draft. The argument is from report b.)
+- (d) If there is a 2p-subtle cardinal, then Full Shift holds for this p and all k, t, D. (The argument is from report b.)
 
 *Proof of (a).* Let κ be Jónsson and M as in section 3. Take a proper elementary substructure B of M with κ elements. Its increasing enumeration is a bijection J: κ → B, since B has order type κ. Let s′ be the score of B carried back to κ along J. M satisfies the sentence that s obeys the recursion with all elements as points. So B satisfies it, and so does (κ, <, s′). The recursion has one solution on κ, so s′ = s. Hence J: M → M is elementary. It is not the identity, because B ≠ κ. Let e₀ be the least ordinal it moves. Then J(e₀) > e₀, and eᵢ = Jⁱ(e₀) is strictly increasing. Apply Lemma 1 with H = M.
 
@@ -120,7 +120,7 @@ So C is the set of all points of A below e_p, and this is Full Shift. ∎
 
 Write [T](../../../definitions/finite-subtlety-scheme.md) for ZFC with a separate axiom "there is a d-subtle cardinal" for each standard d ≥ 1. Part (c) is one proof in ZFC with p as a variable. So [U](../../../definitions/all-subtle-degrees.md), which has the single axiom for all d, proves Closed Shift. Each instance (k, t, p, D) says that a finite search succeeds, and T proves each instance. Hence PA proves: if T is sound for such statements (Σ⁰₁ soundness), then Closed Shift holds.
 
-Part (d) is also one proof with p as a variable. In the same way, U proves Full Shift, and PA proves that Σ⁰₁ soundness of T implies Full Shift. This has the status of (d): draft.
+Part (d) is also one proof with p as a variable. In the same way, U proves Full Shift, and PA proves that Σ⁰₁ soundness of T implies Full Shift.
 
 ## 5. Lower bound: one shift gives full regularity
 
@@ -171,9 +171,9 @@ Therefore s(x⁺) ≤ e₀ < e₁. By (★), bᵢ = s(x) < e₀. This is below |
 
 Σ⁰₁ soundness of T ⟹ Full Shift ⟹ Closed Shift ⟹ Marked Shift ⟺ F₃ ⟹ Con(T).
 
-The first arrow is a draft (Theorem 2 (d)), and so is the last. From soundness to Closed Shift there is the checked way through (c). In particular T, if consistent, does not prove any of these statements.
+The first arrow is Theorem 2 (d). The last arrow is a draft. If the last arrow is right and T is consistent, then T does not prove any of these statements.
 
-**A limit from above.** ZFC with a Jónsson cardinal proves Full Shift. So if that theory is consistent, Full Shift does not imply its consistency over ZFC, by Gödel's second theorem. The same holds with an ω-Erdős cardinal, for Closed Shift with any theory that proves U, and by (d) for Full Shift with any such theory. The finite form therefore loses the strength of Jónsson and Rowbottom cardinals.
+**A limit from above.** ZFC with a Jónsson cardinal proves Full Shift. So if that theory is consistent, Full Shift does not imply its consistency over ZFC, by Gödel's second theorem. The same holds with an ω-Erdős cardinal, and, by (c) and (d), for Closed Shift and Full Shift with any recursively axiomatized theory that proves U. The finite form therefore loses the strength of Jónsson and Rowbottom cardinals.
 
 ## 6. The erasure test
 
@@ -195,7 +195,7 @@ So the strength does not come from omission as such. It comes from a closed part
 
 **The variant not settled.** Keep j(eᵢ) = eᵢ₊₁ and agreement of scores, but do not ask that j fix the points below e₀. I did not decide whether ZFC proves this. When j is defined on all points below e_p, the missing clause comes back by itself, up to one condition on the board.
 
-**Proposition 5.** (Draft. The argument is from report b.) Let A, e₀ < … < e_p and j be as in Full Shift, except that j need not fix the points below e₀. Then there are points m₀ < … < m_p with mᵢ ≤ eᵢ such that A, these points and the restriction of j to the points below m_p have all properties in Full Shift, except perhaps {m₀,…,m_p}ᵏ ⊆ A.
+**Proposition 5.** (The argument is from report b.) Let A, e₀ < … < e_p and j be as in Full Shift, except that j need not fix the points below e₀. Then there are points m₀ < … < m_p with mᵢ ≤ eᵢ such that A, these points and the restriction of j to the points below m_p have all properties in Full Shift, except perhaps {m₀,…,m_p}ᵏ ⊆ A.
 
 *Proof.* The points below e_p are an initial segment of the finite order P(A), and j is strictly increasing on them. So j(z) ≥ z for each of them, by induction on z. Let m₀ be the least point with j(m₀) > m₀. It exists and m₀ ≤ e₀, because e₀ moves. All points below m₀ are fixed. Put mᵢ₊₁ = j(mᵢ) for i < p. By induction mᵢ ≤ eᵢ: if i < p and mᵢ ≤ eᵢ < e_p, then j(mᵢ) is defined and is at most j(eᵢ) = eᵢ₊₁. The mᵢ increase strictly, because m₀ < j(m₀) and j is strictly increasing. Since m_p ≤ e_p, condition 2 holds for all tuples with coordinates below m_p. ∎
 
@@ -217,7 +217,7 @@ Against the [criteria](../../../method/criteria.md):
 | not a model in disguise (4, 5) | passes: no rule was added for the lower bound |
 | strength from the cardinal's own ability (10) | passes as a mechanism: a self-copy whose first moved point is an omitted value |
 | substantial lower bound (13) | passes through F₃, by citation |
-| different from Friedman (16) | **fails** for Marked Shift. Closed Shift is in the same region, and so is Full Shift if Theorem 2 (d) is right |
+| different from Friedman (16) | **fails** for Marked Shift. Closed Shift and Full Shift are in the same region, by Theorem 2 (c) and (d) |
 | a new part of the hierarchy (17) | **fails** as far as known: no strength near Jónsson cardinals |
 
 **Lesson.** A finite board can record that a copy fixes what is below it and moves one point. It does not record that the copy is as large as the whole. Indiscernible points supply the former, and p-subtle cardinals already have enough of them.
@@ -252,7 +252,7 @@ Part 1 finds the least number of points of a board for Closed Shift and for Full
 - **Equivalence with Σ⁰₁ soundness of T is open**, as it is for the related principles here.
 - **The dependence on p for a fixed p is not determined.** Theorem 3 uses p = k + m.
 - **Con(T)** rests on Friedman's published proof after Lemma 5.3. It was not rechecked.
-- **Theorem 2 (d) and Proposition 5 are drafts.** They come from report b. The job that wrote them out here followed them step by step, but no separate reader has.
+- **Theorem 2 (d) and Proposition 5 have one reader each**, report c, apart from the jobs that found them and wrote them out. All are the same model.
 - **The variant of section 6 on general boards** is not decided.
 - **The base theory for Theorem 4** was not studied. The proof uses p + 1 uncountable cardinals.
 
@@ -270,6 +270,14 @@ The letter is the report, the number its finding. No statement or proof of Lemma
 8. **Which points cause the trouble** (a5). "Below e_{p−1}" is now "below e_p" in section 9.
 9. **The script** (a4). For k = 2 it left out order patterns with more than four values. It now lists all. The numbers in the last two lines of section 8 changed for this reason. That t = 1 throughout is now said. A search for Full Shift with k = t = 1 was added. Its numbers agree with those that report b found with its own program.
 10. **The variant without fixed points** (b7). A remark, not an error. Added as Proposition 5.
+
+## 11. Changes after the third reading
+
+Made by the third reader, Claude (claude-opus-5-6), on 2027-01-01. No statement or proof of a theorem, lemma or proposition was changed. Section 10 is left as it was written.
+
+1. **The opening sentence of section 1** (finding 1 of report c). It spoke of operations "determined by the order alone". That was still too wide. An operation can be determined by the order through a definition that a closed part does not obey. Example: in the model L[U], built from a normal measure U on κ, there is a well-order of the whole universe that can be defined from ordinals. Take the least structure on κ, in this well-order, that is isomorphic to (V_κ, ∈) with Skolem functions. It depends on κ alone, and the argument of section 1 shows that it has no proper copy inside itself. What the proof of Theorem 2 (a) uses is a recursion on the order, stated in the structure itself. The sentence now says this.
+2. **"A limit from above" in section 5** (finding 2 of report c). Gödel's theorem needs a recursively axiomatized theory. The words are added.
+3. **Status words.** Theorem 2 (d), what follows from it, Proposition 5, the example in section 1 and the ZFC theorem in section 2 are no longer marked as drafts. The sentence that T does not prove these statements now carries its condition, the draft step to Con(T).
 
 ## Sources
 

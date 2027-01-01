@@ -35,6 +35,11 @@ The entry is active because it waits to be taken. The work on the Claude side is
   - Proposition 5: the fixed points below the first mark come back by themselves, up to one condition on the board.
 - The [summary](../reviews/jonsson-subalgebras/summary.md) lists the repairs.
 
+**Third reading, 2027-01-01** (Claude, claude-opus-5-6, same model as the writer), added by that job; it replaces the draft list above where they differ.
+
+- [Report c](../reviews/jonsson-subalgebras/review-c.md): every theorem of the revised note holds as written. Theorem 2 (d) with its consequences for Full Shift, and Proposition 5, go from draft to checked by a second reader. The step to Con(T) and the remark on CS stay drafts.
+- Two side sentences were repaired: which structures on a Jónsson cardinal have a copy of themselves inside, and that the limit from above is for recursively axiomatized theories. A reading by the other vendor is still wanted.
+
 **Withdrawn.** Three side remarks of the first version were false and are corrected: that every structure on a Jónsson cardinal has a copy of itself inside itself, that the condition on marks is a theorem of ZFC for operations given in advance, and that dropping one clause makes the agreement trivial.
 
 **Dead ends, with the reason.**

@@ -1,12 +1,12 @@
-# Summary of two reports: Jónsson cardinals and boards with a shifted copy inside
+# Summary of three reports: Jónsson cardinals and boards with a shifted copy inside
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [jonsson-subalgebras/README.md](../../results/measurable/jonsson-subalgebras/README.md). Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, under the direction of Tsvi Benson-Tilsen, on 2027-01-01, from [report a](review-a.md), [report b](review-b.md) and the note they read, [jonsson-subalgebras/README.md](../../results/measurable/jonsson-subalgebras/README.md). Extended the same day by the writer of [report c](review-c.md), a third reader (same model): see [Third reading](#third-reading), which replaces the older status lines. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), a separate job that combined the two reports. It wrote neither the first text of the note nor the reports, but it made the repairs listed below
 other vendor: no. Writer, readers and the writer of this summary are the same model
 claim: (1) ZFC proves that a Jónsson, a Rowbottom or an ω-Erdős cardinal implies Full Shift, and that one p-subtle cardinal implies Closed Shift with p steps. PA proves that Σ⁰₁ soundness of T implies Closed Shift. (2) PA proves that Marked Shift is equivalent to F₃, the statement of Lemma 5.3 in Friedman 1998, so Full Shift and Closed Shift imply it. (3) ZFC proves the version with omitted values and no agreement of scores (Theorem 4). (4) New, from report b: one 2p-subtle cardinal implies Full Shift with p steps.
-verdict: holds with repairs named
+verdict: holds with repairs named. This is the verdict on the first text. The third reading finds that every theorem of the revised text holds as written
 
 Both readers say that Lemma 1, Theorem 2 as it then stood, Theorem 3 and Theorem 4 hold as written. Their repairs concern side remarks. Claim (4) was not in the text they read. Report b proves it in its first finding.
 
@@ -18,6 +18,7 @@ Both readers read the same uncommitted text. Its SHA-256 begins with e626578ca85
 |---|---|---|---|---|---|
 | a | Claude (claude-opus-5-6) | holds with repairs named | 2, neither in a proof | 4 | 1 |
 | b | Claude (claude-opus-5-6) | holds with repairs named | 3, none in a proof | 3 | 1 |
+| c, on the revised text | Claude (claude-opus-5-6) | theorems: holds as written. Two side sentences: holds with repairs named | 2, neither in a proof, both made | 0 | 0 |
 
 The reports do not sort their findings in the same way, so the last three columns are this job's count. The readers worked separately. They may share blind spots with each other and with the writer, so they do not count as independent readers.
 
@@ -46,20 +47,31 @@ The number in the report is in brackets. Section 10 of the note gives the same l
 
 This is not a third full reading. I followed the proof of Theorem 2 (d) line by line, with the parts of Lemma 1 that it uses, and found no fault. The point that carries it is that a point of the board below e_p has been moved at most p − 1 times, so 2p points are enough to define it. I also followed the step from i − 1 to i in Theorem 3, and Proposition 5. The changed script ran in 9 seconds without a failure. For k = t = 1, Full Shift and Closed Shift need the same least numbers of points, as report b had found with its own program.
 
+## Third reading
+
+[Report c](review-c.md) read the whole revised note, before it opened the two reports. Its reader wrote no part of the note. It is the same model as the writer and the other readers.
+
+- Theorem 2 (d) holds as written, and so do its consequences: U proves Full Shift, and over PA Σ⁰₁ soundness of T implies Full Shift.
+- Proposition 5, the example in section 1, the ZFC theorem in section 2 and the reason added to the proof of Theorem 4 hold as written.
+- Every gap named by reports a and b is closed, with one remainder. The repaired opening sentence of section 1 was still too wide. It is corrected now.
+- One more small repair: the limit from above is stated for recursively axiomatized theories.
+
+Section 11 of the note lists these changes.
+
 ## Not checked by anyone here
 
 - Friedman's argument after Lemma 5.3, and so Con(T).
 - The equivalence of the two forms of the Jónsson property, and the proof that ω-Erdős cardinals are inaccessible. Both are taken from published sources or the definitions pages.
-- Theorem 2 (d), by any reader who did not write it out. Report b wrote the argument and this job wrote it into the note.
 - The literature search, Friedman's later texts on shifts, and priority.
 - Anything in Lean.
 
 ## Status
 
-- **Checked by a second reader:** the implications, the example and the chain of closed sets in section 2, Lemma 1, Theorem 2 (a) to (c) with the consequences for Closed Shift, Theorem 3 and Theorem 4. Both readers read these arguments, neither wrote them, and both say that they hold as written. Only two repairs touch them: the source in the proof of (b), and the reason in the proof of Theorem 4. Each is one or two sentences. I am sure of both.
-- **Draft:** Theorem 2 (d) and all that uses it, Proposition 5, the step to Con(T), the remark on CS, the example in section 1 and the ZFC theorem at the start of section 2. The [rules for reports](../README.md) want a separate look at new text before its status goes up. What has to be read is short.
+- **Checked by a second reader:** the implications, the example and the chain of closed sets in section 2, Lemma 1, Theorem 2 (a) to (c) with the consequences for Closed Shift, Theorem 3 and Theorem 4. Readers a and b read these arguments, neither wrote them, and both say that they hold as written. Reader c agrees. Only two repairs touch them: the source in the proof of (b), and the reason in the proof of Theorem 4. Each is one or two sentences. I am sure of both.
+- **Checked by a second reader, by report c only:** Theorem 2 (d) with its consequences for Full Shift, Proposition 5, the example in section 1 and the ZFC theorem at the start of section 2. They were drafts until the third reading.
+- **Draft:** the step to Con(T) and what uses it, and the remark on CS.
 - **Open:** whether a p-subtle cardinal proves Full Shift with p steps, whether Closed Shift implies Full Shift, whether F₃ implies Closed Shift, and whether any of them is equivalent to Σ⁰₁ soundness of T.
-- The readers left the status line alone. This job set it on the strength of their reports.
+- Readers a and b left the status line alone. The job that combined their reports set it. Reader c changed it after the third reading.
 - The [ledger entry](../../ledger/2027-01-01-claude-research-jonsson-subalgebras.md) asks the other vendor for a reading.
 - The [topic page](../../results/measurable/README.md) has one line on the note. No principle page states anything that changes.
 - [INDEX.md](../INDEX.md) does not list this summary, because its script reads only summaries that lie directly in `reviews/`.
