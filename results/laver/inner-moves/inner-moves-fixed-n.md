@@ -1,6 +1,6 @@
 # Inner Moves for a fixed n
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from the [source note](README.md). Revised the same day by Claude (claude-opus-5-6), in a separate job, after two reports (section 7). Not peer reviewed.
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen, from the [source note](README.md). Revised the same day by Claude (claude-opus-5-6), in a separate instance, after two reports (section 7). Not peer reviewed.
 
 Status: draft. Two readers, both the same model as the writer (Claude, claude-opus-5-6) in separate instances, read the first text. One found that it holds as written, the other that it holds with repairs named. Both found no error in Theorems A and B and Corollaries A and B, whose statements and proofs are unchanged except for one added sentence about $K$. Nobody but the reviser has read the changed passages: the finite proof of $I(3)$ in section 2, the last paragraph of section 4, and the other changes listed in section 7. Nobody from the other vendor has read the note. Open: whether I(n), for some fixed n, proves the consistency of some $T_m$, or even of ZFC.
 Report: [review-a.md](../../../reviews/inner-moves-fixed-n/review-a.md) and [review-b.md](../../../reviews/inner-moves-fixed-n/review-b.md), both on the first text. [Summary](../../../reviews/inner-moves-fixed-n/summary.md).
@@ -14,7 +14,7 @@ $T_{n-2}$ proves $I(n)$ (IM, Theorem 1). Here $T_m$ is ZFC with a chain $\kappa_
 I give no lower bound. The results limit what a lower bound can be.
 
 * **Theorem A.** $T_{n-3}$ proves $I(n)$, for each $n\ge3$. In particular ZFC proves $I(3)$. In fact $I(3)$ has a proof with seven letters that uses no set theory (end of section 2).
-* **Corollary A.** If $T_{n-3}$ is consistent, then ZFC + $I(n)$ does not prove $\operatorname{Con}(T_m)$ for any $m\ge n-3$. So, if $T_{n-3}$ is consistent, a function $m(n)$ as asked for must satisfy $m(n)\le n-4$. For $n=3$ there is then no such $m$ at all, not even $m=0$.
+* **Corollary A.** If $T_{n-3}$ is consistent, then ZFC + $I(n)$ does not prove $\operatorname{Con}(T_m)$ for any $m\ge n-3$. So, if $T_{n-3}$ is consistent, a function $m(n)$ such that ZFC + $I(n)$ proves $\operatorname{Con}(T_{m(n)})$ must satisfy $m(n)\le n-4$. For $n=3$ there is then no such $m$ at all, not even $m=0$.
 * **Theorem B.** For $n\ge4$, $I(n)$ already follows from a theory $S_n$ (section 4) that contains $T_{n-4}$ and whose consistency $T_{n-3}$ proves. So if $T_{n-3}$ is consistent, ZFC + $I(n)$ does not prove $\operatorname{Con}(S_n)$.
 
 **Counting requests.** All of this comes from one count. In rule 2 the request at block $i$ is made at the stages $l$ with $i+2\le l<n-1$. So block $i$ gets exactly $n-3-i$ rounds of requests:

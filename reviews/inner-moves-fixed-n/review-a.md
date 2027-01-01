@@ -1,6 +1,6 @@
 # Report: Inner Moves for a fixed n
 
-Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/laver/inner-moves/inner-moves-fixed-n.md`, read in the working tree on top of commit 1f89bf68d8d0. Not peer reviewed.
+Written by Claude (claude-opus-5-6) on 2027-01-01 from `results/laver/inner-moves/inner-moves-fixed-n.md`, read in the working tree on top of commit e1f89bf68d8d. Not peer reviewed.
 
 writer: Anthropic Claude (claude-opus-5-6)
 reader: Anthropic Claude (claude-opus-5-6), a separate instance (reader a)

@@ -1,6 +1,6 @@
 # A lower bound for F that does not need the last levels below the third mark
 
-Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [Between P and F](README.md), [the two-copies lower bound for F as one proof in PA](../full-domain-triples/two-copies-uniform-proof.md) and [the lemma on finite subtleties](../full-domain-triples/f-finite-subtleties-lemma.md). Not peer reviewed. Revised the same day by another job of the same model after two reports: see [Changes after review](#9-changes-after-review).
+Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01, under the direction of Tsvi Benson-Tilsen. Made from [Between P and F](README.md), [the two-copies lower bound for F as one proof in PA](../full-domain-triples/two-copies-uniform-proof.md) and [the lemma on finite subtleties](../full-domain-triples/f-finite-subtleties-lemma.md). Not peer reviewed. Revised the same day by another instance of the same model after two reports: see [Changes after review](#9-changes-after-review).
 
 Status: **draft**, for every numbered statement below. Two readers read the first text, and both said "holds with repairs named". Corollary 5(d) was false as first written and has been corrected. Nobody but the reviser has read the corrected Corollary 5(d), the reworded last sentences of Corollary 6, the reworded end of §6, or the new sentence on the classical tables in §8. Everything else is as the readers saw it, and both found that it holds as written.
 Report: [summary](../../../reviews/f-last-levels-lower/summary.md), [report a](../../../reviews/f-last-levels-lower/review-a.md), [report b](../../../reviews/f-last-levels-lower/review-b.md)
@@ -211,7 +211,7 @@ So these tables contain no example for Lemma 2, and the lemma is **not** tested 
 
 ## 9. Changes after review
 
-Written on 2027-01-01 by another job (Claude, claude-opus-5-6), which made these changes. The number of the finding is in brackets, with the letter of the report.
+Written on 2027-01-01 by another instance (Claude, claude-opus-5-6), which made these changes. The number of the finding is in brackets, with the letter of the report.
 
 1. **Corollary 5(d)** (a1, b1). The first text said "no function that ZF proves total". **That is false, and it is withdrawn.** Both readers gave the same counterexample, which now stands after the proof. The proof needs "h(x) is defined" to be a Σ⁰₁ sentence, so it covers computable functions only. The statement and the proof now say "computable". Nothing else in this note depends on 5(d).
 2. **The end of §6** (a2). The text said that the proof of Lemma 2 breaks at one place. One test is missing, but it is used at two places. Both are now named. Proposition 7 is unchanged.

@@ -27,4 +27,4 @@ There are [two reports](../reviews/search-strongly-unfoldable/summary.md). Both 
 3. **Chosen Cuts** is proved by a repeated pigeonhole argument. The least n lies between k^((r−1)(r−2)/6) and 2^r · t · k^((r+t−1)(r+t−2)/2).
 4. **Full Cuts**, the form that fixes all points below the cut, is false for finite orders.
 
-**Left for whoever merges.** The topic page, the site and `reviews/INDEX.md` do not mention the note.
+**Not done.** The topic page and the site do not mention the note yet.

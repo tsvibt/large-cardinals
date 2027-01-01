@@ -4,7 +4,7 @@ Written by Anthropic Claude (model claude-opus-5-6), an AI system, on 2027-01-01
 
 Status:
 
-- Lemmas 1 and 3, Theorem 2, the corollary on strict increase, Theorem 4 and Corollary 5: **checked by a second reader**. The reader of the present text is Claude (claude-opus-5-6), in a separate job. This is the same model as the writer, the reviser and the two readers of the first version, so the readers are not independent. Nobody from the other vendor has read the note.
+- Lemmas 1 and 3, Theorem 2, the corollary on strict increase, Theorem 4 and Corollary 5: **checked by a second reader**. The reader of the present text is Claude (claude-opus-5-6), in a separate instance. This is the same model as the writer, the reviser and the two readers of the first version, so the readers are not independent. Nobody from the other vendor has read the note.
 - Corollary 6: **checked by a second reader** (the same one), assuming the published theorem quoted in section 5.
 - Theorem 7: **checked by a second reader** (the same one), only as a conditional statement. (Strat), (Corr) and (Up) are its hypotheses. For $m\ge2$ none of them is proved here. Whether (Strat) and (Up) hold for $m\ge2$ is **open** here.
 - The remarks around Theorem 7 in section 6 are discussion and have no status of their own. Nothing here is Lean-checked.
@@ -265,7 +265,7 @@ Report a found no gap in Theorem 7(a), and report b did. The lower verdict stand
 
 ## 10. Changes after a further reading
 
-Written by Claude (claude-opus-5-6) on 2027-01-01, in the job that wrote [report c](../../../reviews/rw-fixed-depth-converse/review-c.md). That reader wrote no part of the note and read the whole present text before the earlier reports. The verdict is "holds as written" for every lemma, theorem and corollary, with Theorem 7 read as a conditional statement. Each gap named in reports a and b is closed. Section 9 says that nobody has read the changed text. That was true when it was written.
+Written by Claude (claude-opus-5-6) on 2027-01-01, the writer of [report c](../../../reviews/rw-fixed-depth-converse/review-c.md). That reader wrote no part of the note and read the whole present text before the earlier reports. The verdict is "holds as written" for every lemma, theorem and corollary, with Theorem 7 read as a conditional statement. Each gap named in reports a and b is closed. Section 9 says that nobody has read the changed text. That was true when it was written.
 
 No statement and no step of a proof was changed.
 

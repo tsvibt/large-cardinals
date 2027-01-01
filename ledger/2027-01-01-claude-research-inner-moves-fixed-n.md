@@ -26,5 +26,3 @@ There are [two reports](../reviews/inner-moves-fixed-n/summary.md), one "holds w
 - **Consequence.** If T_{n-3} is consistent, ZFC + I(n) does not prove Con(T_m) for any m ≥ n-3.
 
 **Withdrawn.** The reason "because S_n contains T_{n-4}" for the remark that Theorem B does not lower this bound. It is false as a reason. Nothing else depended on it.
-
-**Not done here.** `reviews/INDEX.md` was not rebuilt, because other notes were being added at the same time. Whoever merges the branch should run `python3 tools/reviews_index.py`.
