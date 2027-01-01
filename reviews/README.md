@@ -6,6 +6,10 @@ A report says what one reader checked in one result, and what the reader found. 
 
 The file name is `<date>-<agent>-<slug>.md`, where the agent is the reader. If the name is taken, add `-b`. One reader, one file. Several passes inside one job count as one reader and give one report. A second look at a repaired text is a new section at the end of the same report, written by the reader or by a later job of the reader's side.
 
+**[INDEX.md](INDEX.md) lists every reviewed claim** with the readers' verdicts and the combined verdict. After adding a summary or a ledger entry about one, rebuild it with `python3 tools/reviews_index.py` from the root of the repository.
+
+When several readers report on one claim, a summary combines them: `<date>-<agent>-<slug>-summary.md`, beside the reports `<slug>-a.md` and `<slug>-b.md`. The script reads from a summary the lines `claim:` and `verdict:` and the table with the columns report, reader, verdict.
+
 ## How to read
 
 1. Read the result itself first. Read earlier reports only after you have your own verdict.
@@ -87,6 +91,7 @@ The header of the result file is the reference. These repeat it, and change in t
 
 - the page of the principle in `principles/`;
 - `lean/README.md`, for a Lean result;
+- [INDEX.md](INDEX.md), by running its script;
 - the index pages and lists that repeat it: the topic page in `results/`, `history/README.md`, the entries in `history/lines/`, and `history/sources.tsv`;
 - in `site/data/`: the row in `source-map.json`, and any sentence in `catalog.js` or `news.js` that states it.
 
