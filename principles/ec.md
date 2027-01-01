@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry EC and the write-ups under `results/supercompact/exact-and-cover/`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2026-12-31: 1 correction.
+
 The mathematics was written by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen.
 
 In short: these are two principles with one rule of difference. A finite board must have a copy of itself that preserves every coloring of a certain local kind. A set T on the board lets one find the way back. In **Exact** the copy uses up all of T. In **Cover** it may skip elements. They were meant to capture supercompact and strongly compact cardinals. Later drafts show that much weaker assumptions suffice.
@@ -91,6 +93,8 @@ Each row applies to both Exact and Cover unless it says otherwise. Here n is the
 - [PV](pv.md) and [SH](sh.md): Team Prices drops the copy and uses offers to players.
 - [Bids](../results/supercompact/exact-and-cover/One-rank-expression.md#1-bids--the-whole-question) is a short form with a single rank expression.
 - [Literal copies](../results/supercompact/exact-and-cover/Exact-Cover-simplified.md#5-a-shorter-rule-for-copying) are a stronger form with the same upper bounds.
+- [Bids on overlapping groups](../results/supercompact/exact-and-cover/Overlapping-groups.md): in the shared version players may take symbols owned by members of their group. The rows are ordered by price (draft).
+- [Blocks of copying jumps](bj.md), from the same folder. The source does not assign the lower bound above to them on present evidence ([Strength, §7](../results/supercompact/exact-and-cover/Strength.md)).
 
 ## Known problems, refutations, retractions
 
@@ -98,3 +102,7 @@ Each row applies to both Exact and Cover unless it says otherwise. Here n is the
 - **The lower bound does not use the copying.** It comes only from the plain scoring part.
 - **Older pages give older bounds.** [Return maps](../results/supercompact/exact-and-cover/Return-maps.md) and [ordinary ranks](../results/supercompact/exact-and-cover/Rank-Exact-Cover.md) list the supercompact and strongly compact bounds. They are sufficient, but far from needed. [Strength](../results/supercompact/exact-and-cover/Strength.md) is the newer page.
 - No retraction was found.
+
+## Corrections by the second reader
+
+- Variants: two entries of the topic's README were missing, overlapping groups and blocks of copying jumps.

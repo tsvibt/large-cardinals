@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 3 corrections. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: Mahlo, Class-many Mahlos, Weakly Mahlo. Back to [the index](README.md).
 
 ## Definition
@@ -42,9 +44,9 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 ## Published sources
 
-- Joan Bagaria, [*Set Theory (Stanford Encyclopedia of Philosophy), §10*](https://plato.stanford.edu/entries/set-theory/), year not given in the atlas data.
-- Author not given in the atlas data, [*Weak compactness and Mahlo reflection*](https://arxiv.org/pdf/1111.0462), 2011 (year of the arXiv number).
-- Philipp Lücke, [*Structural reflection and shrewd cardinals*](https://arxiv.org/pdf/2101.04552#page=3), 2021 (year of the arXiv number).
+- Joan Bagaria, [*Set Theory (Stanford Encyclopedia of Philosophy), §10*](https://plato.stanford.edu/entries/set-theory/), first published 2014, revised 2023.
+- Toshiyasu Arai, [*Proof theory of weak compactness*](https://arxiv.org/pdf/1111.0462), on arXiv since 2011; published version [doi:10.1142/S0219061313500037](https://doi.org/10.1142/S0219061313500037). Its introduction recalls that every closed unbounded subset of a weakly compact cardinal contains a Mahlo cardinal.
+- Philipp Lücke, [*Structural reflection, shrewd cardinals and the size of the continuum*](https://arxiv.org/pdf/2101.04552#page=3), on arXiv since 2021; accepted by the Journal of Mathematical Logic.
 
 Project notes cited by the atlas for this entry: [Lean · Mahlo](../lean/cardinals/MAHLO.md).
 
@@ -53,3 +55,9 @@ Project notes cited by the atlas for this entry: [Lean · Mahlo](../lean/cardina
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
 - **[Full-Domain Triples](../principles/f.md)** (F). Σ₁ soundness of ZFC with arbitrarily large Mahlo cardinals follows from F: `mahlo_reflection_of_triples`, **Lean-checked** as the source reports. See [MAHLO.md](../lean/cardinals/MAHLO.md). The [diagonal](diagonal-mahlo.md) version is stronger.
+
+## Corrections by the second reader
+
+1. The paper arXiv 1111.0462 had no author and a wrong title. Source: the [arXiv record](https://arxiv.org/abs/1111.0462) and the paper's introduction.
+2. The title of Lücke's paper was cut short. Source: the [arXiv record](https://arxiv.org/abs/2101.04552).
+3. The dates of the encyclopedia article were missing. Source: [the article](https://plato.stanford.edu/entries/set-theory/).

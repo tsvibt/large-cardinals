@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry BJ and the note `results/supercompact/exact-and-cover/Block-jumps.md`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2026-12-31: 0 corrections.
+
 The mathematics was written by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen. The source calls the principle "Blocks".
 
 In short: a jump is an increasing map that throws its first moved point beyond its own domain. Jumps can copy one another. The question is whether a list of points can be pushed through arbitrarily many blocks of jumps, where each block starts at a point set by the block before.

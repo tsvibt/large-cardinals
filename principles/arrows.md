@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the imported write-ups linked below. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2026-12-31: 0 corrections.
+
 Given a large family of small, mutually conflicting diagrams of arrows, some diagram must behave well at one common scale: each of its arrows either stops or advances.
 
 The code **A**, used for this principle in the lists of this repository, was assigned by Claude, not by the sources. The sources call the principle "A family of arrows" and use the letter only with an index, as follows.

@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2026-12-31: 0 corrections. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: All finite n-huge, ∀ n ≥ 1, ∃ n-huge. Back to [the index](README.md).
 
 ## Definition

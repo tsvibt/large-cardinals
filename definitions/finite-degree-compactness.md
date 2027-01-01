@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2026-12-31: 1 correction. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: Shared · finite degrees, Private · finite degrees. Back to [the index](README.md).
 
 ## Definition
@@ -19,7 +21,7 @@ These are local pieces of [supercompactness](supercompact.md) and [strong compac
 
 ## Remarks
 
-The corresponding single axiom, “for every m there is such a κ”, over full ZFC, proves that the scheme has a transitive model in which it is moreover arithmetically sound. So the scheme is strictly weaker, if it is consistent. The note does not claim to name the smallest finite base.
+The corresponding single axiom, “for every m there is such a κ”, over full ZFC, proves that there is a transitive model of ZFC in which the scheme is arithmetically sound (that is, its Σ₁ theorems about numbers are true). So the scheme is strictly weaker in consistency strength, under the usual consistency assumption. The note does not claim to name the smallest finite base.
 
 ## Relations to neighbours
 
@@ -42,3 +44,7 @@ Project notes cited by the atlas for this entry: [Improved bounds](../results/su
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
 - **Team Prices**, private and shared versions. Upper bound: over Peano arithmetic, Σ₁ soundness of the private (shared) scheme implies the private (shared) principle. Status: checked by a second reader ([report](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md)), [Weaker upper bounds](../results/supercompact/exact-and-cover/Weaker-bounds.md). The lower bound is consistency of the [finite subtlety scheme](finite-subtlety-scheme.md). Its status is draft.
+
+## Corrections by the second reader
+
+1. The page said that the scheme itself has a transitive model “in which it is sound”. The note claims a transitive model of ZFC together with the sentence “the scheme is arithmetically sound”. Source: §1 of [Improved bounds](../results/supercompact/exact-and-cover/Weaker-bounds.md).

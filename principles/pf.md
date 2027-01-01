@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry PF and the write-ups in `results/f/partial-functions/`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2027-01-01: 2 corrections.
+
 The mathematics was written by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen.
 
 In short: PF restates [F](f.md) with a finite list of partial functions on the numbers below N. It needs no preorder and no separate identity element.
@@ -56,11 +58,15 @@ Kind of origin: **a reformulation of an earlier principle.** PF comes from F. Ea
 | bound | kind | status | source |
 |---|---|---|---|
 | PF is equivalent to F over PA | paper proof | checked by a second reader, as the source records | [proof](../results/f/partial-functions/README.md), [review](../results/f/partial-functions/REVIEW.md) |
-| ZFC + one almost 2-huge cardinal proves PF | paper proof, through F | draft | [upper argument for F](../results/f/exact-structural-reflection/F-almost-2-huge-upper.md) |
+| ZFC + one almost 2-huge cardinal proves PF | paper proof, through F | draft for PF. For F itself the bound is checked by a second reader ([summary](../reviews/2026-12-31-claude-f-upper-almost-2-huge-summary.md)) | [upper argument for F](../results/f/exact-structural-reflection/F-almost-2-huge-upper.md) |
 | PA + PF proves R(ZFC + an almost huge cardinal) | paper proof, through F | draft, with the dependencies of F | [almost huge](../results/f/exact-structural-reflection/F-almost-huge.md) |
 | Lean | none | none for the equivalence | |
 
 **Who the second readers were.** The review names three AI subagents. Two of them read the full draft and passed it. The source does not say which models they were. They did not check the bounds for F.
+
+**Later readings here.** Two reports by Claude (claude-opus-5-6) also read the equivalence of F and PF, together with that of F and [FC](fc.md). They found nothing against the part on PF. Their common verdict, "holds with repairs named", is due to FC, so the [summary](../reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md) does not count them as a confirmation. The status above stays as reported by the source.
+
+**Other bounds.** The table gives the two bounds that the atlas plots. The equivalence carries over every other bound of F as well. They are on the [page for F](f.md#status-and-bounds), with their status.
 
 PF itself is **open**, like F. Whether one huge cardinal suffices is open as well.
 
@@ -75,3 +81,8 @@ PF itself is **open**, like F. Whether one huge cardinal suffices is open as wel
 - The review lists seven ways in which the proof could have failed, and how each is met. The first argument for the reverse direction was replaced by a simpler one.
 - The finite checks cover small lists only. They do not settle the principle.
 - No refutation or retraction was found.
+
+## Corrections by the second reader
+
+- Status and bounds: the review reports in this repository on the two claims in the table were not mentioned. One raised the upper bound for F. The other read the equivalence with PF and left its status as it was. Both added. No status of PF is raised.
+- Status and bounds: the page did not say that F has further bounds, which PF inherits. Added, with a link.

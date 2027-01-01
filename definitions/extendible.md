@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2026-12-31: 3 corrections. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: Extendible, Class-many extendibles. Back to [the index](README.md).
 
 ## Definition
@@ -37,9 +39,9 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 ## Published sources
 
-- Joan Bagaria, [*C⁽ⁿ⁾-cardinals*](https://arxiv.org/pdf/1908.09664), 2019 (year of the arXiv number).
-- Konstantinos Tsaprounis, [*Extendible cardinals and GCH*](https://myria.math.aegean.gr/~ktsap/extendibles_gch.pdf), year not given in the atlas data.
-- Asaf Karagila, [*Large cardinals, §7*](https://karagila.org/files/LC-2025.pdf#page=44), 2025. Added detail: lecture notes (standard; not from the project's sources).
+- Joan Bagaria, [*C⁽ⁿ⁾-cardinals*](https://arxiv.org/pdf/1908.09664), Archive for Mathematical Logic 51 (2012), 213–240; on arXiv since 2019.
+- Konstantinos Tsaprounis, [*On extendible cardinals and the GCH*](https://myria.math.aegean.gr/~ktsap/extendibles_gch.pdf), Archive for Mathematical Logic 52 (2013), 593–602.
+- Asaf Karagila, [*Large cardinals, §7*](https://karagila.org/files/LC-2025.pdf#page=44), 2025. Extendible cardinals are in Chapter 6, Definition 6.26 ([PDF page 37](https://karagila.org/files/LC-2025.pdf#page=37)). Added detail: lecture notes (standard; not from the project's sources).
 - Andrew Brooke-Taylor, [*Proposition 7*](https://arxiv.org/pdf/1003.4707#page=4), 2010 (year of the arXiv number). Added detail: title: Indestructibility of Vopěnka’s Principle (standard; not from the project's sources).
 
 ## Principles and results in this repository
@@ -48,3 +50,9 @@ A bound here means one direction only. An upper bound is a sufficient hypothesis
 
 - **[Full-Domain Triples](../principles/f.md)** (F). Lower bound: Σ₁ reflection for theories with a proper class of extendible cardinals. Status: draft. See [T⁺](t-plus.md).
 - Two finite experiments start from one extendible cardinal: [a chain of jumps](../results/extendible/actions/README.md) and [colors under rank jumps](../results/extendible/candidates/README.md). In the first, the finite problem has an elementary solution. In both the cardinal only realizes the finite object.
+
+## Corrections by the second reader
+
+1. Bagaria's paper appeared in 2012; the page gave only the year of the arXiv copy. Source: the [arXiv record](https://arxiv.org/abs/1908.09664).
+2. The title of Tsaprounis's paper was wrong and its year missing. Sources: [its title page](https://myria.math.aegean.gr/~ktsap/extendibles_gch.pdf); year and pages from the reference list of his [later paper](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/on-cnextendible-cardinals/B3C16161B6526301FF4273723A3D5295), as found by a web search.
+3. The link to Karagila's notes gave only the section on Vopěnka's principle. The place where extendible cardinals are defined is added. Source: [the notes, Definition 6.26](https://karagila.org/files/LC-2025.pdf#page=37).

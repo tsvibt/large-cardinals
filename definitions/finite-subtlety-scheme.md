@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2026-12-31: 1 correction. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: Finite subtlety scheme. Back to [the index](README.md).
 
 ## Definition
@@ -25,7 +27,7 @@ Harvey Friedman tied finite statements to this region in 1998. The project treat
 From the atlas's list of implications. “Proper class” means: above every ordinal there is one. Some steps are the project's own short arguments and have the status draft.
 
 - **implies** [n-subtle](n-ineffable-and-n-subtle.md). Take the corresponding fixed standard degree axiom.
-- **implies** [Stationary Ramsey scheme](stationary-ramsey-scheme.md). For each standard k ≥ 2, take a k-subtle cardinal. There is a (k−1)-ineffable below it, hence a regular k-SRP witness by Theorems 2.2 and 2.6. Arity two also supplies arity one. Cited: [Baumgartner via Friedman · 2.1–3, 2.6](https://arxiv.org/pdf/math/9811187#page=15), [Friedman · 3.2–5](https://u.osu.edu/friedman.8/files/2014/01/FIiniteSeqInc062214a-v9w7q4.pdf#page=3).
+- **implies** [Stationary Ramsey scheme](stationary-ramsey-scheme.md). For each standard k ≥ 2, take a k-subtle cardinal. There is a (k−1)-ineffable below it, hence a regular k-SRP witness by Theorems 2.2 and 2.6. Arity two also supplies arity one. Cited: [Baumgartner via Friedman · 2.1–3, 2.6](https://arxiv.org/pdf/math/9811187#page=15), [Friedman · Definitions 1.6 and 1.7](https://u.osu.edu/friedman.8/files/2014/01/FIiniteSeqInc062214a-v9w7q4.pdf#page=2) (for the definition of the scheme).
 
 **What gives this** (direct steps in the list):
 
@@ -47,4 +49,8 @@ A bound here means one direction only. An upper bound is a sufficient hypothesis
 - **[Exact and Cover](../principles/ec.md)**, upper bound: Σ₁ soundness of T suffices. Status: checked by a second reader over ZFC, assuming published theorems ([report](../reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md)); draft over Peano arithmetic. Whether the principles imply that soundness is **open**.
 - Two further reductions to Friedman's theorem: [greedy dictionaries](../results/other/subtle-cardinals/greedy-dictionaries.md) and [greedy replies](../results/other/subtle-cardinals/greedy-replies.md) (drafts).
 
-From the literature, not from this project, the atlas places here: Few regressive values (published; lower end); Two orders for the drops (published; lower end); Greedy trees · common ancestors (claim; lower end); Williamson’s selection rule (claim; lower end).
+From the literature, not from this project, the atlas places here: Few regressive values (published; lower end); Two orders for the drops (published; lower end); Greedy trees · common ancestors (claim; lower end); Williamson’s selection rule (claim; lower end). (unverified)
+
+## Corrections by the second reader
+
+1. The second Friedman citation pointed to Propositions 3.2 to 3.5, which are about finite graphs and do not bear on this step. Definitions 1.6 and 1.7 of the same text define the stationary Ramsey scheme. Source: [the text](https://u.osu.edu/friedman.8/files/2014/01/FIiniteSeqInc062214a-v9w7q4.pdf#page=2). The step itself was confirmed in [Friedman 1998, Theorems 2.2 and 2.6](https://arxiv.org/pdf/math/9811187#page=15).

@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the 31 pages in this folder. Not peer reviewed.
 
+Checked against the pages by a second reader, Claude (claude-opus-5-6), 2027-01-01: 0 corrections.
+
 Each page here states one principle about finite objects, tells where it came from, and lists what is known about its strength. What "finitary principle" and "strength" mean is explained in [definitions/finitary-principle.md](../definitions/finitary-principle.md).
 
 There are 31 pages: 29 on principles of this project, and 2 on questions from the literature. One project page, JI, is about a countably infinite object and is there for comparison.

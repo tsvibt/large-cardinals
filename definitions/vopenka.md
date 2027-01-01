@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 0 corrections.
+
 In the atlas: Vopěnka, Two Vopěnkas, n Vopěnkas · n ≥ 3, Class-many Vopěnkas. Back to [the index](README.md).
 
 ## Definition

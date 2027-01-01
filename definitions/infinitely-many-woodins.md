@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 1 correction. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: Infinitely many Woodins, Every finite Woodin count, n Woodins · fixed n ≥ 2, Woodin limit of Woodins, ω Woodins + measurable. Back to [the index](README.md).
 
 ## Definition
@@ -58,8 +60,8 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 ## Published sources
 
-- Thomas Jech, [*Supercompact Cardinals and the Real Line, §34*](https://fa.ewi.tudelft.nl/~hart/onderwijs/set_theory/Jech/34-supercompact_cardinals_and_the_real_line.pdf#page=2), year not given in the atlas data. Added detail: chapter of Set Theory, third millennium edition, 2003 (standard; not from the project's sources).
-- John Steel, *The derived model theorem* (as formalized in [lean4-steel2009](https://github.com/vltanh/lean4-steel2009); the source gives no year, the repository name suggests 2009).
+- Thomas Jech, [*Supercompact Cardinals and the Real Line, §34*](https://fa.ewi.tudelft.nl/~hart/onderwijs/set_theory/Jech/34-supercompact_cardinals_and_the_real_line.pdf#page=2), chapter of *Set Theory*, third millennium edition, 2003 (standard; not from the project's sources).
+- John Steel, *The derived model theorem* in *Logic Colloquium 2006*, 2009, 280–327 (as formalized in [lean4-steel2009](https://github.com/vltanh/lean4-steel2009)).
 
 Project notes cited by the atlas for this entry: [Lean · upper](../lean/replay-windows/steel/README.md), [RW statement](../results/rw/replay-windows/README.md).
 
@@ -69,3 +71,7 @@ A bound here means one direction only. An upper bound is a sufficient hypothesis
 
 - **[Replay Windows](../principles/rw.md)** (RW). Upper bound. **Lean-checked**, as the source reports: `RW_of_infinitely_many_Woodins` in [ReplaySteel.lean](../lean/replay-windows/steel/ReplaySteel.lean) proves RW for the ordinary natural numbers if Mathlib's universe of sets has infinitely many Woodin cardinals. `diagonal` in [Boards.lean](../lean/replay-windows/steel/ReplaySteel/Boards.lean) proves a version inside any model of ZFC with such a sequence. That one arithmetic sentence is *derivable* in ZFC + this axiom is a paper claim, checked by a second reader, assuming the published Martin–Steel theorem ([report](../reviews/2026-12-31-claude-rw-upper-woodin-summary.md)). [steel/README.md](../lean/replay-windows/steel/README.md) says what is still missing in Lean.
 - **[Finite pile](../principles/fp.md)**, **[Conflicting Trees](../principles/et.md)** (also called Extremal Trees) and **[Three Questions](../principles/3q.md)**. The same upper bound, through equivalences with RW. The equivalences are checked by a second reader ([report](../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md)). The bound for these three forms is a draft: [finite pile](../results/rw/finite-pile/README.md), [conflicting trees](../results/rw/conflicting-trees/README.md), [three questions](../results/rw/three-questions/README.md). The Lean results do not cover these changes of rules.
+
+## Corrections by the second reader
+
+1. The book, year and pages of Steel's paper were missing. Source: the [publisher's page](https://resolve.cambridge.org/core/books/abs/logic-colloquium-2006/derived-model-theorem/63B1721D044F0A17B68A441E462A32E1) and a bibliography entry, as found by a web search.

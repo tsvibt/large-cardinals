@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry CD and the note `literature/finitary-search.md`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2026-12-31: 0 corrections.
+
 **In one sentence.** In one of Taranovsky's systems of names for ordinals, how long can a list of names keep going down if the length of each name is limited by its place in the list?
 
 Everything below is a **draft** by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen. Only an upper bound is known.

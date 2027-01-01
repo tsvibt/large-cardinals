@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the imported write-ups linked below. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2027-01-01: 2 corrections.
+
 Letters of a block are to be moved past its end, one requested letter at a time, while a greedily chosen set of words stays the same. Two different continuations of a move may disagree.
 
 The write-ups call this principle P. That is not the P of [Bare Triples](p.md). A shorter form of it is called **Moving words** (W). The code **PS**, used for this principle in the lists of this repository, was assigned by Claude. It does not occur in the sources.
@@ -50,7 +52,7 @@ The source also gives [an example with 28 letters](../results/woodin/partial-swa
 - **Letterwise.** Apply the map to every letter of the word.
 - **$\Pi^0_1$.** A statement of the form "every number passes a finite check". **$\Pi^0_2$**: "for every number there is a number that passes a finite check".
 - **Con(T)** says that the theory $T$ proves no contradiction. **PA** is Peano arithmetic, **ZFC** the usual set theory.
-- **[Virtually Woodin cardinal](../definitions/virtually-woodin.md).** An inaccessible cardinal $\delta$ below which, for every predicate, there are unboundedly many cardinals that are extendible for that predicate by maps that need only exist in a forcing extension.
+- **[Virtually Woodin cardinal](../definitions/virtually-woodin.md).** An inaccessible cardinal $\delta$ below which, for every predicate, there are unboundedly many cardinals $\kappa$ that are virtually extendible for that predicate. This means: for every regular $\theta$ with $\kappa<\theta<\delta$, some forcing extension has an elementary map from $H_\theta$ to some $H_\mu$ that respects the predicate, first moves $\kappa$, and sends $\kappa$ above $\theta$. The same $\kappa$ serves every $\theta$. Here $H_\theta$ is the set of sets of hereditary size less than $\theta$.
 - **$T_m$** is ZFC with at least $m$ virtually Woodin cardinals, $T_0$ is ZFC. **$T_{\rm fin}$** has all these axioms, one for each standard number $m$.
 - **[Vopěnka cardinal](../definitions/vopenka.md).** Here an inaccessible cardinal. **$V_m$** and **$V_{\rm fin}$** are defined like $T_m$ and $T_{\rm fin}$, with Vopěnka cardinals.
 - **[$0^\sharp$](../definitions/zero-sharp.md).** A set of natural numbers that codes the truths about the constructible universe $L$. Its existence is much weaker than a measurable cardinal.
@@ -76,6 +78,8 @@ The source also gives [an example with 28 letters](../results/woodin/partial-swa
 >
 > 1. **Move.** In a kept word replace every occurrence of a letter from $[u,v]$ using a pair of $R_b$. Leave other letters fixed, allowing them only if below $u$ or available by day $i$. Every such result must be a legal word and kept. Choices at different occurrences are independent.
 > 2. **Extend.** Given $b\in J$ and $x\in[u,v]$, by tomorrow there must be available $c\in J$ and $y$ with $R_c\supseteq R_b$ and $(x,y)\in R_c$.
+>
+> The chain, dates and $E$ are chosen once for all patterns. In this version $K$ and the intervals $J$ may depend on the pattern. The extension deadline starts when both $b,x$ are available. If a required replacement does not exist, that word produces no result for that row. Only days 1 through $n$ supply records. Denote the assertion by $W$.
 
 - **Checked by a second reader** (Claude, claude-opus-5-6), assuming published results of Dimopoulos, Gitman and Nielsen, **over ZFC** ([summary of two reports](../reviews/2026-12-31-claude-moving-words-virtually-woodin-summary.md)): Moving words is equivalent to Partial Swaps, because both are argued to be equivalent to $\operatorname{Con}(T_{\rm fin})$ ([proposed calibration](../results/woodin/partial-swaps/words.md#proposed-calibration)). No direct finite reduction between the two is given.
 - **Draft, by finite arguments designed for PA:** five versions of Moving words are equivalent to each other. They include one with a single pattern at a time and one with a single fixed graph ([One pattern suffices](../results/woodin/partial-swaps/finite.md)).
@@ -122,3 +126,8 @@ Dropping a rule can remove the strength. Without the extension rule, or without 
 
 - **2026-12-31, the bounds by virtually Woodin cardinals and by 0♯.** Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proofs: [report a](../reviews/2026-12-31-claude-ps-virtually-woodin-a.md) and [report b](../reviews/2026-12-31-claude-ps-virtually-woodin-b.md) both say "holds as written". The [summary](../reviews/2026-12-31-claude-ps-virtually-woodin-summary.md) agrees. No error and no gap stands. Four bounds in the table go from draft to **checked by a second reader**. The conditions: they assume published results of Dimopoulos, Gitman and Nielsen, and the bound by 0♯ also assumes Silver's theorem. Both readers went through the step that the source calls least verified and found no fault. The coding by one graph is described there and not written out. Moving words, the version with few destinations and the stronger form were not read and stay drafts.
 - **2026-12-31, Moving words and virtually Woodin cardinals.** Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proof: [report a](../reviews/2026-12-31-claude-moving-words-virtually-woodin-a.md) and [report b](../reviews/2026-12-31-claude-moving-words-virtually-woodin-b.md) both say "holds as written". The [summary](../reviews/2026-12-31-claude-moving-words-virtually-woodin-summary.md) agrees. No error and no gap stands. The equivalence of Moving words with Con(T_fin), and so with P, goes from draft to **checked by a second reader**, assuming published results of Dimopoulos, Gitman and Nielsen. In the quotation above, "with no deadline after day n" means that words and requests which first become available on day n carry no requirement. The five versions of Moving words and the version with few destinations stay drafts.
+
+## Corrections by the second reader
+
+- An equivalent description: the quotation of Moving words stopped before its last paragraph. That paragraph says which choices are made once for all patterns and which may depend on the pattern. It also says when the deadline starts and what happens when a replacement does not exist. Added word for word.
+- Words used, virtually Woodin: the page left out that the map must send $\kappa$ above $\theta$, and that one $\kappa$ serves every $\theta$. The [review summary](../reviews/2026-12-31-claude-ps-virtually-woodin-summary.md), point 3, asks for this.

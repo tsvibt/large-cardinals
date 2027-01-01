@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 1 correction.
+
 In the atlas: Weakly compact, Class-many weakly compacts. Back to [the index](README.md).
 
 ## Definition
@@ -38,10 +40,14 @@ From the atlas's list of implications. “Proper class” means: above every ord
 ## Published sources
 
 - Joan Bagaria, [*Set Theory (Stanford Encyclopedia of Philosophy), §10*](https://plato.stanford.edu/entries/set-theory/), year not given in the atlas data.
-- Author not given in the atlas data, [*Weak compactness and Mahlo reflection*](https://arxiv.org/pdf/1111.0462), 2011 (year of the arXiv number).
+- Toshiyasu Arai, [*Proof theory of weak compactness*](https://arxiv.org/pdf/1111.0462), 2011 (year of the arXiv number). The atlas calls it “Weak compactness and Mahlo reflection”.
 
 ## Principles and results in this repository
 
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
 - Two finite experiments started here and do not reach the strength of a weakly compact cardinal. [Prefix agreement](../results/weakly-compact/prefix-agreement/notes/2026-12-30-weakcompact.md): Peano arithmetic proves the finite version (draft). [Pair tests](../results/weakly-compact/pair-tests/notes/2026-12-30-pair-tests.md): one proposed source of extra strength is ruled out (draft).
+
+## Corrections by the second reader
+
+- The reference had no author and a label in place of its title. Source: the first page of the paper. Its introduction does state the Mahlo facts cited here.

@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 1 correction. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: Supercompact, Class-many supercompacts. Back to [the index](README.md).
 
 ## Definition
@@ -48,7 +50,7 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 - Joan Bagaria, [*Set Theory (Stanford Encyclopedia of Philosophy), §10*](https://plato.stanford.edu/entries/set-theory/), year not given in the atlas data.
 - Thomas Jech, [*Supercompact Cardinals and the Real Line, §34*](https://fa.ewi.tudelft.nl/~hart/onderwijs/set_theory/Jech/34-supercompact_cardinals_and_the_real_line.pdf#page=2), year not given in the atlas data. Added detail: chapter of Set Theory, third millennium edition, 2003 (standard; not from the project's sources).
-- Asaf Karagila, [*Higher compactness (same lecture notes as Large cardinals)*](https://karagila.org/files/LC-2025.pdf#page=33), 2025.
+- Asaf Karagila, [*Lecture Notes: Large Cardinals*, Chapter 6, “Higher compactness”](https://karagila.org/files/LC-2025.pdf#page=33), 2025 (year in the file name; the copy read is dated April 13, 2026).
 
 ## Principles and results in this repository
 
@@ -59,3 +61,7 @@ A bound here means one direction only. An upper bound is a sufficient hypothesis
 - **[Exact and Cover](../principles/ec.md)** and **Team Prices** were first proved from a supercompact cardinal. The bounds are now much lower: see [finite subtlety](finite-subtlety-scheme.md) and [finite degrees of compactness](finite-degree-compactness.md).
 - **[Blocks of copying jumps](../principles/bj.md)**: whether one supercompact cardinal suffices is **open**. See [Vopěnka](vopenka.md).
 - Exact statements about infinite objects, with no finite principle of this strength: [finite operations](../results/supercompact/finite-operations/README.md).
+
+## Corrections by the second reader
+
+1. The title given for Karagila's text was the title of its Chapter 6. Source: the [first page and page 33 of the notes](https://karagila.org/files/LC-2025.pdf#page=33).

@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entries LT, LD, LF, ND and L2, the literature reviews in `literature/` and the early guide `results/program/early-guides/cardinals-summary.md`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2027-01-01: 1 correction.
+
 **In one sentence.** For each $n$ there is one multiplication table on $1,\ldots,2^n$ that obeys a simple law. Does the time its first row takes to repeat grow without bound as $n$ grows?
 
 **This is not a principle of this project.** It comes from the literature. It has a page because it is the project's benchmark, and because [delayed deletion](dd.md), [filtering](laver-filtering.md), [square-root descent](root-descent.md) and the [period inequality](l2.md) are measured against it.
@@ -50,7 +52,7 @@ These results belong to other authors. The status words describe what this proje
 
 **Lean.** Hu has published a [Lean development](https://github.com/Rogerhu12/laver-reflection). Project notes cite it and adapt ideas from it, for example [these notes on F](../lean/cardinals/SIGN-BOUNDS.md). The project's sources record no build or audit of it, and this repository contains no Lean theorem about LT. So LT is not marked Lean-checked here.
 
-**A common slip.** The preprint ties LT to *reflection* for $T_H$. Mere consistency of $T_H$ is weaker in this comparison. And $T_H$ itself does not simply imply LT: if it proved LT, then by Hu's theorem it would prove its own consistency, which is impossible if it is consistent.
+**A common slip.** The preprint ties LT to *reflection* for $T_H$. Mere consistency of $T_H$ is weaker in this comparison. And $T_H$ itself does not simply imply LT: if it proved LT, then by Hu's theorem it would prove its own consistency, which is impossible if it is consistent. The single axiom "for every $n$ there is an $n$-huge cardinal", added to ZFC, is stronger than the scheme, and it does prove LT ([Root descent, §1](../results/laver/root-descent/large-cardinals-and-root-descent.md), draft, citing Hu, §17).
 
 ## Variants
 
@@ -68,3 +70,7 @@ These results belong to other authors. The status words describe what this proje
 
 - **ND, as printed.** Aguilera and Iannella's Conjecture 1 asks for a proof in PA that the first-row period tends to infinity over all sizes. Their Conjecture 2 includes that each value from 2 up occurs infinitely often. A project note observes that the two cannot both hold of the actual periods ([Literature search](../literature/finitary-search.md), draft). LT on powers of two is not affected.
 - No refutation or retraction of LT or of Hu's theorem is recorded in the sources.
+
+## Corrections by the second reader
+
+- Status and bounds: the page said that the scheme $T_H$ does not simply imply LT. It did not say that the single axiom for all $n$ does. This upper bound is in the source on root descent. Added.

@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 1 correction. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: n-ineffable, n-almost ineffable, n-subtle. Back to [the index](README.md).
 
 ## Definition
@@ -12,7 +14,7 @@ Fix a positive integer n and a regular uncountable cardinal κ. Assign to each i
 - κ is **n-almost ineffable** if every such assignment has a homogeneous set of size κ.
 - κ is **n-subtle** if, for every such assignment and every closed unbounded C ⊆ κ, there is a homogeneous set of n+1 points of C.
 
-For n = 1 these are [ineffable, almost ineffable](ineffable.md) and [subtle](subtle.md) cardinals.
+The atlas entries are for a fixed n ≥ 2. For n = 1 these are [ineffable, almost ineffable](ineffable.md) and [subtle](subtle.md) cardinals.
 
 ## In terms of embeddings or reflection
 
@@ -41,7 +43,7 @@ From the atlas's list of implications. “Proper class” means: above every ord
 **From n-subtle:**
 
 - **the same cardinal** is also [Subtle](subtle.md). One-place specialization. Cited: [Friedman · Subtle cardinals and linear orderings](https://www.sciencedirect.com/science/article/pii/S0168007200000191), [Lücke · Structural reflection and shrewd cardinals](https://arxiv.org/pdf/2101.04552#page=3).
-- **unboundedly many below it**, hence a proper class inside its rank: [Ineffable](ineffable.md). Lower to 2-subtle at the same cardinal, then apply the limit clause of Theorem 2.2 for k = 1. Cited: [Baumgartner via Friedman · 2.1–3, 2.6](https://arxiv.org/pdf/math/9811187#page=15).
+- **unboundedly many below it**, hence a proper class inside its rank, for n ≥ 2 only: [Ineffable](ineffable.md). Lower to 2-subtle at the same cardinal, then apply the limit clause of Theorem 2.2 for k = 1. Cited: [Baumgartner via Friedman · 2.1–3, 2.6](https://arxiv.org/pdf/math/9811187#page=15).
 
 **What gives one of these** (direct steps in the list):
 
@@ -64,3 +66,7 @@ A bound here means one direction only. An upper bound is a sufficient hypothesis
 - **[Crossed matchings](../principles/xm.md)**: (2k+1)-ineffability for 2k+1 marks (checked by a second reader, assuming published theorems, [report](../reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md); source: [How strong are Exact and Cover?, section 7](../results/supercompact/exact-and-cover/Strength.md#crossed-matchings)).
 - **Team Prices** with weaker rules on the marks: finite levels of ineffability suffice (draft, [shared models](../results/supercompact/exact-and-cover/shared-models.md)).
 - An early lower bound for **[Full-Domain Triples](../principles/f.md)**: Σ₁ reflection for ZFC with a proper class of cardinals that are m-subtle for every m (draft, [all finite subtleties](../results/f/full-domain-triples/drafts/F-all-finite-subtleties.md)). Later drafts claim more.
+
+## Corrections by the second reader
+
+1. The page allows n = 1, but “n-subtle gives ineffable cardinals below” holds for n ≥ 2 only. For n = 1 it fails: an ineffable cardinal is subtle, so the least subtle cardinal has no ineffable cardinal below it. Source: [Friedman 1998, Theorem 2.2](https://arxiv.org/pdf/math/9811187#page=15), and the atlas entry in [`hierarchy.js`](../site/data/hierarchy.js), which asks for n ≥ 2.

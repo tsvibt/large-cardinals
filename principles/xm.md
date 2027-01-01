@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry XM and the notes `crossed-matchings.md` and `Strength.md` under `results/supercompact/exact-and-cover/`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2027-01-01: 0 corrections.
+
 The mathematics was written by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen.
 
 In short: a finite board of words is scored in two passes. Then the board is copied, and the copying map itself joins the board as one more competitor in the scoring. The old scores must still come out right.

@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the imported write-ups linked below. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2026-12-31: 0 corrections.
+
 Take a finite family of sets that obeys one identity. In each round, delete every index that lacks certain witnesses among the indices still present. Can an index survive arbitrarily many rounds?
 
 **Not the same principle.** [Delayed deletion](dd.md) (DD) is a different principle, about strings of bits. [Square-root descent](root-descent.md) (D₂) is different too.

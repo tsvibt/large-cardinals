@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 1 correction. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: PA. Back to [the index](README.md).
 
 ## Definition
@@ -32,8 +34,8 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 The atlas cites no published source for the definition itself, only project notes. Published sources cited for the relations above:
 
-- David Fernández-Duque et al., [*Worm battles, 7–9*](https://arxiv.org/pdf/2112.07473#page=10), 2021 (year of the arXiv number).
-- Lorenzo Carlucci, Patrick Dehornoy and Andreas Weiermann, [*§3*](https://arxiv.org/pdf/0711.3785#page=12), 2007 (year of the arXiv number).
+- David Fernández-Duque, Joost J. Joosten, Fedor Pakhomov, Konstantinos Papafilippou and Andreas Weiermann, [*Arithmetical and Hyperarithmetical Worm Battles*](https://arxiv.org/pdf/2112.07473#page=10), on arXiv since 2021.
+- Lorenzo Carlucci, Patrick Dehornoy and Andreas Weiermann, [*Unprovability results involving braids*, §3](https://arxiv.org/pdf/0711.3785#page=12), on arXiv since 2007; published version [doi:10.1112/plms/pdq016](https://doi.org/10.1112/plms/pdq016).
 
 Project notes cited by the atlas for this entry: [Research guide](../results/program/early-guides/cardinals-summary.md), [Lean · lower](../lean/replay-windows/ONE-WOODIN.md).
 
@@ -45,4 +47,8 @@ A bound here means one direction only. An upper bound is a sufficient hypothesis
 - **Prefix agreement**. PA proves the finite statement (draft). See [weakly compact](weakly-compact.md).
 - The step from **[Marked Quadruples](../principles/q.md)** to **[Full-Domain Triples](../principles/f.md)** needs only IΣ₁: `q_implies_f_isigma1`, **Lean-checked** as the source reports ([Statements.lean](../lean/cardinals/Cardinals/Triples/Statements.lean)).
 
-From the literature, not from this project, the atlas places here: Three powers only (announced; upper and lower end); Paris–Harrington (published; upper and lower end); Regressive Ramsey (published; upper and lower end); Adjacent Ramsey (published; lower end); Goodstein termination (published; upper and lower end); Kirby–Paris hydra (published; upper and lower end); Every worm dies (published; upper and lower end).
+From the literature, not from this project, the atlas places here: Three powers only (announced; upper and lower end) (unverified); Paris–Harrington (published; upper and lower end); Regressive Ramsey (published; upper and lower end); Adjacent Ramsey (published; lower end) (unverified); Goodstein termination (published; upper and lower end); Kirby–Paris hydra (published; upper and lower end); Every worm dies (published; upper and lower end).
+
+## Corrections by the second reader
+
+1. Both papers were listed without their titles, and one without its authors. Sources: the arXiv records [2112.07473](https://arxiv.org/abs/2112.07473) and [0711.3785](https://arxiv.org/abs/0711.3785).

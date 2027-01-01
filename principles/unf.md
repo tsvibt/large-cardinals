@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry and the imported write-ups linked below. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2027-01-01: 6 corrections.
+
 The full name is "copying jumps with unique normal forms". A jump moves points up a finite chain. Undoing jumps should lead from each point to the same final point, whatever path is taken.
 
 ## The finite statement
@@ -82,20 +84,24 @@ The source notion is the Vopěnka cardinal. Below such a cardinal there are many
 
 ## Status and bounds
 
-The import header of the main note gives the principle the status **open**. Nothing about it is checked in Lean, and the sources record no independent review.
+The import header of the main note gives the principle the status **open**. Nothing about it is checked in Lean. The notes as imported record no independent review. Three claims have since been read here by second readers, as the table says.
 
 | bound | kind | status | where |
 |---|---|---|---|
 | One Vopěnka cardinal suffices | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming a published theorem of Hamkins: [summary of two reports](../reviews/2026-12-31-claude-unf-upper-vopenka-summary.md) | [Normal forms, section 4](../results/unf/copying-jumps/Normal-forms.md#4-upper-bound-from-a-vopěnka-cardinal) |
 | PA with UNF proves uniform $\Pi^0_2$ reflection for ZFC with a proper class of strong cardinals and a proper class of Woodin cardinals, and for ZFC with infinitely many Woodin cardinals | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming a published theorem of Jensen, Schimmerling, Schindler and Steel: [summary of two reports](../reviews/2026-12-31-claude-unf-lower-strong-woodin-summary.md) | [two successive collapses](../results/unf/copying-jumps/UNF-squares.md#1-proposed-result) |
+| The same for two theories that contain the scheme "the ordinals are essentially subtle": ZF with at least $k$ weakly supercompact cardinals for each standard $k$, and ZFC with at least $k$ measurable cardinals for each standard $k$ | paper proof | checked by a second reader (Claude, claude-opus-5-6): [summary of two reports](../reviews/2026-12-31-claude-unf-lower-small-embeddings-summary.md) | [small embeddings](../results/unf/copying-jumps/UNF-embeddings.md) |
+| The same for the first of these two theories together with the graph form of the weak Vopěnka principle for definable classes | paper proof | draft | [unbounded images](../results/unf/copying-jumps/UNF-higher.md#1-statements) |
 | The same for ZFC with one Woodin cardinal | paper proof by core models | draft | [core model argument](../results/unf/copying-jumps/UNF-core.md) |
 | The same for a proper class of cardinals $\kappa$ of Mitchell order $(2^\kappa)^+$ | paper proof | draft | [extender argument](../results/unf/copying-jumps/UNF-extenders.md) |
 | The same for ZFC with the scheme "the ordinals are essentially subtle" | paper proof | draft | [from copying jumps to set theory](../results/unf/copying-jumps/UNF-sets.md) |
 | The same for PA | paper proof | draft | [first lower bound](../results/unf/copying-jumps/UNF-reflection.md) |
-| A lower bound at a supercompact cardinal | conjectured, needs a covering hypothesis | open | [supercompact reduction](../results/unf/copying-jumps/UNF-supercompact.md) |
-| A lower bound that matches the Vopěnka cardinal | conjectured | open | [Normal forms, section 5](../results/unf/copying-jumps/Normal-forms.md#5-strength-audit) |
+| A lower bound at a supercompact cardinal | not claimed. A paper reduction gets it from a covering hypothesis that is not derived from UNF | the bound: open. The reduction: draft | [supercompact reduction](../results/unf/copying-jumps/UNF-supercompact.md) |
+| A lower bound that matches the Vopěnka cardinal | not claimed | open | [Normal forms, section 5](../results/unf/copying-jumps/Normal-forms.md#5-strength-audit) |
 
-"A proper class" means that such cardinals occur above every ordinal. The bounds above "essentially subtle" rest on one earlier step, the [small embeddings](../results/unf/copying-jumps/UNF-embeddings.md) read off from UNF. A mistake there would affect them all. That step itself is checked by a second reader (Claude, claude-opus-5-6; [summary of two reports](../reviews/2026-12-31-claude-unf-lower-small-embeddings-summary.md)). Of the bounds built on it, only the one for strong and Woodin cardinals is checked by a second reader. The others stay drafts. The two-collapse argument does not use the core model argument.
+PA also proves that UNF implies [RW](rw.md), and RW does not give UNF back over PA if PA with RW is consistent (paper proof, draft: [two successive collapses, section 7](../results/unf/copying-jumps/UNF-squares.md#7-transfer-and-scope)). This uses the bound for infinitely many Woodin cardinals and the upper bound for RW.
+
+"A proper class" means that such cardinals occur above every ordinal. "Weakly supercompact" is a property of small elementary embeddings between rank segments. With the Axiom of Choice it characterizes supercompact cardinals. The bounds above "essentially subtle" rest on one earlier step, the [small embeddings](../results/unf/copying-jumps/UNF-embeddings.md) read off from UNF. A mistake there would affect them all. That step itself is checked by a second reader (Claude, claude-opus-5-6; [summary of two reports](../reviews/2026-12-31-claude-unf-lower-small-embeddings-summary.md)). Of the bounds built on it, only the one for strong and Woodin cardinals is checked by a second reader. The others stay drafts. The two-collapse argument does not use the core model argument.
 
 ## Variants
 
@@ -113,3 +119,12 @@ The import header of the main note gives the principle the status **open**. Noth
 - **Only conditional or either-or results at supercompactness.** See [supercompact](../results/unf/copying-jumps/UNF-supercompact.md), [definably Jónsson](../results/unf/copying-jumps/UNF-definable-jonsson.md), [stationary](../results/unf/copying-jumps/UNF-stationary.md), [sequence atoms](../results/unf/copying-jumps/UNF-sequence-atoms.md) and [eventual equality](../results/unf/copying-jumps/UNF-eventual-equality.md).
 - **Smallest example.** With four roots, the last root is at least 13, and the source gives an example that reaches 13. For tables on a linear order the [variants note](../results/unf/table-variants/README.md) gives 18.
 - No refutation or retraction of UNF is recorded in the sources.
+
+## Corrections by the second reader
+
+- Status and bounds, opening: it said that no independent review is recorded. Three claims in the table have been read here.
+- Table: the bounds stated in the note on small embeddings were missing. They are checked by a second reader.
+- Table: the bound with the weak Vopěnka principle was missing.
+- Table, supercompact row: the page called the bound conjectured. The source gives only a conditional reduction.
+- Table, last row: the page called a matching bound conjectured. The source says that the gap is open.
+- Status and bounds: the comparison with RW was missing.

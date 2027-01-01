@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry PV and the notes `team-prices.md`, `Weaker-bounds.md` and `Strength.md` under `results/supercompact/exact-and-cover/`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2027-01-01: 1 correction.
+
 The mathematics was written by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen.
 
 In short: players on a finite board are offered tokens at various prices. Each face of the board must settle on a price. Every cheaper price must be justified by a small team that cannot be served. At the chosen price any two players must be able to get their tokens together. In the **private** version players can receive only their own tokens. The [shared version](sh.md) has its own page.
@@ -60,7 +62,8 @@ Kind of origin: **a large cardinal, by way of an infinite characterization.**
 
 - [SH: Shared](sh.md) lets players receive tokens of others. Shared implies Private.
 - **Hidden successes.** If later offers cannot read which tokens were chosen earlier, both versions fall between the same bounds as [Exact and Cover](ec.md) ([Strength, §7](../results/supercompact/exact-and-cover/Strength.md#team-prices), draft).
-- **Prices only.** If private offers see only earlier prices, one measurable cardinal suffices ([control](../results/supercompact/exact-and-cover/team-prices.md#new-control-when-later-offers-see-only-prices), draft). Without reading earlier successes, the case of hidden successes above gives a better bound.
+- **Prices only.** If private offers see only earlier prices, one measurable cardinal suffices ([control](../results/supercompact/exact-and-cover/team-prices.md#new-control-when-later-offers-see-only-prices), draft). The case of hidden successes above gives a better bound for this version.
+- **Hidden failures.** The proof with one measurable cardinal still works if private offers may also read earlier successes, as long as they cannot read which teams failed (same section, draft).
 
 ## Known problems, refutations, retractions
 
@@ -71,3 +74,7 @@ Kind of origin: **a large cardinal, by way of an infinite characterization.**
 ## Review notes
 
 - **2026-12-31, the upper bound from finite degrees of compactness.** Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proof: [report a](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-a.md) and [report b](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-b.md) both say "holds as written". The [summary](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md) agrees. No error and no gap stands. Checked by a second reader: the upper bound R(T_p), and the step from PV to Friedman's Lemma 5.3. The bound Con(T) stays draft, because nobody here checked Friedman's argument after that lemma.
+
+## Corrections by the second reader
+
+- Variants: the version with visible successes and hidden failures was missing. The source states it at the end of the section on the control, and [Strength, §8](../results/supercompact/exact-and-cover/Strength.md#8-assessment) uses it. The sentence that compared the two controls is now clearer.

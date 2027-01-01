@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry GW, the note `results/unf/copying-jumps/Vopenka-greedy-words.md` and the write-ups under `results/vopenka/`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2026-12-31: 0 corrections.
+
 The mathematics was written by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen.
 
 In short: a greedy scan goes through a dictionary of words and keeps each word that matches no earlier kept word. Some rows of a multiplication table must move whole intervals of letters without changing which words are kept. GW_m is the version with m intervals. The atlas shows m = 2.

@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry and the imported write-ups linked below. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2026-12-31: 1 correction.
+
 A version of [Replay Windows](rw.md) with one pile of tuples and one four-coloring. The scale that decides the winner is chosen only after play.
 
 ## The finite statement
@@ -51,7 +53,7 @@ No Lean theorem covers this version.
 |---|---|---|---|
 | Equivalent to RW over PA | paper proof | checked by a second reader (Claude, claude-opus-5-6): [summary of two reports](../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md) | [finite pile](../results/rw/finite-pile/README.md#equivalence-over-pa) |
 | ZFC with infinitely many Woodin cardinals proves it | paper proof, through RW | draft | [RW overview](../results/rw/replay-windows/README.md#claims-to-check) |
-| PA with this statement proves Con(ZFC with one Woodin cardinal) | paper proof, through RW and a theorem of Koellner and Woodin | draft | [RW overview](../results/rw/replay-windows/README.md#claims-to-check), [the conditional Lean result for RW itself](../lean/replay-windows/ONE-WOODIN.md) |
+| PA with this statement proves Con(ZFC with one Woodin cardinal) | paper proof, through RW and a theorem of Koellner and Woodin | draft. [The review of this bound for RW](rw.md#review-notes) names a gap | [RW overview](../results/rw/replay-windows/README.md#claims-to-check), [the conditional Lean result for RW itself](../lean/replay-windows/ONE-WOODIN.md) |
 
 The source says that it uses no new large cardinal assumption and gives no new calibration.
 
@@ -71,3 +73,7 @@ The [scale-last note](../results/rw/choose-scale-last/README.md#where-simplifica
 - If every full tuple that enters the pile is scored at once, the statement is **refuted** (argument on paper, draft).
 
 No refutation or retraction of the finite pile itself is recorded in the sources.
+
+## Corrections by the second reader
+
+- Table, lower bound: the gap found in the bound for RW was not mentioned.

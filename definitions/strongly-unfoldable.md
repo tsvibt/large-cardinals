@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 3 corrections. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: Strongly unfoldable, Unfoldable. Back to [the index](README.md).
 
 ## Definition
@@ -14,7 +16,7 @@ Without the demand V_θ ⊆ N, κ is called **unfoldable**.
 
 ## In terms of embeddings or reflection
 
-**As reflection (shrewdness).** If a formula Φ(A, κ) holds in V_{κ+α} for some A ⊆ V_κ, then there are β and γ below κ such that Φ(A ∩ V_β, β) holds in V_{β+γ}. The atlas cites Lücke for the equivalence.
+**As reflection (shrewdness).** For every formula Φ, every ordinal α and every A ⊆ V_κ: if Φ(A, κ) holds in V_{κ+α}, then there are β and γ below κ such that Φ(A ∩ V_β, β) holds in V_{β+γ}. The equivalence is [Lücke, Theorem 1.3](https://arxiv.org/pdf/2107.12722#page=2).
 
 ## Relations to neighbours
 
@@ -35,9 +37,9 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 ## Published sources
 
-- Author not given in the atlas data, [*Unfoldability, model embeddings*](https://arxiv.org/pdf/1506.03364#page=20), 2015 (year of the arXiv number).
-- Philipp Lücke, [*Structural reflection and shrewd cardinals*](https://arxiv.org/pdf/2101.04552#page=3), 2021 (year of the arXiv number).
-- Philipp Lücke, [*Strong unfoldability and shrewdness*](https://arxiv.org/abs/2107.12722), 2021 (year of the arXiv number).
+- Philipp Lücke, Luca Motto Ros and Philipp Schlicht, [*The Hurewicz dichotomy for generalized Baire spaces*](https://arxiv.org/pdf/1506.03364#page=20), Israel Journal of Mathematics 216 (2016), 973–1022. The links above call it “Unfoldability · Model embeddings”. The cited page defines strongly unfoldable cardinals, not unfoldable ones.
+- Philipp Lücke, [*Structural reflection, shrewd cardinals and the size of the continuum*](https://arxiv.org/pdf/2101.04552#page=3), 2021 (year of the arXiv number).
+- Philipp Lücke, [*Strong unfoldability, shrewdness and combinatorial consequences*](https://arxiv.org/abs/2107.12722), 2021 (year of the arXiv number).
 
 ## Principles and results in this repository
 
@@ -45,3 +47,9 @@ A bound here means one direction only. An upper bound is a sufficient hypothesis
 
 - **Selectors**. The rule with one selector is proposed as a characterization of strongly unfoldable cardinals, with a finite version aimed at Σ₁ reflection (draft, [One selector, two selectors, and a color](../results/strong/extender-selectors/extender-selectors.md)).
 - **[Unique Normal Forms](../principles/unf.md)**: through “Ord is essentially subtle”. See [subtle](subtle.md).
+
+## Corrections by the second reader
+
+1. In the reflection form it was not said that α is an arbitrary ordinal and A an arbitrary subset. Source: [Lücke, Definition 1.4](https://arxiv.org/pdf/2101.04552#page=3).
+2. The paper arXiv 1506.03364 had no author and a wrong title. Source: the [arXiv record](https://arxiv.org/abs/1506.03364).
+3. The titles of both papers by Lücke were cut short. Sources: the arXiv records [2101.04552](https://arxiv.org/abs/2101.04552) and [2107.12722](https://arxiv.org/abs/2107.12722).

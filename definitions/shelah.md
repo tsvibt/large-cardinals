@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 1 correction. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: Shelah, Class-many Shelah cardinals. Back to [the index](README.md).
 
 ## Definition
@@ -29,7 +31,7 @@ From the atlas's list of implications. “Proper class” means: above every ord
 ## Published sources
 
 - Wikipedia, [*Shelah cardinal, definition*](https://en.wikipedia.org/wiki/Shelah_cardinal), year not given in the atlas data.
-- Author not given in the atlas data, [*Between strong and superstrong (Journal of Symbolic Logic)*](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/between-strong-and-superstrong/7A8304A4D0C481D2DC4FB1B5FE1FDCD2), year not given in the atlas data. Added detail: author and year: Stewart Baldwin, 1986 (standard; not from the project's sources).
+- Stewart Baldwin, [*Between strong and superstrong*](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/between-strong-and-superstrong/7A8304A4D0C481D2DC4FB1B5FE1FDCD2), Journal of Symbolic Logic 51 (1986), 547–559.
 - Donald A. Martin, [*Determinacy of Infinitely Long Games, Theorems 6.2.6–9*](https://www.math.ucla.edu/~dam/booketc/D.A._Martin%2C_Determinacy_of_Infinitely_Long_Games.pdf#page=341), year not given in the atlas data. Added detail: book manuscript (standard; not from the project's sources).
 
 ## Principles and results in this repository
@@ -37,3 +39,7 @@ From the atlas's list of implications. “Proper class” means: above every ord
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
 - Used only in the comparison note [what follows from what](../results/program/implications/2026-12-30-implications.md) (draft): a superstrong cardinal is Shelah, and a Shelah cardinal is both [measurable](measurable.md) and [Woodin](woodin.md).
+
+## Corrections by the second reader
+
+1. The entry for *Between strong and superstrong* had no author or year in its main line. Source: the [publisher's record](https://doi.org/10.2307/2274012).

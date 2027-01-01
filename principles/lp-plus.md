@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry and the imported write-ups linked below. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2027-01-01: 2 corrections.
+
 Keeper commits once to a side and a strategy. On every play Keeper must then name the first path that keeps going. The number of grids on the board is meant to match a number of measurable cardinals.
 
 ## The finite statement
@@ -53,7 +55,7 @@ A form without players exists, as a draft on paper over PA. [Two equal maxima](.
 
 > For $L_d^+$ allow $d+1$ omissions. For every set of size at least three with minimum $d+1$ require its third member to have parity $d+3$ modulo 2. Nothing else changes.
 
-An [earlier form with two maps](../results/measurable/arrows/README.md) also has a [plus version](../results/measurable/arrows/Proofs.md#the-plus-version). The newest form, [A Family of Arrows](../results/measurable/arrows/Arrows.md), is stated for $L_d$.
+An [earlier form with two maps](../results/measurable/arrows/README.md) also has a [plus version](../results/measurable/arrows/Proofs.md#the-plus-version). The newest form, [A Family of Arrows](../results/measurable/arrows/Arrows.md), is stated for $L_d$. For each fixed $d\ge1$ its equivalence with $L_d$ over PA is checked by a second reader (Claude, claude-opus-5-6), using passages of three drafts: [summary of two reports](../reviews/2026-12-31-claude-arrows-measurable-bounds-summary.md).
 
 ## Where it came from
 
@@ -76,7 +78,7 @@ The source lists two steps as the main ones to check: the common construction of
 
 ## Variants
 
-- $L_d$, without the extra A entry. A later note argues that $L_{d+2}$ implies $L_{d+1}^+$ ([shortlist, section 4](../results/program/finite-principles-shortlist/README.md)).
+- $L_d$, without the extra A entry. A later note argues that $L_{d+2}$ implies $L_{d+1}^+$ ([shortlist, section 4](../results/program/finite-principles-shortlist/README.md)). Two readers confirmed this step as part of the bounds for the arrows ([summary](../reviews/2026-12-31-claude-arrows-measurable-bounds-summary.md)).
 - The [grid game and its plus version](../results/measurable/grid-and-path-windows/Grid-measurable-reflection.md), and the equivalent [Path Windows](../results/measurable/grid-and-path-windows/Path-Windows.md) on graphs.
 - The literal one-board form of the grid game, compared in [section 7](../results/measurable/grid-and-path-windows/One-board-leftmost-paths.md#7-relation-to-the-original-rules).
 - Forms without players: [overview](../results/measurable/arrows/README.md), [A Family of Arrows](../results/measurable/arrows/Arrows.md), [complements](../results/measurable/arrows/Complement.md), [one cube](../results/measurable/arrows/OneCube.md).
@@ -93,3 +95,8 @@ The source lists two steps as the main ones to check: the common construction of
 ## Review notes
 
 - **2026-12-31, the bounds by measurable cardinals.** Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proof: [report a](../reviews/2026-12-31-claude-lp-measurable-bounds-a.md) and [report b](../reviews/2026-12-31-claude-lp-measurable-bounds-b.md) both say "holds as written". The [summary](../reviews/2026-12-31-claude-lp-measurable-bounds-summary.md) agrees. No error and no gap stands. The bounds in the table go from draft to **checked by a second reader**. The conditions: the argument uses parts of the earlier grid draft, which both readers read but which has no report of its own, and the upper bounds assume published theorems of Martin. Both readers also looked at the two steps that the source asks to have checked. The certificates are described there and not written out.
+
+## Corrections by the second reader
+
+- An equivalent description: the form by arrows had no status, and the section reads as if all forms were drafts. Its equivalence with $L_d$ is checked by a second reader. Added, with the report.
+- Variants: the step from $L_{d+2}$ to $L_{d+1}^+$ had no status. The same report confirms it.

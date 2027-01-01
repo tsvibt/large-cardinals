@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 1 correction. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: Strong, Class-many strong cardinals. Back to [the index](README.md).
 
 ## Definition
@@ -30,7 +32,7 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 - Joan Bagaria, [*Set Theory (Stanford Encyclopedia of Philosophy), §10*](https://plato.stanford.edu/entries/set-theory/), year not given in the atlas data.
 - Thomas Jech, [*Supercompact Cardinals and the Real Line, §34*](https://fa.ewi.tudelft.nl/~hart/onderwijs/set_theory/Jech/34-supercompact_cardinals_and_the_real_line.pdf#page=2), year not given in the atlas data. Added detail: chapter of Set Theory, third millennium edition, 2003 (standard; not from the project's sources).
-- Author not given in the atlas data, [*Between strong and superstrong (Journal of Symbolic Logic)*](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/between-strong-and-superstrong/7A8304A4D0C481D2DC4FB1B5FE1FDCD2), year not given in the atlas data. Added detail: author and year: Stewart Baldwin, 1986 (standard; not from the project's sources).
+- Stewart Baldwin, [*Between strong and superstrong*](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/between-strong-and-superstrong/7A8304A4D0C481D2DC4FB1B5FE1FDCD2), Journal of Symbolic Logic 51 (1986), 547–559.
 
 ## Principles and results in this repository
 
@@ -39,3 +41,7 @@ A bound here means one direction only. An upper bound is a sufficient hypothesis
 - **[Unique Normal Forms](../principles/unf.md)** (UNF). A proper class of strong cardinals is part of its lower bound. See [strong and Woodin classes](strong-and-woodin-classes.md).
 - **Selectors**. Two selectors that share one copy are proposed as a characterization of strong cardinals, with a finite version aimed at Σ₁ reflection (draft, [One selector, two selectors, and a color](../results/strong/extender-selectors/extender-selectors.md)). A variant with two products on tables: [hit products](../results/strong/hit-products/hit-products.md) (draft).
 - The collection [What survives copying?](../results/strong/copying-and-restrictions/README.md) records that it has no accepted finite principle at this strength.
+
+## Corrections by the second reader
+
+1. The entry for *Between strong and superstrong* had no author or year in its main line. Source: the [publisher's record](https://doi.org/10.2307/2274012).

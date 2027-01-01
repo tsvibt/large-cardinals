@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 1 correction. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: Mitchell order ≥ 2, Mitchell order ≥ n, Mitchell order ≥ ω, Mitchell order ≥ κ, Mitchell order ≥ κ⁺. Back to [the index](README.md).
 
 ## Definition
@@ -50,7 +52,7 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 ## Published sources
 
-- Author not given in the atlas data, [*Mitchell order, Introduction*](https://arxiv.org/pdf/1609.07645), 2016 (year of the arXiv number).
+- Erin Carmody, Victoria Gitman and Miha E. Habič, [*A Mitchell-like order for Ramsey and Ramsey-like cardinals*](https://arxiv.org/pdf/1609.07645), Fundamenta Mathematicae 248 (2020), 1–32. Its introduction recalls the Mitchell order on normal measures.
 
 Project notes cited by the atlas for this entry: [UNF handoff](../results/unf/copying-jumps/README.md).
 
@@ -61,3 +63,7 @@ A bound here means one direction only. An upper bound is a sufficient hypothesis
 - **First matches** (FM). Proposed over Peano arithmetic to be equivalent to uniform arithmetic Σ₁ reflection for T_fin. Status: draft. The uniform transfer is named there as the main point still to verify. Source: [First matches and finite Mitchell order](../results/measurable/first-matches/mitchell-order-research.md).
 - **[Unique Normal Forms](../principles/unf.md)** (UNF). A draft proposes reflection for ZFC with a proper class of cardinals of maximal Mitchell order, o(κ) = (2^κ)⁺: [extenders](../results/unf/copying-jumps/UNF-extenders.md).
 - Counting results for chains of normal measures: [sampling orders](../results/measurable/sampling-orders/README.md) (draft).
+
+## Corrections by the second reader
+
+1. The paper arXiv 1609.07645 had no author and a wrong title. Source: the [arXiv record](https://arxiv.org/abs/1609.07645).

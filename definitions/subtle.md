@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 3 corrections. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: Subtle. Back to [the index](README.md).
 
 ## Definition
@@ -12,7 +14,7 @@ A regular uncountable cardinal κ is **subtle** if for every list of sets Aα �
 
 ## In terms of embeddings or reflection
 
-By a theorem of Lücke, as cited in the project, “Ord is essentially subtle” is equivalent over ZFC to having, for each standard n, a proper class of C⁽ⁿ⁾-[strongly unfoldable](strongly-unfoldable.md) cardinals.
+By a theorem of Bagaria and Lücke, “Ord is essentially subtle” is equivalent over ZFC to having, for each standard n, a proper class of C⁽ⁿ⁾-[strongly unfoldable](strongly-unfoldable.md) cardinals. Here C⁽ⁿ⁾ is the class of ordinals λ such that V_λ is a Σₙ-elementary substructure of V. An inaccessible κ is C⁽ⁿ⁾-strongly unfoldable if for every λ > κ in C⁽ⁿ⁾ and every κ-model M there is an elementary map j from M to a transitive set N with critical point κ, j(κ) > λ and V_λ ⊆ N, such that V_λ is a Σₙ-elementary substructure of the rank V_{j(κ)} computed in N.
 
 ## Remarks
 
@@ -32,9 +34,9 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 ## Published sources
 
-- Philipp Lücke, [*Structural reflection and shrewd cardinals*](https://arxiv.org/pdf/2101.04552#page=3), 2021 (year of the arXiv number).
+- Philipp Lücke, [*Structural reflection, shrewd cardinals and the size of the continuum*](https://arxiv.org/pdf/2101.04552#page=3), 2021 (year of the arXiv number).
 - Harvey Friedman, [*Subtle cardinals and linear orderings*](https://www.sciencedirect.com/science/article/pii/S0168007200000191), 2001 (year from the citation index in `literature/`).
-- Philipp Lücke, [paper on weak compactness and subtlety of Ord](https://www.math.uni-hamburg.de/personen/luecke/publications/wcompact.pdf#page=2), Definition 1.3 and Theorem 2.4 (the project cites it by link, without title or year).
+- Philipp Lücke, [*Weak compactness cardinals for strong logics and subtlety properties of the class of ordinals*](https://www.math.uni-hamburg.de/personen/luecke/publications/wcompact.pdf#page=2), Journal of the London Mathematical Society 112 (2025). Definition 1.3, Definition 2.1 and Theorem 2.4. It takes all three from Joan Bagaria and Philipp Lücke, *Patterns of structural reflection in the large-cardinal hierarchy*, Transactions of the American Mathematical Society 377 (2024), 3397–3447.
 
 ## Principles and results in this repository
 
@@ -42,3 +44,9 @@ A bound here means one direction only. An upper bound is a sufficient hypothesis
 
 - **[Unique Normal Forms](../principles/unf.md)** (UNF). First set-theoretic lower bound: over Peano arithmetic, UNF implies uniform Π⁰₂ reflection for ZFC + “Ord is essentially subtle”. Status: draft, [from copying jumps to set theory](../results/unf/copying-jumps/UNF-sets.md). Later drafts claim more.
 - **[Exact and Cover](../principles/ec.md)** and related principles use the higher degrees: see [n-subtle](n-ineffable-and-n-subtle.md).
+
+## Corrections by the second reader
+
+1. The equivalence was credited to Lücke alone. The paper cited credits it to Bagaria and Lücke. Source: [Lücke, Theorem 2.4](https://www.math.uni-hamburg.de/personen/luecke/publications/wcompact.pdf#page=7).
+2. “C⁽ⁿ⁾-strongly unfoldable” was used without a definition. Source: [the same paper, Definition 2.1](https://www.math.uni-hamburg.de/personen/luecke/publications/wcompact.pdf#page=6).
+3. Two papers by Lücke had no title or a shortened one. Sources: the first page of each, and the [publisher's record](https://doi.org/10.1112/jlms.70215) for the journal.

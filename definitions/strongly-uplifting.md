@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 1 correction. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: Strongly uplifting, Uplifting. Back to [the index](README.md).
 
 ## Definition
@@ -39,7 +41,7 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 ## Published sources
 
-- Joel David Hamkins and Thomas Johnstone, [*Strongly uplifting cardinals*](https://arxiv.org/pdf/1403.2788), 2014 (year of the arXiv number).
+- Joel David Hamkins and Thomas Johnstone, [*Strongly uplifting cardinals and the boldface resurrection axioms*](https://arxiv.org/pdf/1403.2788), Archive for Mathematical Logic 56 (2017), 1115–1133.
 
 Project notes cited by the atlas for this entry: [Research guide](../results/program/early-guides/cardinals-summary.md).
 
@@ -48,3 +50,7 @@ Project notes cited by the atlas for this entry: [Research guide](../results/pro
 A bound here means one direction only. An upper bound is a sufficient hypothesis. A lower bound is what the principle gives back. See [what these words mean](finitary-principle.md).
 
 - **[Delayed deletion](../principles/dd.md)** (DD), in its early form with commuting squares. Lower bound: over Peano arithmetic, it implies Σ₁ reflection for ZFC with a proper class of strongly uplifting cardinals. Status: draft, [finite squares](../results/delayed-deletion/commuting-squares/finite-squares.md). The [stationary partitions](stationary-partitions.md) bound is a separate draft.
+
+## Corrections by the second reader
+
+1. The title of the paper by Hamkins and Johnstone was cut short. Source: the [arXiv record](https://arxiv.org/abs/1403.2788).

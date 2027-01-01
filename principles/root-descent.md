@@ -2,7 +2,9 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the write-up in `results/laver/root-descent/`. Not peer reviewed.
 
-**In one sentence.** Start at an element of a Laver table, go to a square root of it in a smaller table, and repeat: can this go on for as many moves as we like, if the start is still nonzero after squaring twice?
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2027-01-01: 1 correction.
+
+**In one sentence.** Start at an element of a Laver table, take a square root of it in the same table, reduce that root into a smaller table, and repeat: can this go on for as many moves as we like, if the start is still nonzero after squaring twice?
 
 This principle has no entry of its own in the atlas. The name $D_2$ is the source's. It is neither delayed deletion (DD) nor the principle called Deletion (D).
 
@@ -55,3 +57,7 @@ A [C++ program](../results/laver/root-descent/root-descent.cpp) computed the lon
 - No refutation or retraction is recorded.
 - The source did not find this question in the papers it searched. It makes no claim of originality.
 - The comparison of large cardinals in §1 of the write-up rests on Hu's preprint, which the source says it did not verify in full.
+
+## Corrections by the second reader
+
+- Opening sentence: it placed the square root in the smaller table. The source takes the root $r$ in the current table and only then reduces it modulo $p(r)$.

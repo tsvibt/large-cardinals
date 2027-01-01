@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry CS and the notes `common-source.md`, `source-exact.md`, `source-cover.md` and `Weaker-bounds.md` under `results/supercompact/exact-and-cover/`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2026-12-31: 2 corrections.
+
 The mathematics was written by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen.
 
 In short: one block of n points must be copied onto every n-element subset of a block of 2n points. A middle part of that second block must then be copied onward. Each copy preserves the scores of words.
@@ -68,7 +70,7 @@ The rows apply to both the exact and the cover version.
 
 ## Variants
 
-- [EC: Rank Exact and Cover](ec.md). Whether anything leads from there back to CS is open.
+- [EC: Rank Exact and Cover](ec.md). EC and CS each imply the original return-map principles over PA. Whether those principles imply EC is open ([research checkpoint](../results/supercompact/exact-and-cover/README.md#what-the-proofs-claim)). The sources claim no implication between EC and CS in either direction.
 - The exact version implies the cover version, by definition.
 - An [alternative proof by reflection](../results/supercompact/exact-and-cover/source-reflection.md) explains why the older method with true rank embeddings costs more.
 
@@ -76,5 +78,10 @@ The rows apply to both the exact and the cover version.
 
 - **CS does not reach measurable cardinals.** Assuming consistency, neither version implies the consistency of ZFC with a measurable cardinal, over ZFC ([weaker bounds, §4](../results/supercompact/exact-and-cover/Weaker-bounds.md)).
 - **The lower bound does not use the return maps.** The note says that the common-source part alone already gives it.
-- **The sources differ by date.** The note of 29 December says that the upper proof needs more than one supercompact cardinal, and asks whether one is enough. The notes of 30 December answer this with the much weaker hypothesis in the first row.
+- **The sources differ by date.** The note of 29 December says that its upper proof uses more than one supercompact cardinal, and asks whether one is enough. The notes of 30 December answer this with the much weaker hypothesis in the first row.
 - No retraction was found.
+
+## Corrections by the second reader
+
+- Variants: the page named the wrong open question. The open question in the sources is whether the original return-map principles lead back to EC, not whether EC leads back to CS.
+- Known problems: the note of 29 December says that its proof uses more than one supercompact cardinal. It does not say that more than one is needed.

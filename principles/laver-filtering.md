@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the write-up in `results/laver/simultaneous-filtering/`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2027-01-01: 1 correction.
+
 **In one sentence.** Write down the levels at which a row of the Laver tables doubles its period. Does filtering the record of a product $a*b$ by the record of $a$ give back the record of $b$?
 
 This statement has no entry of its own in the atlas. It is the step between the Laver tables and [delayed deletion](dd.md). The source calls it "Conjecture F". It has nothing to do with the atlas principle F, [Full-domain triples](f.md).
@@ -23,7 +25,7 @@ Quoted from [Filtering and flipping, §3](../results/laver/simultaneous-filterin
 
 ## Equivalent description
 
-- **Ranges.** Let $f_a(i)$ be the position of the $i$th 1 in the record of $a$, with value $N$ when there is none. Left distributivity gives $f_{a*b}\circ f_a=f_a\circ f_b$, and hence one inclusion. The conjecture is equivalent to this: whenever $f_{a*b}(x)<N$, we have $f_{a*b}(x)\in S_a$ exactly if $x\in S_a$. (Draft, same section.)
+- **Ranges.** Let $f_a(i)$ be the position of the $i$th 1 in the record of $a$, counting from zero, with value $N$ when there is none. Put $f_a(N)=N$. Left distributivity gives $f_{a*b}\circ f_a=f_a\circ f_b$, and hence one inclusion. The conjecture is equivalent to this: whenever $f_{a*b}(x)<N$, we have $f_{a*b}(x)\in S_a$ exactly if $x\in S_a$. (Draft, same section.)
 - **Self-products, if LT holds.** Assuming LT, the conjecture follows from a test on each row and its product with itself. The reverse needs no assumption. (Draft, same section.)
 
 ## Where it came from
@@ -53,3 +55,7 @@ Delayed deletion came next. It keeps one direction of the filtering rule and ask
 - No counterexample and no retraction is recorded.
 - The source warns that even a proof would leave open the main question, which is to find a growth statement with independent strength.
 - A fixed order of the columns can block an extension of the free puzzle. The source gives a small example in §2.
+
+## Corrections by the second reader
+
+- Equivalent description, ranges: the definition of $f_a$ did not say that the 1s are counted from zero, nor that $f_a(N)=N$. Both are in §3 of the source. With a count from one, the displayed law and the test on $x$ would be wrong.

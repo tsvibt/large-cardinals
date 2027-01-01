@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry SH and the notes `team-prices.md`, `Weaker-bounds.md`, `shared-combinatorics.md` and `shared-models.md` under `results/supercompact/exact-and-cover/`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2027-01-01: 2 corrections.
+
 The mathematics was written by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen.
 
 In short: this is [Private Team Prices](pv.md) with one change. A player may also receive a token that belongs to somebody else. A team still counts only tokens owned by its members.
@@ -50,7 +52,7 @@ Kind of origin: **a large cardinal, by way of an infinite characterization; also
 |---|---|---|---|
 | R(T_s) implies SH, over PA | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming only textbook theorems: [summary of two reports](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md) | [weaker bounds, §§1–2](../results/supercompact/exact-and-cover/Weaker-bounds.md) |
 | One supercompact cardinal suffices | paper proof | draft, improved by the row above | [one-cardinal upper arguments](../results/supercompact/exact-and-cover/team-prices.md#one-cardinal-upper-arguments) |
-| SH implies PV | paper proof | checked by a second reader, as in the first row | [weaker bounds, §5](../results/supercompact/exact-and-cover/Weaker-bounds.md) |
+| SH implies PV, over PA | paper proof | checked by a second reader, as in the first row | [weaker bounds, §5](../results/supercompact/exact-and-cover/Weaker-bounds.md) |
 | SH implies Con(T), over ZFC | paper proof | draft. The step to Friedman's Lemma 5.3, over PA, is checked by a second reader ([summary](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md)). The rest imports a published proof by Friedman, which the source did not verify in full. | [lower bound](../results/supercompact/exact-and-cover/team-prices.md#lower-bound-from-the-plain-fragment) |
 | One strongly compact cardinal suffices for SH | not claimed | open | [weaker bounds](../results/supercompact/exact-and-cover/Weaker-bounds.md) |
 | SH follows from finite subtlety | not claimed | open | [Strength, §7](../results/supercompact/exact-and-cover/Strength.md#team-prices) |
@@ -59,6 +61,7 @@ Kind of origin: **a large cardinal, by way of an infinite characterization; also
 ## Variants
 
 - [PV: Private](pv.md).
+- **[Bids on overlapping groups](../results/supercompact/exact-and-cover/Overlapping-groups.md)**, the precursor of Team Prices, on words in place of a complex. Its shared version also lets players take symbols of others. Its known upper bound is higher: a measurable cardinal above a cardinal with normal fine measures at all sizes below it (draft).
 - **Restricted reading of owners.** If the rule meets a closure condition on how it reads the owner of an earlier token, the bound for Private suffices ([shared combinatorics](../results/supercompact/exact-and-cover/shared-combinatorics.md), draft).
 - **Weaker demands on the marks.** Then finite levels of ineffability suffice ([shared models](../results/supercompact/exact-and-cover/shared-models.md), draft).
 - **Hidden successes.** If later offers cannot read which tokens were chosen earlier, the bounds are those of [Exact and Cover](ec.md) ([Strength, §7](../results/supercompact/exact-and-cover/Strength.md#team-prices), draft).
@@ -73,3 +76,8 @@ Kind of origin: **a large cardinal, by way of an infinite characterization; also
 ## Review notes
 
 - **2026-12-31, the upper bound from finite degrees of compactness.** Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proof: [report a](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-a.md) and [report b](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-b.md) both say "holds as written". The [summary](../reviews/2026-12-31-claude-pv-sh-finite-compactness-upper-summary.md) agrees. No error and no gap stands. Checked by a second reader: the upper bound R(T_s), SH implies PV, and the step from SH to Friedman's Lemma 5.3. The bound Con(T) stays draft, because nobody here checked Friedman's argument after that lemma.
+
+## Corrections by the second reader
+
+- Status and bounds, "SH implies PV": the base theory PA was missing.
+- Variants: the precursor with overlapping groups, which the topic's README lists, was missing.

@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry and the imported write-ups linked below. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2026-12-31: 1 correction.
+
 A finite graph must copy matrices built from itself. The project stopped this line because the finite object comes too close to a piece of a model of set theory.
 
 ## The finite statement
@@ -77,7 +79,7 @@ From [section 9](../results/rw/replay-windows/precursors/woodin-matrix-copies.md
 
 - Without copies, ZFC proves the statement.
 - If $k_R$ may be chosen after the length $t$, an increasing infinite sequence of measurable cardinals suffices.
-- Asking for repeated rows only in the matrices of the point maps is proposed as a next experiment. Its strength is **open**.
+- Asking for repeated rows only for the rows of the point maps and their Boolean combinations is proposed as a next experiment. Its strength is **open**.
 
 [RW](rw.md) followed later in the same investigation. No reduction between the two is claimed.
 
@@ -87,3 +89,7 @@ From [section 9](../results/rw/replay-windows/precursors/woodin-matrix-copies.md
 - **Sources that disagree.** The note itself ends by keeping the example as a candidate while looking for a shorter one. The later [precursor index](../results/rw/replay-windows/precursors/README.md#algebra-and-copying) says to keep the calculation and stop the route.
 - The source names the parts most in need of checking: the uniform bound in section 5, the class parameters in section 6, the encoding in section 7 and the proof translation in section 8.
 - It was not refuted or retracted.
+
+## Corrections by the second reader
+
+- Variants: the proposed experiment keeps repeated rows for the point maps and also for their Boolean combinations. The second part was missing.

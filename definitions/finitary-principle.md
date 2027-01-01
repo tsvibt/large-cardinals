@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's criteria page, the research guides and the lower-bound write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2026-12-31: 0 corrections. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 Back to [the index](README.md).
 
 ## A finitary principle

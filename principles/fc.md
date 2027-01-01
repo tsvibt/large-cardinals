@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry FC and the note `results/program/quantifier-tradeoffs/F.md`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2026-12-31: 0 corrections.
+
 The mathematics was written by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen.
 
 In short: FC restates [F](f.md) without a multiplication table. It colors formal expressions with finitely many ordered colors. One palette has to work for expressions of every depth.

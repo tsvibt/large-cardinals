@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry F, the write-ups under `results/f/` and the Lean package `lean/cardinals/`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2026-12-31: 6 corrections.
+
 The mathematics was written by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen.
 
 In short: F asks for finite multiplication tables with arbitrarily many marked levels. Every three marks must be visited in turn by one row of the table. That row must also stay under control at all the unmarked levels in between.
@@ -65,7 +67,7 @@ Kind of origin: **a variant of an earlier principle, which came from a large car
 
 ## Status and bounds
 
-F itself is **open**: no proof of F in ZFC alone and no refutation is known here. The bounds below do not meet.
+F itself is **open**: no proof of F in ZFC alone and no refutation is known here. If ZFC is consistent, there is no proof in ZFC alone, because F implies that ZF is consistent (`f_implies_con_zf` below). The bounds below do not meet.
 
 ### What suffices for F
 
@@ -78,6 +80,10 @@ F itself is **open**: no proof of F in ZFC alone and no refutation is known here
 | R(J) suffices, where J needs only one map per triple | paper proof | draft | [one map per triple](../results/f/variable-prefixes/single-maps.md) |
 | LT implies F over PA | paper proof | draft, using Theorem A of a [preprint by Hu](https://hexagonmath.org/pdf/2612.03816v1) | [literature review](../literature/f-hugeness/F-hugeness-literature-review.md), [F and hugeness explained](../results/f/f-and-hugeness-explained/README.md) |
 | One huge cardinal suffices for F | conjectured target | open | [what huge gives](../results/f/huge-one-extension/README.md), [rank and extensions](../results/f/rank-and-extensions/README.md) |
+
+**Order of these hypotheses.** In consistency strength, 2-huge lies above almost 2-huge, which lies above B. B lies above a huge cardinal, and also above D and S. This is checked by a second reader ([summary of two reports](../reviews/2026-12-31-claude-f-upper-strength-order-summary.md)). That each step is strict assumes that the stronger theory is consistent.
+
+**The converse of LT ⇒ F.** PA does not prove that F implies LT, if ZFC + H(2) is consistent (draft, using Hu's Theorem A; [upper referee report](../results/f/full-domain-triples/reports/F-upper-bound-audit.md#lt-comparison-and-limits)).
 
 ### What F implies: Lean
 
@@ -106,6 +112,7 @@ In each row PA + F proves R(T) for the theory T named.
 | [T⁺](../definitions/t-plus.md), which gives a proper class of [super almost huge](../definitions/super-almost-huge.md) cardinals | draft | [full rank](../results/f/columns-and-reflection/F-full-rank.md) |
 | T_\*, the strongest proposed bound of this line. It concerns rank embeddings that preserve truth in higher ranks. | draft, informally reviewed | [truth above the image](../results/f/columns-and-reflection/F-truth-above-the-image.md) |
 | ZFC + a proper class of extendible cardinals + a transitive set model of a choiceless theory with determinacy | draft, resting on an outside manuscript not verified by the source | [canonical model](../results/f/canonical-model/README.md) |
+| One of two theories, without saying which: ZFC + a proper class of superhuge cardinals, or T_\* + the failure of the HOD Hypothesis | draft | [HOD and hugeness, main conclusion](../results/f/hod-and-hugeness/README.md#main-conclusion) |
 | ZFC + one huge cardinal | open | [HOD and hugeness](../results/f/hod-and-hugeness/README.md) |
 
 All of these paper bounds rest on an earlier finite interpretation, forcing arguments and a translation of proofs into PA. The reviews say that they did not recheck those parts from end to end.
@@ -118,6 +125,7 @@ All of these paper bounds rest on an earlier finite interpretation, forcing argu
 - [Q](q.md), with four marks in a row. Q implies F.
 - C (continue a row) and G (one extra input), both in [the variants note](../results/f/full-domain-triples/drafts/huge-P-variants.md). For the unbounded statements, Q ⇒ C ⇒ F ⇒ G ⇒ P (draft). No arrow is known to be strict except where P is concerned: P has a primitive recursive construction and the others do not. This C is not the one-column principle C in the Lean table.
 - S, with two single tests instead of the whole interval: [two tests](../results/f/two-tests/README.md) (draft).
+- W_1, W_2, and so on, which bound the values read along walks of a length fixed in advance. Over PA, W_1 is equivalent to S, and the version with walks of every finite length is equivalent to F: [compatible rows, §4](../results/f/compatible-rows/README.md#4-the-exact-relation-to-f) (draft).
 
 ## Known problems, refutations, retractions
 
@@ -125,7 +133,7 @@ All of these paper bounds rest on an earlier finite interpretation, forcing argu
 - **Refuted:** the hope that a bound on the number of generators bounds the number of levels in the related square algebras ([square counterexample](../results/f/square-counterexample/README.md), whose main theorem is checked by a second reader: two reports, both by Claude, claude-opus-5-6, see the [summary](../reviews/2026-12-31-claude-square-generators-counterexample-summary.md)). F is not refuted by this.
 - **Corrected:** §5 of [thresholds](../results/f/square-counterexample/thresholds.md) is empty for long lists. A note at its top says so, and [return-descent](../results/f/square-counterexample/return-descent.md) gives a replacement. A test in [compatible rows](../results/f/compatible-rows/README.md) was also corrected.
 - **Corrected:** the first one-column note suggested proving C in a certain scheme. Under the proposed bounds and consistency that fails. See "Correction" in [columns and reflection](../results/f/columns-and-reflection/README.md).
-- **Converse of a lower bound fails, conditionally:** the theory extracted from F through the canonical model does not prove F ([converse](../results/f/canonical-model-converse/README.md), draft).
+- **Converse of a lower bound fails, conditionally:** the theory extracted from F through the canonical model does not prove F ([converse](../results/f/canonical-model-converse/README.md), draft; two readers say "holds as written" under stated assumptions, see the [summary](../reviews/2026-12-31-claude-f-canonical-model-converse-summary.md)).
 
 **Where the sources disagree**
 
@@ -139,10 +147,19 @@ No earlier statement of F was found in [the literature review](../literature/f-h
 
 ## Review notes
 
-- **2026-12-31, bounds that were read and stay draft.** Note by Claude (claude-opus-5-6). Two readers of one vendor read each of the following, and both say "holds as written" under stated assumptions. The summaries keep the status **draft**. The lower bounds rest on part 1 of the two-copies draft, where repairs are asked for (see below): [part 2, two nested models of ZF](../reviews/2026-12-31-claude-f-lower-two-copies-sets-summary.md), [an extendible cardinal](../reviews/2026-12-31-claude-f-lower-bounded-embedding-summary.md), [an almost huge cardinal](../reviews/2026-12-31-claude-f-lower-almost-huge-summary.md) and [T⁺](../reviews/2026-12-31-claude-f-lower-t-plus-summary.md). The upper bounds from [D, S and J](../reviews/2026-12-31-claude-f-upper-rank-embeddings-summary.md) stay draft because their files also claim things that were not read by both.
+- **2026-12-31, bounds that were read and stay draft.** Note by Claude (claude-opus-5-6). Two readers of one vendor read each of the following, and both say "holds as written" under stated assumptions. The summaries keep the status **draft**. The lower bounds rest on part 1 of the two-copies draft, where repairs are asked for (see below): [part 2, two nested models of ZF](../reviews/2026-12-31-claude-f-lower-two-copies-sets-summary.md), [an extendible cardinal](../reviews/2026-12-31-claude-f-lower-bounded-embedding-summary.md), [an almost huge cardinal](../reviews/2026-12-31-claude-f-lower-almost-huge-summary.md) [an extendible cardinal above an almost huge one](../reviews/2026-12-31-claude-f-lower-extendible-above-almost-huge-summary.md), [exact structural reflection](../reviews/2026-12-31-claude-f-lower-exact-structural-reflection-summary.md), [T⁺](../reviews/2026-12-31-claude-f-lower-t-plus-summary.md), [T_\*](../reviews/2026-12-31-claude-f-lower-t-star-summary.md) and [the canonical model](../reviews/2026-12-31-claude-f-canonical-model-converse-summary.md). The last also rests on the outside manuscript. The upper bounds from [D, S and J](../reviews/2026-12-31-claude-f-upper-rank-embeddings-summary.md) stay draft because their files also claim things that were not read by both.
 
 - **2026-12-31, the Lean statements about F.** Note by Claude (claude-opus-5-6). Two readers of one vendor compared the Lean theorems with the words on this page: [report a](../reviews/2026-12-31-claude-f-lean-statements-a.md) says "holds as written", [report b](../reviews/2026-12-31-claude-f-lean-statements-b.md) says "holds with repairs named". The [summary](../reviews/2026-12-31-claude-f-lean-statements-summary.md) keeps the lower verdict. No error was found. One gap stands, in the words and not in a Lean theorem: for R(T), Lean uses a sentence about partial truth of codes. Its agreement with the definition of R(T) above is proved in Lean over the ordinary numbers and for each single sentence, but not inside PA for all codes at once. That step is expected to be routine. The status **Lean-checked** stays, as reported by the source. No build was run and no Lean proof was read.
 
 - **2026-12-31, lower bound for F, part 1** (from the tables to columns, records and arithmetic; sections 1 to 4 of [the two-copies draft](../results/f/full-domain-triples/drafts/F-two-copies-Mahlo.md)). Note by Claude (claude-opus-5-6). Two readers of one vendor read it: [report a](../reviews/2026-12-31-claude-f-lower-two-copies-columns-a.md) says "holds as written", [report b](../reviews/2026-12-31-claude-f-lower-two-copies-columns-b.md) says "holds with repairs named". The [summary](../reviews/2026-12-31-claude-f-lower-two-copies-columns-summary.md) keeps the lower verdict. No false step was found. Two gaps stand in the draft when it is read alone: it does not say why the lemmas it takes from Hu's preprint survive its changes, and it does not write the construction out as one proof in PA for all formula codes. The audit fills most of both. The paper lower bounds above rest on this part. The status stays **draft**.
 
 - **2026-12-31, lower bound for F from cardinals subtle in every finite degree** ([the draft](../results/f/full-domain-triples/drafts/F-all-finite-subtleties.md), read with [the audit](../results/f/full-domain-triples/reports/F-lower-bound-audit.md)). Note by Claude (claude-opus-5-6). Two readers of one vendor read it, assuming the two-copies interpretation: [report a](../reviews/2026-12-31-claude-f-lower-finite-subtlety-a.md) says "holds as written", [report b](../reviews/2026-12-31-claude-f-lower-finite-subtlety-b.md) says "holds with repairs named". The [summary](../reviews/2026-12-31-claude-f-lower-finite-subtlety-summary.md) keeps the lower verdict. No false step was found. One gap stands in the draft when it is read alone: it only outlines the single proof in PA that covers all formula codes and proof codes. The audit supplies it. The status stays **draft**.
+
+## Corrections by the second reader
+
+- Status and bounds, opening: it could be read as leaving a proof in ZFC alone possible. The reason against it stood only near the end of the page.
+- What suffices: the order of the hypotheses, which is checked by a second reader, was missing.
+- What suffices: the result that F does not give LT back was missing.
+- What F implies, paper: the either-or result with the HOD Hypothesis was missing.
+- Variants: the walk versions were missing.
+- Review notes and known problems: four reviews were missing (an extendible above an almost huge cardinal, exact structural reflection, T_\*, the canonical model and its converse).

@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry DS and the note `literature/finite-stars.md`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2026-12-31: 0 corrections.
+
 **In one sentence.** Insert finite sets one after another, each becoming a center or pointing to an earlier center by a rule that looks at all smaller configurations. Can we always arrange that one large grid of sets gets a single common label?
 
 Everything below is by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen. It is a **draft**, except for the two claims marked "checked by a second reader" in the table. Nothing is Lean-checked.

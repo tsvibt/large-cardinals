@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry P and the write-ups under `results/huge/overlapping-triples/`. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2027-01-01: 0 corrections.
+
 The mathematics was written by OpenAI Codex (GPT model, version not stated) under the direction of Tsvi Benson-Tilsen. The sources also call P "overlapping triples" or "the triple principle".
 
 In short: P asks for finite multiplication tables in which arbitrarily many marked levels can be visited three at a time. It was proposed as a principle for huge cardinals. A later note then gave an elementary construction, so P is no longer a candidate for large cardinal strength. It remains useful as a comparison for [F](f.md).

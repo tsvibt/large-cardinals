@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 4 corrections. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: Measurable, Class-many measurables, Infinitely many measurables, n measurables · n ≥ 2. Back to [the index](README.md).
 
 ## Definition
@@ -59,9 +61,10 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 ## Published sources
 
-- Joan Bagaria, [*Set Theory (Stanford Encyclopedia of Philosophy), §10*](https://plato.stanford.edu/entries/set-theory/), year not given in the atlas data.
-- Peter Holy, Philipp Lücke and Ana Njegomir, [*Small embeddings*](https://www.dmg.tuwien.ac.at/holy/smallembeddings_web.pdf#page=9), year not given in the atlas data. Added detail: title: Small embedding characterizations for large cardinals (standard; not from the project's sources).
-- Author not given in the atlas data, [*Mitchell order, Introduction*](https://arxiv.org/pdf/1609.07645), 2016 (year of the arXiv number).
+- Joan Bagaria, [*Set Theory (Stanford Encyclopedia of Philosophy), §10*](https://plato.stanford.edu/entries/set-theory/), first published 2014, revised 2023.
+- Peter Holy, Philipp Lücke and Ana Njegomir, [*Small embedding characterizations for large cardinals*](https://www.dmg.tuwien.ac.at/holy/smallembeddings_web.pdf#page=9), on arXiv since 2017 ([arXiv 1708.06103](https://arxiv.org/abs/1708.06103)).
+- Erin Carmody, Victoria Gitman and Miha E. Habič, [*A Mitchell-like order for Ramsey and Ramsey-like cardinals*](https://arxiv.org/pdf/1609.07645), Fundamenta Mathematicae 248 (2020), 1–32. Its introduction recalls the Mitchell order on normal measures.
+- Tobias Fritz and Antonio Lorenzin, [*Categories of abstract and noncommutative measurable spaces*](https://arxiv.org/pdf/2504.13708#page=25), Advances in Mathematics 488 (2026), 110793. This is the source cited above as “Real-valued measurability”. It recalls the definition and does not study large cardinals.
 
 Project notes cited by the atlas for this entry: [UNF handoff](../results/unf/copying-jumps/README.md).
 
@@ -73,3 +76,10 @@ A bound here means one direction only. An upper bound is a sufficient hypothesis
 - **[A Family of Arrows](../principles/arrows.md)**. “For every d, L_d” is argued to be equivalent over Peano arithmetic to a question about one family of finite diagrams: [A family of arrows](../results/measurable/arrows/Arrows.md) (draft). For each fixed d, the version A_d is equivalent to L_d, so A_{d+2} implies the reflection for d measurable cardinals, and that reflection implies A_d. Status: checked by a second reader (Claude), assuming the bounds for Leftmost Paths ([report](../reviews/2026-12-31-claude-arrows-measurable-bounds-summary.md)). An infinite increasing sequence of measurable cardinals proves the full question. A variant, the fourth mark, is equivalent over Peano arithmetic to reflection for ZFC with, for each d, a sequence of measurable cardinals of length ω·d. Both are in [the fourth mark](../results/woodin/partial-swaps/singular.md). Status of both: checked by a second reader (Claude). The upper bounds assume a published theorem of Martin, and the lower bound uses parts of an earlier draft ([report](../reviews/2026-12-31-claude-arrows-fourth-mark-summary.md)).
 - **[Bounded descent in Cᵢ terms](../principles/cd.md)**. One measurable cardinal suffices (draft; no lower bound is known here): [review](../literature/finitary-search.md).
 - **[Exact and Cover](../principles/ec.md)** cannot imply consistency of ZFC with a measurable cardinal, if that theory is consistent, because a measurable cardinal proves them (draft, [How strong are Exact and Cover?](../results/supercompact/exact-and-cover/Strength.md)).
+
+## Corrections by the second reader
+
+1. The paper arXiv 1609.07645 had no author and a wrong title. Source: the [arXiv record](https://arxiv.org/abs/1609.07645).
+2. The source cited as “Real-valued measurability · §5” was not in the list, and its label is not its title. Source: the [arXiv record](https://arxiv.org/abs/2504.13708) and page 25 of the paper.
+3. The title and year of the paper by Holy, Lücke and Njegomir were missing or marked as not sourced. Source: the [arXiv record](https://arxiv.org/abs/1708.06103).
+4. The dates of the encyclopedia article were missing. Source: [the article](https://plato.stanford.edu/entries/set-theory/).

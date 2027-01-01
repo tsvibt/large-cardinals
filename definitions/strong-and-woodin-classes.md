@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2027-01-01: 1 correction. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: Strong & Woodin classes. Back to [the index](README.md).
 
 ## Definition
@@ -29,7 +31,7 @@ From the atlas's list of implications. “Proper class” means: above every ord
 
 ## Published sources
 
-- Ronald Jensen, Ernest Schimmerling, Ralf Schindler and John Steel, [*Stacking mice*](https://www.math.cmu.edu/~eschimme/papers/54.pdf), Theorem 0.1 (the published input; the sources give no year).
+- Ronald Jensen, Ernest Schimmerling, Ralf Schindler and John Steel, [*Stacking mice*](https://www.math.cmu.edu/~eschimme/papers/54.pdf), Theorem 0.1 (the published input). Journal of Symbolic Logic 74 (2009), 315–335.
 
 Project notes cited by the atlas for this entry: [Two collapses](../results/unf/copying-jumps/UNF-squares.md), [UNF handoff](../results/unf/copying-jumps/README.md).
 
@@ -39,3 +41,7 @@ A bound here means one direction only. An upper bound is a sufficient hypothesis
 
 - **[Unique Normal Forms](../principles/unf.md)** (UNF). Lower bound: over Peano arithmetic, UNF implies uniform Π⁰₂ reflection for this theory. In particular it does so for ZFC with infinitely many Woodin cardinals. Status: checked by a second reader, assuming the published theorem of *Stacking mice* ([summary of two reports](../reviews/2026-12-31-claude-unf-lower-strong-woodin-summary.md)). Source: [two successive collapses](../results/unf/copying-jumps/UNF-squares.md). It rests on an earlier [interpretation in ZF](../results/unf/copying-jumps/UNF-embeddings.md), which is also checked by a second reader.
 - **[One infinite jump system](../principles/ji.md)** inherits this bound, because over ZFC it is argued to imply UNF (draft).
+
+## Corrections by the second reader
+
+1. The journal and year of *Stacking mice* were missing. Source: the [publisher's record](https://doi.org/10.2178/jsl/1231082314).

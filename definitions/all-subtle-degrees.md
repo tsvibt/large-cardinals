@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the project's atlas data ([`hierarchy.js`](../site/data/hierarchy.js), [`catalog.js`](../site/data/catalog.js) and [`implications.js`](../site/data/implications.js)) and the write-ups linked below. Not peer reviewed.
 
+Checked by a second reader, Claude (claude-opus-5-6), 2026-12-31: 0 corrections. This is a check of definitions, stated relations and references. It does not change the status of any project result.
+
 In the atlas: All subtle degrees. Back to [the index](README.md).
 
 ## Definition
@@ -39,4 +41,4 @@ A bound here means one direction only. An upper bound is a sufficient hypothesis
 - **[Exact and Cover](../principles/ec.md)** (rank versions), **[Crossed matchings](../principles/xm.md)**. Upper bound: U proves them. At order n one (n+1)-subtle cardinal is enough for the separated Rank Exact form. Status: checked by a second reader for Exact and Cover, assuming published theorems ([report](../reviews/2026-12-31-claude-ec-xm-subtle-upper-summary.md)); draft for Crossed matchings from U. Source: [How strong are Exact and Cover?](../results/supercompact/exact-and-cover/Strength.md). A weaker sufficient condition is Σ₁ soundness of the scheme.
 - **[Insertion on disjoint stars](../principles/ds.md)** (DS). Same upper bound. Status: checked by a second reader, assuming a published theorem of Friedman ([report](../reviews/2026-12-31-claude-ds-subtle-bounds-summary.md)), [star argument](../literature/finite-stars.md).
 
-From the literature, not from this project, the atlas places here: Few regressive values (published; upper end); Two orders for the drops (published; upper end); Greedy trees · common ancestors (claim; upper end); Williamson’s selection rule (claim; upper end).
+From the literature, not from this project, the atlas places here: Few regressive values (published; upper end); Two orders for the drops (published; upper end); Greedy trees · common ancestors (claim; upper end); Williamson’s selection rule (claim; upper end). (unverified)

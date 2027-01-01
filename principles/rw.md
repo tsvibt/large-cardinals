@@ -2,6 +2,8 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry, the imported write-ups and the Lean files linked below. Not peer reviewed.
 
+Checked against its sources by a second reader, Claude (claude-opus-5-6), 2027-01-01: 10 corrections.
+
 One player must predict which outputs will keep flashing. The opponent may reopen earlier plays, every output becomes a new starting point, and all outputs are inspected on one common schedule.
 
 ## The finite statement
@@ -55,7 +57,7 @@ The registration game Q removes the starts. Quoted from [the same overview](../r
 
 > Remove $s$ and the seed. At the start of **each** round Challenger registers an arbitrary causal table $P(x,y,z_1,\ldots,z_d)$ after seeing the history. Keeper immediately designates it as above. Play on any registration, including the new one, or resume a saved play. Score the resulting row as before and stop using it as an input. Call the fixed-depth and diagonal questions $Q_d$ and $Q$.
 
-- **Lean-checked over the ordinary natural numbers:** RW holds exactly when Q holds. The theorem is `Replay.replay_equiv` in [Simulation.lean](../lean/replay-windows/Replay/Simulation.lean). The version for each fixed $d$ is `Replay.fixed_equiv` in the same file.
+- **Lean-checked over the ordinary natural numbers**, reported by the source: RW holds exactly when Q holds. The theorem is `Replay.replay_equiv` in [Simulation.lean](../lean/replay-windows/Replay/Simulation.lean). The version for each fixed $d$ is `Replay.fixed_equiv` in the same file.
 - **Checked by a second reader** (Claude, claude-opus-5-6): the same equivalence as a derivation inside PA ([audit, section 2](../results/rw/replay-windows/replay-windows-audit.md#2-a-finite-test-of-what-the-feedback-rule-buys), [summary of two reports](../reviews/2026-12-31-claude-rw-below-laver-periods-summary.md)).
 - **Checked by a second reader** (Claude, claude-opus-5-6): three rewritten forms, each equivalent over PA ([summary of two reports](../reviews/2026-12-31-claude-rw-equivalent-forms-summary.md)). They have pages of their own: [Extremal trees](et.md), [Finite pile](fp.md) and [Three Questions](3q.md).
 
@@ -75,17 +77,20 @@ The link to Woodin cardinals runs through games. Let the words be infinite. Then
 
 Whether RW holds is **open** in the sense that it is proved only from large cardinal hypotheses. "Lean-checked" below repeats what the imported sources report. The builds were not rerun for this page.
 
+Three definitions of "Woodin cardinal" are in play: the one under "Words used", the one in the upper bounds in Lean, and the one in the lower bound in Lean. Lean does not compare them. The upper bounds in Lean use `SetModel.IsWoodin` from an outside package. It asks that $\delta$ be inaccessible, and that for each $A\subseteq V_\delta$ one $\kappa<\delta$ have, for every height below $\delta$, an elementary embedding of a rank segment that first moves $\kappa$ and respects $A$ up to that height. A short paper argument shows that every Woodin cardinal in the sense of this page satisfies it ([summary](../reviews/2026-12-31-claude-rw-lean-statements-summary.md)).
+
 | bound | kind | status | where |
 |---|---|---|---|
 | ZFC with infinitely many Woodin cardinals proves RW | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming the published Martin–Steel theorem: [summary of two reports](../reviews/2026-12-31-claude-rw-upper-woodin-summary.md) | [overview](../results/rw/replay-windows/README.md#claims-to-check), [original draft, section 2](../results/rw/replay-windows/replay-windows.md) |
 | If Mathlib's universe of sets has infinitely many Woodin cardinals, then RW holds for the ordinary natural numbers | Lean | Lean-checked | `ReplaySteel.RW_of_infinitely_many_Woodins` in [ReplaySteel.lean](../lean/replay-windows/steel/ReplaySteel.lean) |
 | Projective determinacy implies RW | Lean | Lean-checked | `Replay.RW_of_PD` in [Upper.lean](../lean/replay-windows/Replay/Upper.lean) |
-| In any model of ZFC with a Woodin sequence, RW holds for that model's own natural numbers and boards | Lean | Lean-checked | `ReplaySteel.Internal.Finite.diagonal` in [Boards.lean](../lean/replay-windows/steel/ReplaySteel/Boards.lean) |
+| In any model of ZFC with a Woodin sequence, RW holds for that model's own natural numbers and boards. A Woodin sequence is one strictly increasing function in the model, defined on the model's own natural numbers, whose values satisfy `IsWoodin`. This row uses a separate Lean definition of the game inside a model. No Lean theorem compares it with `Replay.RW` | Lean | Lean-checked | `ReplaySteel.Internal.Finite.diagonal` in [Boards.lean](../lean/replay-windows/steel/ReplaySteel/Boards.lean) |
 | A formal derivation of the arithmetic sentence RW from ZFC with infinitely many Woodin cardinals, checked in Lean | Lean, not finished (a paper proof is in the first row) | open | two missing steps are listed in the [Steel guide](../lean/replay-windows/steel/README.md#what-remains-for-target-u) |
 | PA with RW proves Con(ZFC with one Woodin cardinal), using a theorem of Koellner and Woodin | paper proof | draft | [overview](../results/rw/replay-windows/README.md#claims-to-check), [original draft, section 3](../results/rw/replay-windows/replay-windows.md) |
-| The same lower bound, **if** a coded form of the Koellner–Woodin theorem is given as a hypothesis (`KW`) | Lean | Lean-checked, conditional on `KW` | `Replay.Refutation.Hilbert.W.lower` in [WLower.lean](../lean/replay-windows/Replay/WLower.lean), guide [ONE-WOODIN](../lean/replay-windows/ONE-WOODIN.md) |
-| RW implies that a two-sorted arithmetic with determinacy is consistent, and that the "for all, there exists" statements of arithmetic it proves are true | Lean | Lean-checked | `Replay.replay_consistent`, `Replay.replay_reflection` in [Reflection.lean](../lean/replay-windows/Replay/Reflection.lean) |
-| PA derives each such statement from one closed sentence coding RW | Lean | Lean-checked | `Replay.Host.PA.feedback_transfer` in [RelayLower.lean](../lean/replay-windows/Replay/RelayLower.lean) |
+| PA derives, from one closed sentence coding RW (`PA.feedback`), one closed sentence coding the consistency of ZFC with a Woodin cardinal in a form with rank segments (`conW`), **if** the hypothesis `KW` is given. Agreement of these two sentences with other codings is checked only over the ordinary numbers. `KW` says that the package's own proof calculus derives the closed sentence `hasModel`, a coded form of the Koellner–Woodin theorem. The published theorem is not stated in that form | Lean | Lean-checked, conditional on `KW` | `Replay.Refutation.Hilbert.W.lower` in [WLower.lean](../lean/replay-windows/Replay/WLower.lean), guide [ONE-WOODIN](../lean/replay-windows/ONE-WOODIN.md) |
+| RW implies that a two-sorted arithmetic with determinacy is consistent, and that the "for all, there exists" statements of arithmetic it proves are true, where the rest of the statement has only bounded quantifiers | Lean | Lean-checked | `Replay.replay_consistent`, `Replay.replay_reflection` in [Reflection.lean](../lean/replay-windows/Replay/Reflection.lean) |
+| PA derives each such statement, with the same restriction to bounded quantifiers, from one closed sentence coding RW | Lean | Lean-checked | `Replay.Host.PA.feedback_transfer` in [RelayLower.lean](../lean/replay-windows/Replay/RelayLower.lean) |
+| PA with the scheme of all $RW_d$, one axiom for each standard $d$, proves the same "for all, there exists" statements of arithmetic as second-order arithmetic with projective determinacy. This does not give a matching upper bound for the single sentence RW | paper proof | draft | [overview](../results/rw/replay-windows/README.md#claims-to-check), [numerical finitization](../results/rw/replay-windows/numerical-finitization.md) |
 | The Laver period principle LT implies RW over PA. The converse is not provable in PA if ZFC with infinitely many Woodin cardinals is consistent | paper proof, using a preprint of Hu | checked by a second reader (Claude, claude-opus-5-6), assuming Theorem A of Hu's preprint, which is not checked here, and the published Martin–Steel theorem: [summary of two reports](../reviews/2026-12-31-claude-rw-below-laver-periods-summary.md) | [audit, section 5](../results/rw/replay-windows/replay-windows-audit.md#5-strength-and-its-limitations) |
 
 The lower bound speaks about consistency. It does not say that a Woodin cardinal exists. Lean also does not prove that its form of the Woodin sentence, stated with embeddings of rank segments, agrees with the usual one. That comparison is a sketch on paper.
@@ -97,22 +102,36 @@ The lower bound speaks about consistency. It does not say that a Woodin cardinal
 - [Extremal trees](et.md): no game, only largest families of conflicting trees.
 - [One public game](s.md): one strategy for the whole contest and no new starts. Provable in ZFC on paper.
 - [One coloring of the integers](../results/program/quantifier-tradeoffs/RW.md): a computable coloring is given before the size is chosen.
+- [Scale chosen last](../results/rw/choose-scale-last/README.md): a pile game for computable colorings in which the scale is named at the end of play. Equivalent to RW over PA (draft). Finite pile is its finite version.
 - [Common squares](../results/rw/common-squares/notes/2026-12-31-squares.md): later drafts on binary squares.
 - [Leftmost Paths](lp-plus.md) is the related line for measurable cardinals.
 
-Small changes of rule can remove the strength. The [table of controls](../results/rw/replay-windows/research-status.md#2-what-the-controls-show) gives drafts of ZFC proofs when there are no bit moves, when $d=0$, when only the first start may be played, or when the number of different later games is bounded in advance.
+Small changes of rule can remove the strength. The [table of controls](../results/rw/replay-windows/research-status.md#2-what-the-controls-show) gives ZFC proofs when there are no bit moves, when $d=0$, when only the first start may be played, when the bit play is replaced by one question and a one-bit answer ([audit, section 3.1](../results/rw/replay-windows/replay-windows-audit.md#31-the-one-bit-restriction)), when the number of different later games is bounded in advance, or when the memory of the board is bounded in advance ([original draft, section 5.1](../results/rw/replay-windows/replay-windows.md#51-bounded-width-collapses-in-zfc)). The case of one start is the [public game S](s.md), which is checked by a second reader. The others are drafts.
 
 ## Known problems and corrections
 
 - **The opponent may bring in any game.** By the equivalence with Q, one board can simulate arbitrary new tables. The notes treat this as the main objection, because it comes close to encoding logic ([assessment, section 3](../results/rw/replay-windows/research-status.md#3-is-this-a-disguised-model-construction)).
 - **Sources that disagree on direction.** The [audit](../results/rw/replay-windows/replay-windows-audit.md#6-a-cleaner-question-left-by-the-audit) proposed turning to a single public game. That game was later [proved in ZFC](../results/rw/replay-windows/one-game-investigation.md), and the overview returned to RW.
 - **RW and LT, on paper and in Lean.** The audit and the assessment argue on paper that RW is strictly weaker than LT, under the assumptions in the table. They say this replaces a caution in the first draft. The newer [Steel guide](../lean/replay-windows/steel/README.md) says that its Lean proof leaves strictness below LT open. The two do not conflict: the paper argument is checked by a second reader under those assumptions, and nothing in Lean covers it.
-- **Simulation cost.** The audit counts twelve rounds for each simulated round. The Lean proof uses $8k+2$ rounds in all.
+- **Simulation cost.** The audit counts twelve rounds for each simulated round. The Lean proof uses $8k+2$ rounds in all when $d=k$. For a fixed $d$ it uses the larger of $d$ and $8k+2$.
 - **Out of date.** The [proof guide for Lean](../results/rw/replay-windows/lean-handoff.md) was written before the Lean work and describes its targets as unproved.
 - No refutation or retraction of RW is recorded in the sources.
 
 ## Review notes
 
 - **2026-12-31, lower bound from one Woodin cardinal** (PA with RW proves Con(ZFC with one Woodin cardinal)). Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proof: [report a](../reviews/2026-12-31-claude-rw-lower-one-woodin-a.md) says "holds as written", [report b](../reviews/2026-12-31-claude-rw-lower-one-woodin-b.md) says "holds with repairs named". The [summary](../reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md) keeps the lower verdict. No error was found. One gap stands: the proof needs the Koellner–Woodin theorem in a coded form that covers every axiom code at once, and the text does not write that form down or prove it. The status stays **draft**.
-- **2026-12-31, the Lean theorems compared with the words.** Note by Claude (claude-opus-5-6). Two readers of one vendor compared the Lean statements with this page and the guides: [report a](../reviews/2026-12-31-claude-rw-lean-statements-a.md) and [report b](../reviews/2026-12-31-claude-rw-lean-statements-b.md) both say "holds with repairs named". The [summary](../reviews/2026-12-31-claude-rw-lean-statements-summary.md) keeps that verdict. No error and no gap stands. Seven wording repairs to this page are [asked for](../ledger/2026-12-31-claude-review-rw-lean-statements.md). The main one: the lower bound in Lean is about one particular arithmetic sentence coding RW, and its agreement with other codings is checked only over the ordinary numbers. No Lean build was run. No status changed.
+- **2026-12-31, the Lean theorems compared with the words.** Note by Claude (claude-opus-5-6). Two readers of one vendor compared the Lean statements with this page and the guides: [report a](../reviews/2026-12-31-claude-rw-lean-statements-a.md) and [report b](../reviews/2026-12-31-claude-rw-lean-statements-b.md) both say "holds with repairs named". The [summary](../reviews/2026-12-31-claude-rw-lean-statements-summary.md) keeps that verdict. No error and no gap stands. Seven wording repairs to this page were [asked for](../ledger/2026-12-31-claude-review-rw-lean-statements.md), and were made on 2027-01-01 (see the end of the page). The main one: the lower bound in Lean is about one particular arithmetic sentence coding RW, and its agreement with other codings is checked only over the ordinary numbers. No Lean build was run. No status changed.
 - **2026-12-31, the registration form and the comparison with LT.** Note by Claude (claude-opus-5-6). Two readers of one vendor read the paper proof: [report a](../reviews/2026-12-31-claude-rw-below-laver-periods-a.md) and [report b](../reviews/2026-12-31-claude-rw-below-laver-periods-b.md) both say "holds as written". The [summary](../reviews/2026-12-31-claude-rw-below-laver-periods-summary.md) agrees. No error and no gap stands. Two claims go from draft to **checked by a second reader**. The equivalence of RW and Q over PA has no conditions. That RW lies strictly below LT assumes Hu's Theorem A (a preprint, not checked here), the published Martin–Steel theorem and, for strictness, the consistency of ZFC with infinitely many Woodin cardinals.
+
+## Corrections by the second reader
+
+- Lean row on `W.lower`: it now names the two closed sentences, and says where their agreement with other codings is checked.
+- The same row: it now says what `KW` asserts.
+- Upper bounds in Lean: the definition of "Woodin cardinal" used there was not described.
+- Rows on `replay_reflection` and `feedback_transfer`: the restriction to bounded quantifiers was missing.
+- Row on `diagonal`: "Woodin sequence" was not explained, nor that the game inside a model has its own definition.
+- An equivalent description: "reported by the source" was missing at the Lean result.
+- Simulation cost: the count $8k+2$ holds for $d=k$, not for every fixed $d$.
+- Status and bounds: the source's claim about the scheme of all $RW_d$ was missing.
+- Variants: the version with the scale chosen last was missing.
+- Variants, controls: the one-bit answer and bounded memory were missing, and the one-game proof was still called a draft.
