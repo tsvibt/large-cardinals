@@ -53,4 +53,4 @@ Some statements from the literature are false as printed, or true for a trivial 
 
 ## Changing a record
 
-Change the page or the write-up first, then the record. Never state a bound more strongly than its source does. Formulas use the TeX that `site/texmath.py` can read.
+Change the page or the write-up first, then the record. Never state a bound more strongly than its source does. Formulas are LaTeX, as [site/README.md](../../README.md) explains under "Formulas".

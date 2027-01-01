@@ -12,7 +12,7 @@ Run these from the root of the repository. The build writes `site/` (the files t
 
 The preview listens on this computer only and prints its address. It refuses what the web server refuses and sends the same file types and headers. It is not required: a build is plain static files, so any static file server on your own computer shows it too. `tools/preview.py` only adds the production headers.
 
-Only the Python standard library is used, plus the `markdown` module for the reading pages. The checks need `deno` and Google Chrome.
+The build uses the Python standard library, the `markdown` module, and KaTeX for the formulas (see "Formulas"). KaTeX needs `deno`, or `node` where there is no `deno`. The checks need `deno` and Google Chrome.
 
 ## Where things go
 
@@ -26,7 +26,7 @@ Only the Python standard library is used, plus the `markdown` module for the rea
 | `app/record.js` | loads the record of a principle, builds its text from a fixed list of elements, and makes the small frame with the class of a statement, such as Π⁰₂ |
 | `app/selection.js`, `selection.css` | the panel of a landmark. It hands a principle to `principle.js` |
 | `app/math.css` | formulas, in the atlas and in the reading pages |
-| `app/strip.js`, `strip.css` | the selected entry in short, over the chart on screens up to 1030 px wide |
+| `app/strip.js`, `strip.css` | the selected entry in short, over the chart on screens up to 1030 px wide. A press anywhere on it leads to the panel with the definition |
 | `app/list.js`, `list.css` | the list of the project's principles: a table, or cards where the list is narrow |
 | `app/implications.js`, `origins.js`, `library.js`, `news.js`, `lists.css` | the other views, and the news: closed at first at every width, a column behind a tab at the right edge, and a page of its own up to 1030 pixels |
 | `app/dialogs.js` | reading guide, search, lists of sources, and the hover text |
@@ -44,9 +44,15 @@ Only the Python standard library is used, plus the `markdown` module for the rea
 | `data/source-map.json` | where the public copy of each source is, and its status |
 | `data/pages.json` | the reading pages and their Markdown files under `literature/` |
 | `records.py` | checks the records and typesets them. `build.py` calls it |
-| `texmath.py` | turns the TeX in reading pages, notes and records into MathML |
+| `latex.py`, `latex.mjs` | typeset the formulas with KaTeX during the build |
+| `vendor/katex/` | KaTeX 0.19.1, with its license, its origin and its checksums |
+| `texmath.py` | the older converter, for a formula that KaTeX refuses |
 
 The style sheets load in the order base, bar, map, math, selection, principle, strip, lists, list, and a later one wins over an earlier one of equal weight. In `app/`, `core.js` imports none of the view files. `layout.js`, `relations.js`, `inference.js`, `art.js`, `panels.js` and `zoom.js` hold the arrangement of the map, the arrows, the computed implications, the drawings, the dividers and the page zoom.
+
+## Addresses
+
+An address such as `#map/FC` names a view and an entry. Small letters do as well: `#map/fc` is the same entry. Three landmarks have the code of a principle as their id, in small letters: `#map/s`, `#map/ds` and `#map/sh` are the landmarks, and `#map/S`, `#map/DS` and `#map/SH` the principles. An address that names nothing known opens F.
 
 ## Add a principle
 
@@ -116,7 +122,26 @@ Put the file in the repository, then set its row in `data/source-map.json`:
 
 Add `"entry": "RW"` to name the entry that the note belongs to. The build makes a typeset page `note/<id>.html`, with the status under the title. The foot says who wrote the text, when it was copied and what was changed, without the branch and the path of the original, and gives a longer status in full. Links between notes lead to these pages. In `data/site.json` its address is `page`. Every mention of the source in the atlas leads there. The build reads the text from that file, so there is no second copy to keep in step. The file must open with its provenance paragraph (`> **Provenance.** ...`), in the form of the other files; the build stops at any other form. If that paragraph names another branch, commit or path than `data/sources.json`, the foot says that the entry was written from another version. While `public_path` is `null`, the atlas names the source with "(not yet published)" and the build contains no text for it. Use these status words: draft, Lean-checked, checked by a second reader, open, refuted, retracted.
 
-A reading page is made from its Markdown file under `literature/`. Without that file its links are hidden. Links to other files of this repository follow the switch described above. A formula that `texmath.py` cannot read is shown as TeX, and the build prints a note. The checks allow at most 30 of them in all pages, and no other TeX in the text.
+A reading page is made from its Markdown file under `literature/`. Without that file its links are hidden. Links to other files of this repository follow the switch described above. A formula that cannot be typeset is shown as TeX, and the build prints a note. The checks allow at most 30 of them in all pages, and no other TeX in the text.
+
+## Formulas
+
+Write LaTeX between dollar signs: `$\kappa\to(\alpha)^{<\omega}_2$` inside a line, `$$...$$` for a formula on a line of its own. `\(...\)` and `\[...\]` do the same. For a real dollar sign write `\$`. Code between backquotes is left alone.
+
+| where | what works |
+|---|---|
+| notes and reading pages (Markdown files) | all of it |
+| the texts of `data/principles/<code>.json` | all of it. In JSON each backslash is written twice: `"$\\kappa$"` |
+| the text of an item in `data/news.js` | all of it, also with each backslash twice. Its title is plain text |
+| the other files in `data/` | nothing. Their texts also appear in tooltips and in the search. Write characters such as Σ₁. The build stops at a formula |
+
+KaTeX 0.19.1 (MIT license, https://katex.org) typesets the formulas. It is the one library from outside. It lies in `vendor/katex/`, where `PROVENANCE.md` says where it came from. It runs on the computer that builds the site, in one child process: `deno` without any permission, or `node` allowed to read only the files it needs. The visitor's browser gets finished MathML. It loads no script, font or style sheet of KaTeX.
+
+`latex.py` does not copy what KaTeX returns. It reads it as XML and writes out again only the elements and attributes that it knows. So `style` attributes, scripts, links and colors cannot pass. It also fits the result to browsers: blackboard, script and bold letters become characters of their own, table cells get classes of `app/math.css`, and a long formula inside a line may break after a relation sign.
+
+- KaTeX runs in strict mode without trust. `\href`, `\includegraphics`, `\color`, `\smash` and `\cancel` are refused. So is an automatic number, as in `\begin{equation}`: write `\tag{1}` in a `$$...$$` formula.
+- A formula that is refused goes to `texmath.py`. If that cannot read it either, a page shows its source, and in a record or in the news the build stops. At the end the build prints how many formulas each of them set, and the reason for each refusal.
+- In notes and reading pages every formula keeps its LaTeX source in an `<annotation>`, which browsers do not show but programs can read. The check for TeX left in a text leaves these annotations out, so it still finds a formula that was not typeset. The records and the news have no annotations.
 
 ## The checks
 
@@ -125,9 +150,10 @@ A reading page is made from its Markdown file under `literature/`. Without that 
 - `routes.py`: every file, byte for byte, with the exact headers and types. Paths outside the folder and other methods are refused. Sources, links and sections agree.
 - `switched.py`: the links to the repository on GitHub, as described above, and the second build.
 - `badrecords.py`: the build refuses records that break a rule.
+- `formulas.py`: the files of KaTeX agree with `SHA256SUMS`, commands that could bring in a link, a style or a script are refused, and the four kinds of delimiters work.
 - `atlas.mjs`: the built scripts with a stand-in for the browser page. It tests the data, every entry, grouping, filters, dialogs, news and panels.
 - `laver.py`: two finite tests on small Laver tables.
-- `browser.mjs`: Chrome visits every view and entry and reports errors, policy violations and outside requests. It also looks for formulas that are cut off and pages wider than the window, at 1440 and 414 pixels. Then it opens every view as a first visit on screens from 360 to 3440 pixels wide, with touch below 1024, and looks for missing cardinal names, overlaps and small touch targets. It tests the panel of six principles at every width, and with the panel dragged to its largest and smallest. At 360, 1280 and 1440 pixels it tests all of them, at 1280 also beside the open news, and no formula may need a scroll there. It opens sources from the panel, the news and Origins and goes back, and it looks at the mark and the links to GitHub in both builds at every width. These tests only report, unless the table `enforced` in the file names them: then a miss makes the run fail. The result is `BROWSER.md` in the build folder, with a summary at the end of `SECURITY.md`. Skip it with `--no-browser`.
+- `browser.mjs`: Chrome visits every view and entry and reports errors, policy violations and outside requests. It also looks for formulas that are cut off and pages wider than the window, at 1440 and 414 pixels. Then it opens every view as a first visit on screens from 360 to 3440 pixels wide, with touch below 1024, and looks for missing cardinal names, overlaps and small touch targets. It tests the panel of six principles at every width, and with the panel dragged to its largest and smallest. At 360, 1280 and 1440 pixels it tests all of them, at 1280 also beside the open news, and no formula may need a scroll there. It opens the address of every principle in capital and in small letters, and on phones it presses the strip after a first visit to see that the definition comes into view. It opens sources from the panel, the news and Origins and goes back, and it looks at the mark and the links to GitHub in both builds at every width. These tests only report, unless the table `enforced` in the file names them: then a miss makes the run fail. The result is `BROWSER.md` in the build folder, with a summary at the end of `SECURITY.md`. Skip it with `--no-browser`.
 
 Run `tools/check.py` as well before a push.
 

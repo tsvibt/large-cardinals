@@ -5,9 +5,9 @@ import { data, el, records } from "./core.js";
 const mathNS = "http://www.w3.org/1998/Math/MathML";
 const plain = new Set(["p", "strong", "em", "ul", "ol", "li", "a", "span"]);
 const math = new Set(["math", "mrow", "mi", "mo", "mn", "mtext", "msub", "msup", "msubsup", "mfrac", "mspace", "msqrt", "mover",
-  "mtable", "mtr", "mtd"]);
+  "mtable", "mtr", "mtd", "mroot", "munder", "munderover", "mstyle", "mphantom"]);
 const attributes = new Set(["class", "display", "mathvariant", "stretchy", "width", "linethickness", "start", "form", "lspace",
-  "rspace", "href"]);
+  "rspace", "href", "minsize", "maxsize", "scriptlevel", "displaystyle"]);
 const address = /^(?:#|note\/|review\/|https:\/\/)/;
 
 // An address, checked. Links to other servers open in a new tab.

@@ -2,13 +2,14 @@
 // Written by OpenAI Codex (GPT model), 29-31 December 2026. Ported to a static site, and split by view, by Claude
 // (claude-opus-5-6).
 import {
-  $, button, controls, div, el, escapeCloses, go, hash, hint, ids, link, newsItem, newsSlugs, noteLink, prefs, reference, sources,
+  $, button, controls, div, el, escapeCloses, go, hash, hint, ids, link, newsItem, newsSlugs, newsTexts, noteLink, prefs, reference, sources,
   stacked, state,
 } from "./core.js";
 import { findings } from "../data/news.js";
 import { selectedInView, showSelected } from "./map.js";
 import { references } from "../data/catalog.js";
 import { installPanels, pageScale } from "./panels.js";
+import { build } from "./record.js";
 
 const panel = $("#news"), toggleNews = $("#toggleNews"), main = $("main");
 const closeNews = button("×", () => close(), "closeNews");
@@ -119,7 +120,9 @@ function drawNews() {
     address.href = "#news/" + newsSlugs[i];
     items.set(newsSlugs[i], item);
     heading.append(address);
-    item.append(meta, heading, el("p", "", summary));
+    const typeset = newsTexts[newsSlugs[i]], text = el("p", "", typeset ? undefined : summary);
+    if (typeset) text.append(...build(typeset));
+    item.append(meta, heading, text);
     if (targets?.length) {
       const links = div("related");
       for (const id of targets) {
