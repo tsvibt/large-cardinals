@@ -16,13 +16,13 @@ Lean is a proof assistant: a small program, the kernel, checks every step of a p
 
 These three lines are the reference for the build state. Change them when a later build changes the result.
 
-CI: `cardinals`: built in this repository's continuous integration on 2027-01-01; success. No kernel re-check in that run.
+CI: `cardinals`: built in this repository's continuous integration on 2027-01-01; success. No kernel re-check is recorded for that run.
 
-CI: `replay`: built in this repository's continuous integration on 2027-01-01; success. No kernel re-check in that run.
+CI: `replay`: built in this repository's continuous integration on 2027-01-01; success. No kernel re-check is recorded for that run.
 
 CI: `replaySteel`: built in this repository's continuous integration on 2027-01-01; success, with the kernel re-check that its script runs.
 
-"Continuous integration" means builds run by GitHub Actions on a clean machine. The workflow ([CI.md](CI.md#the-first-run)) ran on 1 January 2027 on `main` as first published to the project's repository, and all three jobs succeeded. So the status **Lean-checked** on this page no longer rests on the sources alone: the packages compile here, and the audits in their scripts passed. Two things still rest on the sources. One is the numbers in the list below, because the printed output of the run was not read for this page. The other is the kernel re-check of `cardinals` and `replay`, which was switched off in that run.
+"Continuous integration" means builds run by GitHub Actions on a clean machine. The workflow ([CI.md](CI.md#the-build-of-1-january-2027)) ran on 1 January 2027 on `main` at commit `32234a0`, and all three jobs succeeded. So the status **Lean-checked** on this page no longer rests on the sources alone: the packages compile here with the pinned versions, and the audit steps succeeded. It does not mean that a human has reviewed the statements: nobody has. Two things still rest on the sources. One is the numbers in the list below, because nobody has read what the audits printed. The other is the kernel re-check of `cardinals` and `replay`, which is optional and is not recorded for that run.
 
 What the sources report:
 
@@ -232,7 +232,7 @@ Status of every row: Lean-checked, as the sources report; the package [was built
 - Three comment lines begin with the word "axiom", so a simple search may list them: [AssignmentSchemes.lean](cardinals/Cardinals/Triples/AssignmentSchemes.lean) line 9, [RefFinite.lean](replay-windows/Replay/RefFinite.lean) line 74 and [RefSetTheory.lean](replay-windows/Replay/RefSetTheory.lean) line 10.
 - `admit` is another placeholder in Lean. In `cardinals` it occurs in code only as the name of project theorems. In `replay` it occurs only as an English word in comments.
 - `native_decide`, `unsafe`, `implemented_by` and `extern`, which can bypass the kernel or hide code from it, do not occur. `opaque` occurs only as an English word in comments.
-- The audit files list the axioms behind the theorems. They allow only Lean's three usual ones: `propext`, `Classical.choice` and `Quot.sound`. Their results are reported by the sources. The same audits ran and passed in the [build of 2027-01-01](CI.md#the-first-run); what they printed was not read for this page.
+- The audit files list the axioms behind the theorems. They allow only Lean's three usual ones: `propext`, `Classical.choice` and `Quot.sound`. Their results are reported by the sources. The same audits ran and passed in the [build of 2027-01-01](CI.md#the-build-of-1-january-2027); what they printed was not read for this page.
 
 These counts concern this repository's files, not the downloaded dependencies. They also cannot show a hypothesis such as `W.KW`. For that, read the "assumes" columns.
 

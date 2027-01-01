@@ -43,7 +43,7 @@ Three limits to keep in mind:
 - **A theorem may have hypotheses.** An assumption written into a theorem does not show up in a list of axioms. `W.lower` is the main case.
 - **The paper bounds go further.** For F in particular, the strongest bounds argued on paper are well beyond what Lean has checked.
 
-**Where Lean runs.** Lean builds run in continuous integration: GitHub Actions, which rebuilds the files on a clean machine and keeps the log. **The workflow ran for the first time on 1 January 2027 and built all three packages with success**, including the axiom audits in their scripts ([details and limits](../lean/CI.md#the-first-run)). Before that, "Lean-checked" rested only on the reports in the source documents. Pages that say "as the sources report" were written then. The source files contain no `sorry` (Lean's mark for a missing proof) and declare no `axiom` of their own, by a text search.
+**Where Lean runs.** Lean builds run in continuous integration: GitHub Actions, which rebuilds the files on a clean machine and keeps the log. **On 1 January 2027 the workflow built all three packages with success**, including the axiom audits in their scripts ([details and limits](../lean/CI.md#the-build-of-1-january-2027)). Before that, "Lean-checked" rested only on the reports in the source documents. Pages that say "as the sources report" were written then. The source files contain no `sorry` (Lean's mark for a missing proof) and declare no `axiom` of their own, by a text search.
 
 ## What the status words mean
 

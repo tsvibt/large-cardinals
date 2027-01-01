@@ -227,7 +227,7 @@ const fLean = lean(
   "Formal upper & Σ₁ soundness",
   "ZFC + H(2) proves the arithmetic sentence F via Q. The cut Q → F is checked in IΣ₁.",
   "PA proves that F implies arithmetic Σ₁ reflection for ZFC with unbounded diagonal Mahlo iteration. This is one theorem of PA about all coded proofs from that theory (f_implies_diagonalReflection in ConstructEnumeration.lean). The lemma it needed, EnumerationClosure, is proved in the same file.",
-  "Lean-checked, as the sources report; not yet rebuilt in this repository's continuous integration. The sources report a full build with Lean 4.37.1, an axiom audit of 16,579 declarations and a kernel replay of 82 focused modules. The packaged check script did not run to its end. Its remaining steps were run directly. Two AI readers (Claude) compared the Lean statements with the prose in separate jobs; verdict: holds with repairs named. The repairs concern the prose, not a Lean theorem. They ran no build.",
+  "Lean-checked, as the sources report; built with success in this repository's continuous integration on 1 January 2027. The sources report a full build with Lean 4.37.1, an axiom audit of 16,579 declarations and a kernel replay of 82 focused modules. The packaged check script did not run to its end. Its remaining steps were run directly. Two AI readers (Claude) compared the Lean statements with the prose in separate jobs; verdict: holds with repairs named. The repairs concern the prose, not a Lean theorem. They ran no build.",
   ["two", "mahloNote", "internal", "high"],
   { checked: "both" },
 );

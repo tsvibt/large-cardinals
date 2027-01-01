@@ -1,9 +1,9 @@
 {
- "text": "All three Lean packages were built with success on a clean machine on 1 January 2027. That run repeated the check by Lean's kernel only for the package that derives RW from infinitely many Woodin cardinals.",
+ "text": "All three Lean packages were built with success on a clean machine on 1 January 2027. A second check by Lean's kernel is recorded only for the package that derives RW from infinitely many Woodin cardinals. No human has reviewed the Lean statements.",
  "date": "2027-01-01",
  "states": {
-  "cardinals": "built in this repository's continuous integration on 2027-01-01; success. No kernel re-check in that run.",
-  "replay": "built in this repository's continuous integration on 2027-01-01; success. No kernel re-check in that run.",
+  "cardinals": "built in this repository's continuous integration on 2027-01-01; success. No kernel re-check is recorded for that run.",
+  "replay": "built in this repository's continuous integration on 2027-01-01; success. No kernel re-check is recorded for that run.",
   "replaySteel": "built in this repository's continuous integration on 2027-01-01; success, with the kernel re-check that its script runs."
  }
 }

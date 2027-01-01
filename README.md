@@ -30,7 +30,7 @@ The two bounds usually differ, and then the exact strength is unknown. A princip
 
 **Draft** means a written argument that nobody has independently checked. It may be wrong. "Holds as written" is the verdict of a report and not a status: some claims with that verdict stay draft, because they rest on other drafts. The status words are explained in [the results page](results/README.md#status-words).
 
-**What Lean covers.** Lean is a program that checks every step of a proof written in its language. The Lean proofs are about [Full-Domain Triples](principles/f.md) (F) and [Replay Windows](principles/rw.md) (RW). They do not prove F or RW outright. As the sources report, Lean has accepted the proofs listed below. On 1 January 2027 this repository's own workflow rebuilt all three packages [in the open](lean/CI.md#the-first-run), with success.
+**What Lean covers.** Lean is a program that checks every step of a proof written in its language. The Lean proofs are about [Full-Domain Triples](principles/f.md) (F) and [Replay Windows](principles/rw.md) (RW). They do not prove F or RW outright. As the sources report, Lean has accepted the proofs listed below. On 1 January 2027 this repository's own workflow rebuilt all three packages [in the open](lean/CI.md#the-build-of-1-january-2027), with success.
 
 - A cardinal assumption near "2-huge" proves F. In the other direction, F implies that ZFC with an iterated form of Mahlo cardinals is sound for statements that a search succeeds. These two bounds are very far apart.
 - Infinitely many Woodin cardinals give RW. In the other direction, RW implies that ZFC with one Woodin cardinal is consistent, but **only if** a theorem of Koellner and Woodin is taken as an unproved hypothesis.
