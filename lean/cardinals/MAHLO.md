@@ -1,6 +1,8 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/lean-f-closure-20261230-results, commit d4b5b5c90974, path jobs/2026-12-27-cardinals-lean/MAHLO.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: Lean-checked (as the source reports; not rebuilt at import). Changes at import: remarks on build runs and branches restated or cut. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/lean-f-closure-20261230-results, commit d4b5b5c90974, path jobs/2026-12-27-cardinals-lean/MAHLO.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: Lean-checked at 32234a0 except for the additions identified below as draft. Changes at import: later material added on 2027-01-01 by Codex (GPT-6) from commit b259a59b2348 at the same path, with build notes shortened. Earlier edits included shortening the account of build runs and branches. Not peer reviewed.
 
 # Full-Domain Triples imply arithmetic soundness for a Mahlo iteration
+
+**Second diagonal (draft).** Added by Codex (GPT-6) on 2027-01-01 from revision `b259a59b2348`. The source reports a successful build. The earlier build here at `32234a0` predates this addition. Not peer reviewed.
 
 The only premise of the lower bound is the original finite statement F.
 In the namespace `Cardinals.Triples` this is
@@ -29,6 +31,51 @@ argument about arithmetic, since satisfiability alone would be insufficient.
 The [uniform PA theorem](#the-exact-pa-boundary) in
 [ConstructEnumeration](Cardinals/Triples/ConstructEnumeration.lean)
 also derives the single sentence `diagonalReflection` from F within PA.
+
+## Second diagonal
+
+Status: draft. The finite hypothesis is unchanged. The first iteration D is defined [below](#what-the-diagonal-assertion-says).
+
+Write E(x,a) for `Construct.SecondThrough x a`. For ordinal arguments
+[unfold_secondThrough](Cardinals/Triples/SecondThrough.lean) proves
+
+> E(x,a) iff D(x,x) and for every b in a and every club C in x
+> there is y in C with b in y and E(y,b).
+
+Thus E(x,0) is D(x,x). Even at a limit the earlier tests demand a hit
+above the index. `Construct.secondAssertion` requires arbitrarily large
+κ with E(κ,κ), unboundedly many y below κ with E(y,y), and such y
+above every bound on every club in κ. `Construct.strong_of_second`
+recovers the old assertion by projecting the base at every witness.
+This proves implication. Strict consistency strength remains open.
+
+* [SecondTower](Cardinals/Triples/SecondTower.lean) defines supports for
+  a binary formula evaluated on its diagonal and a unary club filter.
+  `Iteration.unfold_through` uses Separation on a rectangle.
+  `Iteration.reflect_iteration` uses internal Foundation on failing
+  indices. `TwinRegions.second_height`, `unbounded_second` and
+  `club_second` specialize to the old certified iteration.
+* [SecondTransfer](Cardinals/Triples/SecondTransfer.lean) pulls supports
+  back from Q to W, invoking the first diagonal transfer at each pair.
+  [SecondReflection.consequence](Cardinals/Triples/SecondReflection.lean)
+  uses elementarity to make the heights unbounded for any uniform step.
+* [InnerClub.secondThrough](Cardinals/Triples/SecondInner.lean) separates
+  the failing indices in W using relativized satisfaction and uses
+  `InnerClub.strongDiagonal` for the base. The inner class reconstructs
+  its own supports. Its club filter is the tautology x = x.
+  Neither transfer assumes external well-foundedness.
+* [ConstructSecond](Cardinals/Triples/ConstructSecond.lean) specializes
+  to the existing uniform enumeration. `second_model_of_triples` gives
+  the expanded ZFC model and `second_satisfiable_of_triples` gives
+  satisfiability of `secondTheory = insert secondAssertion 𝗭𝗙𝗖`.
+* [SecondInternal](Cardinals/Triples/SecondInternal.lean) proves
+  `f_implies_secondReflection : 𝗣𝗔 ⊢ F 🡒 secondReflection`. In
+  `second_internal_model` the original premise for `enumerationClosure`
+  and the new `secondPremise` follow separately from the same pair.
+  `second_proof_budget` handles the new singleton axiom alongside
+  the internal ZFC schemes. This covers nonstandard proof codes.
+  `secondReflection_iff` identifies the standard meaning, yielding
+  the external arithmetic Σ₁ soundness theorem `second_reflection_of_triples`.
 
 ## What the diagonal assertion says
 
@@ -305,7 +352,13 @@ LEAN_NUM_THREADS=3 bash check.sh
 bash check-mahlo.sh --replay
 ```
 
+### Second diagonal checks
+
+At revision `92ea665` the source reports a successful Lean 4.37.1 build from pinned sources after the binary cache was unavailable. The focused check (`bash check-mahlo.sh --replay`) audited 13,876 declarations and replayed 89 modules. The full build through `reflection-lake.sh`, examples and audit of 16,676 declarations passed. The source reports only `propext`, `Classical.choice` and `Quot.sound` in the new reports. Only the focused modules went through kernel replay.
+
 ### Final sources
+
+This subsection covers the earlier first diagonal.
 
 The source reports that the final Lean sources passed on Lean 4.37.1.
 `check.sh` itself did not run to the end, because the download of

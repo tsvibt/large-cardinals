@@ -422,13 +422,16 @@ for (const direction of ["up", "down"]) {
   events.hashchange();
   check(location.hash.startsWith("#map/3Q/-/") && members().length === 5, "project bar opens picker");
   load("#map/RW/bounds/" + direction + "/p/-/dra/all");
-  check(interval("RW") === interval("ET") && members().length === 5, "paper-only RW");
+  // Codex (GPT-6), 2027-01-01. The new RW paper proof leaves the transfers to ET and FP as drafts.
+  check(interval("RW") !== interval("ET") && members().length === 5 &&
+    interval("RW").all().filter((n) => n.matches(".pin.checked")).length === 2 &&
+    interval("ET").querySelector(".pin.conditional"), "paper-only RW has two checked ends and ET remains conditional");
   // F has a checked upper end. The bounds of PF and FC are drafts at both ends.
   check(interval("PF") === interval("FC") && interval("PF") !== interval("F"), "a tick distinguishes otherwise matching pins");
   check(query(".pin.checked").length && !interval("PF").querySelector(".pin.checked") && interval("F").all().filter((n) => n.matches(".pin.checked")).length === 1, "the ticks of F and PF");
   $("#layers").querySelector(".lean").onclick();
   events.hashchange();
-  check(interval("RW") !== interval("ET") && interval("RW").querySelector(".head.active"), "Lean restores separate RW");
+  check(interval("RW") !== interval("ET") && interval("RW").querySelector(".head.active"), "RW remains selected with Lean shown");
   load("#map/PH/statement/" + direction + "/plg/-/dra/literature");
   check(query(".groupHead.active")[0].dataset.members === expectedGroups[2], "1-consistency group deep link");
   check(members().length === 5 && !members().some((a) => a.textContent === "A1"), "PH has the four of its strength beside it");

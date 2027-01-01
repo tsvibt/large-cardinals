@@ -106,22 +106,26 @@
    "base_theory": "PA",
    "how": "paper argument",
    "checked": "draft",
-   "assumes": "The equivalence of 3Q with RW over PA, which is checked by a second reader. The theorem of Koellner and Woodin (Large Cardinals from Determinacy, Theorem 7.10) in a coded form, provable in second-order arithmetic with determinacy, that covers every axiom code at once. The text does not write this form down or prove it.",
+   "assumes": "The equivalence with RW over PA and the one-Woodin lower bound for RW. The original argument used an unproved coding step.",
    "at": "w",
    "sources": [
     "results/rw/replay-windows/replay-windows.md",
     "results/rw/three-questions/QUESTIONS.md",
-    "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md"
+    "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md",
+    "results/rw/replay-windows/coded-koellner-woodin.md",
+    "reviews/rw-coded-woodin/summary.md"
    ]
   }
  ],
  "problems": [
   {
-   "text": "The proof of the lower bound, the consistency of ZFC with one Woodin cardinal, is taken over from RW. It uses a theorem of Koellner and Woodin in a coded form that the text neither writes down nor proves. The bound therefore stays a draft. No error was found.",
+   "text": "The original RW proof left a coding step open. A separate reviewed proof for RW supplies a coded model under Theorem 6.10 of Koellner and Woodin. The transfer here is still listed as draft.",
    "kind": "gap in the cited proof",
    "sources": [
     "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md",
-    "principles/rw.md"
+    "principles/rw.md",
+    "results/rw/replay-windows/coded-koellner-woodin.md",
+    "reviews/rw-coded-woodin/summary.md"
    ]
   }
  ],
@@ -193,7 +197,7 @@
    "summary": "reviews/2026-12-31-claude-three-questions-upper-woodin-summary.md"
   }
  ],
- "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01, updated by Codex (GPT-6) from the January reviews and Lean sources, 2027-01-01",
  "second_reader": "corrected",
  "readings_not_displayed": []
 }

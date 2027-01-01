@@ -2,29 +2,40 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the Lean packages in this folder, their guides, and survey notes on the project's private working repository. Not peer reviewed.
 
-Lean is a proof assistant: a small program, the kernel, checks every step of a proof written in its language. This folder holds the project's Lean proofs about two finite combinatorial principles, **F** and **RW**. OpenAI Codex (GPT model; the sources do not name the version) wrote the proofs, under the direction of Tsvi Benson-Tilsen.
+Updated by Codex (GPT-6) on 2027-01-01 from the Lean import at `80e9d4c` and the January reviews. Not peer reviewed.
+
+Lean is a proof assistant: a small program, the kernel, checks every step of a proof written in its language. This folder holds the project's Lean proofs about two finite combinatorial principles, **F** and **RW**. OpenAI Codex (GPT-6 for the additions below, model not stated for the earlier proofs) wrote the proofs, under the direction of Tsvi Benson-Tilsen.
 
 **F and RW themselves are not proved here.** Lean checks two kinds of theorem about them: a large cardinal assumption implies the principle, and the principle implies consistency or soundness of strong theories.
 
 | package | folder | about | Lean files | lines |
 |---|---|---|---|---|
-| `cardinals` | [cardinals/](cardinals/README.md) | F, Full-Domain Triples | 1,016 | 111,689 |
+| `cardinals` | [cardinals/](cardinals/README.md) | F, Full-Domain Triples | 1,023 | 112,473 |
 | `replay` | [replay-windows/](replay-windows/README.md) | RW, Replay Windows | 255 | 35,241 |
-| `replaySteel` | [replay-windows/steel/](replay-windows/steel/README.md) | RW from infinitely many Woodin cardinals | 23 | 2,799 |
+| `replaySteel` | [replay-windows/steel/](replay-windows/steel/README.md) | RW from infinitely many Woodin cardinals | 42 | 5,047 |
 
 ## Build state
 
 These three lines are the reference for the build state. Change them when a later build changes the result.
 
-CI: `cardinals`: built in this repository's continuous integration on 2027-01-01; success. No kernel re-check is recorded for that run.
+CI: `cardinals`: additions at 80e9d4c are draft. Revision 32234a0 was built in this repository's continuous integration on 2027-01-01; success. No kernel re-check is recorded for that run.
 
 CI: `replay`: built in this repository's continuous integration on 2027-01-01; success. No kernel re-check is recorded for that run.
 
-CI: `replaySteel`: built in this repository's continuous integration on 2027-01-01; success, with the kernel re-check that its script runs.
+CI: `replaySteel`: additions at 80e9d4c are draft. Revision 32234a0 was built in this repository's continuous integration on 2027-01-01; success, with the kernel re-check that its script runs.
 
-"Continuous integration" means builds run by GitHub Actions on a clean machine. The workflow ([CI.md](CI.md#the-build-of-1-january-2027)) ran on 1 January 2027 on `main` at commit `32234a0`, and all three jobs succeeded. So the status **Lean-checked** on this page no longer rests on the sources alone: the packages compile here with the pinned versions, and the audit steps succeeded. It does not mean that a human has reviewed the statements: nobody has. Two things still rest on the sources. One is the numbers in the list below, because nobody has read what the audits printed. The other is the kernel re-check of `cardinals` and `replay`, which is optional and is not recorded for that run.
+"Continuous integration" means builds run by GitHub Actions on a clean machine. The workflow ([CI.md](CI.md#the-build-of-1-january-2027)) ran on 1 January 2027 on `main` at commit `32234a0`, and all three jobs succeeded. So the status **Lean-checked** on this page no longer rests on the sources alone: those revisions compiled with the pinned versions, and the audit steps succeeded. It does not mean that a human has reviewed the statements: nobody has. Two things still rest on the sources. One is the numbers in the list below, because nobody has read what the audits printed. The other is the kernel re-check of `cardinals` and `replay`, which is optional and is not recorded for that run.
 
-What the sources report:
+### Additions at 80e9d4c
+
+**Draft.** The build at `32234a0` covers the earlier theorems in the tables. All earlier library modules retain their proofs. The two package entry points now import additional modules, and the audits include more names. The source reports the following checks, which have yet to be confirmed here.
+
+- [Second diagonal for F](cardinals/MAHLO.md#second-diagonal). In [ConstructSecond](cardinals/Cardinals/Triples/ConstructSecond.lean), `second_model_of_triples` and `second_satisfiable_of_triples` start from F alone. In [SecondInternal](cardinals/Cardinals/Triples/SecondInternal.lean), `f_implies_secondReflection` is one PA derivation for the new theory using the same partial truth convention. The external result `second_reflection_of_triples` follows via `secondReflection_iff`. Revision `92ea665` passed the full audit of 16,676 declarations and replay of 89 focused modules according to the [source](cardinals/MAHLO.md#second-diagonal-checks).
+- [Numerical feedback for RW](replay-windows/steel/README.md#numerical-feedback-on-the-models-omega). In a small ZFC model, [Ledger](replay-windows/steel/ReplaySteel/Ledger.lean) gives `board_numbers` from a board win at positive k below n and `book_horizons` from a Woodin sequence. [SavedNumber](replay-windows/steel/ReplaySteel/SavedNumber.lean) gives `saved_step` for a winning nonterminal tail with the required tables, state and side agreement. A global numerical certificate is open. Revision `60a98f1` passed 156 axiom reports and replay of 40 modules according to the source.
+
+The Lean files and pins match the reported revisions byte for byte, allowing for the previously renamed audit. No new Lean build was read for this update.
+
+### Earlier source reports
 
 - `cardinals`: full build with warnings as errors, examples, and an axiom audit of 16,579 declarations passed. The script `check.sh` did not run to its end, because the download of Mathlib's compiled files failed. Its remaining steps were run by hand. The kernel re-checked 82 of the 989 library modules in the final state. The other modules are reported as re-checked at earlier stages, not all together.
 - `replay`: build, examples, 874 axiom reports, and a kernel re-check of all 253 library modules passed.
@@ -39,7 +50,7 @@ What the sources report:
 ## Words used in the tables
 
 - **PA** is Peano arithmetic. **IΣ₁** is a weak part of PA. **Z** is Zermelo set theory, **ZF** adds Replacement, **ZFC** adds Choice.
-- **Σ₁ reflection for T**: whenever T proves that some number passes a mechanical test, such a number exists. In set theories the numbers are the elements of ω. In the theorems of `cardinals` inside PA, Lean uses a close variant: T proves "partial truth holds of the code x", and then partial truth holds of x. Lean proves that the two forms agree over the ordinary numbers. That they agree inside PA for all codes at once is a standard argument on paper, not in Lean ([REFLECTION.md](cardinals/REFLECTION.md#the-choice-of-proof-predicate), [review](../reviews/2026-12-31-claude-f-lean-statements-summary.md)).
+- **Σ₁ reflection for T**: whenever T proves that some number passes a mechanical test, such a number exists. In set theories the numbers are the elements of ω. In the theorems of `cardinals` inside PA, Lean uses a close variant: T proves "partial truth holds of the code x", and then partial truth holds of x. Lean proves that the two forms agree over the ordinary numbers. That they agree inside PA for all codes at once is [checked by a second reader on paper for prenex sentences](../reviews/fc-to-f-in-pa/summary.md) and remains unformalized ([REFLECTION.md](cardinals/REFLECTION.md#the-choice-of-proof-predicate), [review](../reviews/2026-12-31-claude-f-lean-statements-summary.md)).
 - "PA proves that F implies X" is a formal derivation in PA. "F implies X" without PA is a theorem of Lean's own logic, which is stronger than PA.
 - **Conditional**: the theorem takes an unproved statement as a hypothesis. The "assumes" column names it.
 - **Mahlo**, **measurable**, **Woodin** and **2-huge** are large cardinal notions, in increasing order of strength. Each package uses its own formal version.
@@ -103,7 +114,7 @@ Status of every row: Lean-checked, as the sources report; the package [was built
 | [ConstructLower.lean](cardinals/Cardinals/Triples/ConstructLower.lean) | `zfc_reflection_of_triples`, `mahlo_reflection_of_triples` | Σ₁ reflection for ZFC, and for ZFC with arbitrarily large Mahlo cardinals. | F |
 | [ConstructStrong.lean](cardinals/Cardinals/Triples/ConstructStrong.lean) | `diagonal_reflection_of_triples`, `diagonal_model_of_triples` | Σ₁ reflection for ZFC with an unbounded diagonal Mahlo iteration, and a model of that theory. | F |
 | [ConstructFinite.lean](cardinals/Cardinals/Triples/ConstructFinite.lean) | `f_implies_finite_diagonal_test` | A version in PA for each fixed finite part of that theory. | nothing |
-| [ConstructEnumeration.lean](cardinals/Cardinals/Triples/ConstructEnumeration.lean) | `f_implies_diagonalReflection` | **The strongest lower bound here.** A single theorem of PA: F implies Σ₁ reflection for the whole diagonal Mahlo theory, covering nonstandard proof codes. | nothing |
+| [ConstructEnumeration.lean](cardinals/Cardinals/Triples/ConstructEnumeration.lean) | `f_implies_diagonalReflection` | A single theorem of PA: F implies Σ₁ reflection for the whole diagonal Mahlo theory, covering nonstandard proof codes. | nothing |
 | [ConstructInternal.lean](cardinals/Cardinals/Triples/ConstructInternal.lean) | `diagonalReflection_iff` | Over the ordinary numbers, that reflection sentence means what it should. | nothing |
 | [Peano.lean](cardinals/Cardinals/Peano.lean) | `Cardinals.Omega.transfer` | Every theorem of PA becomes a theorem of ZFC about ω. | nothing |
 | [Inaccessible.lean](cardinals/Cardinals/Inaccessible.lean) | `Cardinals.RankMap.consequences` | The critical point is strongly inaccessible and measurable, and passes every stage of an iterated ineffability test. | an elementary self-embedding of a rank segment |
@@ -232,18 +243,18 @@ Status of every row: Lean-checked, as the sources report; the package [was built
 - Three comment lines begin with the word "axiom", so a simple search may list them: [AssignmentSchemes.lean](cardinals/Cardinals/Triples/AssignmentSchemes.lean) line 9, [RefFinite.lean](replay-windows/Replay/RefFinite.lean) line 74 and [RefSetTheory.lean](replay-windows/Replay/RefSetTheory.lean) line 10.
 - `admit` is another placeholder in Lean. In `cardinals` it occurs in code only as the name of project theorems. In `replay` it occurs only as an English word in comments.
 - `native_decide`, `unsafe`, `implemented_by` and `extern`, which can bypass the kernel or hide code from it, do not occur. `opaque` occurs only as an English word in comments.
-- The audit files list the axioms behind the theorems. They allow only Lean's three usual ones: `propext`, `Classical.choice` and `Quot.sound`. Their results are reported by the sources. The same audits ran and passed in the [build of 2027-01-01](CI.md#the-build-of-1-january-2027); what they printed was not read for this page.
+- The audit files list the axioms behind the theorems. They allow only Lean's three usual ones: `propext`, `Classical.choice` and `Quot.sound`. Their results are reported by the sources. The earlier audits ran and passed in the [build of 2027-01-01](CI.md#the-build-of-1-january-2027); what they printed was not read for this page.
 
 These counts concern this repository's files, not the downloaded dependencies. They also cannot show a hypothesis such as `W.KW`. For that, read the "assumes" columns.
 
 ## Doubts to keep in mind
 
 - **Do the definitions say what the words say?** Lean checks proofs, not meanings. For each of the two principles, two AI readers (Claude models, not independent of each other) compared main theorems and their definitions with the words. They read no proofs and ran no build.
-  - [F](../reviews/2026-12-31-claude-f-lean-statements-summary.md): `twoHuge_proves_F`, `zfc_H2_implies_F`, `f_implies_zf_reflection` and `f_implies_diagonalReflection`, with the definitions of F, of the measure of 2-huge type and of the diagonal Mahlo theory. Combined verdict: holds with repairs named. No error. One gap, in the words on the page for F: the two forms of Σ₁ reflection described above. This page now says so; the page for F does not yet.
-  - [RW](../reviews/2026-12-31-claude-rw-lean-statements-summary.md): `RW_of_infinitely_many_Woodins`, `replay_equiv` and `W.lower`, with the game and the Woodin definitions. Combined verdict: holds with repairs named. No error and no gap stands. Seven points of wording do. One of them: Lean does not compare the three forms of "Woodin cardinal".
+  - [F](../reviews/2026-12-31-claude-f-lean-statements-summary.md): `twoHuge_proves_F`, `zfc_H2_implies_F`, `f_implies_zf_reflection` and `f_implies_diagonalReflection`, with the definitions of F, of the measure of 2-huge type and of the diagonal Mahlo theory. Combined verdict: holds with repairs named. No error. The later paper comparison of the two forms of Σ₁ reflection is recorded [on the F page](../principles/f.md#review-notes).
+  - [RW](../reviews/2026-12-31-claude-rw-lean-statements-summary.md): `RW_of_infinitely_many_Woodins`, `replay_equiv` and `W.lower`, with the game and the Woodin definitions. Combined verdict: holds with repairs named. The [seven wording repairs](../principles/rw.md#corrections-by-the-second-reader) include this caution. Lean does not compare the three forms of "Woodin cardinal".
   - The other theorems on this page have not been compared by a second reader here. The definitions inside outside libraries were mostly taken on trust.
 - The plain-words columns were written from the theorem statements and the guides. The proofs were not read for this page.
 
 ## Where the files came from
 
-`cardinals` was imported from the branch `cardinals/lean-f-closure-20261230-results`, commit `d4b5b5c90974`, of the project's private working repository. The other two came from `cardinals/lean-rw-binary-20261230-results`, commit `c8560b2b198d`. The contents of every `.lean` file are identical to the source. One file was renamed: `steel/FeedbackAudit.lean` is now [ArithmeticAudit.lean](replay-windows/steel/ArithmeticAudit.lean), and `steel/check.sh` was adapted to that name. Some guides and scripts were edited at import, as their headers say. Each folder has a `PROVENANCE.md`.
+The additions above come from revision `b259a59b2348` of the project’s private working repository. The original `cardinals` package was imported from the branch `cardinals/lean-f-closure-20261230-results`, commit `d4b5b5c90974`, of the project's private working repository. The other two came from `cardinals/lean-rw-binary-20261230-results`, commit `c8560b2b198d`. The contents of every `.lean` file are identical to the source. One file was renamed: `steel/FeedbackAudit.lean` is now [ArithmeticAudit.lean](replay-windows/steel/ArithmeticAudit.lean), and `steel/check.sh` was adapted to that name. Some guides and scripts were edited at import, as their headers say. Each folder has a `PROVENANCE.md`.

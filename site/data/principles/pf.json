@@ -14,7 +14,7 @@
    "code": "FC",
    "reason": "equivalent over PA",
    "how": "paper argument",
-   "checked": "draft"
+   "checked": "checked by a second reader"
   },
   {
    "code": "Q",
@@ -141,12 +141,14 @@
   },
   {
    "code": "FC",
-   "relation": "equivalent to F, and so to PF; the direction from FC has a gap about the base theory",
+   "relation": "equivalent to PF via F",
    "over": "PA",
    "how": "paper argument",
    "sources": [
     "results/program/quantifier-tradeoffs/F.md",
-    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
+    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md",
+    "results/f/words-and-cuts/finiteness-in-PA.md",
+    "reviews/fc-to-f-in-pa/summary.md"
    ]
   },
   {
@@ -176,7 +178,12 @@
  "reference": null,
  "review": [
   {
-   "claim": "F, Expression Colors and Partial Functions are equivalent over PA",
+   "claim": "The PA proof of the equivalence between F and FC, and the comparison of reflection sentences",
+   "verdict": "holds as written",
+   "summary": "reviews/fc-to-f-in-pa/summary.md"
+  },
+  {
+   "claim": "F, Expression Colors and Partial Functions are equivalent over PA (original proof)",
    "verdict": "holds with repairs named",
    "summary": "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
   },
@@ -186,7 +193,7 @@
    "summary": "reviews/2026-12-31-claude-pf-equivalence-alone-summary.md"
   }
  ],
- "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01, updated by Codex (GPT-6) from the January reviews and Lean sources, 2027-01-01",
  "second_reader": "confirmed against the source",
  "readings_not_displayed": [
   "The source states the exact domain only for one kind of function. Its proof uses exact domains for the functions at the marks too, and they are written that way."

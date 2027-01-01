@@ -107,6 +107,24 @@
  "bounds": [
   {
    "status": "proved",
+   "side": "exact",
+   "main": false,
+   "claim": "RW is equivalent to the assertion that every arithmetic $\\Sigma^0_1$ sentence proved by full second-order arithmetic with projective determinacy is true.",
+   "base_theory": "PA",
+   "how": "paper argument",
+   "checked": "checked by a second reader",
+   "checked_by": "Claude (claude-opus-5-6), the same model as the writer",
+   "assumes": "",
+   "at": null,
+   "sources": [
+    "results/rw/replay-windows/rw-fixed-depth-converse.md",
+    "reviews/rw-fixed-depth-converse/summary.md",
+    "reviews/2027-01-01-codex-rw-verdicts.md"
+   ],
+   "remark": "For each fixed $m\\ge 1$, depths $2m-1$ and $2m$ correspond to the same soundness assertion for arithmetical comprehension with determinacy of $\\boldsymbol{\\Sigma}^1_{2m-1}$ bit games. Codex also checked the lower direction for variable depth assuming the stated facts about the cut."
+  },
+  {
+   "status": "proved",
    "side": "upper",
    "main": true,
    "claim": "ZFC with infinitely many Woodin cardinals proves RW.",
@@ -135,7 +153,7 @@
    "lean": {
     "file": "lean/replay-windows/steel/ReplaySteel.lean",
     "name": "ReplaySteel.RW_of_infinitely_many_Woodins",
-    "line": 37
+    "line": 44
    },
    "sources": [
     "lean/replay-windows/steel/README.md",
@@ -171,7 +189,7 @@
    "how": "Lean-checked",
    "checked": "Lean-checked",
    "assumes": "",
-   "remark": "The theorem uses a separate Lean definition of the contest inside a model. No Lean theorem compares it with the definition used in the other rows.",
+   "remark": "The theorem uses a separate Lean definition of the contest inside a model. No Lean theorem compares it with the definition used in the other rows. A Lean draft now gives numerical tables and openings at positive internal budgets and handles a single move from a winning tail. A certificate for all saved plays is still missing.",
    "at": "ww",
    "lean": {
     "file": "lean/replay-windows/steel/ReplaySteel/Boards.lean",
@@ -180,7 +198,9 @@
    },
    "sources": [
     "lean/replay-windows/steel/README.md",
-    "reviews/2026-12-31-claude-rw-lean-statements-summary.md"
+    "reviews/2026-12-31-claude-rw-lean-statements-summary.md",
+    "lean/replay-windows/steel/ReplaySteel/Ledger.lean",
+    "lean/replay-windows/steel/ReplaySteel/SavedNumber.lean"
    ]
   },
   {
@@ -190,14 +210,16 @@
    "claim": "PA with RW proves the consistency of ZFC with one Woodin cardinal.",
    "base_theory": "PA",
    "how": "paper argument",
-   "checked": "draft",
-   "assumes": "The theorem of Koellner and Woodin (Large Cardinals from Determinacy, Theorem 7.10) in a coded form, provable in second-order arithmetic with determinacy, that covers every axiom code at once. The text does not write this form down or prove it.",
+   "checked": "checked by a second reader",
+   "assumes": "Koellner and Woodin, Theorem 6.10, and the transfer of arithmetic consequences of determinacy to PA with fixed depths.",
    "at": "w",
    "sources": [
-    "results/rw/replay-windows/replay-windows.md",
-    "results/rw/replay-windows/README.md",
-    "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md"
-   ]
+    "results/rw/replay-windows/coded-koellner-woodin.md",
+    "reviews/rw-coded-woodin/summary.md",
+    "results/rw/replay-windows/replay-windows.md"
+   ],
+   "checked_by": "Claude (claude-opus-5-6), the same model as the writer",
+   "remark": "Corollaries 2 and 3 use the extender definition of a Woodin cardinal. They also give the single sentence saying that every Π⁰₂ theorem of this theory is true. The Lean lower bound still requires its own hypothesis."
   },
   {
    "status": "proved",
@@ -284,7 +306,7 @@
    "status": "proved",
    "side": "lower",
    "main": false,
-   "claim": "For a fixed number $d$ let $\\mathrm{RW}_d$ say that for every $k\\ge1$ there is $N>k$ such that Keeper wins the contest with $d$ whole words on every board. PA with one axiom $\\mathrm{RW}_d$ for each standard $d$ proves the same $\\Pi^0_2$ sentences as full second-order arithmetic with the scheme of projective determinacy, real parameters allowed. Over PA, RW implies each $\\mathrm{RW}_d$. This gives no matching upper bound for the single sentence RW.",
+   "claim": "For a fixed number $d$ let $\\mathrm{RW}_d$ say that for every $k\\ge1$ there is $N>k$ such that Keeper wins the contest with $d$ whole words on every board. PA with one axiom $\\mathrm{RW}_d$ for each standard $d$ proves the same $\\Pi^0_2$ sentences as full second-order arithmetic with the scheme of projective determinacy, real parameters allowed. Over PA, RW implies each $\\mathrm{RW}_d$. The single sentence has a separate proof of its exact strength.",
    "base_theory": "PA",
    "how": "paper argument",
    "checked": "checked by a second reader",
@@ -300,11 +322,13 @@
  ],
  "problems": [
   {
-   "text": "The proof of the lower bound, the consistency of ZFC with one Woodin cardinal, uses a theorem of Koellner and Woodin in a coded form that the text neither writes down nor proves. The bound therefore stays a draft. No error was found.",
-   "kind": "gap in the cited proof",
+   "text": "The original paper argument left the coded model unjustified. A later proof handles all axiom codes at once under Theorem 6.10 of Koellner and Woodin. The original argument remains draft.",
+   "kind": "corrected",
    "sources": [
     "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md",
-    "principles/rw.md"
+    "principles/rw.md",
+    "results/rw/replay-windows/coded-koellner-woodin.md",
+    "reviews/rw-coded-woodin/summary.md"
    ]
   }
  ],
@@ -312,13 +336,6 @@
   {
    "text": "Can the upper bound for RW, which is ZFC with infinitely many Woodin cardinals, be lowered?",
    "at": "ww",
-   "sources": [
-    "results/rw/replay-windows/research-status.md"
-   ]
-  },
-  {
-   "text": "Does RW yield uniform reflection for full second-order arithmetic with projective determinacy?",
-   "at": null,
    "sources": [
     "results/rw/replay-windows/research-status.md"
    ]
@@ -412,12 +429,22 @@
  "reference": null,
  "review": [
   {
+   "claim": "The single RW sentence and the pairs of fixed depths",
+   "verdict": "holds as written",
+   "summary": "reviews/rw-fixed-depth-converse/summary.md"
+  },
+  {
+   "claim": "The coded model and the one-Woodin lower bound, assuming Theorem 6.10",
+   "verdict": "holds as written",
+   "summary": "reviews/rw-coded-woodin/summary.md"
+  },
+  {
    "claim": "RW from infinitely many Woodin cardinals",
    "verdict": "holds as written",
    "summary": "reviews/2026-12-31-claude-rw-upper-woodin-summary.md"
   },
   {
-   "claim": "RW implies the consistency of ZFC with one Woodin cardinal",
+   "claim": "RW implies the consistency of ZFC with one Woodin cardinal (original proof)",
    "verdict": "holds with repairs named",
    "summary": "reviews/2026-12-31-claude-rw-lower-one-woodin-summary.md"
   },
@@ -452,7 +479,7 @@
    "summary": "reviews/2026-12-31-claude-scale-last-and-immediate-scoring-summary.md"
   }
  ],
- "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01, updated by Codex (GPT-6) from the January reviews and Lean sources, 2027-01-01",
  "second_reader": "corrected",
  "readings_not_displayed": [
   "A start is read as an occurrence with a permanent assignment.",

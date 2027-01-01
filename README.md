@@ -19,13 +19,15 @@ It is **related to a large cardinal** when there are proofs in one or both direc
 
 The two bounds usually differ, and then the exact strength is unknown. A principle never implies that a large cardinal exists. [The full explanation](definitions/finitary-principle.md) defines the terms.
 
-## Where the work stands on 31 December 2026
+## Where the work stands on 1 January 2027
+
+Updated by Codex (GPT-6) on 2027-01-01 from the Lean import at `80e9d4c` and the January reviews. Not peer reviewed.
 
 | what | how much | status |
 |---|---|---|
 | [Principles](principles/README.md) with a page | 31: 29 of this project, 2 from the literature | most bounds are draft; some are checked by a second reader (an AI system) |
 | [Write-ups](results/README.md) and their scripts | 688 imported files in 15 topics | by file: 668 draft, 10 open, 7 checked by a second reader (an AI system), 2 refuted, 1 retracted. Some files marked draft hold single claims that are checked |
-| [Lean proofs](lean/README.md) | 3 packages, about two principles and close variants | Lean-checked. **The automatic build here succeeded for all three on 1 January 2027** |
+| [Lean proofs](lean/README.md) | 3 packages, about two principles and close variants | Lean-checked at `32234a0`. The [later additions](lean/README.md#additions-at-80e9d4c) are draft |
 | [Claims reviewed in this repository](reviews/INDEX.md) | 104, each read by at least two AI readers (Claude models) | combined verdicts: 89 "holds as written", 15 "holds with repairs named". More reviews are being added; the linked table has the current count |
 
 **Draft** means a written argument that nobody has independently checked. It may be wrong. "Holds as written" is the verdict of a report and not a status: some claims with that verdict stay draft, because they rest on other drafts. The status words are explained in [the results page](results/README.md#status-words).
@@ -35,12 +37,14 @@ The two bounds usually differ, and then the exact strength is unknown. A princip
 - A cardinal assumption near "2-huge" proves F. In the other direction, F implies that ZFC with an iterated form of Mahlo cardinals is sound for statements that a search succeeds. These two bounds are very far apart.
 - Infinitely many Woodin cardinals give RW. In the other direction, RW implies that ZFC with one Woodin cardinal is consistent, but **only if** a theorem of Koellner and Woodin is taken as an unproved hypothesis.
 
-The arguments on paper claim much more than this.
+**Two later Lean drafts.** F gives a [second diagonal iteration](lean/cardinals/MAHLO.md#second-diagonal). For RW, [numerical openings and moves](lean/replay-windows/steel/README.md#numerical-feedback-on-the-models-omega) still leave the coding of whole histories open.
+
+**On paper**, [RW is equivalent over PA](results/rw/replay-windows/rw-fixed-depth-converse.md) to arithmetic Σ₁ soundness of second-order arithmetic with projective determinacy. A [separate proof](results/rw/replay-windows/coded-koellner-woodin.md) gives Π⁰₂ soundness for ZFC with one Woodin cardinal assuming Koellner and Woodin’s Theorem 6.10. Both are checked by a second reader ([equivalence](reviews/rw-fixed-depth-converse/summary.md), [soundness](reviews/rw-coded-woodin/summary.md)).
 
 **Do the Lean statements say what the words say?** Two AI readers compared them for the main theorems, and a summary combines their reports. They read statements and definitions. They did not read the proofs or run a build.
 
-- [For F](reviews/2026-12-31-claude-f-lean-statements-summary.md), four theorems: holds with repairs named. No error was found. One gap stands, in the words: inside Peano arithmetic, Lean uses a slightly different sentence for "the theory is sound for such statements" than the page for F describes.
-- [For RW](reviews/2026-12-31-claude-rw-lean-statements-summary.md), three theorems: holds with repairs named. No error and no gap stands. Seven points of wording on the page for RW do.
+- [For F](reviews/2026-12-31-claude-f-lean-statements-summary.md), four theorems: holds with repairs named. No error was found. Lean uses a partial truth test. A [later paper proof](results/f/words-and-cuts/finiteness-in-PA.md#10-the-uniform-equivalence) compares the sentences inside PA for prenex codes.
+- [For RW](reviews/2026-12-31-claude-rw-lean-statements-summary.md), three theorems: holds with repairs named. The [RW page](principles/rw.md#corrections-by-the-second-reader) now records the seven wording repairs.
 
 **What failed.** Most early candidates did. Some examples:
 
@@ -51,7 +55,7 @@ The arguments on paper claim much more than this.
 
 No principle that has a page here is refuted. Refuted variants are listed on the pages, and failed attempts in [the history](history/README.md).
 
-**What is open.** No principle of this project has an exact strength that is checked by Lean. F and RW are themselves open: each is proved only from large cardinals. For F it is open whether one huge cardinal suffices. If ZFC is consistent, ZFC alone does not prove F, because F implies the consistency of ZF (Lean-checked, as the sources report). The same would follow for RW from its lower bound, which is a draft on paper and conditional in Lean.
+**What is open.** No principle of this project has an exact strength that is checked by Lean. F and RW are themselves open: each is proved only from large cardinals. For F it is open whether one huge cardinal suffices. If ZFC is consistent, ZFC alone does not prove F, because F implies the consistency of ZF (Lean-checked, as the sources report). For RW the analogous conclusion uses the paper lower bound above. The Lean derivation still assumes a coded statement.
 
 ## Where to start
 

@@ -8,13 +8,13 @@
    "code": "F",
    "reason": "equivalent over PA",
    "how": "paper argument",
-   "checked": "draft"
+   "checked": "checked by a second reader"
   },
   {
    "code": "PF",
    "reason": "equivalent over PA",
    "how": "paper argument",
-   "checked": "draft"
+   "checked": "checked by a second reader"
   },
   {
    "code": "Q",
@@ -35,14 +35,16 @@
  "statement_basis": "repository text",
  "complexity": {
   "written": "Pi^0_3",
-  "text": "The lower class comes from the draft equivalence with F, whose proof has a gap about the base theory PA.",
+  "text": "The proof of equivalence to F in PA gives the lower class.",
   "lower": {
    "class": "Pi^0_2",
    "over": "PA",
    "source": [
     "results/program/quantifier-tradeoffs/F.md",
     "principles/fc.md",
-    "principles/f.md"
+    "principles/f.md",
+    "results/f/words-and-cuts/finiteness-in-PA.md",
+    "reviews/fc-to-f-in-pa/summary.md"
    ]
   },
   "source": [
@@ -107,12 +109,14 @@
    "base_theory": "ZFC",
    "how": "paper argument",
    "checked": "draft",
-   "assumes": "The bound for F, which is checked by a second reader, and the step from F to FC, a draft.",
+   "assumes": "The reviewed equivalence with F over PA. The transfer of the upper bound through this equivalence remains draft.",
    "at": "a2",
    "sources": [
     "results/f/exact-structural-reflection/F-almost-2-huge-upper.md",
     "results/program/quantifier-tradeoffs/F.md",
-    "principles/fc.md"
+    "principles/fc.md",
+    "results/f/words-and-cuts/finiteness-in-PA.md",
+    "reviews/fc-to-f-in-pa/summary.md"
    ]
   },
   {
@@ -123,22 +127,26 @@
    "base_theory": "PA",
    "how": "paper argument",
    "checked": "draft",
-   "assumes": "The equivalence of F and FC, a draft. Its direction from FC to F, used here, has a gap about the base theory PA; a repair is proposed. The bound for F itself rests on earlier drafts.",
+   "assumes": "The reviewed equivalence with F over PA. The almost huge lower bound for F remains draft.",
    "at": "ah",
    "sources": [
     "results/f/exact-structural-reflection/F-almost-huge.md",
     "results/program/quantifier-tradeoffs/F.md",
-    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
+    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md",
+    "results/f/words-and-cuts/finiteness-in-PA.md",
+    "reviews/fc-to-f-in-pa/summary.md"
    ]
   }
  ],
  "problems": [
   {
-   "text": "The proof that FC implies F shows a table to be finite by an induction about all algebras at once. The theory $\\mathsf{ACA}_0$, in which the proof is placed, does not have that induction, so the text does not yet justify the base theory PA. Two readers give the same repair, and nothing was found against the equivalence in a theory with full induction such as ZFC.",
-   "kind": "gap in the cited proof",
+   "text": "The original induction over all algebras was unavailable in the proposed base theory. A new proof in PA bounds the table directly. For k ≥ 3, FC with k + 1 marks gives F with k marks. For every k, F with k marks gives FC with k marks.",
+   "kind": "corrected",
    "sources": [
     "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md",
-    "results/program/quantifier-tradeoffs/F.md"
+    "results/program/quantifier-tradeoffs/F.md",
+    "results/f/words-and-cuts/finiteness-in-PA.md",
+    "reviews/fc-to-f-in-pa/summary.md"
    ]
   }
  ],
@@ -149,34 +157,31 @@
    "sources": [
     "principles/fc.md"
    ]
-  },
-  {
-   "text": "Can the proof that FC implies F be carried out in PA as it is written?",
-   "at": null,
-   "sources": [
-    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
-   ]
   }
  ],
  "related": [
   {
    "code": "F",
-   "relation": "equivalent to FC; the direction from FC to F has the gap named above",
+   "relation": "equivalent to FC",
    "over": "PA",
    "how": "paper argument",
    "sources": [
     "results/program/quantifier-tradeoffs/F.md",
-    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
+    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md",
+    "results/f/words-and-cuts/finiteness-in-PA.md",
+    "reviews/fc-to-f-in-pa/summary.md"
    ]
   },
   {
    "code": "PF",
-   "relation": "equivalent to F, and so to FC with the same gap",
+   "relation": "equivalent to FC via F",
    "over": "PA",
    "how": "paper argument",
    "sources": [
     "results/f/partial-functions/README.md#the-equivalence",
-    "results/program/quantifier-tradeoffs/F.md"
+    "results/program/quantifier-tradeoffs/F.md",
+    "results/f/words-and-cuts/finiteness-in-PA.md",
+    "reviews/fc-to-f-in-pa/summary.md"
    ]
   },
   {
@@ -206,12 +211,17 @@
  "reference": null,
  "review": [
   {
-   "claim": "F, Expression Colors and Partial Functions are equivalent over PA",
+   "claim": "The PA proof of the equivalence between F and FC, and the comparison of reflection sentences",
+   "verdict": "holds as written",
+   "summary": "reviews/fc-to-f-in-pa/summary.md"
+  },
+  {
+   "claim": "F, Expression Colors and Partial Functions are equivalent over PA (original proof)",
    "verdict": "holds with repairs named",
    "summary": "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
   }
  ],
- "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01, updated by Codex (GPT-6) from the January reviews and Lean sources, 2027-01-01",
  "second_reader": "confirmed against the source",
  "readings_not_displayed": [
   "The source asks for a coloring of all expressions and then gives an arithmetic form. The principle is stated in the arithmetic form, because the bounds are about it.",

@@ -8,6 +8,8 @@ Each page here states one principle about finite objects, tells where it came fr
 
 There are 31 pages: 29 on principles of this project, and 2 on questions from the literature. One project page, JI, is about a countably infinite object and is there for comparison.
 
+Updated by Codex (GPT-6) on 2027-01-01 from the Lean import at `80e9d4c` and the January reviews. Not peer reviewed.
+
 ## How to read the tables
 
 - **Code** is a short name for the principle. The codes **PS** (Partial Swaps) and **A** (A Family of Arrows) were assigned by Claude for this repository, not by the sources. The sources call Partial Swaps P, and use A only with an index.
@@ -37,7 +39,7 @@ The pages give the sources, the exact base theories and the weaker bounds. How m
 
 | code | name | tied to | best bounds in one line | status | page |
 |---|---|---|---|---|---|
-| RW | Replay Windows | [Woodin](../definitions/woodin.md) | Above: [infinitely many Woodin cardinals](../definitions/infinitely-many-woodins.md). Below: Con(ZFC + one Woodin cardinal). | checked by a second reader: the upper bound on paper, and the [comparison of all fixed depths together with projective determinacy](../reviews/2026-12-31-claude-rw-fixed-depths-projective-determinacy-summary.md). draft: the lower bound on paper. Lean-checked: the upper bound for the ordinary numbers, and the lower bound **only with a theorem of Koellner and Woodin as an unproved hypothesis** | [rw.md](rw.md) |
+| RW | Replay Windows | [Woodin](../definitions/woodin.md) | Above: [infinitely many Woodin cardinals](../definitions/infinitely-many-woodins.md). Below: Con(ZFC + one Woodin cardinal). | checked by a second reader: the upper bound on paper, and the [comparison of all fixed depths together with projective determinacy](../reviews/2026-12-31-claude-rw-fixed-depths-projective-determinacy-summary.md). [The later lower bound on paper](../reviews/rw-coded-woodin/summary.md) gives Π⁰₂ soundness, checked by a second reader assuming Koellner and Woodin, Theorem 6.10. The original proof is draft. Lean-checked: the upper bound for the ordinary numbers, and the lower bound **only with a theorem of Koellner and Woodin as an unproved hypothesis** | [rw.md](rw.md) |
 | ET | Extremal trees, also Conflicting Trees | the same as RW | Equivalent to RW over PA. | checked by a second reader: the equivalence and the upper bound. The lower bound is draft | [et.md](et.md) |
 | 3Q | Three Questions | the same as RW | Equivalent to RW over PA. | checked by a second reader: the equivalence and the upper bound. The lower bound is draft | [3q.md](3q.md) |
 | FP | Finite pile | the same as RW | Equivalent to RW over PA. | checked by a second reader: the equivalence and the upper bound. The lower bound is draft | [fp.md](fp.md) |

@@ -3,7 +3,56 @@
 // Updated 2026-12-31 by Claude (claude-opus-5-6): three items added, two items on F marked as settled.
 // Updated 2027-01-01 by Claude (claude-opus-5-6): one item on the reviews of 62 claims, from reviews/INDEX.md.
 // Dates of project notes or milestones. Source keys open the pinned note. A full commit id has no note to open.
+// Codex (GPT-6), 2027-01-01, from the Lean guides and January reviews.
 export const findings = [
+  [
+    "2027-01-01",
+    "Lean",
+    "F gives a second diagonal iteration",
+    "The first iteration starts with inaccessible cardinals. The second starts with cardinals that already pass the first iteration through their own height. A new Lean draft derives reflection for the resulting theory from F in a single PA proof. The source reports a full build and replay of 89 modules. Strict increase in consistency strength remains open.",
+    "mahloNote",
+    ["F"],
+  ],
+  [
+    "2027-01-01",
+    "Lean",
+    "Replay Windows gets numerical openings and moves",
+    "A Lean draft encodes tables and opening strategies on the natural numbers of a ZFC model, even at nonstandard lengths. A single move can save the current position before play branches. A numerical certificate covering every saved position is still missing. The source reports replay of all 40 modules.",
+    "steel",
+    ["RW"],
+  ],
+  [
+    "2027-01-01",
+    "Paper",
+    "The exact strength of Replay Windows",
+    "Over PA, the single RW sentence is equivalent to Σ₁ soundness of second-order arithmetic with projective determinacy. A separate paper argument gives Π⁰₂ soundness for ZFC with one Woodin cardinal assuming Koellner and Woodin’s Theorem 6.10. Both are checked by a second reader. This updates the earlier review of 62 claims. The Lean lower bound still assumes a coded hypothesis.",
+    "17a6e1a2d0d99464c7034d7673e86baa4660191d",
+    ["RW"],
+  ],
+  [
+    "2027-01-01",
+    "Paper",
+    "Expression Colors and F are equivalent over PA",
+    "A direct bound on the size of a table avoids the induction problem in the original proof. The same note compares the reflection sentences on all prenex Σ₁ codes inside PA. Both arguments are checked by a second reader. The comparison remains a paper result.",
+    "386299a5d1437236f0118083967c8b9e2963fa74",
+    ["FC", "F", "PF"],
+  ],
+  [
+    "2027-01-01",
+    "Paper",
+    "Five marks need at least 66 levels",
+    "A table for five marks would need at least 89 elements. At the level of row maps alone, 66 levels below the top suffice even when every level must occur. This is checked by a second reader. It remains open whether a table for five marks exists.",
+    "17a6e1a2d0d99464c7034d7673e86baa4660191d",
+    ["F"],
+  ],
+  [
+    "2027-01-01",
+    "Paper",
+    "The review index now covers 104 claims",
+    "The combined verdict was “holds as written” for 89 claims and “holds with repairs named” for 15. A verdict can depend on a draft. For example, the lower bounds for Local Partial Swaps and Inner Moves need a restriction on which constants are preserved. Fixing a record by name prevents moving it. The proposed repair is draft. These are AI readings, not peer review.",
+    "17a6e1a2d0d99464c7034d7673e86baa4660191d",
+    [],
+  ],
   [
     "2027-01-01",
     "Paper",

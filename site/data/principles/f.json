@@ -8,7 +8,7 @@
    "code": "FC",
    "reason": "equivalent over PA",
    "how": "paper argument",
-   "checked": "draft"
+   "checked": "checked by a second reader"
   },
   {
    "code": "PF",
@@ -274,7 +274,7 @@
    "how": "Lean-checked",
    "checked": "Lean-checked",
    "assumes": "",
-   "remark": "The named theorem is the first sentence. The second follows from it by a general Lean lemma. Lean states reflection through partial truth of codes. That this agrees inside PA, for all codes at once, with the statement in words is a routine step that is not in Lean.",
+   "remark": "The named theorem gives reflection using partial truth. A reviewed paper argument compares the two sentences in PA for all prenex Σ₁ codes. A later Lean draft uses the entire first diagonal as the base of a second iteration. No strict increase in consistency strength is claimed.",
    "at": "diag",
    "lean": {
     "file": "lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean",
@@ -284,7 +284,10 @@
    "sources": [
     "lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean",
     "lean/cardinals/MAHLO.md",
-    "reviews/2026-12-31-claude-f-lean-statements-summary.md"
+    "reviews/2026-12-31-claude-f-lean-statements-summary.md",
+    "results/f/words-and-cuts/finiteness-in-PA.md",
+    "reviews/fc-to-f-in-pa/summary.md",
+    "lean/cardinals/Cardinals/Triples/SecondInternal.lean"
    ]
   },
   {
@@ -428,17 +431,21 @@
    "status": "proved",
    "side": "lower",
    "main": false,
-   "claim": "F implies uniform $\\Sigma_1$ reflection for ZFC with the axiom that above every ordinal there is a cardinal that is $m$-subtle for every positive integer $m$. The referee report also argues this for a stronger theory of the same kind.",
+   "claim": "F implies uniform $\\Sigma_1$ reflection for ZFC with the axiom that above every ordinal there is a cardinal that is $m$-subtle for every positive integer $m$.",
    "base_theory": "PA",
    "how": "paper argument",
-   "checked": "draft",
-   "assumes": "The finite interpretation of two nested models, an earlier draft.",
+   "checked": "checked by a second reader",
+   "assumes": "The usual translation of ZFC proofs into ZF proofs via constructible sets.",
    "at": null,
    "sources": [
+    "results/f/full-domain-triples/f-finite-subtleties-lemma.md",
+    "reviews/f-finite-subtleties-lemma/summary.md",
     "results/f/full-domain-triples/reports/F-lower-bound-audit.md",
     "results/f/full-domain-triples/drafts/F-all-finite-subtleties.md",
     "reviews/2026-12-31-claude-f-lower-finite-subtlety-summary.md"
-   ]
+   ],
+   "checked_by": "Claude (claude-opus-5-6), the same model as the writer",
+   "remark": "This uses the later proof. The stronger version in the original referee report remains draft."
   },
   {
    "status": "proved",
@@ -612,17 +619,36 @@
     "principles/q.md",
     "results/f/full-domain-triples/drafts/huge-P-variants.md"
    ]
+  },
+  {
+   "text": "Does a table for five marks exist? It needs at least 89 elements and 66 levels below the top. A system of row maps on 66 levels attains the latter bound, even with every level realized. Turning the maps into a table remains open.",
+   "at": null,
+   "sources": [
+    "results/f/small-witnesses/README.md",
+    "results/f/small-witnesses/f-five-marks.md",
+    "reviews/2027-01-01-codex-f-five-marks.md"
+   ]
+  },
+  {
+   "text": "Does F imply the unbounded continuation variant over PA? A tagging construction shows why the same table need not work, even after reselecting the marks.",
+   "at": null,
+   "sources": [
+    "results/f/full-domain-triples/F-without-C-in-place.md",
+    "reviews/2027-01-01-codex-tagged-tables.md"
+   ]
   }
  ],
  "related": [
   {
    "code": "FC",
-   "relation": "equivalent to F; the step from FC to F has a gap about the base theory",
+   "relation": "equivalent to F",
    "over": "PA",
    "how": "paper argument",
    "sources": [
     "results/program/quantifier-tradeoffs/F.md",
-    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
+    "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md",
+    "results/f/words-and-cuts/finiteness-in-PA.md",
+    "reviews/fc-to-f-in-pa/summary.md"
    ]
   },
   {
@@ -672,12 +698,32 @@
  "reference": null,
  "review": [
   {
+   "claim": "The finite subtleties and the two-copy proof over PA",
+   "verdict": "holds as written",
+   "summary": "reviews/f-finite-subtleties-lemma/summary.md"
+  },
+  {
+   "claim": "Five marks and the minimum number of levels",
+   "verdict": "holds as written",
+   "summary": "reviews/f-five-marks/summary.md"
+  },
+  {
+   "claim": "F without continuation on the same marks",
+   "verdict": "holds as written",
+   "summary": "reviews/f-not-c-in-place/summary.md"
+  },
+  {
+   "claim": "The PA proof of the equivalence between F and FC, and the comparison of reflection sentences",
+   "verdict": "holds as written",
+   "summary": "reviews/fc-to-f-in-pa/summary.md"
+  },
+  {
    "claim": "The canonical model bound for F, and the failure of its converse",
    "verdict": "holds as written",
    "summary": "reviews/2026-12-31-claude-f-canonical-model-converse-summary.md"
   },
   {
-   "claim": "F, Expression Colors and Partial Functions are equivalent over PA",
+   "claim": "F, Expression Colors and Partial Functions are equivalent over PA (original proof)",
    "verdict": "holds with repairs named",
    "summary": "reviews/2026-12-31-claude-f-expression-and-partial-forms-summary.md"
   },
@@ -782,7 +828,7 @@
    "summary": "reviews/2026-12-31-claude-square-generators-counterexample-summary.md"
   }
  ],
- "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01, updated by Codex (GPT-6) from the January reviews and Lean sources, 2027-01-01",
  "second_reader": "corrected",
  "readings_not_displayed": []
 }

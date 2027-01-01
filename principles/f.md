@@ -1,5 +1,7 @@
 # F: Full-Domain Triples
 
+Updated by Codex (GPT-6) on 2027-01-01 from the Lean import at `80e9d4c` and the January reviews. Not peer reviewed.
+
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry F, the write-ups under `results/f/` and the Lean package `lean/cardinals/`. Not peer reviewed.
 
 Checked against its sources by a second reader, Claude (claude-opus-5-6), 2026-12-31: 6 corrections.
@@ -36,7 +38,7 @@ P has [its own page](p.md).
 - A **row** of a table is the function L_x(y) = x∗y. **Left distributive** means x∗(y∗z) = (x∗y)∗(x∗z), so each row respects the multiplication.
 - A **total preorder** is a ranking that allows ties. Its **levels** are the classes of tied elements. The level of e is the top, written ∞. Each row acts on levels.
 - [**PA**](../definitions/peano-arithmetic.md) is Peano arithmetic, the usual first-order theory of the natural numbers. [**ZF**](../definitions/zf-and-zfc.md) is Zermelo-Fraenkel set theory, and **ZFC** is ZF with the Axiom of Choice.
-- **R(T)**, uniform arithmetic Σ⁰₁ reflection for T, is one arithmetic sentence. It says that every Σ⁰₁ sentence proved by T is true. A Σ⁰₁ sentence says that some number passes a mechanical test. R(T) implies Con(T). Some sources write 1-Con(T) for it.
+- **R(T)**, uniform arithmetic Σ⁰₁ reflection for T, is one arithmetic sentence. It says that every Σ⁰₁ sentence proved by T is true. A Σ⁰₁ sentence says that some number passes a mechanical test. R(T) implies Con(T). Some sources write 1-Con(T) for it. In the Lean derivations in PA, the test for a prenex code x asks whether T proves that partial truth holds of x. A [paper proof](../results/f/words-and-cuts/finiteness-in-PA.md#10-the-uniform-equivalence) compares this to provability of the translated sentence for all such codes inside PA. The uniform comparison remains unformalized.
 - **Π⁰₂** is the form "for every number there is a number passing a mechanical test".
 - An **elementary embedding** j preserves the truth of every first-order formula. Its **critical point** κ is the first ordinal it moves. Write κ₁ = j(κ) and κ₂ = j(j(κ)).
 - κ is [**huge**](../definitions/huge.md) if it is the critical point of some j from the universe V into a transitive class M that contains every κ₁-long sequence of its elements. It is [**2-huge**](../definitions/n-huge.md) if this holds with κ₂ in place of κ₁, and [**almost huge**](../definitions/almost-huge.md) or [**almost 2-huge**](../definitions/almost-2-huge.md) if it holds only for all lengths strictly below κ₁ or κ₂. See [Karagila, Large cardinals, §7](https://karagila.org/files/LC-2025.pdf#page=44).
@@ -93,7 +95,8 @@ F itself is **open**: no proof of F in ZFC alone and no refutation is known here
 | PA proves: F implies that ZF is consistent | Lean-checked | `f_implies_con_zf` in [InnerConsistency.lean](../lean/cardinals/Cardinals/Triples/InnerConsistency.lean) |
 | PA proves: F implies R(ZF) | Lean-checked | `f_implies_zf_reflection` in [InnerLower.lean](../lean/cardinals/Cardinals/Triples/InnerLower.lean) |
 | F implies arithmetic Σ₁ soundness of ZFC, and of ZFC with arbitrarily large Mahlo cardinals. These two are proved in Lean's own logic, not inside PA. | Lean-checked | `zfc_reflection_of_triples`, `mahlo_reflection_of_triples` in [ConstructLower.lean](../lean/cardinals/Cardinals/Triples/ConstructLower.lean) |
-| PA proves: F implies reflection for ZFC with an unbounded diagonal Mahlo iteration. This is the strongest Lean result. | Lean-checked | `f_implies_diagonalReflection` in [ConstructEnumeration.lean](../lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean) |
+| PA proves: F implies reflection for ZFC with an unbounded diagonal Mahlo iteration. | Lean-checked | `f_implies_diagonalReflection` in [ConstructEnumeration.lean](../lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean) |
+| From F, PA derives reflection for ZFC with a second diagonal Mahlo iteration. Its base at each cardinal is the entire first diagonal there. Strict increase in consistency strength is open. | draft | [Second diagonal](../lean/cardinals/MAHLO.md#second-diagonal), `f_implies_secondReflection` in [SecondInternal.lean](../lean/cardinals/Cardinals/Triples/SecondInternal.lean) |
 | PA proves: F implies the one-column principle C of the lower-bound proof | Lean-checked | `OneColumn.f_implies_c` in [OneColumn.lean](../lean/cardinals/Cardinals/Triples/OneColumn.lean) |
 
 "Lean-checked" repeats what the Lean write-ups report ([MAHLO.md](../lean/cardinals/MAHLO.md), [TRIPLES.md](../lean/cardinals/TRIPLES.md)). The build was not rerun for this page. A [Mahlo](../definitions/mahlo.md) cardinal is an inaccessible κ such that every closed unbounded subset of κ contains an inaccessible. See also [diagonal Mahlo](../definitions/diagonal-mahlo.md).
@@ -145,7 +148,7 @@ All of these paper bounds rest on an earlier finite interpretation, forcing argu
 
 **Where the sources disagree**
 
-- The [atlas data](../site/data/catalog.js) says that the single PA proof for the diagonal Mahlo theory still needs a lemma called EnumerationClosure. The later Lean write-up [MAHLO.md](../lean/cardinals/MAHLO.md) reports that lemma proved (`enumerationClosure`). The Lean file contains it.
+- The earlier gap about enumeration is closed by `enumerationClosure` in [ConstructEnumeration](../lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean).
 - The program page of 27 December says that nothing was checked in Lean. That is out of date, and a note there says so.
 - The atlas places the paper lower bound at "almost huge". Later drafts propose more, as listed above.
 - The name T_\* is used for different theories in different notes. The lower referee report uses a similar sign for a theory about subtle cardinals.

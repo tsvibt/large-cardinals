@@ -221,13 +221,14 @@ const fPaper = paper(
   ["joint", "almost", "intro"],
   { checked: "upper" },
 );
+// Codex (GPT-6), 2027-01-01. Updated F, FC and RW from the January reviews and Lean sources.
 const fLean = lean(
   "h2",
   "diag",
   "Formal upper & Σ₁ soundness",
   "ZFC + H(2) proves the arithmetic sentence F via Q. The cut Q → F is checked in IΣ₁.",
-  "PA proves that F implies arithmetic Σ₁ reflection for ZFC with unbounded diagonal Mahlo iteration. This is one theorem of PA about all coded proofs from that theory (f_implies_diagonalReflection in ConstructEnumeration.lean). The lemma it needed, EnumerationClosure, is proved in the same file.",
-  "Lean-checked, as the sources report; built with success in this repository's continuous integration on 1 January 2027. The sources report a full build with Lean 4.37.1, an axiom audit of 16,579 declarations and a kernel replay of 82 focused modules. The packaged check script did not run to its end. Its remaining steps were run directly. Two AI readers (Claude) compared the Lean statements with the prose in separate jobs; verdict: holds with repairs named. The repairs concern the prose, not a Lean theorem. They ran no build.",
+  "PA proves that F implies arithmetic Σ₁ reflection for ZFC with unbounded diagonal Mahlo iteration. This is one theorem of PA about all coded proofs from that theory (f_implies_diagonalReflection in ConstructEnumeration.lean). A subsequent draft gives reflection for a second diagonal iteration. The bar shows the first, built at 32234a0.",
+  "Lean-checked, as the sources report; built with success in this repository's continuous integration on 1 January 2027. For this earlier version the sources report a full build with Lean 4.37.1, an axiom audit of 16,579 declarations and a kernel replay of 82 focused modules. The packaged check script did not run to its end. Its remaining steps were run directly. Two AI readers (Claude) compared the Lean statements with the prose in separate jobs; verdict: holds with repairs named. The repairs concern the prose, not a Lean theorem. They ran no build.",
   ["two", "mahloNote", "internal", "high"],
   { checked: "both" },
 );
@@ -236,10 +237,10 @@ const wPaper = paper(
   "w",
   "Provability & consistency",
   "ZFC + infinitely many Woodins proves diagonal RW in the paper argument via determinacy and compactness.",
-  "PA + RW implies Con(ZFC + one Woodin) in the proposed reduction. It uses the Koellner–Woodin input.",
-  "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the upper bound, assuming the Martin–Steel theorem. For the lower bound the verdict is: holds with repairs named. The Koellner–Woodin theorem is used in a coded form that the text does not write down. The lower bound stays a draft.",
+  "PA + RW gives Π⁰₂ soundness and hence consistency of ZFC with one Woodin cardinal. Over PA, RW is equivalent to Σ₁ soundness of second-order arithmetic with projective determinacy.",
+  "Checked by a second reader (Claude). The upper bound uses Martin–Steel. The later paper proof of the lower bound assumes Theorem 6.10 of Koellner and Woodin. The original coding argument remains draft.",
   ["rw", "one"],
-  { conditional: true, checked: "upper" },
+  { checked: "both" },
 );
 function rwTransfer(detail, refs) {
   return paper(
@@ -249,7 +250,7 @@ function rwTransfer(detail, refs) {
     "The infinitely-many-Woodins upper bound transfers via the finite offer game and diagonal RW.",
     "The proposed one-Woodin consistency lower bound transfers with the same external input.",
     detail +
-      " Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the equivalence with RW and for the upper bound. The lower bound is that of RW; verdict: holds with repairs named. These transfers have no Lean check.",
+      " Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the equivalence with RW and for the upper bound. The original lower bound used the incomplete RW argument. A later proof for RW uses Theorem 6.10 of Koellner and Woodin. The transfer here remains draft. These transfers have no Lean check.",
     [...refs, "rw", "one"],
     { conditional: true, checked: "upper" },
   );
@@ -332,10 +333,10 @@ export const principles = [
     [paper(
       "a2",
       "ah",
-      "Draft equivalence with F",
+      "Equivalence with F over PA",
       "Evaluation in a finite F table gives the coloring. The displayed prefix is Π⁰₃. A single palette must work for every finite list of constraints.",
-      "The draft recovers a table by comparing translations on colors. The proposed Σ₁ reflection lower bound is inherited from F.",
-      "Read by two AI readers (Claude) in separate jobs; verdict: holds with repairs named. The step from FC back to F does not yet show that the proof can be carried out in PA. The bounds are those of F. The alternative one-row inequality keeps a Π⁰₂ statement.",
+      "A proof in PA bounds the recovered table directly. The proposed Σ₁ reflection lower bound is inherited from F.",
+      "The equivalence in PA is checked by a second reader (Claude). The transfers of the bounds through F are still listed as draft. The alternative one-row inequality keeps a Π⁰₂ statement.",
       ["expressions", "quant", "joint"],
     )],
   ),
@@ -602,7 +603,7 @@ export const principles = [
         "ww",
         "w",
         "External upper · conditional lower",
-        "Infinitely many Woodins in Mathlib’s ZFM imply RW for standard naturals. The internal arithmetic upper derivation still has gaps.",
+        "Infinitely many Woodins in Mathlib’s ZFM imply RW for standard naturals. Numerical tables, openings and single moves are now in a draft. A global certificate and the internal arithmetic derivation remain open.",
         "W.lower needs a coded-model input. Given it, PA proves R* → Conᵦ(W₁ˢᵉᵍ) for the direct game encoding and rank-segment Woodin sentence.",
         "Kernel replay and axiom reports recorded. Two AI readers (Claude) compared the Lean statements with the prose in separate jobs; verdict: holds with repairs named. The repairs concern wording, not a Lean statement. They ran no build. The Koellner–Woodin input and comparison to class embeddings remain outside Lean.",
         ["steel", "one", "rwlean"],
@@ -624,7 +625,7 @@ export const principles = [
         "Finite reductions to RW",
         "The paper equivalence transfers the infinitely-many-Woodins upper bound.",
         "The one-Woodin consistency claim transfers subject to RW’s external input.",
-        "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the equivalence with RW and for the upper bound. The lower bound is that of RW; verdict: holds with repairs named. The RW Lean results do not check this change of rules.",
+        "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for the equivalence with RW and for the upper bound. The original lower bound used the incomplete RW argument. A later proof for RW uses Theorem 6.10 of Koellner and Woodin. The transfer here remains draft. The RW Lean results do not check this change of rules.",
         ["questions", "rw", "one"],
         { conditional: true, checked: "upper" },
       ),
