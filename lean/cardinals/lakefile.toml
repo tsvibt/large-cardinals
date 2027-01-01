@@ -1,0 +1,19 @@
+name = "cardinals"
+version = "0.1.0"
+defaultTargets = ["Cardinals"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Cardinals"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[require]]
+name = "Foundation"
+git = "https://github.com/FormalizedFormalLogic/Foundation"
+rev = "b06643305a1cda8dd449c35a9fc52301b16970ca"
