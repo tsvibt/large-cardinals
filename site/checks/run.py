@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "tools")]
 import badrecords  # noqa: E402
+import formulas  # noqa: E402
 import preview  # noqa: E402
 import routes  # noqa: E402
 import switched  # noqa: E402
@@ -102,6 +103,7 @@ def main():
         serve(build, args.port)
         print("\n".join(routes.run(args.port, build, switched.is_public())), flush=True)
         print(badrecords.run(), flush=True)
+        print(formulas.run(), flush=True)
         modules(bases[0])
         other, state = switched.build_other(Path(spare_build.name).resolve())
         port = serve(other, *range(args.port + 2, args.port + 9))

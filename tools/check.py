@@ -84,6 +84,8 @@ TEXT_TYPES = set("md txt lean toml json py js mjs css html svg yml yaml tsv csv 
 TEXT_TYPES |= {"sh", "cpp"}
 BINARY_TYPES = set("png jpg webp woff2 pdf ico".split())
 ALLOWED_NAMES = {"lean-toolchain", ".gitignore", ".gitattributes", "LICENSE", "Makefile"}
+# Allowed at this one path only: the checksums of the one library that is not our own.
+ALLOWED_PATHS = {"site/vendor/katex/SHA256SUMS"}
 MAX_BYTES = 5 * 1000 * 1000
 RUN = 8                                   # words in a row that count as a quote
 ALLOW_FILE = "tools/check-allow.txt"
@@ -413,7 +415,7 @@ def check(root, phrases=None, terms=None):
             out.append((path, 0, "file-type", "not a regular file"))
             continue
         total += st.st_size
-        allowed = name in ALLOWED_NAMES or ext in TEXT_TYPES | BINARY_TYPES
+        allowed = name in ALLOWED_NAMES or path in ALLOWED_PATHS or ext in TEXT_TYPES | BINARY_TYPES
         if not allowed:
             out.append((path, 0, "file-type", "type not on the list: " + (("." + ext) if ext else name)))
         if st.st_size > MAX_BYTES:
@@ -539,6 +541,7 @@ def self_test():
         ("file-size", "big.txt", "x\n" * (MAX_BYTES // 2 + 1)),
         ("symlink", "link.md", None),
         ("file-type", "a.exe", "x"),
+        ("file-type", "site/vendor/other/SHA256SUMS", "x"),
         ("file-type", "a.txt", "x\0y"),
         ("broken-link", "a.md", "[gone](missing.md#part)"),
         ("broken-link", "a.md", "[out](../other.md)"),
@@ -560,6 +563,7 @@ def self_test():
         "sub/b.html": '<a href="../a%20b.md">x</a><script>let h = `<a href="${u}">`;</script>',
         "x.lean": "@[simp] theorem t : p := by\n  rcases h with x@h\n  exact x@h.symm\n  exact x@h.le\n",
         "x.json": '{"pin": "actions/checkout@v4.1.0", "icon": "a@2x.png"}',
+        "site/vendor/katex/SHA256SUMS": "0" * 64 + "  x.js\n",
         "lean-toolchain": "leanprover/lean4:v4.0.0\n",
     }
 

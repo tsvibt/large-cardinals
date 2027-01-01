@@ -28,8 +28,8 @@ REPO = SITE.parent
 sys.path[:0] = [str(SITE), str(REPO / "tools")]
 sys.dont_write_bytecode = True
 import check  # noqa: E402
+import latex  # noqa: E402
 import records  # noqa: E402
-import texmath  # noqa: E402
 
 GITHUB = "https://github.com/tsvibt/large-cardinals/"
 TYPES = set("html css js mjs json svg png jpg webp woff2 txt md pdf ico".split())
@@ -153,7 +153,7 @@ def news_slugs():
 def defined_terms():
     """The words that the checked records define, by the code of the principle. The search finds a principle by them."""
     made = [read_json(path) for path in sorted((SITE / "data/principles").glob("*.json"))]
-    words = {r["code"]: [re.sub(r"\$[^$]*\$", " ", t["term"]).strip(" -,") for t in r["defined_terms"]] for r in made}  # without formulas
+    words = {r["code"]: [latex.FORMULA.sub(" ", t["term"]).strip(" -,") for t in r["defined_terms"]] for r in made}  # without formulas
     return {code: list(filter(None, terms)) for code, terms in words.items()}
 
 
@@ -162,8 +162,10 @@ def defined_terms():
 class Checked(HTMLParser):
     """Refuses everything in a rendered page that is not plain text markup."""
     TAGS = set("""article h1 h2 h3 h4 h5 h6 p a strong em code pre ul ol li table thead tbody tr th td blockquote hr br sup sub
-        span details summary div math semantics annotation mrow mi mo mn mtext msub msup msubsup mfrac mspace msqrt mover mtable mtr mtd""".split())
-    ATTRS = set("href id class display encoding mathvariant stretchy width linethickness start rel form lspace rspace".split())
+        span details summary div math semantics annotation mrow mi mo mn mtext msub msup msubsup mfrac mspace msqrt mover mtable mtr mtd
+        mroot munder munderover mstyle mphantom""".split())
+    ATTRS = set("""href id class display encoding mathvariant stretchy width linethickness start rel form lspace rspace minsize maxsize
+        scriptlevel displaystyle""".split())
 
     def __init__(self, name):
         super().__init__()
@@ -211,7 +213,7 @@ def github(path, kind="blob"):
 
 
 def typeset(slug, source, text, near):
-    """Markdown with $TeX$ as an <article>. Raw HTML in the source is shown as text.
+    """Markdown with LaTeX (the delimiters are those of latex.FORMULA) as an <article>. Raw HTML in the source is shown as text.
 
     `source` is the path of the Markdown file, `near(path)` the address of the page made from a file of this repository,
     or None. A file without such a page is linked on GitHub, or named without a link while the repository is not
@@ -226,19 +228,18 @@ def typeset(slug, source, text, near):
         return f"\ue000{len(stash) - 1}\ue001"  # private-use characters: the markdown module has its own use for control characters
 
     def math(match):
-        block = match[1] is not None
-        tex = match[1] if block else match[2]
+        tex, block = latex.parts(match)
         try:
-            made = texmath.mathml(tex, block)
+            made = latex.mathml(tex, block)
             kind = "formula numbered" if 'class="tag"' in made else "formula"
             return keep(f'<span class="{kind}">{made}</span>' if block else made)
-        except texmath.Unsupported as error:
+        except latex.Unsupported as error:
             unknown.append(f"{error} in {' '.join(tex.split())[:70]}")
             return keep('<code class="tex">' + html.escape(tex.strip()) + "</code>")
 
     # Code is set aside first, so that a dollar sign in it is left alone.
     pieces = re.split(r"(^```.*?^```[^\n]*$|`[^`\n]+`)", text, flags=re.S | re.M)
-    pieces[::2] = [re.sub(r"\$\$(.+?)\$\$|(?<![\\\w])\$([^$\n]+?)\$", math, part, flags=re.S) for part in pieces[::2]]
+    pieces[::2] = [latex.FORMULA.sub(math, part) for part in pieces[::2]]
     tool = markdown.Markdown(extensions=["fenced_code", "sane_lists", TableExtension(use_align_attribute=True), TocExtension(permalink="¶", permalink_class="hlink", permalink_title="")],
                              output_format="html")
     tool.preprocessors.deregister("html_block")
@@ -676,6 +677,9 @@ def main():
     (out / "SECURITY.md").write_text(security(args.stamp, files, facts, sources, pages))
     print(f"{out}: {len(files)} files, {sum(map(len, files.values())):,} bytes, {len(pages)} reading pages, {len(made) - len(pages)} note pages, "
           f"{len(texts)} of {len(sources)} sources with text")
+    print("Formulas: " + ", ".join(f"{number} {how}" for how, number in latex.counts.items()))
+    for tex, why in latex.refused.items():
+        print(f"note: KaTeX did not set {' '.join(tex.split())[:70]}: {why}")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-/* Formulas made by texmath.py, in the notes, the reading pages and the panel of a principle. The rules of base.css and
+/* Formulas made by latex.py with KaTeX, in the notes, the reading pages and the panel of a principle. The rules of base.css and
    reading.css for text do not reach into them. Moved out of reading.css by Claude (claude-opus-5-6), 1 January 2027. */
 .formula { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .8em; }
 /* A formula with the comma or the full stop behind it. */
@@ -14,4 +14,10 @@ mtable.array > mtr > mtd { padding-inline: .6em; }
 mtd.bar { border-left: 1px solid #72808c; }
 mtd.line { border-top: 1px solid #72808c; }
 .overlined { border-top: 1px solid; padding-top: .12em; margin-inline: .04em; }
+.underlined { border-bottom: 1px solid; padding-bottom: .12em; margin-inline: .04em; }
+/* Letters of these kinds keep their plain characters, so that they can be searched and copied. */
+math .sans { font-family: sans-serif; font-size: .94em; }
+math .mono { font-family: monospace; }
+math .bold { font-weight: bold; }
+math .italic { font-style: italic; }
 .boxed { border: 1px solid #72808c; padding: .45em .6em; }

@@ -10,6 +10,8 @@ import json
 import re
 from html.parser import HTMLParser
 
+import latex
+
 CLASSES = re.compile(r"(?:Pi|Sigma)\^[01]_[1-9]\Z")
 # The order of the small buttons above a name. It is the same for every member of a row, so they stay where they are.
 ORDER = """F FC PF Q P RW 3Q ET FP S UNF JI BJ EC XM CS PV SH LT LD DD ST FM FB FD GT TD DS
@@ -53,8 +55,8 @@ PROBLEMS = ("counterexample to the printed text", "true for a trivial reason", "
 
 class Tree(HTMLParser):
     """The checked HTML of one text as nested lists. TeX annotations are left out. Anything unexpected is a ValueError."""
-    TAGS = set("p strong em ul ol li a span math mrow mi mo mn mtext msub msup msubsup mfrac mspace msqrt mover mtable mtr mtd".split())
-    ATTRS = set("class display mathvariant stretchy width linethickness start form lspace rspace href".split())
+    TAGS = set("p strong em ul ol li a span math mrow mi mo mn mtext msub msup msubsup mfrac mspace msqrt mover mtable mtr mtd mroot munder munderover mstyle mphantom".split())
+    ATTRS = set("class display mathvariant stretchy width linethickness start form lspace rspace href minsize maxsize scriptlevel displaystyle".split())
     LINK = re.compile(r"#[\w/+-]+\Z|(?:note|review)/[\w-]+\.html(?:#[^\s\"<>]*)?\Z|https://[^\s\"<>]+\Z")
 
     def __init__(self, allowed=None):
@@ -269,7 +271,7 @@ class Texts:
         return "#map/" + row if row else self.tools.near(path)
 
     def tree(self, field, text, allowed=None):
-        if re.search(r"^#|<[a-zA-Z/!]|^\s*```|!\[|^\||https?://", re.sub(r"\$\$.+?\$\$|\$[^$\n]+\$", "", text, flags=re.S), re.M):
+        if re.search(r"^#|<[a-zA-Z/!]|^\s*```|!\[|^\||https?://", latex.FORMULA.sub("", text), re.M):
             self.stop(field, "headings, HTML, images, tables, code and web addresses are not allowed")
         html, _, unknown, _ = self.tools.typeset("data/principles", "", text, self.near)
         if unknown:
