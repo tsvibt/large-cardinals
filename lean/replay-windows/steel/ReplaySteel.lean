@@ -11,6 +11,13 @@ public import ReplaySteel.ViewTable
 public import ReplaySteel.TableClosed
 public import ReplaySteel.Ledger
 public import ReplaySteel.SavedNumber
+public import ReplaySteel.SaveHistory
+public import ReplaySteel.FullBridge
+public import ReplaySteel.OmegaSentence
+public import ReplaySteel.WoodinTransfer
+public import ReplaySteel.TailClosure
+public import ReplaySteel.Certificates
+public import ReplaySteel.RecordHistory
 
 @[expose] public section
 

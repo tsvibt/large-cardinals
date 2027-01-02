@@ -17,4 +17,8 @@ srcDir = ".."
 globs = ["Replay.+"]
 
 [[lean_lib]]
+name = "Replay.RefLines"
+srcDir = ".lake/compat"
+
+[[lean_lib]]
 name = "ReplaySteel"

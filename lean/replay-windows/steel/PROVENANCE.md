@@ -10,7 +10,6 @@ Dates are those of the last source commit that touched the file. The blob id is 
 |---|---|---|---|---|---|---|
 | ArithmeticAudit.lean | cardinals/lean-rw-binary-20261230-results | c8560b2b198d | jobs/2026-12-27-replay-windows/lean/steel/FeedbackAudit.lean | 70c7a7ef77a399f9f18c6dedb9b5ae892b825dba | 2026-12-27 | Lean-checked |
 | lake-manifest.json | cardinals/lean-rw-binary-20261230-results | c8560b2b198d | jobs/2026-12-27-replay-windows/lean/steel/lake-manifest.json | 9baf665a93872ed446c93efbcf47df6ecd0f95df | 2026-12-27 | Lean-checked |
-| lakefile.toml | cardinals/lean-rw-binary-20261230-results | c8560b2b198d | jobs/2026-12-27-replay-windows/lean/steel/lakefile.toml | 0cea8e6ffd07815cc2bd8f8a5db71c4232557213 | 2026-12-27 | Lean-checked |
 | lean-toolchain | cardinals/lean-rw-binary-20261230-results | c8560b2b198d | jobs/2026-12-27-replay-windows/lean/steel/lean-toolchain | 0e037f58f9a1aa2d5139277bcc4be0061ebeeb05 | 2026-12-27 | Lean-checked |
 
 ## Additions and replacements on 1 January 2027
@@ -21,5 +20,38 @@ Depends on: the pinned libraries and the existing package modules named in the i
 
 | file | source branch | commit | source path | blob id | date | status |
 |---|---|---|---|---|---|---|
-| Audit.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/Audit.lean | cd056f900a0e443acc356447f644688910c9d519 | 2027-01-01 | draft |
-| ReplaySteel.lean | withheld | b259a59b2348 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel.lean | 47456ababb019645b2abf18d2131b0e32b5ebca3 | 2027-01-01 | draft |
+
+## Additions and replacements on 2 January 2027
+
+Imported by Codex (GPT-6) on 2027-01-02. The files in this table were written by OpenAI Codex (GPT-6) on the dates given and imported from the project's private working repository. The module OmegaFeedback is called OmegaSentence here. Its contents are unchanged. Only that import name changed in ReplaySteel.lean and WoodinTransfer.lean. The table records the resulting blob ids. All other files are unchanged. Status: draft. Not peer reviewed.
+
+Depends on: the existing package pins and the modules named in each file.
+
+| file | source branch | commit | source path | blob id | date | status |
+|---|---|---|---|---|---|---|
+| Audit.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/Audit.lean | 42c7940b8e0037abf2d5f3e87165d04ef93a04c2 | 2027-01-01 | draft |
+| OmegaAudit.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/OmegaAudit.lean | b9050db5adaad14ed40bafc7a4018f5d9c2c2bbd | 2027-01-01 | draft |
+| ReplaySteel.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel.lean | 9036a3b561d986113d975de2d5779b2712815ceb | 2027-01-02 | draft |
+| ReplaySteel/Certificates.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Certificates.lean | 4722c0df8e6dcca4089aa93e6c442fce726cb69d | 2027-01-01 | draft |
+| ReplaySteel/FiniteParameters.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/FiniteParameters.lean | e8bcbd5fb7e0c0bc64d92ae30cc71715304a93f7 | 2027-01-01 | draft |
+| ReplaySteel/FullBridge.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/FullBridge.lean | 31b939fd2eb33b4d84d815dc5f6fa57acb899c10 | 2027-01-01 | draft |
+| ReplaySteel/OmegaSentence.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/OmegaFeedback.lean | 4360dd61a2a172e34a9bb4049abafa0855a2b98e | 2027-01-01 | draft |
+| ReplaySteel/OmegaLaws.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/OmegaLaws.lean | 1c0888137d45c3e55b59e1102dc475ff85efd760 | 2027-01-01 | draft |
+| ReplaySteel/OmegaPA.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/OmegaPA.lean | 37162f1296f59a68e96c6aafaf96178a6dcd644d | 2027-01-01 | draft |
+| ReplaySteel/OmegaScheme.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/OmegaScheme.lean | 2a70f0788946278e818e47298cef6f75fad36044 | 2027-01-01 | draft |
+| ReplaySteel/RankClauses.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/RankClauses.lean | 01360f08a2b4561240be22efe57ec90f69499af4 | 2027-01-02 | draft |
+| ReplaySteel/RankEmbedding.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/RankEmbedding.lean | c9abda9e877bc389bbf936aeaecd6aa3472a0e45 | 2027-01-02 | draft |
+| ReplaySteel/RankFormulas.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/RankFormulas.lean | 9b6e720a9ebbc809d4f675ca3f4fcefbc4b3fa48 | 2027-01-02 | draft |
+| ReplaySteel/RankGraphs.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/RankGraphs.lean | 22928f22ff290ffc22f98e4c3525ddc687e57d41 | 2027-01-02 | draft |
+| ReplaySteel/RankImage.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/RankImage.lean | 8d3193a00a1dce806ea771d81e365bc08948bd15 | 2027-01-02 | draft |
+| ReplaySteel/RankInaccessible.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/RankInaccessible.lean | 66626db726aec31aac1d04071d06fe76884cbd4d | 2027-01-02 | draft |
+| ReplaySteel/RankModel.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/RankModel.lean | ec73c60b2f19d24dcf4efdec304bb6d2cae23681 | 2027-01-02 | draft |
+| ReplaySteel/RankSatisfaction.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/RankSatisfaction.lean | 771d4b52d8fa957df3b3af5b0b6a511c59eb81ad | 2027-01-02 | draft |
+| ReplaySteel/RankStrong.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/RankStrong.lean | 94ec99dc03afff1e7ef7ab8902331bd0dc8ea331 | 2027-01-02 | draft |
+| ReplaySteel/RawTranslation.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/RawTranslation.lean | 33a793816a62269655b1b17f7d61b9243f5b4ec0 | 2027-01-01 | draft |
+| ReplaySteel/RecordHistory.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/RecordHistory.lean | bf036182e8586dbf7f71ec4d578443155059a623 | 2027-01-01 | draft |
+| ReplaySteel/SaveHistory.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/SaveHistory.lean | 40e562906a57d373d53e55debd76c21aaf593912 | 2027-01-01 | draft |
+| ReplaySteel/TailClosure.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/TailClosure.lean | 18b09142f339f61667eb9750b0744f6eb9bfee73 | 2027-01-01 | draft |
+| ReplaySteel/WoodinTransfer.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/WoodinTransfer.lean | e819c2c074e1516d43d4c3b60c4fc4b72986e90e | 2027-01-02 | draft |
+| WoodinAudit.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/WoodinAudit.lean | 98d8f62dc69e7709b33dc265a50b4cb2ffcf7fd9 | 2027-01-02 | draft |
+| lakefile.toml | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/lakefile.toml | bd924da5c6c70fbbc793cadad87c18395b9fdeb2 | 2027-01-02 | draft |

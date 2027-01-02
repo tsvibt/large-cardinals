@@ -1,21 +1,25 @@
 #!/usr/bin/env bash
-# Provenance. Imported 2026-12-31. Source: branch cardinals/lean-rw-binary-20261230-results, commit c8560b2b198d, path jobs/2026-12-27-replay-windows/lean/steel/check.sh in the project's private working repository.
-# Written 2026-12-27 by OpenAI Codex (GPT model; the source does not name the version).
-# Status: Lean-checked (as the source reports; not rebuilt at import).
-# Changes at import: 2 file names updated.
-# Not peer reviewed.
+# Provenance: imported 2027-01-02 into the public repository.
+# Source: the project's private working repository, branch codex/rw-woodin-transfer-20270102-results, commit 200dc5378f27, path jobs/2026-12-27-replay-windows/lean/steel/check.sh
+# Written: 2027-01-02 by OpenAI Codex (GPT-6).
+# Status: draft. Verification in the original text is reported by the source.
+# Changes at import: provenance header added and the local audit file name retained by Codex (GPT-6). Not peer reviewed.
+# Depends on: the package pins and the modules named below.
 set -euo pipefail
 cd "$(dirname "$0")"
+bash prepare.sh
 lake --wfail build +ReplaySteel
 f=$(mktemp)
 trap 'rm -f "$f"' EXIT
 lake env lean -DwarningAsError=true Audit.lean | tee "$f"
 lake --wfail build +ReplaySteel.Arithmetic
 lake env lean -DwarningAsError=true ArithmeticAudit.lean | tee -a "$f"
+lake env lean -DwarningAsError=true OmegaAudit.lean | tee -a "$f"
+lake env lean -DwarningAsError=true WoodinAudit.lean | tee -a "$f"
 python3 - "$f" <<'PY'
 from pathlib import Path
 import re, sys
-names = re.findall(r"^#print axioms (\S+)$", Path("Audit.lean").read_text() + Path("ArithmeticAudit.lean").read_text(), re.M)
+names = re.findall(r"^#print axioms (\S+)$", Path("Audit.lean").read_text() + Path("ArithmeticAudit.lean").read_text() + Path("OmegaAudit.lean").read_text() + Path("WoodinAudit.lean").read_text(), re.M)
 rows = re.findall(r"^'(.+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)$", Path(sys.argv[1]).read_text(), re.M)
 if not names or sorted(names) != sorted(n for n,_ in rows):
     raise SystemExit("incomplete axiom audit")

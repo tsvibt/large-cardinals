@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Provenance. Imported 2026-12-31. Source: branch cardinals/lean-f-closure-20261230-results, commit d4b5b5c90974, path jobs/2026-12-27-cardinals-lean/check-mahlo.sh in the project's private working repository.
-# Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version).
-# Status: draft.
-# Changes at import: none.
-# Not peer reviewed.
-# Updated 2027-01-01 by Codex (GPT-6) from revision b259a59b2348. Added seven modules.
+# Provenance: imported 2027-01-02 into the public repository.
+# Source: the project's private working repository, branch codex/f-all-bounds-20270102-results, commit 7c8de6452b05, path jobs/2026-12-27-cardinals-lean/check-mahlo.sh
+# Written: 2027-01-02 by OpenAI Codex (GPT-6).
+# Status: draft. Verification in the original text is reported by the source.
+# Changes at import: provenance header added by Codex (GPT-6). Not peer reviewed.
+# Depends on: the package pins and the modules named below.
 # Same toolchain and dependency setup as check.sh. Run after check.sh.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -103,9 +103,30 @@ modules=(
   Cardinals.Triples.SecondInner
   Cardinals.Triples.ConstructSecond
   Cardinals.Triples.SecondInternal
+  Cardinals.Triples.DiagonalTransfer
+  Cardinals.Triples.DiagonalTower
+  Cardinals.Triples.StageReflection
+  Cardinals.Triples.StageInner
+  Cardinals.Triples.ConstructStage
+  Cardinals.Triples.StageInternal
+  Cardinals.Triples.StageUnion
+  Cardinals.Triples.StageUnionInternal
+  Cardinals.Triples.StageUnionCodes
+  Cardinals.Triples.StageUnionCut
+  Cardinals.Triples.StageUnionReduction
+  Cardinals.Triples.StageSupport
+  Cardinals.Triples.StageSupportTwins
+  Cardinals.Triples.StageSupportTransfer
+  Cardinals.Triples.StageSupportInner
+  Cardinals.Triples.StageBoundsSyntax
+  Cardinals.Triples.StageBoundsTruth
+  Cardinals.Triples.StageBoundsRead
+  Cardinals.Triples.StageBoundsInduction
+  Cardinals.Triples.StageBounds
 )
 bash reflection-lake.sh --wfail build "${modules[@]}"
 bash reflection-lake.sh env lean -DwarningAsError=true MahloAudit.lean
 if [[ "${1:-}" == --replay ]]; then
-  LEAN_NUM_THREADS=2 bash reflection-lake.sh env leanchecker -v "${modules[@]}"
+  # Avoid overlapping the large support and bounded truth replays.
+  LEAN_NUM_THREADS=1 bash reflection-lake.sh env leanchecker -v "${modules[@]}"
 fi
