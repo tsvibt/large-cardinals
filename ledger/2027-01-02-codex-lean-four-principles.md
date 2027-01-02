@@ -14,3 +14,5 @@ takes: none
 ## Learned
 
 The [earlier run](https://github.com/tsvibt/large-cardinals/actions/runs/53209429083) for `80e9d4c` succeeded. The new proofs start as draft. The first two reductions have explicit hypotheses. No change to the paper bounds is planned.
+
+The file-name check flagged `OmegaFeedback.lean`. Its only theorem proves satisfaction of the PA feedback sentence on internal naturals. A file-specific exception in `tools/check-allow.txt` preserves its import name. The Steel package builds one parent proof term in expanded form under its own compiler. No pin or parent source changes.

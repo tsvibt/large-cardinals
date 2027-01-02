@@ -4,3 +4,4 @@
 local-path	tools/preview.py	HOST = "127.0.0.1" # this computer only	the preview server binds to the loopback address on purpose; no private address
 email	README.md	Contact: tsvibtcontact@gmail.com. To cite a page, give its title, this repository'	the owner's public contact address, put here on his word (2027-01-01)
 file-name	lean/replay-windows/steel/ReplaySteel/FeedbackNumbers.lean	FeedbackNumbers.lean	Lean module about numerical feedback in the game, containing only mathematical definitions and proofs
+file-name	lean/replay-windows/steel/ReplaySteel/OmegaFeedback.lean	OmegaFeedback.lean	Lean proof that the internal arithmetic satisfies the feedback sentence of Replay Windows
