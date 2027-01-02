@@ -112,6 +112,57 @@
    ]
   }
  ],
+ "lean": {
+  "extent": "partly formalized",
+  "theorems": [
+   {
+    "name": "GreedyWords.numbered_iff",
+    "file": "lean/cardinals/Cardinals/GreedyWords/Number.lean",
+    "line": 155,
+    "says": "Fix a number $m\\ge1$ of intervals, a length $d$, a list of patterns and $n$. If some alphabet, partition, set $D$ of words and sets $X_i$ satisfy the definition, then some do with an alphabet of at most $B(m,d,n)$ letters, where $B$ is an explicit function. The theorem does not say that any exist.",
+    "assumes": "",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "GreedyWords.gw_two_of_sequences",
+    "file": "lean/cardinals/Cardinals/GreedyWords/Size.lean",
+    "line": 71,
+    "says": "GW holds if there is a well-ordered set, cut into two intervals, with the two properties under “Assumes”.",
+    "assumes": "(1) Size. Single elements can code all pairs of elements and, for each element, all sets of pairs of elements up to it, and every function on the elements up to a given one has a strict upper bound. (2) Embeddings. For any property of finite sequences, each interval has elements $p$ arbitrarily far up such that, for every later $q$ of the interval, some strictly increasing map of the elements up to $q$ fixes everything below $p$, sends $p$ above $q$ and $q$ into the same interval, and keeps the property in both directions.",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "GreedyWords.SequenceEmbeddings.numbered",
+    "file": "lean/cardinals/Cardinals/GreedyWords/Size.lean",
+    "line": 60,
+    "says": "The same for every number $m\\ge1$ of intervals, and with an alphabet of at most $B(m,d,n)$ letters.",
+    "assumes": "The same two properties, for a well-ordered set cut into $m$ intervals.",
+    "checked": "Lean-checked"
+   }
+  ],
+  "open": [
+   {
+    "text": "The two properties have not been derived from Vopěnka cardinals in Lean. So Lean does not check the upper bound.",
+    "sources": [
+     "lean/cardinals/GREEDY-WORDS.md#checks-and-limitations",
+     "lean/README.md#greedy-words"
+    ]
+   },
+   {
+    "text": "Nothing of the lower bound is in Lean.",
+    "sources": [
+     "lean/cardinals/GREEDY-WORDS.md#checks-and-limitations"
+    ]
+   },
+   {
+    "text": "That the size bound is primitive recursive is not proved in Lean as a statement of arithmetic.",
+    "sources": [
+     "lean/cardinals/GREEDY-WORDS.md#checks-and-limitations"
+    ]
+   }
+  ],
+  "written_by": "Claude (claude-opus-5-6), 2027-01-01, from lean/README.md, the package guides and the Lean statements. The proofs were not read."
+ },
  "problems": [
   {
    "kind": "gap in the cited proof",

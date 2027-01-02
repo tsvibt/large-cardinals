@@ -1,11 +1,11 @@
 // The panel of a principle, ours or from the literature: one column with the statement, the bounds, the relatives, and
-// folds for the rest. What it shows comes from the record of the principle (record.js).
+// folds for the rest. Below the bounds stands what is checked in Lean. What it shows comes from the record of the principle (record.js).
 // Written by Claude (claude-opus-5-6), 1 January 2027.
 import {
   $, badge, button, controls, describe, detail, div, el, go, hint, ids, lean, literatureTag, memberLink, openReports, prefs, records,
   reference, select, stacked, state, title,
 } from "./core.js";
-import { build, classOf, classTag, load, point, ready } from "./record.js";
+import { build, classOf, classTag, leanWords, load, noLean, point, ready } from "./record.js";
 import { glyph } from "./art.js";
 
 let drawn, address; // the entry in the panel, and the address it was drawn for
@@ -91,6 +91,13 @@ function header(p) {
     if (p.extra?.status === "issue" && p.status !== "issue") from.append(badge("issue"));
     head.append(from);
   }
+  // Whoever looks for the formal status finds it under the name, and the details one press away.
+  const extent = records[p.id]?.lean;
+  if (extent) {
+    const line = div("leanStatusLine");
+    line.append(button(leanWords[extent][0] + " ›", () => show(top?.lean), "toLean"));
+    head.append(line);
+  }
   if (beautiful) {
     head.append(texts("quiet", "Recorded as especially simple and beautiful: " + beautiful.reason +
       " (" + beautiful.by + ", " + beautiful.date + ")"));
@@ -166,6 +173,13 @@ function dotted(cls, parts) {
 }
 // The lower end of a bar that the map draws hollow needs something that is not proved there. The panel says the same.
 const hollow = (b, kind) => b.side === "lower" && ids[drawn].ranges.some((r) => r.conditional && r.kind === kind && r.bottom === b.at);
+// The name of a theorem, which leads to its line in the repository, and its file.
+function theoremLine(x) {
+  const line = el("p", "leanLine"), name = x.href ? point(el("a"), x.href) : el("span");
+  name.append(el("code", "", x.name));
+  line.append(name, el("small", "", x.file));
+  return line;
+}
 function claim(b, kind) {
   const box = div("bound " + kind), head = el("p", "boundHead");
   box.dataset.kind = kind;
@@ -182,13 +196,7 @@ function claim(b, kind) {
   box.append(...dotted("quiet", [b.over && over(b.over), ...words, hollow(b, kind) && "conditional"]));
   if (b.assumes) box.append(texts("quiet", "Assumes: ", ...build(b.assumes)));
   if (b.remark) box.append(texts("quiet", ...build(b.remark)));
-  if (b.lean) {
-    const name = b.lean.href ? point(el("a"), b.lean.href) : el("span");
-    name.append(el("code", "", b.lean.name));
-    const line = el("p", "leanLine");
-    line.append(name, el("small", "", b.lean.file));
-    box.append(line);
-  }
+  if (b.lean) box.append(theoremLine(b.lean));
   box.append(...sourceLine(main(b.sources, !!b.lean)));
   return box;
 }
@@ -248,7 +256,57 @@ function strength(record) {
     part.append(box);
     top.problems = box;
   }
-  if (bounds.some((b) => b.how === "Lean-checked")) part.append(texts("quiet leanState", lean.text));
+  return part;
+}
+
+// ---- the work in Lean ----
+
+// One theorem: what it says, its name, and what it assumes. A bound comes with its side.
+function theorem(x) {
+  const box = div("leanTheorem");
+  if (x.side) box.append(el("p", "boundHead", ""));
+  if (x.side) box.children[0].append(el("strong", "", sides[x.side]));
+  box.append(texts("boundClaim", ...build(x.says)));
+  if (x.assumes) box.append(texts("quiet", "Assumes: ", ...build(x.assumes)));
+  if (x.checked === "draft") box.append(texts("quiet", "draft, its build has not been confirmed"));
+  box.append(theoremLine(x));
+  return box;
+}
+// The first ones, and the others in a fold.
+function shortened(name, heading, more, list, first) {
+  if (!list.length) return [];
+  const box = div("boundGroup"), rest = list.slice(first);
+  box.append(el("h4", "", heading), ...list.slice(0, first));
+  if (rest.length) box.append(fold(name, more + " (" + rest.length + ")", ...rest));
+  return [box];
+}
+function formal({ bounds, lean: work }) {
+  const part = block("leanPart", "Lean");
+  if (!work) {
+    part.append(texts("quiet", noLean));
+    return part;
+  }
+  const [words, meaning] = leanWords[work.extent], order = Object.keys(sides);
+  const status = texts("leanStatus", el("strong", "", words + "."), " " + meaning);
+  const proved = bounds.filter((b) => b.lean).sort((a, b) => b.main - a.main || order.indexOf(a.side) - order.indexOf(b.side));
+  const mains = proved.filter((b) => b.main).length || 2;
+  part.append(
+    status,
+    ...shortened("leanBounds", "Bounds", "More bounds", proved.map((b) => theorem({ ...b.lean, side: b.side, says: b.claim, assumes: b.assumes })), mains),
+    ...shortened("leanTheorems", proved.length ? "Other theorems" : "Theorems", "More theorems", work.theorems.map(theorem), 3),
+  );
+  if (work.open.length) {
+    const box = div("boundGroup");
+    box.append(el("h4", "", "Not in Lean"), ...work.open.map((x) => {
+      const item = div("leanOpen");
+      item.append(texts("boundClaim", ...build(x.text)), ...sourceLine(x.sources));
+      return item;
+    }));
+    part.append(box);
+  }
+  const box = div("boundGroup");
+  box.append(el("h4", "", "Build"), ...work.packages.map((name) => texts("quiet", "Package ", el("code", "", name), ": " + lean.states[name])), texts("quiet", lean.review));
+  part.append(box);
   return part;
 }
 // Headings of the known problems: first those of a text as it is printed, then the others.
@@ -305,7 +363,8 @@ function files(p, record) {
     const page = record.page.href ? point(el("a", "", record.page.path), record.page.href) : el("code", "", record.page.path);
     items.push([say("Page in the repository: "), page]);
   }
-  const names = new Map(record.bounds.filter((b) => b.lean).map((b) => [b.lean.file, b.lean.href?.split("#")[0]]));
+  const theorems = [...record.bounds.flatMap((b) => b.lean ?? []), ...(record.lean?.theorems ?? [])];
+  const names = new Map(theorems.map((x) => [x.file, x.href?.split("#")[0]]));
   for (const [file, href] of names) items.push([say("Lean file: "), href ? point(el("a", "", file), href) : el("code", "", file)]);
   if (complexity.written) {
     const parts = [say("Counting quantifiers: "), ...classOf(complexity.written), say(" as written, " + (complexity.stated ? "as a source says." : "counted for this record."))];
@@ -317,6 +376,7 @@ function files(p, record) {
   } else items.push([say("Counting quantifiers: not yet classified. "), ...build(complexity.text)]);
   if (record.nature === "model-fragment construction") items.push([say("This statement asks for finite pieces of a model of a theory.")]);
   if (record.writer) items.push([say("Record written by " + record.writer + ".")]);
+  if (record.lean?.writer) items.push([say("Part on Lean written by " + record.lean.writer.replace(/\.?$/, "."))]);
   const readers = {
     "confirmed against the source": "A second AI reader compared it with its source and confirmed it.",
     corrected: "A second AI reader compared it with its source and corrected it.",
@@ -401,9 +461,10 @@ export function showBound(id, kind, at) {
 function fill(p, body, record) {
   body.removeAttribute("aria-busy");
   top = {};
-  const strengths = strength(record), rests = rest(p, record);
-  body.replaceChildren(definition(record), strengths, ...relatives(record), ...rests, ...foot(p));
+  const strengths = strength(record), leans = formal(record), rests = rest(p, record);
+  body.replaceChildren(definition(record), strengths, leans, ...relatives(record), ...rests, ...foot(p));
   top.strength = strengths;
+  top.lean = leans;
 }
 // Older addresses name a part: the bounds, or the history. On a narrow screen the panel is below the map, and the page
 // stays at the map, which such an address also names.

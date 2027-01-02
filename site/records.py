@@ -21,7 +21,7 @@ TEXT, LIST, MAYBE = (str,), (list,), (str, type(None))
 FIELDS = dict(code=TEXT, name=TEXT, kind=TEXT, family=MAYBE, buttons=LIST, statement_md=TEXT, statement_status=TEXT, statement_note=TEXT,
               statement_source=LIST, statement_basis=TEXT, complexity=(dict,), nature=TEXT, defined_terms=LIST, bounds=LIST, problems=LIST,
               open_questions=LIST, related=LIST, history_md=TEXT, repo_path=MAYBE, source_line=TEXT, reference=MAYBE, review=LIST,
-              written_by=TEXT, second_reader=TEXT, readings_not_displayed=LIST) | {"beautiful?": (dict,)}
+              written_by=TEXT, second_reader=TEXT, readings_not_displayed=LIST) | {"beautiful?": (dict,), "lean?": (dict,)}
 # The fields of the objects inside. A question mark stands behind a field that may be absent.
 PARTS = {
     "buttons": {"code": TEXT, "reason": TEXT, "how?": TEXT, "checked?": TEXT},
@@ -36,6 +36,10 @@ PARTS = {
     "lower": {"class": TEXT, "over": TEXT, "source": LIST},
     "lean": {"file": TEXT, "name": TEXT, "line": (int,)},
     "beautiful": {"reason": TEXT, "by": TEXT, "date": TEXT},
+    # The field `lean` of the record itself. The one above is the theorem of a bound.
+    "work": {"extent": TEXT, "theorems": LIST, "open": LIST, "written_by": TEXT},
+    "theorems": {"name": TEXT, "file": TEXT, "line": (int,), "says": TEXT, "assumes": TEXT, "checked": TEXT},
+    "open": {"text": TEXT, "sources": LIST},
 }
 HOW = {"paper argument": ("draft", "checked by a second reader"), "Lean-checked": ("Lean-checked",), "announced in the literature": ("announced",),
        "proved in the literature": ("published", "claimed in a manuscript")}
@@ -47,10 +51,14 @@ WORDS = {
     "second_reader": ("confirmed against the source", "corrected", "could not be confirmed"),
     "status": ("proved", "conjectured", "open"),
     "side": ("upper", "lower", "exact"),
+    "extent": ("bounds checked", "partly formalized", "related statement only", "drafts only"),
     "verdict": ("holds as written", "holds with repairs named", "does not hold", "holds", "refuted"),
 }
 PROBLEMS = ("counterexample to the printed text", "true for a trivial reason", "elementary proof of the printed text",
             "printed claims that cannot both hold", "gap in the cited proof", "refuted", "retracted", "corrected")
+
+# The folders of the Lean packages, the inner one first, and the names of their builds in lean/README.md.
+PACKAGES = {"lean/replay-windows/steel/": "replaySteel", "lean/replay-windows/": "replay", "lean/cardinals/": "cardinals"}
 
 
 class Tree(HTMLParser):
@@ -145,6 +153,8 @@ def load(folder, tools):
                        "support": sorted({b["checked"] for b in record["bounds"] if b["status"] == "proved"})}
         if "beautiful" in record:
             index[code]["beautiful"] = record["beautiful"]
+        if extent(record):
+            index[code]["lean"] = extent(record)
         if record["complexity"]["written"]:
             index[code]["class"] = record["complexity"]["written"]
         if record["source_line"]:
@@ -212,6 +222,7 @@ def shape(record, stop):
             fields(bound["lean"], PARTS["lean"], where + ".lean.")
         if not bound["sources"]:
             stop(where + ".sources", "empty")
+    lean_work(record, fields, stop)
     for n, problem in enumerate(record["problems"]):
         if problem["kind"] not in PROBLEMS:
             stop(f"problems[{n}].kind", repr(problem["kind"]))
@@ -221,6 +232,48 @@ def shape(record, stop):
         stop("statement_note", "says what is missing when there is no statement")
     if record["kind"] == "literature" and not (record["source_line"] and record["reference"]):
         stop("reference", "missing for a principle from the literature")
+
+
+def extent(record):
+    """How far the work in Lean goes: a word of the field `lean`, or None. Bounds checked in Lean need no field for it."""
+    if any(b["how"] == "Lean-checked" for b in record["bounds"]):
+        return "bounds checked"
+    return record["lean"]["extent"] if "lean" in record else None
+
+
+def lean_work(record, fields, stop):
+    """The field `lean`: results in Lean that are no bounds, and what is still open there."""
+    if "lean" not in record:
+        # Work in Lean that only a remark mentions would leave the panel saying that there is none.
+        told = [x["sources"] for part in ("bounds", "open_questions", "problems") for x in record[part]]
+        if not extent(record) and (any(s.startswith("lean/") for sources in told for s in sources) or "](lean/" in record["history_md"]):
+            stop("lean", "missing: the record names a file in lean/. Say what Lean checks and what is open there")
+        return
+    work = record["lean"]
+    fields(work, PARTS["work"], "lean.")
+    for part in ("theorems", "open"):
+        for n, item in enumerate(work[part]):
+            fields(item, PARTS[part], f"lean.{part}[{n}].")
+    if (work["extent"] == "bounds checked") != any(b["how"] == "Lean-checked" for b in record["bounds"]):
+        stop("lean.extent", f"{work['extent']!r} does not fit the bounds: \"bounds checked\" needs a Lean-checked bound, and the other words need that there is none")
+    if not work["theorems"] and work["extent"] != "bounds checked":
+        stop("lean.theorems", "empty")
+    if work["extent"] != "bounds checked" and (work["extent"] == "drafts only") == any(x["checked"] == "Lean-checked" for x in work["theorems"]):
+        stop("lean.extent", f"{work['extent']!r} does not fit the theorems: \"drafts only\" when none of them is Lean-checked, another word when one is")
+    if not work["open"] and work["extent"] != "bounds checked":
+        stop("lean.open", "empty: say what is not in Lean")
+    if not work["written_by"].strip():
+        stop("lean.written_by", "empty")
+    names = [(b["lean"]["file"], b["lean"]["name"].split(".")[-1]) for b in record["bounds"] if "lean" in b]
+    for n, item in enumerate(work["theorems"]):
+        if item["checked"] not in ("Lean-checked", "draft"):
+            stop(f"lean.theorems[{n}].checked", f"{item['checked']!r} is not one of the allowed words")
+        if (item["file"], item["name"].split(".")[-1]) in names:
+            stop(f"lean.theorems[{n}]", f"{item['name']} stands twice. The theorem of a bound is listed by itself")
+        names.append((item["file"], item["name"].split(".")[-1]))
+    for n, item in enumerate(work["open"]):
+        if not item["sources"]:
+            stop(f"lean.open[{n}].sources", "empty")
 
 
 def buttons(code, raw, stop):
@@ -362,6 +415,19 @@ class Texts:
             made["href"] = f"{tools.github}blob/main/{path}" + (f"#{section}" if section else "")
         return made
 
+    def theorem(self, field, lean):
+        """The name of a theorem in Lean with its file, and the address of its line while the repository is public."""
+        file = self.tools.repo_file(lean["file"])
+        lines = self.tools.read(file).splitlines() if file else []
+        if not 0 < lean["line"] <= len(lines) or not re.search(rf"(?<![\w']){re.escape(lean['name'].split('.')[-1])}(?![\w'])", lines[lean["line"] - 1]):
+            self.stop(field, f"line {lean['line']} of {lean['file']} does not name {lean['name']}")
+        if not any(lean["file"].startswith(folder) for folder in PACKAGES):
+            self.stop(field, f"{lean['file']} is in none of the folders {', '.join(PACKAGES)}")
+        made = {"name": lean["name"], "file": lean["file"]}
+        if self.tools.github:
+            made["href"] = f"{self.tools.github}blob/main/{lean['file']}#L{lean['line']}"
+        return made
+
     def links(self, field, names):
         made = [self.link(field, name) for name in names]
         return [x for n, x in enumerate(made) if x and x not in made[:n]]
@@ -395,14 +461,7 @@ def made(record, tools, pages, stop, base):
         if b.get("checked_by"):
             item["reader"] = b["checked_by"]
         if "lean" in b:
-            lean = b["lean"]
-            file = tools.repo_file(lean["file"])
-            lines = tools.read(file).splitlines() if file else []
-            if not 0 < lean["line"] <= len(lines) or not re.search(rf"(?<![\w']){re.escape(lean['name'].split('.')[-1])}(?![\w'])", lines[lean["line"] - 1]):
-                stop(where + ".lean", f"line {lean['line']} of {lean['file']} does not name {lean['name']}")
-            item["lean"] = {"name": lean["name"], "file": lean["file"]}
-            if tools.github:
-                item["lean"]["href"] = f"{tools.github}blob/main/{lean['file']}#L{lean['line']}"
+            item["lean"] = work.theorem(where + ".lean", b["lean"])
         bounds.append(item)
     related, pages_of = [], tools.recorded
     checked = {b["code"]: b.get("checked") for b in record["buttons"]}
@@ -436,6 +495,21 @@ def made(record, tools, pages, stop, base):
                 for n, x in enumerate(record["problems"])]
     questions = [{"text": work.inline(f"open_questions[{n}].text", x["text"]), "at": at(f"open_questions[{n}]", x["at"]),
                   "sources": work.links(f"open_questions[{n}].sources", x["sources"])} for n, x in enumerate(record["open_questions"])]
+    lean = None
+    if extent(record):
+        given = record.get("lean", {"theorems": [], "open": [], "written_by": ""})
+        theorems = []
+        for n, x in enumerate(given["theorems"]):
+            where = f"lean.theorems[{n}]"
+            item = work.theorem(where, x) | {"says": work.inline(where + ".says", x["says"]), "checked": x["checked"]}
+            if x["assumes"]:
+                item["assumes"] = work.inline(where + ".assumes", x["assumes"])
+            theorems.append(item)
+        used = [x["file"] for x in theorems] + [b["lean"]["file"] for b in bounds if "lean" in b]
+        lean = {"extent": extent(record), "theorems": theorems, "writer": given["written_by"],
+                "packages": sorted({next(name for folder, name in PACKAGES.items() if file.startswith(folder)) for file in used}),
+                "open": [{"text": work.inline(f"lean.open[{n}].text", x["text"]), "sources": work.links(f"lean.open[{n}].sources", x["sources"])}
+                         for n, x in enumerate(given["open"])]}
     everything = list(record["statement_source"]) + record["complexity"]["source"]
     for part in ("bounds", "problems", "open_questions", "related"):
         everything += [s for x in record[part] for s in x["sources"]]
@@ -451,7 +525,7 @@ def made(record, tools, pages, stop, base):
     out = {
         "code": record["code"], "basis": record["statement_basis"], "statement": statement, "base": base["code"] if differs else None,
         "note": work.inline("statement_note", record["statement_note"]) if record["statement_note"] else [],
-        "from": work.links("statement_source", record["statement_source"]), "bounds": bounds, "problems": problems, "questions": questions, "related": related,
+        "from": work.links("statement_source", record["statement_source"]), "bounds": bounds, "problems": problems, "questions": questions, "related": related, "lean": lean,
         "history": work.tree("history_md", record["history_md"]) if record["history_md"].strip() else [], "sources": sources, "reviews": reviews,
         "page": work.link("repo_path", record["repo_path"]) if record["repo_path"] else None,
         "complexity": {"written": record["complexity"]["written"], "stated": bool(record["complexity"]["source"]), "text": work.inline("complexity.text", record["complexity"]["text"]) if record["complexity"]["text"] else [],
@@ -471,9 +545,12 @@ def theory(work, field, name):
 
 
 def build_state(path, readme, stop):
-    """data/lean.json holds the sentence about the builds of the Lean files, and the three lines it was written from."""
+    """data/lean.json holds the line about the build of each Lean package, and the sentence about readings by humans. Both
+    have to stand in lean/README.md."""
     given = json.loads(path.read_text(encoding="utf-8"))
     lines = dict(re.findall(r"^CI: `(\w+)`: (.+)$", readme, re.M))
     if given["states"] != lines:
-        stop("data/lean.json: lean/README.md now gives another build state. Write the sentence again and copy the new lines: " + json.dumps(lines))
-    return {"text": given["text"], "date": given["date"]}
+        stop("data/lean.json: lean/README.md now gives another build state. Copy the new lines: " + json.dumps(lines))
+    if given["review"] not in readme:
+        stop(f"data/lean.json: lean/README.md does not say {given['review']!r} any more. Copy the sentence that it has now")
+    return {"review": given["review"], "states": given["states"]}

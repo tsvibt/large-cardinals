@@ -373,7 +373,19 @@ small {
   border: 1px solid #465566;
   border-radius: 4px;
 }
-.jump .classTag { margin-right: auto; }
+/* Work in Lean that no bound shows, in the list and in the search. */
+.leanTag {
+  flex: none;
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 17px;
+  color: var(--lean);
+  white-space: nowrap;
+  border: 1px dashed color-mix(in srgb,var(--lean) 55%,transparent);
+  border-radius: 4px;
+}
+.jump .classTag:not(:has(+ .leanTag)), .jump .leanTag { margin-right: auto; }
 .relativeName .classTag { margin-left: 7px; }
 .entryName { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
 .jump:hover {

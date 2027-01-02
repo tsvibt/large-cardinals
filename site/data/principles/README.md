@@ -47,9 +47,40 @@ Some statements from the literature are false as printed, or true for a trivial 
 - `readings_not_displayed`: not shown on the site. Where a source leaves a point open, the reading that was chosen. An empty list does not prove that the source is clear on every point.
 - `written_by`: who wrote the record, and when. The panel shows it under "Data and files".
 
-## The one optional field of a record
+## Work in Lean: the field `lean`
 
-`beautiful` marks a principle as especially simple and beautiful by the criteria of the project: `{"reason": "...", "by": "...", "date": "..."}`, with all three. It is a judgement that somebody made and signed. No record has it today. The glyph of the principle then carries a white spark, and the panel shows the reason.
+Every panel has a part "Lean" below the bounds. Fill this field when `lean/` has theorems about the principle that are not bounds, or when something should be said about what is open there. A record without the field shows its Lean-checked bounds in that part, or "No Lean work yet." if it has none.
+
+    "lean": {
+     "extent": "partly formalized",
+     "theorems": [
+      {"name": "GreedyWords.numbered_iff", "file": "lean/cardinals/Cardinals/GreedyWords/Number.lean", "line": 155,
+       "says": "...", "assumes": "", "checked": "Lean-checked"}
+     ],
+     "open": [{"text": "...", "sources": ["lean/cardinals/GREEDY-WORDS.md#checks-and-limitations"]}],
+     "written_by": "<side and exact model id>, <date>, from <what>"
+    }
+
+| `extent` | when to write it |
+|---|---|
+| `bounds checked` | at least one bound of the record has `how: "Lean-checked"` |
+| `partly formalized` | no such bound, and at least one Lean-checked theorem about this principle |
+| `related statement only` | the Lean-checked theorems concern another statement that has no record of its own. Each `says` names that statement |
+| `drafts only` | no theorem is Lean-checked yet |
+
+- `theorems`: results that are not bounds, the most important first. The panel shows three and folds the rest. Do not repeat the theorem of a bound: the panel takes it from the bound.
+- `name` is the name in Lean. A long prefix may be left out. `line` is the line of the file where the theorem is stated, and the build looks for its name there. Correct the line when the file changes.
+- `says`: what the theorem states, in one or two sentences and in the words of the definition in the panel. Read the statement in the `.lean` file, not only the guide.
+- `assumes`: every hypothesis that Lean does not prove, in words. An empty text means that there is none. If a large cardinal should give the hypothesis and this step is missing, say so under `open`.
+- `checked`: `Lean-checked` once a build of the commit has passed (`AGENTS.md`, rule 32), and `draft` before that.
+- `open`: what is not in Lean, one point each, with a source. Say here when a bound rests only on paper.
+- `written_by` is shown under "Data and files".
+
+The build state comes from `site/data/lean.json`. Do not write it here. The build stops at an unknown word, at an `extent` that does not fit the bounds and the theorems, and at a record that names a file in `lean/` among the sources of its bounds, problems or questions, or in its history, but has neither this field nor a Lean-checked bound.
+
+## The field `beautiful`
+
+It is optional, like `lean`. `beautiful` marks a principle as especially simple and beautiful by the criteria of the project: `{"reason": "...", "by": "...", "date": "..."}`, with all three. It is a judgement that somebody made and signed. No record has it today. The glyph of the principle then carries a white spark, and the panel shows the reason.
 
 ## Changing a record
 

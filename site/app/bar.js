@@ -10,7 +10,7 @@ import { kinds } from "./relations.js";
 import { formOf, groups, inScope, ofClass } from "./layout.js";
 import { principles } from "../data/catalog.js";
 import { glyphKey, glyphNote, icon } from "./art.js";
-import { classOf, classTag, spokenClass } from "./record.js";
+import { classOf, classTag, leanTag, leanWords, noLean, spokenClass } from "./record.js";
 
 for (const name of [...views, "find", "help"]) $("#" + name).prepend(icon(name));
 
@@ -107,6 +107,20 @@ function classSample() {
   return tag;
 }
 
+// What the part “Lean” of a panel opens with. The colors and the tick stand for bounds only.
+function leanKey() {
+  const lines = Object.entries(leanWords).map(([word, [name, meaning]]) => {
+    const line = el("p");
+    line.append(el("b", "", name), ...(word === "partly formalized" ? leanTag(principles.find((p) => leanTag(p.id).length)?.id) : []), el("span", "", ": " + meaning));
+    return line;
+  });
+  const none = el("p");
+  none.append(el("b", "", noLean.replace(/\.$/, "")), el("span", "", ": no theorem about this principle is recorded."));
+  const box = div("leanLines");
+  box.append(...lines, none);
+  return [box, el("p", "", "The panel of a principle says which of these holds, under its name and in the part “Lean”. The list and the search show the small frame. The green squares, the button Lean and the tick are for bounds only.")];
+}
+
 function mapKey() {
   const key = div("keyColumns"), statuses = div("keyStatuses"), signs = div();
   statuses.append(
@@ -151,6 +165,7 @@ function mapKey() {
     section("Colors", "keyColors", ...controls.map((kind) =>
       keyItem(samplePin(kind), labels[kind], evidenceMeaning[kind])), ...(leanFiles ? [link("All Lean files on GitHub", leanFiles)] : [])),
     section("Marks", "keyMarks", statuses, signs),
+    section("Work in Lean", "keyLean", ...leanKey()),
     section(
       "Arrows",
       "keyArrows",

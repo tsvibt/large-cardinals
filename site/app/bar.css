@@ -171,18 +171,24 @@
 .keyMarks h3 { grid-column: 1/-1; }
 .keyBars { grid-area: 2 / 1 / span 2; }
 .keyColors, .keyArrows { grid-column: 3; }
+.keyLean { grid-area: 4 / 1 / auto / -1; }
+.leanLines { columns: 2; column-gap: 26px; }
+.keyPart .leanLines p { margin: 0 0 5px; }
+.keyLean b { font-weight: 600; color: var(--ink); }
+.keyLean .leanTag { margin-left: 6px; }
 @container workspace (max-width:960px) {
   .keyColumns { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: none; }
   .glyphLines { columns: 2; }
   .keyBars { grid-area: 2 / 1 / span 2; }
   .keyColors, .keyArrows { grid-column: 2; }
   .keyMarks { grid-area: 4 / 1 / auto / span 2; }
+  .keyLean { grid-area: 5 / 1 / auto / span 2; }
 }
 @container workspace (max-width:560px) {
   .keyColumns { display: block; }
   .keyPart { margin-bottom: 14px; }
   .keyMarks { display: block; }
-  .glyphLines { columns: auto; }
+  .glyphLines, .leanLines { columns: auto; }
 }
 .keyPart h3 {
   margin-bottom: 4px;

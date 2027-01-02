@@ -64,6 +64,24 @@ export function classText(id) {
   return letter ? letters[letter] + "⁰¹"[upper] + "₀₁₂₃₄₅₆₇₈₉"[lower] : "";
 }
 
+// How far the work in Lean goes: the words of the field `lean` of a record, as they are shown. The key and the panel
+// explain them with the same sentences.
+export const leanWords = {
+  "bounds checked": ["Bounds checked in Lean", "Lean accepts a proof of at least one bound. A bound can have assumptions, and the panel names them."],
+  "partly formalized": ["Partly formalized in Lean", "Lean checks some theorems about this principle, but none of its bounds. The bounds rest on arguments outside Lean."],
+  "related statement only": ["Only a related statement is in Lean", "The theorems in Lean concern another principle. Nothing about this one is checked in Lean."],
+  "drafts only": ["Only drafts in Lean", "There are Lean files about this principle, and no build of them is confirmed yet."],
+};
+export const noLean = "No Lean work yet.";
+// A small frame beside the name in the list and in the search, for work in Lean that the bounds do not show.
+export function leanTag(id) {
+  if (records[id]?.lean !== "partly formalized") return [];
+  const tag = el("span", "leanTag", "Lean: part");
+  tag.setAttribute("role", "img");
+  tag.setAttribute("aria-label", leanWords["partly formalized"][0]);
+  return [tag];
+}
+
 const kept = new Map(), waiting = new Map();
 // The record, if it is there already.
 export const ready = (item) => kept.get(item.id);

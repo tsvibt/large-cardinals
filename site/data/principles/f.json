@@ -588,6 +588,89 @@
    ]
   }
  ],
+ "lean": {
+  "extent": "bounds checked",
+  "theorems": [
+   {
+    "name": "StageUnion.f_implies_reflection",
+    "file": "lean/cardinals/Cardinals/Triples/StageBounds.lean",
+    "line": 140,
+    "says": "PA proves that F implies $\\Sigma_1$ reflection for ZFC with all finite stages of the diagonal Mahlo iteration together. Reflection is stated here through partial truth of codes.",
+    "assumes": "",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "f_implies_secondReflection",
+    "file": "lean/cardinals/Cardinals/Triples/SecondInternal.lean",
+    "line": 153,
+    "says": "PA proves that F implies $\\Sigma_1$ reflection, in the same form, for ZFC with a second diagonal Mahlo iteration. It starts from the cardinals that pass the first iteration through their own height.",
+    "assumes": "",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "F_iff",
+    "file": "lean/cardinals/Cardinals/Triples/Standard.lean",
+    "line": 88,
+    "says": "The arithmetic sentence that stands for F in the Lean proofs is true exactly when the finite tables exist for every $n$.",
+    "assumes": "",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "second_model_of_triples",
+    "file": "lean/cardinals/Cardinals/Triples/ConstructSecond.lean",
+    "line": 34,
+    "says": "If F holds, then ZFC with the second diagonal Mahlo iteration has a model. The ordinals of this model need not be well-founded from outside.",
+    "assumes": "",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "elementary_pair_of_triples",
+    "file": "lean/cardinals/Cardinals/Triples/InnerPair.lean",
+    "line": 83,
+    "says": "If F holds, then some model of ZF embeds elementarily into another one, and the image is a set there.",
+    "assumes": "",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "f_implies_higher_fragment",
+    "file": "lean/cardinals/Cardinals/Triples/HigherScheme.lean",
+    "line": 40,
+    "says": "For each fixed finite list of axioms from a scheme about iterated power sets, PA proves that F implies $\\Sigma_1$ reflection for ZF with that list.",
+    "assumes": "",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "UniformOmega.matrix_imp_qf",
+    "file": "lean/cardinals/Cardinals/Triples/UniformOmegaComparison.lean",
+    "line": 146,
+    "says": "An auxiliary result on translating arithmetic into a set theory that extends Zermelo set theory. For a formula with one free variable and no quantifiers, the set theory proves that the direct translation implies the form stated through partial truth. This includes formulas with nonstandard codes.",
+    "assumes": "",
+    "checked": "Lean-checked"
+   }
+  ],
+  "open": [
+   {
+    "text": "Whether F implies reflection for iterated ineffability. Lean has this only from a hypothesis that is not proved.",
+    "sources": [
+     "lean/README.md#not-proved"
+    ]
+   },
+   {
+    "text": "Whether the stages of the diagonal iteration increase strictly in consistency strength.",
+    "sources": [
+     "lean/cardinals/STAGE-BOUNDS.md#next-question"
+    ]
+   },
+   {
+    "text": "That reflection through partial truth agrees inside PA with reflection in words, for all codes at once. The comparison in Lean covers formulas without quantifiers. Bounded quantifiers are open.",
+    "sources": [
+     "lean/cardinals/UNIFORM-MATRIX.md",
+     "lean/README.md#full-domain-triples"
+    ]
+   }
+  ],
+  "written_by": "Claude (claude-opus-5-6), 2027-01-01, from lean/README.md, the package guides and the Lean statements. The proofs were not read."
+ },
  "problems": [
   {
    "text": "It was hoped that in the related algebras whose preorder uses $x*(x*y)=e$ a bound on the number of generators would bound the number of levels. This is false: two generators besides $e$ can give any number of levels from four on. F itself is not refuted by this.",

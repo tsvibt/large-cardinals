@@ -233,9 +233,26 @@
   font: 12px/1.5 var(--mono);
   overflow-wrap: anywhere;
 }
-.principle .leanState {
-  margin-top: 16px;
+.leanTheorem,
+.leanOpen {
+  padding-left: 12px;
+  border-left: 3px solid color-mix(in srgb,var(--lean) 70%,transparent);
 }
+.leanOpen { border-left: 3px dotted #72808c; }
+.leanTheorem + :is(.leanTheorem, .fold),
+.leanPart .fold .leanTheorem {
+  margin-top: 15px;
+}
+.leanOpen + .leanOpen { margin-top: 11px; }
+.leanStatus + .boundGroup { margin-top: 14px; }
+/* Under the name: how far the work in Lean goes. It leads to the part below. */
+.leanStatusLine { margin-top: 8px; }
+.toLean {
+  font-size: 12.5px;
+  text-align: left;
+  color: var(--lean);
+}
+.toLean:hover { text-decoration: underline; }
 .relative {
   display: grid;
   grid-template-columns: 3.4em minmax(0,11em) minmax(0,1fr);
@@ -314,9 +331,10 @@
 /* Large enough for a finger. The lines of text stay where they are. */
 @media (pointer:coarse) {
   .memberId { min-width: 36px; }
-  .differences { min-height: 36px; }
+  .differences, .toLean { min-height: 36px; }
+  .leanStatusLine { margin-top: 2px; }
   .fold > summary { min-height: 36px; }
   .boundAt { min-width: 36px; padding-block: 9px; margin-block: -9px; }
   .principle :is(.sourceLine, .leanLine) { gap: 4px 16px; }
-  .principle :is(.sourceLine a, .relativeName, .principleFoot button, .plainList a) { padding-block: 9px; margin-block: -5px; }
+  .principle :is(.sourceLine a, .leanLine a, .relativeName, .principleFoot button, .plainList a) { padding-block: 9px; margin-block: -5px; }
 }

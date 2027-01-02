@@ -156,6 +156,43 @@
    ]
   }
  ],
+ "lean": {
+  "extent": "related statement only",
+  "theorems": [
+   {
+    "name": "FourthMark.A4_of_header_games",
+    "file": "lean/cardinals/Cardinals/FourthMark/HeaderGame.lean",
+    "line": 79,
+    "says": "About [A Family of Arrows](principles/arrows.md), in the variant that compares the fourth smallest elements of the destination sets instead of the third. This variant holds if certain infinite games are determined.",
+    "assumes": "For every $k\\ge4$, each game of one kind is determined: the players write an infinite row in turn, and the parity of the last mark of the earliest successful group of four marks decides who wins.",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "FourthMark.adaptive",
+    "file": "lean/cardinals/Cardinals/FourthMark/Search.lean",
+    "line": 120,
+    "says": "A step of that proof. From $|Y|^k$ pairwise conflicting diagrams with $k$ arrows each, where $Y$ is the set of columns, a search that asks for the end of one start at a time finds a diagram that agrees with all the answers, after at most $k^2$ questions.",
+    "assumes": "",
+    "checked": "Lean-checked"
+   }
+  ],
+  "open": [
+   {
+    "text": "LP+ itself, its bounds, and its relation to A Family of Arrows are not in Lean.",
+    "sources": [
+     "principles/arrows.md#the-fourth-mark-in-lean",
+     "lean/README.md#fourth-mark-arrows"
+    ]
+   },
+   {
+    "text": "For the variant with the fourth mark: the determinacy has not been derived from measurable cardinals in Lean, and its equivalence with reflection is not in Lean.",
+    "sources": [
+     "lean/cardinals/FOURTH-MARK.md#first-open-step-and-scope"
+    ]
+   }
+  ],
+  "written_by": "Claude (claude-opus-5-6), 2027-01-01, from lean/README.md, the package guides and the Lean statements. The proofs were not read."
+ },
  "problems": [],
  "open_questions": [
   {

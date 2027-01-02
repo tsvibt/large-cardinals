@@ -37,6 +37,23 @@ def cases(good):
     yield change("a reference that is not in the table", "unknown reference", lambda r: r["bounds"][0]["sources"].append("nosuchkey"))
     yield change("a wrong line of a Lean file", "does not name", lambda r: r["bounds"][lean]["lean"].update(line=1))
     yield change("a draft called Lean-checked", "does not fit", lambda r: r["bounds"][draft].update(checked="Lean-checked"))
+    yield change("an unknown word for the work in Lean", "allowed words", lambda r: r["lean"].update(extent="finished"))
+    yield change("checked bounds called partial", "does not fit the bounds", lambda r: r["lean"].update(extent="partly formalized"))
+    yield change("a wrong line of a theorem that is no bound", "does not name", lambda r: r["lean"]["theorems"][0].update(line=1))
+    yield change("a theorem without its status", "missing", lambda r: r["lean"]["theorems"][0].pop("checked"))
+    yield change("another status for a theorem", "allowed words", lambda r: r["lean"]["theorems"][0].update(checked="published"))
+    yield change("the theorem of a bound written twice", "stands twice", lambda r: r["lean"]["theorems"].append(
+        dict(r["bounds"][lean]["lean"], says="x", assumes="", checked="Lean-checked")))
+    yield change("an open point without a source", "empty", lambda r: r["lean"]["open"][0].update(sources=[]))
+    yield change("the work in Lean without a writer", "empty", lambda r: r["lean"].update(written_by=" "))
+
+    def no_bound(r):
+        r["bounds"] = [b for b in r["bounds"] if "lean" not in b]
+    yield change("bounds called checked, and none is", "does not fit the bounds", no_bound)
+    yield change("drafts called partial", "does not fit the theorems", lambda r: (no_bound(r), r["lean"].update(
+        extent="partly formalized", theorems=[dict(x, checked="draft") for x in r["lean"]["theorems"]])))
+    yield change("no theorem and nothing open", "lean.theorems", lambda r: (no_bound(r), r["lean"].update(extent="partly formalized", theorems=[])))
+    yield change("work in Lean that only a source names", "lean: missing", lambda r: (no_bound(r), r.pop("lean"), r["bounds"][0]["sources"].append("lean/README.md")))
     yield change("a row that is not on the map", "no row", lambda r: r["bounds"][0].update(at="nosuchrow"))
     yield change("an unknown status", "allowed words", lambda r: r["bounds"][0].update(status="certain"))
     yield change("an unknown kind of problem", "problems[0].kind", lambda r: r["problems"][0].update(kind="odd"))

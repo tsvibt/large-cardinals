@@ -322,6 +322,103 @@
    ]
   }
  ],
+ "lean": {
+  "extent": "bounds checked",
+  "theorems": [
+   {
+    "name": "ReplaySteel.Transfer.feedback_of_replay",
+    "file": "lean/replay-windows/steel/ReplaySteel/WoodinTransfer.lean",
+    "line": 103,
+    "says": "Take any nonempty small model of ZFC with an increasing sequence of Woodin cardinals indexed by its own natural numbers, where Woodin cardinals are expressed by embeddings of rank segments. The arithmetic sentence coding RW holds for the numbers of the model, also the nonstandard ones.",
+    "assumes": "That such a model is given. The theorem does not say that one exists.",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "ReplaySteel.Transfer.woodin",
+    "file": "lean/replay-windows/steel/ReplaySteel/WoodinTransfer.lean",
+    "line": 57,
+    "says": "In a model of ZFC, a cardinal that is Woodin in the sense of embeddings of rank segments satisfies the predicate IsWoodin of the outside package.",
+    "assumes": "",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "Replay.replay_equiv",
+    "file": "lean/replay-windows/Replay/Simulation.lean",
+    "line": 208,
+    "says": "RW and its registration form are equivalent, for the ordinary natural numbers.",
+    "assumes": "",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "ReplaySteel.Internal.Numerals.book_horizons",
+    "file": "lean/replay-windows/steel/ReplaySteel/Ledger.lean",
+    "line": 139,
+    "says": "In a model of ZFC with such a sequence, every positive budget $k$ of the model has a horizon $n>k$ with tables, coded by numbers of the model, that give a winning opening on every board.",
+    "assumes": "That such a model is given, with Woodin cardinals in the sense of the outside package.",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "ReplaySteel.Internal.Numerals.saved_step",
+    "file": "lean/replay-windows/steel/ReplaySteel/SavedNumber.lean",
+    "line": 68,
+    "says": "One step of a saved game, coded by numbers of such a model. From a won position with moves left, the position can be saved, and then there is a next move that keeps it won, or every next move does, depending on whose turn it is.",
+    "assumes": "The tables, the state and the side belong together in the required way.",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "Replay.least_dominates",
+    "file": "lean/replay-windows/Replay/Domination.lean",
+    "line": 180,
+    "says": "If RW holds, then the least winning horizon eventually exceeds every function that the two-sorted theory $T$ proves total. $T$ is the theory with determinacy of bit games in the bounds above.",
+    "assumes": "",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "Replay.q_growth",
+    "file": "lean/replay-windows/Replay/Clock.lean",
+    "line": 281,
+    "says": "For budgets $k\\ge2$, every winning horizon of the registration form is at least as large as a tower of exponentials whose height grows with $k$.",
+    "assumes": "",
+    "checked": "Lean-checked"
+   },
+   {
+    "name": "Replay.Refutation.Hilbert.W.one_woodin_first_pair",
+    "file": "lean/replay-windows/Replay/MeasuredUpper.lean",
+    "line": 47,
+    "says": "RW holds at the fixed depths 1 and 2.",
+    "assumes": "A full, well-founded model of ZFC with one Woodin cardinal.",
+    "checked": "Lean-checked"
+   }
+  ],
+  "open": [
+   {
+    "text": "A formal derivation of the arithmetic sentence RW in ZFC with infinitely many Woodin cardinals.",
+    "sources": [
+     "lean/replay-windows/steel/WOODIN-TRANSFER.md",
+     "lean/replay-windows/steel/README.md#what-remains-for-target-u"
+    ]
+   },
+   {
+    "text": "The hypothesis KW, which the lower bound by one Woodin cardinal uses.",
+    "sources": [
+     "lean/README.md#not-proved-1"
+    ]
+   },
+   {
+    "text": "That the two definitions of a Woodin cardinal are equivalent. One direction is proved.",
+    "sources": [
+     "lean/README.md#not-proved-1"
+    ]
+   },
+   {
+    "text": "That RW and its registration form are equivalent inside PA.",
+    "sources": [
+     "lean/README.md#not-proved-1"
+    ]
+   }
+  ],
+  "written_by": "Claude (claude-opus-5-6), 2027-01-01, from lean/README.md, the package guides and the Lean statements. The proofs were not read."
+ },
  "problems": [
   {
    "text": "The original paper argument left the coded model unjustified. A later proof handles all axiom codes at once under Theorem 6.10 of Koellner and Woodin. The original argument remains draft.",

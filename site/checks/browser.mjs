@@ -266,6 +266,7 @@ const tests = {
   newsKeeps: "from 1031 px up: the selected entry stays in view when the news column opens and closes",
   links36: "touch screens: links to notes, small pills, the buttons of the relatives and the links to landmarks are at least 36 px high",
   panel: "panel of a principle, at its first, largest and smallest width: one left edge, one block under the other, headings in order, and no formula cut off or wider than its place. At its first width, and at 1280 px beside the open news, no formula has to be scrolled",
+  lean: "the line on Lean under the name leads to the part on Lean. The names of theorems there are whole, and on touch screens they and that line are at least 32 px high",
   parts: "an older address that names the bounds, the statement or the history shows that part; up to 1030 px the page stays at the map",
   barBound: "from 1031 px up: pressing a bar marks its bound in the panel and brings it into view; below, the page stays at the map",
   repository: "the link to the repository on GitHub follows the switch. On: the mark beside the title has its name and its place to press, covers nothing and keeps the header as it was, and the panels, the guide, the key and the notes link to it. Off: nothing of this, and no gap",
@@ -279,7 +280,7 @@ const tests = {
 // Whoever repairs a test adds its screens, or "all". touch36 stays advice.
 const enforced = { selected: ["all"], names: ["all"], namesRight: ["all"], overlap: ["all"], columns: ["all"], news: ["all"], mapTouch: ["all"], strip: ["all"], oneTap: ["all"],
   inSight: ["all"], key: ["all"], mapTop: ["all"], newsKeeps: ["all"], newsRemembered: ["all"], newsAddress: ["all"], links36: ["all"],
-  panel: ["all"], parts: ["all"], barBound: ["all"], repository: ["all"], classes: ["all"], classFilter: ["all"], differences: ["all"] };
+  panel: ["all"], lean: ["all"], parts: ["all"], barBound: ["all"], repository: ["all"], classes: ["all"], classFilter: ["all"], differences: ["all"] };
 const screens = [
   ...[360, 414, 768].map((width) => ({ name: String(width), width, touch: true })),
   ...[1024, 1280, 1440, 1920, 3440].map((width) => ({ name: String(width), width })),
@@ -591,8 +592,8 @@ async function sightTest(screen, view, visit, address) {
   where = `${view} at ${screen.name}`;
   result(screen, view, "newsAddress", !miss.length, miss.join("; "));
 }
-// The panel of a principle: short and long ones, one with a wide formula, from the literature, one without a statement, and two whose text marks what differs.
-const panelEntries = ["F", "FC", "FR", "LT", "RW", "CD", "P", "ETW"];
+// The panel of a principle: short and long ones, one with a wide formula, from the literature, one without a statement, two whose text marks what differs, and two with work in Lean that is no bound.
+const panelEntries = ["F", "GW", "LP+", "FC", "FR", "LT", "RW", "CD", "P", "ETW"];
 const panelLook = looking + `
   const panelMiss = (id, whole) => {
     const miss = [], panel = document.querySelector("#detail"), one = (s) => panel.querySelector(s), box = (e) => e.getBoundingClientRect(), name = (e) => e.className || e.tagName;
@@ -603,7 +604,7 @@ const panelLook = looking + `
     blocks.forEach((e, i) => { if (i && box(e).top < box(blocks[i - 1]).bottom - 1) miss.push("beside the one before: " + name(e)); });
     const heads = [...panel.querySelectorAll("h2, h3, h4")], level = (e) => +e.tagName[1];
     if (level(heads[0]) !== 2 || heads.filter((e) => level(e) === 2).length !== 1 || heads.some((e, i) => i && level(e) > level(heads[i - 1]) + 1)) miss.push("order of headings");
-    const shown = heads.filter((e) => level(e) === 3).map((e) => e.textContent).join(), wanted = ["Definition,Strength bounds", "Definition,Strength bounds,Related principles"];
+    const shown = heads.filter((e) => level(e) === 3).map((e) => e.textContent).join(), wanted = ["Definition,Strength bounds,Lean", "Definition,Strength bounds,Lean,Related principles"];
     if (!wanted.includes(shown)) miss.push("sections: " + shown);
     for (const e of panel.querySelectorAll("details")) e.open = true;
     const inside = (e) => { const css = getComputedStyle(e); return box(e).right - parseFloat(css.paddingRight); };
@@ -623,6 +624,10 @@ const panelLook = looking + `
     location.hash = "#map/" + id + "/" + tab + "/down/plg/-/dra/all";
     for (let i = 0; i < 40; i++) { await wait(100); if (document.querySelector("#detail .code")?.textContent === id && !document.querySelector("#detail [aria-busy]")) break; }
   };`;
+async function entryPicture(id, name) {
+  await evaluate(panelLook + `await entry(${JSON.stringify(id)}); document.querySelector("#detail .leanPart").scrollIntoView({ block: "start" }); await wait(100);`);
+  await picture(name);
+}
 async function panelTest(screen, view, visit) {
   // Every principle on a narrow screen and on two wide ones, a few of them on the others.
   const list = ![360, 1280, 1440].includes(screen.width) || screen.zoom ? JSON.stringify(panelEntries) : `(await import(${JSON.stringify(base + "data/catalog.js")})).principles.map((p) => p.id)`;
@@ -646,6 +651,28 @@ async function panelTest(screen, view, visit) {
     }
   }
   result(screen, view, "panel", !miss.length, miss.slice(0, 8).join("; "));
+
+  // From the line under the name to the part on Lean.
+  await visit("#map/GW/-/down/plg/-/dra/all", view);
+  miss = await evaluate(panelLook + `const miss = [], box = (e) => e.getBoundingClientRect(), panel = document.querySelector("#detail"), zoom = globalThis.pageZoom?.() ?? 1;
+    for (const id of ["GW", "RW", "LP+"]) {
+      await entry(id);
+      const line = panel.querySelector(".toLean"), part = panel.querySelector(".leanPart");
+      if (!line || !part) { miss.push(id + ": missing"); continue; }
+      line.click();
+      await wait(150);
+      const y = box(part).top - (${wide} ? box(panel).top : 0), end = ${wide} ? panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 2 : scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      if ((y < -2 || y > 40 * zoom) && !end) miss.push(id + ": the part is at " + Math.round(y));
+      for (const e of part.querySelectorAll("details")) e.open = true;
+      const names = [...part.querySelectorAll(".leanLine > *")];
+      if (names.length < 4) miss.push(id + ": " + names.length + " names");
+      for (const e of names) if (box(e).right > box(part).right + 1 || e.scrollWidth > e.clientWidth + 1 && e.clientWidth) miss.push(id + ": cut off: " + e.textContent);
+      if (matchMedia("(pointer: coarse)").matches) for (const e of [line, ...part.querySelectorAll(".leanLine a")]) if (box(e).height < 32) miss.push(id + ": too low: " + e.textContent + " " + Math.round(box(e).height));
+    }
+    scrollTo(0, 0);
+    return miss;`);
+  await entryPicture("GW", `w${screen.name}-lean`);
+  result(screen, view, "lean", !miss.length, miss.slice(0, 8).join("; "));
 
   // The three parts that older addresses name.
   await visit("#map/FR/bounds/down/plg/-/dra/all", view);

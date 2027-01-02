@@ -1111,7 +1111,7 @@ const ends = (tree) => tree.map((n) => typeof n === "string" ? n : ends(n.slice(
 const noteLink = new Set(Object.values(sources).flatMap((s) => s.page ?? []));
 function panelTest(p, record, where) {
   const all = panel(), heads = all.filter((n) => ["h2", "h3"].includes(n.tag)).map((n) => n.textContent);
-  const wanted = [p.name, "Definition", "Strength bounds", ...(record.related.length ? ["Related principles"] : [])];
+  const wanted = [p.name, "Definition", "Strength bounds", "Lean", ...(record.related.length ? ["Related principles"] : [])];
   check(heads.join("|") === wanted.join("|"), where + ": headings " + heads);
   const last = bodyOf().children.findIndex((n) => n.matches(".principleFolds"));
   check(last < 0 || bodyOf().children.slice(last).every((n) => n.matches(".principleFolds,.principleFoot")), where + ": the folds come last");
@@ -1151,7 +1151,8 @@ for (const p of principles) {
     const page = ready(p).page?.path;
     check(!page || there.includes("https://github.com/tsvibt/large-cardinals/blob/main/" + page), p.id + ": its page in the repository");
     const lines = panel().filter((n) => n.matches(".leanLine")).flatMap((n) => n.children).filter(toGitHub);
-    check(lines.length === proofs.length && lines.every((n) => /\.lean#L\d+$/.test(n.href)), p.id + ": a link for each theorem");
+    const more = ready(p).lean?.theorems ?? [];
+    check(lines.length === 2 * proofs.length + more.length && lines.every((n) => /\.lean#L\d+$/.test(n.href)), p.id + ": a link for each theorem, and for the theorem of a bound also in the part on Lean");
   }
   // The map and the panel say the same: each end of a bar is a bound of that kind in the record.
   const { bounds, questions } = ready(p);
@@ -1203,6 +1204,49 @@ check(rowOf() === "F FC PF Q P", "the row of F");
 // The matching bound for a bar: the Lean bound at 2-huge, and not the paper bound.
 showBound("F", "lean", "h2");
 check(panel().filter((n) => n.matches(".found")).map((n) => n.dataset.kind + " " + n.dataset.at).join() === "lean h2", "the bound of a bar");
+// The part on Lean. It stands in every panel, right below the bounds. It opens with one of a few lines, which the key
+// explains. It has every theorem of the record once, what each one assumes, what is open, and the builds.
+{
+  const { leanWords, noLean } = await module("app/record.js"), count = {};
+  for (const p of principles) {
+    load("#map/" + p.id);
+    const { lean, bounds } = ready(p), all = panel(), part = all.filter((n) => n.matches(".leanPart")), proved = bounds.filter((b) => b.how === "Lean-checked");
+    check(part.length === 1 && bodyOf().children.indexOf(part[0]) === 2 && bodyOf().children[1].matches(".strengthPart"), p.id + ": the part on Lean is below the bounds");
+    const text = shape(part[0]), top = all.find((n) => n.matches(".toLean"));
+    count[lean?.extent ?? "none"] = (count[lean?.extent ?? "none"] ?? 0) + 1;
+    check((lean?.extent ?? undefined) === core.records[p.id].lean && (lean?.extent === "bounds checked") === proved.length > 0, p.id + ": how far the work in Lean goes");
+    if (!lean) {
+      check(text === "Lean" + noLean && !top, p.id + ": one line without work in Lean");
+      continue;
+    }
+    const [words, meaning] = leanWords[lean.extent], theorems = part[0].all().filter((n) => n.matches(".leanTheorem"));
+    check(text.startsWith("Lean" + words + ". " + meaning) && top.textContent.startsWith(words), p.id + ": its first line, and the line under the name");
+    check(theorems.length === proved.length + lean.theorems.length, p.id + ": each theorem once");
+    for (const x of [...proved.map((b) => ({ ...b.lean, says: b.claim, assumes: b.assumes })), ...lean.theorems]) {
+      const box = theorems.filter((n) => shape(n).includes(ends(x.says)) && n.all().some((c) => c.tag === "code" && c.textContent === x.name));
+      check(box.length === 1 && (!x.assumes || shape(box[0]).includes("Assumes: " + ends(x.assumes))), p.id + ": " + x.name);
+      check((x.checked === "draft") === shape(box[0]).includes("draft, its build"), p.id + ": a draft says so: " + x.name);
+    }
+    for (const x of lean.open) check(text.includes(ends(x.text)), p.id + ": what is not in Lean");
+    for (const name of lean.packages) check(text.includes("Package " + name + ": " + site.lean.states[name]), p.id + ": the build of " + name);
+    check(lean.packages.length && text.endsWith("No human has reviewed the Lean statements."), p.id + ": nobody has reviewed the statements");
+    top.onclick();
+  }
+  check(JSON.stringify(Object.entries(count).sort()) === JSON.stringify([["bounds checked", 3], ["none", 67], ["partly formalized", 1], ["related statement only", 1]]), "work in Lean: " + JSON.stringify(count));
+  load("#map/GW");
+  const lean = panel().find((n) => n.matches(".leanPart")), names = lean.all().filter((n) => n.tag === "code").map((n) => n.textContent).join(" ");
+  check(/numbered_iff.*gw_two_of_sequences/.test(names) && shape(lean).includes("Not in Lean") && shape(lean).includes("Vopěnka"), "GW: its theorems, and what is open");
+  const key = shape($("#mapKey").all().find((n) => n.matches(".keyLean")));
+  for (const [words, meaning] of Object.values(leanWords)) check(key.includes(words) && key.includes(meaning), "key: " + words);
+  check(key.includes("No Lean work yet") && $("#mapKey").all().filter((n) => n.matches(".leanTag")).length === 1, "key: no work in Lean, and the small frame");
+  const framed = (list) => list.filter((n) => n.all().some((x) => x.matches(".leanTag"))).map((n) => n.matches(".listed") ? n.dataset.entry : n.textContent || shape(n));
+  load("#list/F/bounds/down/plg");
+  check(framed(query(".listed")).join() === "GW", "list: the small frame");
+  $("#find").onclick();
+  const found = framed($("#content").all().filter((n) => n.matches(".jump")));
+  check(found.length === 1 && found[0].includes("GW"), "search: the small frame");
+  $("#close").onclick();
+}
 // The class of each statement beside its name, in the panel, in the lists and in the search. An entry has one, or its
 // record says why not.
 {

@@ -3,6 +3,7 @@
 // Changes at the port: moved out of the code, a section on authorship added, the section on coverage restated.
 // Changed on 2027-01-01 by Claude (claude-opus-5-6): what “reported as checked in Lean” means, where the key is, what a tick marks, and where the notes are.
 // Changed on 2027-01-01 by Claude (claude-opus-5-6): the glyphs, and the buttons for the form of a statement.
+// Changed on 2027-01-01 by Claude (claude-opus-5-6): the part on Lean in the panels.
 // [heading, text]. {notes} becomes the number of notes.
 export const guide = [
   [
@@ -44,6 +45,10 @@ export const guide = [
   [
     "Marks and checks",
     "Blue circles mark paper arguments, including drafts. Green squares mark Lean results as reported by the project. A hollow lower pin needs an external input. A tick stands at an end whose bound is checked, by a second AI reader or in Lean. The panel says by whom, and what the bound assumes. A paper end of the project without a tick is a draft, or rests on one. A short cap shows only an upper result on this scale. A double ring means equivalence. Amber diamonds mark open targets, without assuming anyone endorses a conjecture.",
+  ],
+  [
+    "Work in Lean",
+    "The panel of every principle has a part “Lean” below the bounds. It opens with one of five lines. “Bounds checked in Lean”: Lean accepts a proof of at least one bound. “Partly formalized in Lean”: Lean checks some theorems about the principle, but none of its bounds. “Only a related statement is in Lean”: the theorems concern another principle. “Only drafts in Lean”: no build of the files is confirmed yet. “No Lean work yet”: no theorem is recorded. Then come the theorems, each with what it says and what it assumes, and what is not in Lean. An assumption named there is not proved in Lean. The green squares, the filter Lean and the tick of a glyph stand for bounds only. In the list and the search a small frame “Lean: part” marks a principle that is partly formalized.",
   ],
   [
     "What is being compared?",

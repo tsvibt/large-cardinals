@@ -116,6 +116,11 @@ def links(served, public, ready=True):
             path, _, line = bound["lean"].get("href", "").removeprefix(REPOSITORY + "/blob/main/").partition("#L")
             if path != bound["lean"]["file"] or not line or bound["lean"]["name"].split(".")[-1] not in kept[path].splitlines()[int(line) - 1]:
                 raise AssertionError(f"{name}: no link to the line of {bound['lean']['name']}")
+        for x in (panel["lean"] or {"theorems": []})["theorems"]:
+            theorems += 1
+            path, _, line = x.get("href", "").removeprefix(REPOSITORY + "/blob/main/").partition("#L")
+            if path != x["file"] or not line or x["name"].split(".")[-1] not in kept[path].splitlines()[int(line) - 1]:
+                raise AssertionError(f"{name}: no link to the line of {x['name']}")
         for other in panel["related"]:
             if other["how"] == "Lean-checked" and not other.get("lean"):
                 raise AssertionError(f"{name}: no Lean file for the relation to {other['code']}")
