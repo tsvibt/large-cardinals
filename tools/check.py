@@ -397,7 +397,8 @@ def check(root, phrases=None, terms=None):
     for path in files + dirs:
         # Names are published too. A bad folder is reported once, at the folder.
         name = os.path.basename(path)
-        if PRIVATE_FILE_NAME.search(name):
+        # A Lean module may carry the word in a mathematical sense (its text is still read).
+        if PRIVATE_FILE_NAME.search(name) and not (name.endswith(".lean") and path in files):
             out.append((path, 0, "file-name", name))
         if term_re and term_re.search(name):
             out.append((path, 0, "private-term", "name: " + name))
