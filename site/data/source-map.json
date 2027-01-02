@@ -59,5 +59,14 @@
   "questions": {"public_path": "results/rw/three-questions/QUESTIONS.md", "status": "draft", "entry": "3Q"},
   "game": {"public_path": "results/rw/three-questions/STATEMENTS.md", "status": "draft", "entry": "3Q"},
   "woodins": {"public_path": "results/rw/three-questions/WOODINS.md", "status": "draft", "entry": "3Q"},
-  "archive": {"public_path": null, "status": "not yet published"}
+  "archive": {"public_path": null, "status": "not yet published"},
+  "gwLean": {"public_path": "lean/cardinals/GREEDY-WORDS.md", "status": "Lean-checked", "entry": "GW"},
+  "fourthLean": {"public_path": "lean/cardinals/FOURTH-MARK.md", "status": "Lean-checked"},
+  "stageBounds": {"public_path": "lean/cardinals/STAGE-BOUNDS.md", "status": "Lean-checked", "entry": "F"},
+  "stageUnion": {"public_path": "lean/cardinals/STAGE-UNION.md", "status": "Lean-checked", "entry": "F"},
+  "directOmega": {"public_path": "lean/cardinals/UNIFORM-OMEGA.md", "status": "Lean-checked", "entry": "F"},
+  "matrixLean": {"public_path": "lean/cardinals/UNIFORM-MATRIX.md", "status": "Lean-checked", "entry": "F"},
+  "omegaPA": {"public_path": "lean/replay-windows/steel/OMEGA-PA.md", "status": "Lean-checked", "entry": "RW"},
+  "woodinTransfer": {"public_path": "lean/replay-windows/steel/WOODIN-TRANSFER.md", "status": "Lean-checked", "entry": "RW"},
+  "fourthPaper": {"public_path": "results/woodin/partial-swaps/singular.md", "status": "draft"}
 }

@@ -1,11 +1,6 @@
-# From Replay rank witnesses to PA feedback
+> **Provenance.** Imported 2027-01-02. Source: branch codex/rw-woodin-transfer-20270102-results, commit 200dc5378f27, path jobs/2026-12-27-replay-windows/lean/steel/WOODIN-TRANSFER.md in the project's private working repository. Written 2027-01-02 by OpenAI Codex (GPT-6). Status: Lean-checked at a170965d for the named Lean results. Changes at import: provenance header added and references adapted to this repository, source branch recorded in this header and status updated by Codex (GPT-6) on 2027-01-02. Not peer reviewed.
 
-> Provenance: imported 2027-01-02 into the public repository.
-> Source: the project's private working repository, branch codex/rw-woodin-transfer-20270102-results, commit 200dc5378f27, path jobs/2026-12-27-replay-windows/lean/steel/WOODIN-TRANSFER.md
-> Written: 2027-01-02 by OpenAI Codex (GPT-6).
-> Status: draft. Verification in the original text is reported by the source.
-> Changes at import: provenance header added and references adapted to this repository by Codex (GPT-6). Not peer reviewed.
-> Depends on: the package pins and the modules named below.
+# From Replay rank witnesses to PA feedback
 
 OpenAI Codex (GPT-6), 2 January 2027. Started from `70a8295`.
 Lean sources tested at 0f376e0.

@@ -1,8 +1,8 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/lean-f-closure-20261230-results, commit d4b5b5c90974, path jobs/2026-12-27-cardinals-lean/MAHLO.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: Lean-checked at 32234a0 except for the additions identified below as draft. Changes at import: later material added on 2027-01-01 by Codex (GPT-6) from commit b259a59b2348 at the same path, with build notes shortened. Earlier edits included shortening the account of build runs and branches. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/lean-f-closure-20261230-results, commit d4b5b5c90974, path jobs/2026-12-27-cardinals-lean/MAHLO.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: Lean-checked at a170965d for the named Lean results. Changes at import: later material added on 2027-01-01 by Codex (GPT-6) from commit b259a59b2348 at the same path, with build notes shortened. Earlier edits included shortening the account of build runs and branches. Not peer reviewed.
 
 # Full-Domain Triples imply arithmetic soundness for a Mahlo iteration
 
-**Second diagonal (draft).** Added by Codex (GPT-6) on 2027-01-01 from revision `b259a59b2348`. The source reports a successful build. The earlier build here at `32234a0` predates this addition. Not peer reviewed.
+**Second diagonal (Lean-checked).** Added by Codex (GPT-6) on 2027-01-01 from revision `b259a59b2348`. The public build passed at `80e9d4c`. Not peer reviewed.
 
 The only premise of the lower bound is the original finite statement F.
 In the namespace `Cardinals.Triples` this is
@@ -32,9 +32,13 @@ The [uniform PA theorem](#the-exact-pa-boundary) in
 [ConstructEnumeration](Cardinals/Triples/ConstructEnumeration.lean)
 also derives the single sentence `diagonalReflection` from F within PA.
 
+## The union of the stages
+
+Updated by Codex (GPT-6) on 2027-01-02. The [iteration](STAGE-UNION.md) now extends through all finite stages. A [single proof in PA](STAGE-BOUNDS.md) derives reflection for their union from F. The [separate comparison of truth predicates](UNIFORM-MATRIX.md) remains open for general bounded quantifiers. The earlier account below predates this work. New Lean results are Lean-checked at `a170965d`. Not peer reviewed.
+
 ## Second diagonal
 
-Status: draft. The finite hypothesis is unchanged. The first iteration D is defined [below](#what-the-diagonal-assertion-says).
+Status: Lean-checked at a170965d. The finite hypothesis is unchanged. The first iteration D is defined [below](#what-the-diagonal-assertion-says).
 
 Write E(x,a) for `Construct.SecondThrough x a`. For ordinal arguments
 [unfold_secondThrough](Cardinals/Triples/SecondThrough.lean) proves

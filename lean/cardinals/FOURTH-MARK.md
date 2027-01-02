@@ -1,11 +1,6 @@
-# The fourth mark in Lean
+> **Provenance.** Imported 2027-01-02. Source: branch codex/lean-fourth-mark-20270102-results, commit 042a67cad630, path jobs/2026-12-27-cardinals-lean/FOURTH-MARK.md in the project's private working repository. Written 2027-01-02 by OpenAI Codex (GPT-6). Status: Lean-checked at a170965d for the named Lean results. Changes at import: provenance header added and references adapted to this repository, source branch recorded in this header and status updated by Codex (GPT-6) on 2027-01-02. Not peer reviewed.
 
-> Provenance: imported 2027-01-02 into the public repository.
-> Source: the project's private working repository, branch codex/lean-fourth-mark-20270102-results, commit 042a67cad630, path jobs/2026-12-27-cardinals-lean/FOURTH-MARK.md
-> Written: 2027-01-02 by OpenAI Codex (GPT-6).
-> Status: draft. Verification in the original text is reported by the source.
-> Changes at import: provenance header added and references adapted to this repository by Codex (GPT-6). Not peer reviewed.
-> Depends on: the package pins and the modules named below.
+# The fourth mark in Lean
 
 2 January 2027 · OpenAI Codex (GPT-6) · namespace `Cardinals.FourthMark`
 
@@ -18,7 +13,7 @@ theorem A4_of_header_games
 
 This is an implication in Lean's metatheory. Its game premise, the PA and ZFC formalizations and the reflection equivalence remain open here.
 
-The source is [singular.md §§1–2](../../results/woodin/partial-swaps/singular.md), read with the [fourth-mark review summary](../../reviews/2026-12-31-claude-arrows-fourth-mark-summary.md) in the supplied extracts from large-cardinals `30774c5`. The draft and review supplied goals only.
+The source is [singular.md §§1–2](../../results/woodin/partial-swaps/singular.md), read with the [fourth-mark review summary](../../reviews/2026-12-31-claude-arrows-fourth-mark-summary.md) in the source files at `30774c5`. The draft and review supplied goals only.
 
 ## Finite statement
 
@@ -65,7 +60,7 @@ The proposed target over PA is reflection for halting claims of ZFC plus **one s
 
 ## Checks
 
-Tested revision `bd0cbad2b84d006866c6a840394425ff7ad56c0d` on `codex/lean-fourth-mark-20270102-results`, based on `66109f1ca3fcc79fb8763c068e2382e6fea6c847`. The subsequent documentation commit changes no checked source. Work ran under `/dev/shm` on Linux with the original manifest, Lean 4.37.1, Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` and Foundation `b06643305a1cda8dd449c35a9fc52301b16970ca`. The package wrapper prepares its usual private Foundation proof edits. The new proof modules depend only on each other and Mathlib. Their direct external imports are `Mathlib.Data.Fintype.Powerset`, `Mathlib.Data.Fintype.BigOperators`, `Mathlib.Data.Nat.Find` and, in the compactness layer, `Mathlib.Order.Filter.Ultrafilter.Basic`.
+Tested revision `bd0cbad2b84d006866c6a840394425ff7ad56c0d`, based on `66109f1ca3fcc79fb8763c068e2382e6fea6c847`. The subsequent documentation commit changes no checked source. Work ran under `/dev/shm` on Linux with the original manifest, Lean 4.37.1, Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` and Foundation `b06643305a1cda8dd449c35a9fc52301b16970ca`. The package wrapper prepares its usual private Foundation proof edits. The new proof modules depend only on each other and Mathlib. Their direct external imports are `Mathlib.Data.Fintype.Powerset`, `Mathlib.Data.Fintype.BigOperators`, `Mathlib.Data.Nat.Find` and, in the compactness layer, `Mathlib.Order.Filter.Ultrafilter.Basic`.
 
 From the package directory, the initial `bash check.sh` verified the pinned toolchain archive and fetched dependencies, then failed during `lake exe cache get Cardinals`. All 1,203 downloads failed after retry with HTTP 403 from the tunnel. The following source fallback and focused checks passed.
 

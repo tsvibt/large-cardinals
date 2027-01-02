@@ -153,7 +153,7 @@
    "lean": {
     "file": "lean/replay-windows/steel/ReplaySteel.lean",
     "name": "ReplaySteel.RW_of_infinitely_many_Woodins",
-    "line": 44
+    "line": 51
    },
    "sources": [
     "lean/replay-windows/steel/README.md",
@@ -189,7 +189,7 @@
    "how": "Lean-checked",
    "checked": "Lean-checked",
    "assumes": "",
-   "remark": "The theorem uses a separate Lean definition of the contest inside a model. No Lean theorem compares it with the definition used in the other rows. A Lean draft now gives numerical tables and openings at positive internal budgets and handles a single move from a winning tail. A certificate for all saved plays is still missing.",
+   "remark": "The named theorem uses a game defined inside the model. The new proof reaches the arithmetic sentence PA.feedback and transfers the rank-segment Woodin condition to the library condition (Lean-checked at a170965d). A formal derivation inside the set theory remains open.",
    "at": "ww",
    "lean": {
     "file": "lean/replay-windows/steel/ReplaySteel/Boards.lean",
@@ -200,7 +200,9 @@
     "lean/replay-windows/steel/README.md",
     "reviews/2026-12-31-claude-rw-lean-statements-summary.md",
     "lean/replay-windows/steel/ReplaySteel/Ledger.lean",
-    "lean/replay-windows/steel/ReplaySteel/SavedNumber.lean"
+    "lean/replay-windows/steel/ReplaySteel/SavedNumber.lean",
+    "lean/replay-windows/steel/WOODIN-TRANSFER.md",
+    "lean/replay-windows/steel/OMEGA-PA.md"
    ]
   },
   {
@@ -344,7 +346,8 @@
    "text": "Can a formal derivation of the arithmetic sentence RW from ZFC with infinitely many Woodin cardinals be completed in Lean?",
    "at": "ww",
    "sources": [
-    "lean/replay-windows/steel/README.md"
+    "lean/replay-windows/steel/README.md",
+    "lean/replay-windows/steel/WOODIN-TRANSFER.md"
    ]
   }
  ],
@@ -479,7 +482,7 @@
    "summary": "reviews/2026-12-31-claude-scale-last-and-immediate-scoring-summary.md"
   }
  ],
- "written_by": "Claude (claude-opus-5-6), 2027-01-01, updated by Codex (GPT-6) from the January reviews and Lean sources, 2027-01-01",
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01, updated by Codex (GPT-6) from the January reviews and Lean sources, 2027-01-01. Lean update by Codex (GPT-6), 2027-01-02, from a170965d",
  "second_reader": "corrected",
  "readings_not_displayed": [
   "A start is read as an occurrence with a permanent assignment.",

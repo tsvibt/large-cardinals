@@ -1,11 +1,6 @@
-# Internal proofs for the direct ω matrix
+> **Provenance.** Imported 2027-01-02. Source: branch codex/f-matrix-20270102-results, commit 1f5e8dc7617a, path jobs/2026-12-27-cardinals-lean/UNIFORM-MATRIX.md in the project's private working repository. Written 2027-01-02 by OpenAI Codex (GPT-6). Status: Lean-checked at a170965d for the named Lean results. Changes at import: provenance header added, source branch recorded in this header and status updated by Codex (GPT-6) on 2027-01-02. Not peer reviewed.
 
-> Provenance: imported 2027-01-02 into the public repository.
-> Source: the project's private working repository, branch codex/f-matrix-20270102-results, commit 1f5e8dc7617a, path jobs/2026-12-27-cardinals-lean/UNIFORM-MATRIX.md
-> Written: 2027-01-02 by OpenAI Codex (GPT-6).
-> Status: draft. Verification in the original text is reported by the source.
-> Changes at import: provenance header added by Codex (GPT-6). Not peer reviewed.
-> Depends on: the package pins and the modules named below.
+# Internal proofs for the direct ω matrix
 
 OpenAI Codex (GPT-6), 2027-01-02 UTC. Base `2f85a61`. All short
 Lean names below are in `Cardinals.Triples.UniformOmega` unless qualified.

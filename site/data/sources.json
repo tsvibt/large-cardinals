@@ -74,14 +74,21 @@
     "title": "Full-Domain Triples imply arithmetic soundness for a Mahlo iteration",
     "branch": "lean-f-internalize-20261229-retry-results",
     "commit": "5e396bf954976a50d870dab6d07f6b807555c494",
-    "path": "jobs/2026-12-27-cardinals-lean/MAHLO.md"
+    "path": "jobs/2026-12-27-cardinals-lean/MAHLO.md",
+    "later": [
+      "stageBounds"
+    ]
   },
   "internal": {
     "label": "Lean state",
     "title": "F lower bound in Lean · Current state and open steps",
     "branch": "lean-f-internalize-20261229-retry-results",
     "commit": "5e396bf954976a50d870dab6d07f6b807555c494",
-    "path": "jobs/2026-12-27-cardinals-lean/HANDOFF.md"
+    "path": "jobs/2026-12-27-cardinals-lean/HANDOFF.md",
+    "later": [
+      "stageBounds",
+      "matrixLean"
+    ]
   },
   "rankOverview": {
     "label": "Exact and Cover",
@@ -341,7 +348,10 @@
     "title": "Greedy words and Vopěnka cardinals",
     "branch": "vopenka-copying-jumps",
     "commit": "14730b01e7697942c7590408ec4af07683a559c9",
-    "path": "jobs/2026-12-28-vopenka-copying-jumps/Vopenka-greedy-words.md"
+    "path": "jobs/2026-12-28-vopenka-copying-jumps/Vopenka-greedy-words.md",
+    "later": [
+      "gwLean"
+    ]
   },
   "unf": {
     "label": "Jump systems",
@@ -383,7 +393,11 @@
     "title": "Replay Windows from infinitely many Woodin cardinals",
     "branch": "rw-woodin-towers",
     "commit": "19499fdd71acebd9f83d5fbf7512f4fddff62227",
-    "path": "jobs/2026-12-27-replay-windows/lean/steel/README.md"
+    "path": "jobs/2026-12-27-replay-windows/lean/steel/README.md",
+    "later": [
+      "omegaPA",
+      "woodinTransfer"
+    ]
   },
   "one": {
     "label": "Lean · lower",
@@ -455,5 +469,80 @@
     "commit": "3debc8beab2e5a1074be7334935e662a0688593d",
     "path": "jobs/2026-12-25-laver-wholeness-thread/working/cardmap/make.py",
     "note": false
+  },
+  "gwLean": {
+    "label": "Greedy Words in Lean",
+    "title": "Greedy Words · finite thinning and conditional upper bound",
+    "branch": "codex/lean-gw-20270102-results",
+    "commit": "303f5abd8de035d5636587092cf03fcb2ec4052e",
+    "path": "jobs/2026-12-27-cardinals-lean/GREEDY-WORDS.md"
+  },
+  "fourthLean": {
+    "label": "Fourth mark in Lean",
+    "title": "The fourth mark in Lean",
+    "branch": "codex/lean-fourth-mark-20270102-results",
+    "commit": "042a67cad630fb3417136c5a397e4b3838949951",
+    "path": "jobs/2026-12-27-cardinals-lean/FOURTH-MARK.md"
+  },
+  "stageBounds": {
+    "label": "Reflection for the union",
+    "title": "Reflection for the literal union of the diagonal stages",
+    "branch": "codex/f-all-bounds-20270102-results",
+    "commit": "7c8de6452b052212c2085cff7e2d16dab4178bf8",
+    "path": "jobs/2026-12-27-cardinals-lean/STAGE-BOUNDS.md"
+  },
+  "stageUnion": {
+    "label": "Finite stages",
+    "title": "Full-Domain Triples and the union of the diagonal stages",
+    "branch": "codex/f-all-bounds-20270102-results",
+    "commit": "7c8de6452b052212c2085cff7e2d16dab4178bf8",
+    "path": "jobs/2026-12-27-cardinals-lean/STAGE-UNION.md",
+    "later": [
+      "stageBounds"
+    ]
+  },
+  "directOmega": {
+    "label": "Direct translation",
+    "title": "Direct ω-translation on internal codes",
+    "branch": "codex/f-matrix-20270102-results",
+    "commit": "1f5e8dc7617a75b6db314d745019b4a9947f6fa9",
+    "path": "jobs/2026-12-27-cardinals-lean/UNIFORM-OMEGA.md",
+    "later": [
+      "matrixLean"
+    ]
+  },
+  "matrixLean": {
+    "label": "Quantifier-free comparison",
+    "title": "Internal proofs for the direct ω matrix",
+    "branch": "codex/f-matrix-20270102-results",
+    "commit": "1f5e8dc7617a75b6db314d745019b4a9947f6fa9",
+    "path": "jobs/2026-12-27-cardinals-lean/UNIFORM-MATRIX.md"
+  },
+  "omegaPA": {
+    "label": "Internal arithmetic",
+    "title": "PA feedback on internal omega",
+    "branch": "codex/rw-woodin-transfer-20270102-results",
+    "commit": "200dc5378f27488aa30de75b1d79252447488aab",
+    "path": "jobs/2026-12-27-replay-windows/lean/steel/OMEGA-PA.md",
+    "later": [
+      "woodinTransfer"
+    ]
+  },
+  "woodinTransfer": {
+    "label": "Woodin transfer",
+    "title": "From Replay rank witnesses to PA feedback",
+    "branch": "codex/rw-woodin-transfer-20270102-results",
+    "commit": "200dc5378f27488aa30de75b1d79252447488aab",
+    "path": "jobs/2026-12-27-replay-windows/lean/steel/WOODIN-TRANSFER.md"
+  },
+  "fourthPaper": {
+    "label": "Fourth mark",
+    "title": "The fourth mark and a singular limit of measurables",
+    "branch": "virtual-woodin-partial-swaps",
+    "commit": "ac280d4484452639e4e26e52a85a4073558527d7",
+    "path": "jobs/2026-12-31-virtual-woodin-partial-swaps/singular.md",
+    "later": [
+      "fourthLean"
+    ]
   }
 }

@@ -1,6 +1,13 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/lean-f-closure-20261230-results, commit d4b5b5c90974, path jobs/2026-12-27-cardinals-lean/README.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: Lean-checked (as the source reports; not rebuilt at import). Changes at import: 2 links remapped, 2 links to unpublished material reduced to text, 1 source folder path rewritten, remarks on build runs and branches restated or cut. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/lean-f-closure-20261230-results, commit d4b5b5c90974, path jobs/2026-12-27-cardinals-lean/README.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: Lean-checked at a170965d for the earlier proofs. See the update for the latest additions. Changes at import: 2 links remapped, 2 links to unpublished material reduced to text, 1 source folder path rewritten, remarks on build runs and branches restated or cut. Not peer reviewed.
 
 # Lean foundations for the large cardinals project
+
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `a170965d` and their build records. Not peer reviewed.
+
+**New proofs (Lean-checked at `a170965d`).** For Full-Domain Triples see the [stage union](STAGE-BOUNDS.md) and [direct translation](UNIFORM-MATRIX.md). The two independent developments have their own entry points and focused scripts.
+
+- [Greedy Words](GREEDY-WORDS.md) gives the explicit alphabet bound and a conditional construction. Import `Cardinals.GreedyWords.Size` and `Cardinals.GreedyWords.ListScan`. Run `bash check-greedy-words.sh`.
+- [Fourth-mark Arrows](FOURTH-MARK.md) gives the finite search and the reduction to determinacy. Import `Cardinals.FourthMark.HeaderGame`. Run `bash check-fourth-mark.sh`.
 
 Use `import Cardinals` to work with numerical witness problems, proofs in PA and ZFC, arithmetic reflection, rank embeddings and iterated ineffability. Start with [Examples.lean](Examples.lean) for a complete small example, and see the [project criteria](../../method/criteria.md) for what the project looks for.
 

@@ -4,12 +4,53 @@
 // Updated 2027-01-01 by Claude (claude-opus-5-6): one item on the reviews of 62 claims, from reviews/INDEX.md.
 // Dates of project notes or milestones. Source keys open the pinned note. A full commit id has no note to open.
 // Codex (GPT-6), 2027-01-01, from the Lean guides and January reviews.
+// Updated by Codex (GPT-6) from the 2 January 2027 Lean guides. Not peer reviewed.
 export const findings = [
+  [
+    "2027-01-02",
+    "Lean",
+    "Greedy Words has an explicit alphabet bound",
+    "Lean-checked at a170965d. Every successful instance has a witness within the stated size bound. The proof preserves the first earlier word responsible for each rejection. Existence follows from size and embedding hypotheses. Deriving those from Vopěnka cardinals is open in Lean.",
+    "gwLean",
+    ["GW"],
+  ],
+  [
+    "2027-01-02",
+    "Lean",
+    "Fourth-mark Arrows follows from game determinacy",
+    "Lean-checked at a170965d. At most k² queries suffice to find a diagram. A common cut then works for all arrows under the stated game assumption. Obtaining determinacy from measurable cardinals and proving the reflection equivalence remain open in Lean.",
+    "fourthLean",
+    [],
+  ],
+  [
+    "2027-01-02",
+    "Lean",
+    "F reaches all finite diagonal stages together",
+    "Lean-checked at a170965d. One PA proof derives arithmetic reflection for ZFC with the whole sequence of finite diagonal stages. There is no fixed ceiling on the stages a proof can use. Strictness in consistency strength remains open.",
+    "stageBounds",
+    ["F"],
+  ],
+  [
+    "2027-01-02",
+    "Lean",
+    "Replay Windows reaches the internal arithmetic sentence",
+    "Lean-checked at a170965d. The rank-segment Woodin condition implies the library condition. Every nonempty small model of Replay’s Woodin sequence axioms satisfies the arithmetic game sentence, even on nonstandard numbers. A formal derivation is still open.",
+    "woodinTransfer",
+    ["RW"],
+  ],
+  [
+    "2027-01-02",
+    "Lean",
+    "Direct translation covers quantifier-free formulas",
+    "Lean-checked at a170965d. The proof works on internal codes, even when the model regards a formula as having nonstandard depth. The comparison of truth values with bounded quantifiers is still open.",
+    "matrixLean",
+    ["F"],
+  ],
   [
     "2027-01-01",
     "Lean",
     "F gives a second diagonal iteration",
-    "The first iteration starts with inaccessible cardinals. The second starts with cardinals that already pass the first iteration through their own height. A new Lean draft derives reflection for the resulting theory from F in a single PA proof. The source reports a full build and replay of 89 modules. Strict increase in consistency strength remains open.",
+    "The second iteration starts with cardinals that pass the first iteration through their own height. The build at 80e9d4c confirms the PA proof of reflection. The 2 January result extends it to the union of all finite stages.",
     "mahloNote",
     ["F"],
   ],
@@ -17,7 +58,7 @@ export const findings = [
     "2027-01-01",
     "Lean",
     "Replay Windows gets numerical openings and moves",
-    "A Lean draft encodes tables and opening strategies on the natural numbers of a ZFC model, even at nonstandard lengths. A single move can save the current position before play branches. A numerical certificate covering every saved position is still missing. The source reports replay of all 40 modules.",
+    "The first numerical construction encoded tables, opening strategies and individual moves. The 2 January transfer also covers whole histories and the internal arithmetic sentence.",
     "steel",
     ["RW"],
   ],

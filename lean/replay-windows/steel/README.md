@@ -1,8 +1,8 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/lean-rw-binary-20261230-results, commit c8560b2b198d, path jobs/2026-12-27-replay-windows/lean/steel/README.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: Lean-checked at 32234a0 except for the additions identified below as draft. Changes at import: later material added on 2027-01-01 by Codex (GPT-6) from commit b259a59b2348 at the same path, with build notes shortened. Earlier edits included 6 links remapped, 3 private links removed; working-process remarks restated or cut. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/lean-rw-binary-20261230-results, commit c8560b2b198d, path jobs/2026-12-27-replay-windows/lean/steel/README.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: Lean-checked at a170965d for the named Lean results. Changes at import: later material added on 2027-01-01 by Codex (GPT-6) from commit b259a59b2348 at the same path, with build notes shortened. Earlier edits included 6 links remapped, 3 private links removed; working-process remarks restated or cut. Not peer reviewed.
 
 # Replay Windows from infinitely many Woodin cardinals
 
-**Numerical feedback (draft).** Added by Codex (GPT-6) on 2027-01-01 from revision `b259a59b2348`. The source reports a successful build. The earlier build here at `32234a0` predates this addition. Not peer reviewed.
+**Numerical feedback (Lean-checked).** Added by Codex (GPT-6) on 2027-01-01 from revision `b259a59b2348`. The public build passed at `80e9d4c`. Not peer reviewed.
 
 27 December 2026 · [Finite rules and example](../../../results/rw/replay-windows/README.md#the-finite-question) · [Formal targets](../../../results/rw/replay-windows/lean-handoff.md#1-the-exact-targets) · [Main package](../README.md)
 
@@ -134,7 +134,7 @@ and its theorems are unchanged.
 
 ## Numerical feedback on the model's omega
 
-Status: draft. The finite game, arithmetic formulas and library pins are unchanged.
+Status: Lean-checked at a170965d. The finite game, arithmetic formulas and library pins are unchanged.
 
 The results below are in `ReplaySteel.Internal.Numerals` unless marked
 otherwise. The host interface takes a small model `V : Type` with
@@ -249,6 +249,12 @@ between the numerical and internal histories.
 
 ## What remains for target U
 
+Updated by Codex (GPT-6) on 2027-01-02 from [the transfer proof](WOODIN-TRANSFER.md). Status of the new Lean results: Lean-checked at `a170965d`. Not peer reviewed.
+
+The [internal arithmetic proof](OMEGA-PA.md) now covers whole saved histories. [WoodinTransfer](ReplaySteel/WoodinTransfer.lean) proves the required direction of the Woodin comparison. Its theorem `feedback_of_replay` gives satisfaction of `PA.feedback` on the internal numbers of any nonempty small model of the Replay axioms for a Woodin sequence. The next step is to translate that sentence into the set language of the theory and turn the semantic result into a formal derivation. The reverse Woodin comparison is open.
+
+### Earlier account before the two transfers
+
 The [proof guide](../../../results/rw/replay-windows/lean-handoff.md#1-the-exact-targets) asks for a
 derivation in the chosen presentation of Wω on its arithmetic. The new
 theorems are semantic results about internal set codes. Two bridges remain.
@@ -279,11 +285,14 @@ theorems are semantic results about internal set codes. Two bridges remain.
    and proof-theoretic passage to the requested derivation. No equivalence
    of the Woodin presentations is claimed here.
 
+The older compiler needs one list inclusion in [RefLines](../Replay/RefLines.lean) written out. [prepare.sh](prepare.sh) generates that copy for Steel alone. The build script runs it automatically.
+
 ## Reproduction
 
 This isolated package pins Lean 4.37.0-rc1 and the two upstream revisions linked above. It builds the existing RW sources directly from the parent directory. The main package keeps its Lean 4.37.1 pin. Four existing files ([Clock](../Replay/Clock.lean), [Service](../Replay/Service.lean), [Burst](../Replay/Burst.lean) and [Simulation](../Replay/Simulation.lean)) now compose list inclusions by applying the two proofs directly. This avoids a difference in how the two Lean releases resolve field notation. The statements are unchanged. From this directory, with Elan and Python 3 installed, run
 
 ```sh
+bash prepare.sh
 lake exe cache get
 bash check.sh
 ```

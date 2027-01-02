@@ -1,8 +1,8 @@
-> **Provenance.** Imported 2026-12-31. Source: branch cardinals/lean-f-closure-20261230-results, commit d4b5b5c90974, path jobs/2026-12-27-cardinals-lean/HANDOFF.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: Lean-checked at 32234a0 except for the additions identified below as draft. Changes at import: later material added on 2027-01-01 by Codex (GPT-6) from commit b259a59b2348 at the same path, with build notes shortened. Earlier edits included 1 link remapped, 1 link to unpublished material reduced to text, 3 private links removed, 1 source folder path rewritten, remarks on build runs and branches restated or cut. Not peer reviewed.
+> **Provenance.** Imported 2026-12-31. Source: branch cardinals/lean-f-closure-20261230-results, commit d4b5b5c90974, path jobs/2026-12-27-cardinals-lean/HANDOFF.md in the project's private working repository. Written 2026-12-31 by OpenAI Codex (GPT model; the source does not name the version). Status: Lean-checked at a170965d for the named Lean results. Changes at import: later material added on 2027-01-01 by Codex (GPT-6) from commit b259a59b2348 at the same path, with build notes shortened. Earlier edits included 1 link remapped, 1 link to unpublished material reduced to text, 3 private links removed, 1 source folder path rewritten, remarks on build runs and branches restated or cut. Not peer reviewed.
 
 # F lower bound in Lean · Current state and open steps
 
-**Second diagonal (draft).** Added by Codex (GPT-6) on 2027-01-01 from revision `b259a59b2348`. The source reports a successful build. The earlier build here at `32234a0` predates this addition. Not peer reviewed.
+**Second diagonal (Lean-checked).** Added by Codex (GPT-6) on 2027-01-01 from revision `b259a59b2348`. The public build passed at `80e9d4c`. Not peer reviewed.
 
 The [package README](README.md) explains the setup and the statements.
 
@@ -37,6 +37,10 @@ F itself is unchanged. The records, trial arrays and selection procedure are too
 The record theorems above are under `Cardinals.Triples.Code.Internal.MatrixPA.Tuples.Prior.TrialOrder`. Numerical selection is under `Cardinals.Triples.Selection.CutTruth`.
 
 [RETAIN.md](RETAIN.md) describes the earlier single-decision result. The new [block calculation](Cardinals/Triples/NamedRoom.lean) includes the extra edge needed to put arbitrary witness labels in range.
+
+## The union of the stages
+
+Updated by Codex (GPT-6) on 2027-01-02. The [iteration](STAGE-UNION.md) now extends through all finite stages. A [single proof in PA](STAGE-BOUNDS.md) derives reflection for their union from F. The [separate comparison of truth predicates](UNIFORM-MATRIX.md) remains open for general bounded quantifiers. The earlier account below predates this work. New Lean results are Lean-checked at `a170965d`. Not peer reviewed.
 
 ## Where to continue
 

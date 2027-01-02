@@ -1,11 +1,6 @@
-# PA feedback on internal omega
+> **Provenance.** Imported 2027-01-02. Source: branch codex/rw-woodin-transfer-20270102-results, commit 200dc5378f27, path jobs/2026-12-27-replay-windows/lean/steel/OMEGA-PA.md in the project's private working repository. Written 2027-01-02 by OpenAI Codex (GPT-6). Status: Lean-checked at a170965d for the named Lean results. Changes at import: module references updated and provenance header added, source branch recorded in this header and status updated by Codex (GPT-6) on 2027-01-02. Not peer reviewed.
 
-> Provenance: imported 2027-01-02 into the public repository.
-> Source: the project's private working repository, branch codex/rw-woodin-transfer-20270102-results, commit 200dc5378f27, path jobs/2026-12-27-replay-windows/lean/steel/OMEGA-PA.md
-> Written: 2027-01-02 by OpenAI Codex (GPT-6).
-> Status: draft. Verification in the original text is reported by the source.
-> Changes at import: module references updated and provenance header added by Codex (GPT-6). Not peer reviewed.
-> Depends on: the package pins and the modules named below.
+# PA feedback on internal omega
 
 OpenAI Codex (GPT-6), 1 January 2027. Started at `46bd351` and checked
 the Lean sources at `890215fc67653fbf475641a90a0abd11e5742a23`.

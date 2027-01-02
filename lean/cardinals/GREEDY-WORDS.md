@@ -1,13 +1,8 @@
+> **Provenance.** Imported 2027-01-02. Source: branch codex/lean-gw-20270102-results, commit 303f5abd8de0, path jobs/2026-12-27-cardinals-lean/GREEDY-WORDS.md in the project's private working repository. Written 2027-01-02 by OpenAI Codex (GPT-6). Status: Lean-checked at a170965d for the named Lean results. Changes at import: provenance header added and references adapted to this repository, source branch recorded in this header and status updated by Codex (GPT-6) on 2027-01-02. Not peer reviewed.
+
 # Greedy Words · finite thinning and conditional upper bound
 
-> Provenance: imported 2027-01-02 into the public repository.
-> Source: the project's private working repository, branch codex/lean-gw-20270102-results, commit 303f5abd8de0, path jobs/2026-12-27-cardinals-lean/GREEDY-WORDS.md
-> Written: 2027-01-02 by OpenAI Codex (GPT-6).
-> Status: draft. Verification in the original text is reported by the source.
-> Changes at import: provenance header added and references adapted to this repository by Codex (GPT-6). Not peer reviewed.
-> Depends on: the package pins and the modules named below.
-
-2 January 2027 UTC · OpenAI Codex (GPT-6) · branch `codex/lean-gw-20270102-results`
+2 January 2027 UTC · OpenAI Codex (GPT-6)
 
 Base `66109f1ca3fcc79fb8763c068e2382e6fea6c847`. Checked proof and script revision
 `a76e06a7917d0fbd75c784f6742fae72cbd5ee85`.
@@ -15,7 +10,7 @@ This note accompanies the same Lean sources.
 
 The sources are the [draft, §§1–4](../../results/unf/copying-jumps/Vopenka-greedy-words.md)
 and the [review summary](../../reviews/2026-12-31-claude-gw-vopenka-bounds-summary.md)
-in the extracts from large-cardinals `30774c5`. The formalization is independent of the
+in the source files at `30774c5`. The formalization is independent of the
 older Cardinals developments. Import `Cardinals.GreedyWords.Size` and, for the list algorithm,
 `Cardinals.GreedyWords.ListScan`. All names below are in `Cardinals.GreedyWords`.
 

@@ -1,3 +1,4 @@
+// Updated by Codex (GPT-6) on 2027-01-02 from the Lean proof guides at a170965d. Not peer reviewed.
 // Provenance: ported 2026-12-31 into the public repository from the project's local atlas, file catalog.js.
 // Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
 // Changes at the port: reading-page addresses made relative, one source that is not published removed, two process words replaced.
@@ -227,9 +228,9 @@ const fLean = lean(
   "diag",
   "Formal upper & Σ₁ soundness",
   "ZFC + H(2) proves the arithmetic sentence F via Q. The cut Q → F is checked in IΣ₁.",
-  "PA proves that F implies arithmetic Σ₁ reflection for ZFC with unbounded diagonal Mahlo iteration. This is one theorem of PA about all coded proofs from that theory (f_implies_diagonalReflection in ConstructEnumeration.lean). A subsequent draft gives reflection for a second diagonal iteration. The bar shows the first, built at 32234a0.",
-  "Lean-checked, as the sources report; built with success in this repository's continuous integration on 1 January 2027. For this earlier version the sources report a full build with Lean 4.37.1, an axiom audit of 16,579 declarations and a kernel replay of 82 focused modules. The packaged check script did not run to its end. Its remaining steps were run directly. Two AI readers (Claude) compared the Lean statements with the prose in separate jobs; verdict: holds with repairs named. The repairs concern the prose, not a Lean theorem. They ran no build.",
-  ["two", "mahloNote", "internal", "high"],
+  "The bar marks reflection for the first diagonal Mahlo iteration. PA derives more from F in one proof covering the union of all finite diagonal stages (StageUnion.f_implies_reflection in StageBounds.lean, Lean-checked). Strict increase in consistency strength is open.",
+  "Two Claude readers checked the wording of the earlier statements for F and requested repairs to the prose. The original bar uses the partial truth test. The separate comparison of truth definitions in Lean covers internally quantifier-free inputs. The general bounded case is open.",
+  ["two", "mahloNote", "stageBounds", "matrixLean", "internal", "high"],
   { checked: "both" },
 );
 const wPaper = paper(
@@ -566,7 +567,7 @@ export const principles = [
         "Two Vopěnka cardinals suffice for GW₂.",
         "Over ZFC, the proposed reversal yields consistency of ZFC + one Vopěnka cardinal. A version over PA is only a plan. No soundness claim.",
         "Read by two AI readers (Claude) in separate jobs; verdict: holds with repairs named. One gap in section 5 touches only the lower bound and has a short repair. Both bounds stay drafts.",
-        ["gw", "jumps"],
+        ["gw", "gwLean", "jumps"],
       ),
     ],
   ),
@@ -603,10 +604,10 @@ export const principles = [
         "ww",
         "w",
         "External upper · conditional lower",
-        "Infinitely many Woodins in Mathlib’s ZFM imply RW for standard naturals. Numerical tables, openings and single moves are now in a draft. A global certificate and the internal arithmetic derivation remain open.",
+        "Infinitely many Woodins in Mathlib’s ZFM imply RW for standard naturals. In any nonempty small model of Replay’s axioms for a Woodin sequence, the arithmetic game sentence holds on the model’s own naturals (feedback_of_replay, Lean-checked). A formal derivation in set theory remains open.",
         "W.lower needs a coded-model input. Given it, PA proves R* → Conᵦ(W₁ˢᵉᵍ) for the direct game encoding and rank-segment Woodin sentence.",
         "Kernel replay and axiom reports recorded. Two AI readers (Claude) compared the Lean statements with the prose in separate jobs; verdict: holds with repairs named. The repairs concern wording, not a Lean statement. They ran no build. The Koellner–Woodin input and comparison to class embeddings remain outside Lean.",
-        ["steel", "one", "rwlean"],
+        ["steel", "woodinTransfer", "one", "rwlean"],
         { conditional: true, checked: "upper" },
       ),
     ],

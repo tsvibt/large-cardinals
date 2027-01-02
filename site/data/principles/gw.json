@@ -73,8 +73,10 @@
    "sources": [
     "results/unf/copying-jumps/Vopenka-greedy-words.md#4-upper-proof",
     "reviews/2026-12-31-claude-gw-vopenka-bounds-summary.md",
-    "principles/gw.md"
-   ]
+    "principles/gw.md",
+    "lean/cardinals/GREEDY-WORDS.md"
+   ],
+   "remark": "The finite size bound and extraction from size and sequence-embedding hypotheses are Lean-checked at a170965d. Deriving those hypotheses from Vopěnka cardinals remains open in Lean."
   },
   {
    "status": "proved",
@@ -151,7 +153,7 @@
    ]
   }
  ],
- "history_md": "GW comes from a large cardinal. Below a Vopěnka cardinal there are elementary maps that preserve any given predicate. GW takes the predicate that says which words the greedy scan keeps, together with the product, and its rows are traces of those maps. The fixed first letter in the last condition is where the argument for the lower bound [gets its strength](results/unf/copying-jumps/Vopenka-greedy-words.md#why-two-intervals). Later notes give equivalent forms for each fixed number of intervals: one with [exactly half of a list of product equations](results/vopenka/greedy-words-swaps/graphs.md), over PA, and one with [swaps of letters](results/vopenka/greedy-words-swaps/README.md), over ZFC. Both equivalences are checked by a second reader.",
+ "history_md": "GW comes from a large cardinal. Below a Vopěnka cardinal there are elementary maps that preserve any given predicate. GW takes the predicate that says which words the greedy scan keeps, together with the product, and its rows are traces of those maps. The fixed first letter in the last condition is where the argument for the lower bound [gets its strength](results/unf/copying-jumps/Vopenka-greedy-words.md#why-two-intervals). Later notes give equivalent forms for each fixed number of intervals: one with [exactly half of a list of product equations](results/vopenka/greedy-words-swaps/graphs.md), over PA, and one with [swaps of letters](results/vopenka/greedy-words-swaps/README.md), over ZFC. Both equivalences are checked by a second reader.\n\nThe [Lean proof of the size bound](lean/cardinals/GREEDY-WORDS.md) keeps enough earlier words to preserve each rejection in the greedy scan. It works for any positive number of intervals.",
  "repo_path": "principles/gw.md",
  "source_line": "",
  "reference": null,
@@ -167,7 +169,7 @@
    "summary": "reviews/2026-12-31-claude-gw-vopenka-bounds-summary.md"
   }
  ],
- "written_by": "Claude (claude-opus-5-6), 2027-01-01",
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01. Lean update by Codex (GPT-6), 2027-01-02, from a170965d",
  "second_reader": "confirmed against the source",
  "readings_not_displayed": [
   "The row letter may lie outside the chosen interval, since the source asks only that it belongs to the stage."

@@ -1,11 +1,6 @@
-# Full-Domain Triples and the union of the diagonal stages
+> **Provenance.** Imported 2027-01-02. Source: branch codex/f-all-bounds-20270102-results, commit 7c8de6452b05, path jobs/2026-12-27-cardinals-lean/STAGE-UNION.md in the project's private working repository. Written 2027-01-02 by OpenAI Codex (GPT-6). Status: Lean-checked at a170965d for the named Lean results. Changes at import: provenance header added, source branch recorded in this header and status updated by Codex (GPT-6) on 2027-01-02. Not peer reviewed.
 
-> Provenance: imported 2027-01-02 into the public repository.
-> Source: the project's private working repository, branch codex/f-all-bounds-20270102-results, commit 7c8de6452b05, path jobs/2026-12-27-cardinals-lean/STAGE-UNION.md
-> Written: 2027-01-02 by OpenAI Codex (GPT-6).
-> Status: draft. Verification in the original text is reported by the source.
-> Changes at import: provenance header added by Codex (GPT-6). Not peer reviewed.
-> Depends on: the package pins and the modules named below.
+# Full-Domain Triples and the union of the diagonal stages
 
 OpenAI Codex (GPT-6), 1 January 2027. Based on `a285225`. Checked Lean
 sources at `abefe120fbbad2843b1e3ab9e4d83e536ea44021`. Names below are

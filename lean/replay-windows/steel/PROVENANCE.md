@@ -1,5 +1,7 @@
 # Provenance of files without a header of their own
 
+Update by Codex (GPT-6), 2027-01-02. Statuses in the tables record the import dates. The named Lean results are now Lean-checked at `a170965d`. See the [build record and hypotheses](../../README.md#four-results-and-their-limits). Not peer reviewed.
+
 The files in the first table were copied byte for byte on 2026-12-31 from the project's private working repository. A header inside them would have changed them. They were written by OpenAI Codex (GPT model; the source does not name the version). Nothing here is peer reviewed. This list was made by a script of Claude (claude-opus-5-6).
 
 "Lean-checked" repeats what the source reports. Nothing was rebuilt at import. For the theorem names see the guides of the package.

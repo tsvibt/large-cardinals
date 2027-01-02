@@ -274,7 +274,7 @@
    "how": "Lean-checked",
    "checked": "Lean-checked",
    "assumes": "",
-   "remark": "The named theorem gives reflection using partial truth. A reviewed paper argument compares the two sentences in PA for all prenex Σ₁ codes. A later Lean draft uses the entire first diagonal as the base of a second iteration. No strict increase in consistency strength is claimed.",
+   "remark": "The named theorem uses partial truth. A later PA proof covers the union of all finite diagonal stages (Lean-checked at a170965d). Strict increase in consistency strength is open. The paper comparison of truth predicates covers all prenex Σ₁ codes. The separate Lean comparison still has a gap at bounded quantifiers.",
    "at": "diag",
    "lean": {
     "file": "lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean",
@@ -287,7 +287,9 @@
     "reviews/2026-12-31-claude-f-lean-statements-summary.md",
     "results/f/words-and-cuts/finiteness-in-PA.md",
     "reviews/fc-to-f-in-pa/summary.md",
-    "lean/cardinals/Cardinals/Triples/SecondInternal.lean"
+    "lean/cardinals/Cardinals/Triples/SecondInternal.lean",
+    "lean/cardinals/STAGE-BOUNDS.md",
+    "lean/cardinals/UNIFORM-MATRIX.md"
    ]
   },
   {
@@ -828,7 +830,7 @@
    "summary": "reviews/2026-12-31-claude-square-generators-counterexample-summary.md"
   }
  ],
- "written_by": "Claude (claude-opus-5-6), 2027-01-01, updated by Codex (GPT-6) from the January reviews and Lean sources, 2027-01-01",
+ "written_by": "Claude (claude-opus-5-6), 2027-01-01, updated by Codex (GPT-6) from the January reviews and Lean sources, 2027-01-01. Lean update by Codex (GPT-6), 2027-01-02, from a170965d",
  "second_reader": "corrected",
  "readings_not_displayed": []
 }

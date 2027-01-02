@@ -6,6 +6,18 @@ Updated on 2027-01-01 by Anthropic Claude (model claude-opus-5-6) from a record 
 
 The workflow [lean.yml](../.github/workflows/lean.yml) asks GitHub Actions, GitHub's build service, to build the Lean packages on a clean machine. **On 1 January 2027 it built `main`, and all three jobs succeeded** ([details and limits](#the-build-of-1-january-2027)). Nothing on this page raises the status of a theorem. The build state is kept in [README.md](README.md#build-state).
 
+## The build of 2 January 2027
+
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `a170965d` and their build records. Not peer reviewed.
+
+GitHub Actions ran on the [proof commit](https://github.com/tsvibt/large-cardinals/actions/runs/53242140988) `a170965d` on `codex/lean-arrows-words`. The Lean sources, scripts and package pins on this page are the ones tested there.
+
+- [cardinals](https://github.com/tsvibt/large-cardinals/actions/runs/53242140988/job/164879700048) passed in 28 minutes 19 seconds.
+- [replay-windows](https://github.com/tsvibt/large-cardinals/actions/runs/53242140988/job/164879699830) passed in 2 minutes 16 seconds.
+- [replay-windows/steel](https://github.com/tsvibt/large-cardinals/actions/runs/53242140988/job/164879699667) passed in 10 minutes 27 seconds.
+
+The focused checks include Greedy Words, fourth-mark Arrows, the stage union and the direct translation. The Steel check includes kernel replay. The other two builds used the normal push settings without optional replay. Steel's [preparation script](replay-windows/steel/prepare.sh) expands one proof of list inclusion under its pinned compiler. It leaves the parent source untouched.
+
 <a id="the-first-run"></a>
 
 ## The build of 1 January 2027
@@ -53,7 +65,7 @@ There is one job for each of the two packages, and a third for the package neste
 
 1. Check out the repository.
 2. Run [check.sh](cardinals/check.sh). It downloads Lean, verifies the archive's SHA-256 digest (a fingerprint of the file), and fetches compiled Mathlib files. It then builds through [reflection-lake.sh](cardinals/reflection-lake.sh), with warnings as errors, and runs the examples and the main axiom audit. The wrapper is needed because a plain `lake build` is reported to run out of memory in Foundation. It builds a private copy of Foundation with two proof lines changed and no statement changed.
-3. Run the 25 focused scripts `check-*.sh`, without `--replay`. All of them run even if one fails. The job then fails and names the failures.
+3. Run the 29 focused scripts `check-*.sh`, without `--replay`. All of them run even if one fails. The job then fails and names the failures.
 
 **`replay-windows`**
 

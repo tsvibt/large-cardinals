@@ -1,6 +1,6 @@
 # F: Full-Domain Triples
 
-Updated by Codex (GPT-6) on 2027-01-01 from the Lean import at `80e9d4c` and the January reviews. Not peer reviewed.
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `a170965d` and their build records. Not peer reviewed.
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry F, the write-ups under `results/f/` and the Lean package `lean/cardinals/`. Not peer reviewed.
 
@@ -96,10 +96,11 @@ F itself is **open**: no proof of F in ZFC alone and no refutation is known here
 | PA proves: F implies R(ZF) | Lean-checked | `f_implies_zf_reflection` in [InnerLower.lean](../lean/cardinals/Cardinals/Triples/InnerLower.lean) |
 | F implies arithmetic Σ₁ soundness of ZFC, and of ZFC with arbitrarily large Mahlo cardinals. These two are proved in Lean's own logic, not inside PA. | Lean-checked | `zfc_reflection_of_triples`, `mahlo_reflection_of_triples` in [ConstructLower.lean](../lean/cardinals/Cardinals/Triples/ConstructLower.lean) |
 | PA proves: F implies reflection for ZFC with an unbounded diagonal Mahlo iteration. | Lean-checked | `f_implies_diagonalReflection` in [ConstructEnumeration.lean](../lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean) |
-| From F, PA derives reflection for ZFC with a second diagonal Mahlo iteration. Its base at each cardinal is the entire first diagonal there. Strict increase in consistency strength is open. | draft | [Second diagonal](../lean/cardinals/MAHLO.md#second-diagonal), `f_implies_secondReflection` in [SecondInternal.lean](../lean/cardinals/Cardinals/Triples/SecondInternal.lean) |
+| From F, PA derives reflection for ZFC with a second diagonal Mahlo iteration. Its base at each cardinal is the entire first diagonal there. Strict increase in consistency strength is open. | Lean-checked | [Second diagonal](../lean/cardinals/MAHLO.md#second-diagonal), `f_implies_secondReflection` in [SecondInternal.lean](../lean/cardinals/Cardinals/Triples/SecondInternal.lean) |
+| From F, PA derives one arithmetic reflection sentence for ZFC with all finite diagonal stages. It covers proofs with no fixed bound on the stage indices. Strictness remains open. | Lean-checked at `a170965d` | [Stage union](../lean/cardinals/STAGE-BOUNDS.md), `StageUnion.f_implies_reflection` in [StageBounds.lean](../lean/cardinals/Cardinals/Triples/StageBounds.lean) |
 | PA proves: F implies the one-column principle C of the lower-bound proof | Lean-checked | `OneColumn.f_implies_c` in [OneColumn.lean](../lean/cardinals/Cardinals/Triples/OneColumn.lean) |
 
-"Lean-checked" repeats what the Lean write-ups report ([MAHLO.md](../lean/cardinals/MAHLO.md), [TRIPLES.md](../lean/cardinals/TRIPLES.md)). The build was not rerun for this page. A [Mahlo](../definitions/mahlo.md) cardinal is an inaccessible κ such that every closed unbounded subset of κ contains an inaccessible. See also [diagonal Mahlo](../definitions/diagonal-mahlo.md).
+See the [build record and hypotheses](../lean/README.md#build-state) for the Lean results. A [Mahlo](../definitions/mahlo.md) cardinal is an inaccessible κ such that every closed unbounded subset of κ contains an inaccessible. See also [diagonal Mahlo](../definitions/diagonal-mahlo.md).
 
 ### What F implies: paper
 

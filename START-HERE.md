@@ -28,12 +28,16 @@ To work on an open question, try [what one huge cardinal gives for F](results/f/
 
 ## Path 2: checking the Lean proofs
 
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `a170965d` and their build records. Not peer reviewed.
+
+Start with the [four recent results](lean/README.md#four-results-and-their-limits). The guides for [Greedy Words](lean/cardinals/GREEDY-WORDS.md) and [fourth-mark Arrows](lean/cardinals/FOURTH-MARK.md) distinguish finite proofs from the extra hypotheses needed for existence. The [stage union for F](lean/cardinals/STAGE-BOUNDS.md) and [Woodin transfer for RW](lean/replay-windows/steel/WOODIN-TRANSFER.md) extend the earlier results below.
+
 "Lean-checked" on this path first repeated what the sources report. **On 1 January 2027 all three packages were also built in this repository's continuous integration, with success** ([what the run shows](lean/CI.md#the-build-of-1-january-2027)). F and RW themselves are not proved in Lean. What is checked is what implies them and what they imply.
 
 1. [Lean formalizations: what is checked, and what is not](lean/README.md). The list of theorems, their hypotheses, and the build state. Read the "assumes" columns. *Explanation; it is the reference for the build state.*
 2. [The statement of F in words](principles/f.md#finite-statement), beside its Lean definition, `Table.IsF` in [Basic.lean](lean/cardinals/Cardinals/Triples/Basic.lean). Lean checks proofs, not meanings, so compare the two yourself. Step 5 links what two AI readers found. *F is open.*
 3. [TwoHuge.lean](lean/cardinals/Cardinals/Triples/TwoHuge.lean), theorem `twoHuge_proves_F`. ZFC with one measure of 2-huge type proves F. *Lean-checked, reported by the source.*
-4. [ConstructEnumeration.lean](lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean), theorem `f_implies_diagonalReflection`. The strongest lower bound for F in Lean. Its guide is [MAHLO.md](lean/cardinals/MAHLO.md). *Lean-checked, reported by the source.*
+4. [ConstructEnumeration.lean](lean/cardinals/Cardinals/Triples/ConstructEnumeration.lean), theorem `f_implies_diagonalReflection`. An earlier lower bound for F in Lean. Its guide is [MAHLO.md](lean/cardinals/MAHLO.md). *Lean-checked, reported by the source.*
 5. [Do the Lean theorems about F say what the prose says?](reviews/2026-12-31-claude-f-lean-statements-summary.md) Two AI readers compared words and formulas. *Verdict: holds with repairs named. One gap stands, in the words and not in a Lean theorem. No proof was read and no build was run.*
 6. [The statement of RW in words](principles/rw.md#the-finite-statement), beside [Game.lean](lean/replay-windows/Replay/Game.lean). *RW is open.*
 7. [ReplaySteel.lean](lean/replay-windows/steel/ReplaySteel.lean), theorem `RW_of_infinitely_many_Woodins`. The upper bound for RW. It uses a formalization by other people. *Lean-checked, reported by the source.*
