@@ -348,5 +348,44 @@
  "readings_not_displayed": [
   "“Use exactly these products” is read as: the product of two jumps is given exactly when the last value of the second is strictly below the end of the domain of the first.",
   "“No undo step” is read for the whole system, mixed products included."
- ]
+ ],
+ "lean": {
+  "extent": "drafts only",
+  "theorems": [
+   {
+    "name": "Deletion.D_to_UNF",
+    "file": "lean/cardinals/Cardinals/Deletion/Reduction.lean",
+    "line": 134,
+    "says": "Deletion implies Unique Normal Forms for ordinary natural numbers.",
+    "assumes": "Deletion, including simultaneous survival for every requested number of rounds.",
+    "checked": "draft"
+   },
+   {
+    "name": "Deletion.D_to_strong",
+    "file": "lean/cardinals/Cardinals/Deletion/Reduction.lean",
+    "line": 125,
+    "says": "For each positive requested count, one can choose a system with exactly that many roots. Domain endpoints distinguish its jumps.",
+    "assumes": "Deletion.",
+    "checked": "draft"
+   },
+   {
+    "name": "Deletion.infinite_to_UNF",
+    "file": "lean/cardinals/Cardinals/Deletion/Reduction.lean",
+    "line": 139,
+    "says": "A single infinite family suffices for Unique Normal Forms.",
+    "assumes": "One family of increasing lists satisfying the deletion identity and the supply condition for the first round at every positive index.",
+    "checked": "draft"
+   }
+  ],
+  "open": [
+   {
+    "text": "This reduction does not prove Deletion. Its interpretation inside PA and the large-cardinal bounds remain outside this Lean development.",
+    "sources": [
+     "lean/cardinals/DELETION.md",
+     "principles/unf.md"
+    ]
+   }
+  ],
+  "written_by": "Codex (GPT-6), 2027-01-02, from the new Lean statements and proof guides."
+ }
 }

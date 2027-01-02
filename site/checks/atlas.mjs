@@ -1232,7 +1232,7 @@ check(panel().filter((n) => n.matches(".found")).map((n) => n.dataset.kind + " "
     check(lean.packages.length && text.endsWith("No human has reviewed the Lean statements."), p.id + ": nobody has reviewed the statements");
     top.onclick();
   }
-  check(JSON.stringify(Object.entries(count).sort()) === JSON.stringify([["bounds checked", 3], ["none", 67], ["partly formalized", 1], ["related statement only", 1]]), "work in Lean: " + JSON.stringify(count));
+  check(JSON.stringify(Object.entries(count).sort()) === JSON.stringify([["bounds checked", 3], ["drafts only", 2], ["none", 65], ["partly formalized", 1], ["related statement only", 1]]), "work in Lean: " + JSON.stringify(count));
   load("#map/GW");
   const lean = panel().find((n) => n.matches(".leanPart")), names = lean.all().filter((n) => n.tag === "code").map((n) => n.textContent).join(" ");
   check(/numbered_iff.*gw_two_of_sequences/.test(names) && shape(lean).includes("Not in Lean") && shape(lean).includes("Vopěnka"), "GW: its theorems, and what is open");

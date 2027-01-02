@@ -226,5 +226,44 @@
  "readings_not_displayed": [
   "The source asks for a coloring of all expressions and then gives an arithmetic form. The principle is stated in the arithmetic form, because the bounds are about it.",
   "“One letter per quadruple” is read as one letter for each set of four marks."
- ]
+ ],
+ "lean": {
+  "extent": "drafts only",
+  "theorems": [
+   {
+    "name": "ExpressionColors.fc_iff_f",
+    "file": "lean/cardinals/Cardinals/ExpressionColors/Reduction.lean",
+    "line": 11,
+    "says": "For ordinary natural numbers, Expression Colors for all mark counts is equivalent to Full-Domain Triples for all mark counts. One extra mark suffices in the direction from colors to tables for at least three target marks.",
+    "assumes": "",
+    "checked": "draft"
+   },
+   {
+    "name": "ExpressionColors.finite_cutoff",
+    "file": "lean/cardinals/Cardinals/ExpressionColors/Reduction.lean",
+    "line": 38,
+    "says": "Some finite stage suffices. If a coloring passes that stage with one extra mark, there is a table meeting the explicit size bound.",
+    "assumes": "Fix the palette size, an exhaustive listing and a target of at least three marks.",
+    "checked": "draft"
+   },
+   {
+    "name": "ExpressionColors.fc_iff_tests",
+    "file": "lean/cardinals/Cardinals/ExpressionColors/Stages.lean",
+    "line": 91,
+    "says": "For a fixed mark count the statement is equivalent to choosing a palette and mark colors for which a Boolean finite search succeeds at every stage.",
+    "assumes": "",
+    "checked": "draft"
+   }
+  ],
+  "open": [
+   {
+    "text": "The proof in PA of the equivalence is on paper. The Lean proof concerns ordinary natural numbers. The finite cutoff is existential.",
+    "sources": [
+     "lean/cardinals/EXPRESSION-COLORS.md",
+     "principles/fc.md"
+    ]
+   }
+  ],
+  "written_by": "Codex (GPT-6), 2027-01-02, from the new Lean statements and proof guides."
+ }
 }

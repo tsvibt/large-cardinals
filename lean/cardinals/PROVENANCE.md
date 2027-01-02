@@ -177,3 +177,67 @@ Depends on: the existing package pins and the modules named in each file.
 | Cardinals/GreedyWords/Rigidity.lean | codex/gw-cardinals-20270102-results | 7aa972b35d5f | jobs/2026-12-27-cardinals-lean/Cardinals/GreedyWords/Rigidity.lean | 9fdac9d79c26cdcbf8922347d448117dc8f9beae | 2027-01-02 | draft |
 | Cardinals/GreedyWords/Vopenka.lean | codex/gw-cardinals-20270102-results | 7aa972b35d5f | jobs/2026-12-27-cardinals-lean/Cardinals/GreedyWords/Vopenka.lean | 2110d244adb8e5b68afdf082bd3a14858a31d656 | 2027-01-02 | draft |
 | GWCardinalsAudit.lean | codex/gw-cardinals-20270102-results | 7aa972b35d5f | jobs/2026-12-27-cardinals-lean/GWCardinalsAudit.lean | c4ad3da1428df79515718d98ca6d0c1a38a1c191 | 2027-01-02 | draft |
+
+## Further reductions on 2 January 2027 (extra)
+
+Imported by Codex (GPT-6) on 2027-01-02 from the project's private working repository. The table gives the original blob ids of files written by OpenAI Codex (GPT-6) on the dates shown. The Lean files are unchanged. Status: draft. Not peer reviewed.
+
+Depends on: the existing package pins and the modules named in each file.
+
+| file | source branch | commit | source path | blob id | date | status |
+|---|---|---|---|---|---|---|
+| Cardinals/ExpressionColors/Contexts.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Contexts.lean | 6c8e27e565ec7a0e609f320890f79e521ccc7c56 | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Encoding.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Encoding.lean | 4d83c7f3f06dfb8bf0b370cc5899b6180c6618a1 | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Estimate.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Estimate.lean | 824694ae79880e74670b653864b87771ab712724 | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Evaluation.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Evaluation.lean | e07fe41b50dfb8aafc66270d471e92146679dd2d | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Forward.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Forward.lean | e1007d4c17a1b4e5d310e25bd9861b36ac14980c | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Levels.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Levels.lean | f947f44e8015cbf64f88b7f554a200cdd122bf72 | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Marks.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Marks.lean | 4e2d3533ca6c5b779e98f28a2baf5a6fbf0f0af8 | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Path.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Path.lean | 83dea8bca41359627530693c6846bd7545685515 | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Projection.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Projection.lean | d3d31af064b0a7f72cc64b3bf4b27fcf60fe7471 | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Quotient.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Quotient.lean | 9df2fe9a7b7175255aa3432d1dbd743792733383 | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Reduction.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Reduction.lean | a3f0e769560a0e5913fff478fd6ef1d321d8af45 | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Reverse.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Reverse.lean | 26ab7d5a133d1585741f2a78a8d04e3c2a80d4a4 | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Size.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Size.lean | e74107428e67a786c61da6a9514156d88918482a | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Stages.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Stages.lean | 8c3063bd9575027205c624c7dd635d3f3e5ba6eb | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Terms.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Terms.lean | 9f7201bb044b4edbe53e4380f9124b330ecf3b24 | 2027-01-02 | draft |
+| Cardinals/ExpressionColors/Transport.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/Cardinals/ExpressionColors/Transport.lean | 89a03552afa031ada10dab16f63346bec79b3830 | 2027-01-02 | draft |
+| ExpressionAudit.lean | codex/fc-finite-20270102-results | 13959d32c95b | jobs/2026-12-27-cardinals-lean/ExpressionAudit.lean | 146a7c901df240902d1891fecd7a343aa19397f6 | 2027-01-02 | draft |
+| Cardinals/Deletion/Chain.lean | codex/deletion-unf-20270102-results | 20a0c9cf67b1 | jobs/2026-12-27-cardinals-lean/Cardinals/Deletion/Chain.lean | 5668a22dc760a1dec3a3ff12584a659d3a7d6101 | 2027-01-02 | draft |
+| Cardinals/Deletion/Components.lean | codex/deletion-unf-20270102-results | 20a0c9cf67b1 | jobs/2026-12-27-cardinals-lean/Cardinals/Deletion/Components.lean | eb7c40644743b8da3535904fde91039279a34bea | 2027-01-02 | draft |
+| Cardinals/Deletion/Even.lean | codex/deletion-unf-20270102-results | 20a0c9cf67b1 | jobs/2026-12-27-cardinals-lean/Cardinals/Deletion/Even.lean | d5428ec9a30831da2886216f14285749aeb3b369 | 2027-01-02 | draft |
+| Cardinals/Deletion/Example.lean | codex/deletion-unf-20270102-results | 20a0c9cf67b1 | jobs/2026-12-27-cardinals-lean/Cardinals/Deletion/Example.lean | 838bc1028ce29a44578793935143d20971d559bd | 2027-01-02 | draft |
+| Cardinals/Deletion/Family.lean | codex/deletion-unf-20270102-results | 20a0c9cf67b1 | jobs/2026-12-27-cardinals-lean/Cardinals/Deletion/Family.lean | 7e1dd82acd764bc49301ae85f427e3d83ed3711b | 2027-01-02 | draft |
+| Cardinals/Deletion/Finite.lean | codex/deletion-unf-20270102-results | 20a0c9cf67b1 | jobs/2026-12-27-cardinals-lean/Cardinals/Deletion/Finite.lean | cf8a6b9b46ae497c5f041aecb465cd4fc422059d | 2027-01-02 | draft |
+| Cardinals/Deletion/Jumps.lean | codex/deletion-unf-20270102-results | 20a0c9cf67b1 | jobs/2026-12-27-cardinals-lean/Cardinals/Deletion/Jumps.lean | 05708afae56e1f1f9c7654122839f02bb1049d3f | 2027-01-02 | draft |
+| Cardinals/Deletion/Prune.lean | codex/deletion-unf-20270102-results | 20a0c9cf67b1 | jobs/2026-12-27-cardinals-lean/Cardinals/Deletion/Prune.lean | 682d3a5b6db8a8ab758dd3ed6a310b19f9c8264e | 2027-01-02 | draft |
+| Cardinals/Deletion/Reduction.lean | codex/deletion-unf-20270102-results | 20a0c9cf67b1 | jobs/2026-12-27-cardinals-lean/Cardinals/Deletion/Reduction.lean | b0ecf5d62b854e9ad0e0ef37cf0c4e1ae60d8bfd | 2027-01-02 | draft |
+| Cardinals/Deletion/Rows.lean | codex/deletion-unf-20270102-results | 20a0c9cf67b1 | jobs/2026-12-27-cardinals-lean/Cardinals/Deletion/Rows.lean | 4f0d80303e1aa4228844d1fa217fa8232c802540 | 2027-01-02 | draft |
+| Cardinals/Deletion/Sharp.lean | codex/deletion-unf-20270102-results | 20a0c9cf67b1 | jobs/2026-12-27-cardinals-lean/Cardinals/Deletion/Sharp.lean | 0b7a23e77a8519dd7891aae51f71b6b275e5b852 | 2027-01-02 | draft |
+| Cardinals/Deletion/Transport.lean | codex/deletion-unf-20270102-results | 20a0c9cf67b1 | jobs/2026-12-27-cardinals-lean/Cardinals/Deletion/Transport.lean | 980b138e50bb970b3fff605222ca2eb502d0f974 | 2027-01-02 | draft |
+| DeletionAudit.lean | codex/deletion-unf-20270102-results | 20a0c9cf67b1 | jobs/2026-12-27-cardinals-lean/DeletionAudit.lean | beb4930e0ea9cf20f49fbf7e13eee4ffc52054fc | 2027-01-02 | draft |
+
+## Further reductions on 2 January 2027 (width)
+
+Imported by Codex (GPT-6) on 2027-01-02 from the project's private working repository. The table gives the original blob ids of files written by OpenAI Codex (GPT-6) on the dates shown. The Lean files are unchanged. Status: draft. Not peer reviewed.
+
+Depends on: the existing package pins and the modules named in each file.
+
+| file | source branch | commit | source path | blob id | date | status |
+|---|---|---|---|---|---|---|
+| Cardinals/Triples/UniformWidthAtoms.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthAtoms.lean | 2dbb553eba532d82b4275514826eb30cc3628058 | 2027-01-02 | draft |
+| Cardinals/Triples/UniformWidthBind.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthBind.lean | bc4e3faa7fa78ac5f131ac73f4795be59285672d | 2027-01-02 | draft |
+| Cardinals/Triples/UniformWidthBoolean.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthBoolean.lean | 1bcbe5e3a2f7fbb7a9a2686019e3b9d535532dde | 2027-01-02 | draft |
+| Cardinals/Triples/UniformWidthCalls.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthCalls.lean | d5312bf4683760dc2da5b50ab1e1cdb2db196753 | 2027-01-02 | draft |
+| Cardinals/Triples/UniformWidthDef.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthDef.lean | a6f1dcf4cccaeafb33b152bf76faa493ec3dbf48 | 2027-01-02 | draft |
+| Cardinals/Triples/UniformWidthForward.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthForward.lean | d647288dd94649a223d032449e0d168011f2cc20 | 2027-01-02 | draft |
+| Cardinals/Triples/UniformWidthFrame.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthFrame.lean | 85589cfefb97de6ae5b3f86211ed870ba1c709cb | 2027-01-02 | draft |
+| Cardinals/Triples/UniformWidthInduction.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthInduction.lean | b07d79cfa744240e496af4bcaeff4c8ac26de0ed | 2027-01-02 | draft |
+| Cardinals/Triples/UniformWidthInvariant.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthInvariant.lean | 8a6b8fa7fc5e59a9c8aaf7a0249564e6122cb264 | 2027-01-02 | draft |
+| Cardinals/Triples/UniformWidthLaw.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthLaw.lean | 83fdcbe30af63f14be770a0ce00e9a674c3e156e | 2027-01-02 | draft |
+| Cardinals/Triples/UniformWidthLeaves.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthLeaves.lean | 823ccea250547c36ebf414ee987e6ec4c64fa6d2 | 2027-01-02 | draft |
+| Cardinals/Triples/UniformWidthSubst.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthSubst.lean | cbd9c2286bad1b13dc8745ecf27f15fd64ad685d | 2027-01-02 | draft |
+| Cardinals/Triples/UniformWidthTerms.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthTerms.lean | 84f24478b6642d869b64ad9043ccb0158384f2e5 | 2027-01-02 | draft |
+| Cardinals/Triples/UniformWidthTruth.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthTruth.lean | 26ff478e00752589b8ec9a6ded42b885e8083b15 | 2027-01-02 | draft |
+| Cardinals/Triples/UniformWidthVector.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/Cardinals/Triples/UniformWidthVector.lean | 2c1f11c18959c384bbed1644cd6072f89d37870c | 2027-01-02 | draft |
+| WidthAudit.lean | codex/f-width-20270102-results | f8b8df8477e5 | jobs/2026-12-27-cardinals-lean/WidthAudit.lean | 9e13cab46265c988e93e462a3f94bc394a3aa876 | 2027-01-02 | draft |

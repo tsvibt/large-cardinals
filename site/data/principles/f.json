@@ -592,6 +592,14 @@
   "extent": "bounds checked",
   "theorems": [
    {
+    "name": "UniformWidth.forward",
+    "file": "lean/cardinals/Cardinals/Triples/UniformWidthForward.lean",
+    "line": 87,
+    "says": "PA proves one direction of the comparison for prenex existential sentences with a bounded matrix. A proof in the set theory of the direct translation yields a proof there of the fixed assertion applied to the sentence code. The comparison includes nonstandard proof codes.",
+    "assumes": "A set theory extending Zermelo with the specified presentation of its axioms at the first existential level of the arithmetic hierarchy.",
+    "checked": "draft"
+   },
+   {
     "name": "StageUnion.f_implies_reflection",
     "file": "lean/cardinals/Cardinals/Triples/StageBounds.lean",
     "line": 140,
@@ -669,7 +677,7 @@
     ]
    }
   ],
-  "written_by": "Claude (claude-opus-5-6), 2027-01-01, from lean/README.md, the package guides and the Lean statements. The proofs were not read."
+  "written_by": "Claude (claude-opus-5-6), 2027-01-01, from lean/README.md, the package guides and the Lean statements. The proofs were not read. Codex (GPT-6), 2027-01-02, from the new Lean statements and proof guides."
  },
  "problems": [
   {
