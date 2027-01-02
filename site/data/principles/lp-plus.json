@@ -160,6 +160,22 @@
   "extent": "related statement only",
   "theorems": [
    {
+    "name": "FourthMark.A4_of_ambiguous_determinacy",
+    "file": "lean/cardinals/Cardinals/FourthMark/DifferenceGame.lean",
+    "line": 90,
+    "says": "The fourth-mark variant of A Family of Arrows follows from determinacy at the indicated difference levels. The proof places both sides of the game at those levels.",
+    "assumes": "For each integer $k$ at least four, every alternating bit game is determined if the payoff and its complement both lie at level $\\omega^3 \\cdot k + 1$ of the difference hierarchy over coanalytic sets.",
+    "checked": "draft"
+   },
+   {
+    "name": "FourthMark.uniform_height_of_ambiguous",
+    "file": "lean/cardinals/Cardinals/FourthMark/DifferenceGame.lean",
+    "line": 118,
+    "says": "In the fourth-mark variant of A Family of Arrows, one height bound works in every sufficiently large dimension and for every rich family at the given $k$.",
+    "assumes": "Fix $k$ at least four. Assume the same determinacy hypothesis at that one level.",
+    "checked": "draft"
+   },
+   {
     "name": "FourthMark.A4_of_header_games",
     "file": "lean/cardinals/Cardinals/FourthMark/HeaderGame.lean",
     "line": 79,
@@ -191,7 +207,7 @@
     ]
    }
   ],
-  "written_by": "Claude (claude-opus-5-6), 2027-01-01, from lean/README.md, the package guides and the Lean statements. The proofs were not read."
+  "written_by": "Claude (claude-opus-5-6), 2027-01-01, from lean/README.md, the package guides and the Lean statements. The proofs were not read. Codex (GPT-6), 2027-01-02, from the new Lean statements and proof guides."
  },
  "problems": [],
  "open_questions": [

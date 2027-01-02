@@ -33,7 +33,6 @@ Depends on: the existing package pins and the modules named in each file.
 |---|---|---|---|---|---|---|
 | Audit.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/Audit.lean | 42c7940b8e0037abf2d5f3e87165d04ef93a04c2 | 2027-01-01 | draft |
 | OmegaAudit.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/OmegaAudit.lean | b9050db5adaad14ed40bafc7a4018f5d9c2c2bbd | 2027-01-01 | draft |
-| ReplaySteel.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel.lean | 9036a3b561d986113d975de2d5779b2712815ceb | 2027-01-02 | draft |
 | ReplaySteel/Certificates.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Certificates.lean | 4722c0df8e6dcca4089aa93e6c442fce726cb69d | 2027-01-01 | draft |
 | ReplaySteel/FiniteParameters.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/FiniteParameters.lean | e8bcbd5fb7e0c0bc64d92ae30cc71715304a93f7 | 2027-01-01 | draft |
 | ReplaySteel/FullBridge.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/FullBridge.lean | 31b939fd2eb33b4d84d815dc5f6fa57acb899c10 | 2027-01-01 | draft |
@@ -57,3 +56,22 @@ Depends on: the existing package pins and the modules named in each file.
 | ReplaySteel/WoodinTransfer.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/WoodinTransfer.lean | e819c2c074e1516d43d4c3b60c4fc4b72986e90e | 2027-01-02 | draft |
 | WoodinAudit.lean | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/WoodinAudit.lean | 98d8f62dc69e7709b33dc265a50b4cb2ffcf7fd9 | 2027-01-02 | draft |
 | lakefile.toml | codex/rw-woodin-transfer-20270102-results | 200dc5378f27 | jobs/2026-12-27-replay-windows/lean/steel/lakefile.toml | bd924da5c6c70fbbc793cadad87c18395b9fdeb2 | 2027-01-02 | draft |
+
+## Further reductions on 2 January 2027 (upper)
+
+Imported by Codex (GPT-6) on 2027-01-02 from the project's private working repository. The table gives the original blob ids of files written by OpenAI Codex (GPT-6) on the dates shown. The import of the arithmetic sentence uses its public module name OmegaSentence in ReplaySteel.lean. The other Lean files are unchanged. Status: draft. Not peer reviewed.
+
+Depends on: the existing package pins and the modules named in each file.
+
+| file | source branch | commit | source path | blob id | date | status |
+|---|---|---|---|---|---|---|
+| DerivationAudit.lean | codex/rw-derivation-20270102-results | 5d9a47e7dec3 | jobs/2026-12-27-replay-windows/lean/steel/DerivationAudit.lean | 70daf90b2cc33d42c01d5f8171200de278e4a0c9 | 2027-01-02 | draft |
+| ReplaySteel.lean | codex/rw-derivation-20270102-results | 5d9a47e7dec3 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel.lean | 6c8fb7c8337d120d25a00eb6d8617f94431df33d | 2027-01-02 | draft |
+| ReplaySteel/Derivation.lean | codex/rw-derivation-20270102-results | 5d9a47e7dec3 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/Derivation.lean | abcdeaf0c3587fd8da59d0790e1c8ca84dbb0129 | 2027-01-02 | draft |
+| ReplaySteel/HilbertExtension.lean | codex/rw-derivation-20270102-results | 5d9a47e7dec3 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/HilbertExtension.lean | 38dbafc610f99867040c7e1c26f0ebad64ddb978 | 2027-01-02 | draft |
+| ReplaySteel/HilbertModel.lean | codex/rw-derivation-20270102-results | 5d9a47e7dec3 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/HilbertModel.lean | 21ea37ceb5281e08d831ca47747531233bbf6b85 | 2027-01-02 | draft |
+| ReplaySteel/HilbertWitness.lean | codex/rw-derivation-20270102-results | 5d9a47e7dec3 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/HilbertWitness.lean | d77c9784c4d0572f1f9254937245f90df771ae0b | 2027-01-02 | draft |
+| ReplaySteel/OmegaGraphs.lean | codex/rw-derivation-20270102-results | 5d9a47e7dec3 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/OmegaGraphs.lean | 8439fb1dc990a575006bd91b23637e392e541582 | 2027-01-02 | draft |
+| ReplaySteel/OmegaInterpretation.lean | codex/rw-derivation-20270102-results | 5d9a47e7dec3 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/OmegaInterpretation.lean | cde717750154e45dc8c617ce7172ec71ffde4c7c | 2027-01-02 | draft |
+| ReplaySteel/OmegaScope.lean | codex/rw-derivation-20270102-results | 5d9a47e7dec3 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/OmegaScope.lean | 8456e93af0dfe58173ed896ac10df5498f458ac5 | 2027-01-02 | draft |
+| ReplaySteel/OmegaSyntax.lean | codex/rw-derivation-20270102-results | 5d9a47e7dec3 | jobs/2026-12-27-replay-windows/lean/steel/ReplaySteel/OmegaSyntax.lean | 220b3bac94e879efdab2684b72fd2a71eb9a62ed | 2027-01-02 | draft |

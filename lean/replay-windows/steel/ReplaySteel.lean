@@ -15,6 +15,7 @@ public import ReplaySteel.SaveHistory
 public import ReplaySteel.FullBridge
 public import ReplaySteel.OmegaSentence
 public import ReplaySteel.WoodinTransfer
+public import ReplaySteel.Derivation
 public import ReplaySteel.TailClosure
 public import ReplaySteel.Certificates
 public import ReplaySteel.RecordHistory

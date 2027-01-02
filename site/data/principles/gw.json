@@ -116,6 +116,22 @@
   "extent": "partly formalized",
   "theorems": [
    {
+    "name": "GreedyWords.gw_of_vopenka",
+    "file": "lean/cardinals/Cardinals/GreedyWords/Vopenka.lean",
+    "line": 49,
+    "says": "For each positive number of intervals the Greedy Words principle follows in Lean from that many Vopěnka cardinals. Two suffice for this record.",
+    "assumes": "An increasing sequence of that many inaccessible cardinals. At each such cardinal, every family of that size of distinct structures on sets below it in the rank hierarchy, in a common countable language, has an elementary embedding between distinct members.",
+    "checked": "draft"
+   },
+   {
+    "name": "GreedyWords.Vopenka.extendibility",
+    "file": "lean/cardinals/Cardinals/GreedyWords/Vopenka.lean",
+    "line": 15,
+    "says": "The embedding property for families gives the rank embeddings preserving a predicate used for Greedy Words. A single critical point works at every higher source rank below the cardinal.",
+    "assumes": "One inaccessible cardinal with the stated family property in countable languages.",
+    "checked": "draft"
+   },
+   {
     "name": "GreedyWords.numbered_iff",
     "file": "lean/cardinals/Cardinals/GreedyWords/Number.lean",
     "line": 155,
@@ -161,7 +177,7 @@
     ]
    }
   ],
-  "written_by": "Claude (claude-opus-5-6), 2027-01-01, from lean/README.md, the package guides and the Lean statements. The proofs were not read."
+  "written_by": "Claude (claude-opus-5-6), 2027-01-01, from lean/README.md, the package guides and the Lean statements. The proofs were not read. Codex (GPT-6), 2027-01-02, from the new Lean statements and proof guides."
  },
  "problems": [
   {

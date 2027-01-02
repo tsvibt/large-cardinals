@@ -151,3 +151,29 @@ The root file `Cardinals.lean` combines two import lists by Codex (GPT-6) from t
 | Cardinals/FourthMark/Statement.lean | codex/lean-fourth-mark-20270102-results | 042a67cad630 | jobs/2026-12-27-cardinals-lean/Cardinals/FourthMark/Statement.lean | 932462a8a5e2e80e2b28b0afc808e2b96b56e68b | 2027-01-02 | draft |
 | Cardinals/FourthMark/Strategy.lean | codex/lean-fourth-mark-20270102-results | 042a67cad630 | jobs/2026-12-27-cardinals-lean/Cardinals/FourthMark/Strategy.lean | 640b427d4d9b356dcc38a982d696cf5a43bdc40e | 2027-01-02 | draft |
 | FourthMarkAudit.lean | codex/lean-fourth-mark-20270102-results | 042a67cad630 | jobs/2026-12-27-cardinals-lean/FourthMarkAudit.lean | a5f30a8c8a5ad71f06fa768648891ce0726ec87c | 2027-01-02 | draft |
+
+## Further reductions on 2 January 2027 (upper)
+
+Imported by Codex (GPT-6) on 2027-01-02 from the project's private working repository. The table gives the original blob ids of files written by OpenAI Codex (GPT-6) on the dates shown. The Lean files are unchanged. Status: draft. Not peer reviewed.
+
+Depends on: the existing package pins and the modules named in each file.
+
+| file | source branch | commit | source path | blob id | date | status |
+|---|---|---|---|---|---|---|
+| Cardinals/FourthMark/ClosedProjection.lean | codex/fourth-difference-20270102-results | 9867cf20a7b1 | jobs/2026-12-27-cardinals-lean/Cardinals/FourthMark/ClosedProjection.lean | f065a2f93c01dacb9a560d92d6d7d7bc2e5b0146 | 2027-01-02 | draft |
+| Cardinals/FourthMark/Difference.lean | codex/fourth-difference-20270102-results | 9867cf20a7b1 | jobs/2026-12-27-cardinals-lean/Cardinals/FourthMark/Difference.lean | 5773f8527e1b556867a41d7c6ef0c8c4444f094a | 2027-01-02 | draft |
+| Cardinals/FourthMark/DifferenceBounds.lean | codex/fourth-difference-20270102-results | 9867cf20a7b1 | jobs/2026-12-27-cardinals-lean/Cardinals/FourthMark/DifferenceBounds.lean | 0c04aacac71c02e4a27b602f5e1dacc9ebabec91 | 2027-01-02 | draft |
+| Cardinals/FourthMark/DifferenceGame.lean | codex/fourth-difference-20270102-results | 9867cf20a7b1 | jobs/2026-12-27-cardinals-lean/Cardinals/FourthMark/DifferenceGame.lean | 7335e501a3dc8ef0915d04fdc0455a0356e999b5 | 2027-01-02 | draft |
+| Cardinals/FourthMark/QuadHeader.lean | codex/fourth-difference-20270102-results | 9867cf20a7b1 | jobs/2026-12-27-cardinals-lean/Cardinals/FourthMark/QuadHeader.lean | b1b85d5a0c12252145a784d41cf42303c019d234 | 2027-01-02 | draft |
+| Cardinals/FourthMark/QuadOrder.lean | codex/fourth-difference-20270102-results | 9867cf20a7b1 | jobs/2026-12-27-cardinals-lean/Cardinals/FourthMark/QuadOrder.lean | 239e99cbc1771ce5238636d8312607d123528710 | 2027-01-02 | draft |
+| FourthDifferenceAudit.lean | codex/fourth-difference-20270102-results | 9867cf20a7b1 | jobs/2026-12-27-cardinals-lean/FourthDifferenceAudit.lean | 9f6223a3a1ecfefc4a26510aafddf039b1866a8f | 2027-01-02 | draft |
+| Cardinals/GreedyWords/Caps.lean | codex/gw-cardinals-20270102-results | 7aa972b35d5f | jobs/2026-12-27-cardinals-lean/Cardinals/GreedyWords/Caps.lean | 94c8b787a9030968e85425b8c5c1bb3fd93a4770 | 2027-01-02 | draft |
+| Cardinals/GreedyWords/CardinalUpper.lean | codex/gw-cardinals-20270102-results | 7aa972b35d5f | jobs/2026-12-27-cardinals-lean/Cardinals/GreedyWords/CardinalUpper.lean | e704a4e0057e3ac0329c296133f15a50d5b49a22 | 2027-01-02 | draft |
+| Cardinals/GreedyWords/Cuts.lean | codex/gw-cardinals-20270102-results | 7aa972b35d5f | jobs/2026-12-27-cardinals-lean/Cardinals/GreedyWords/Cuts.lean | 69aff948814d2c6f9daf26f0f7a5341c762021ee | 2027-01-02 | draft |
+| Cardinals/GreedyWords/Families.lean | codex/gw-cardinals-20270102-results | 7aa972b35d5f | jobs/2026-12-27-cardinals-lean/Cardinals/GreedyWords/Families.lean | d1f9ee23ab9fcca78c1228e25322aa0967dcb6a2 | 2027-01-02 | draft |
+| Cardinals/GreedyWords/FamilyJump.lean | codex/gw-cardinals-20270102-results | 7aa972b35d5f | jobs/2026-12-27-cardinals-lean/Cardinals/GreedyWords/FamilyJump.lean | 2f045942851d2cca64e134781f47b75f24a7ba20 | 2027-01-02 | draft |
+| Cardinals/GreedyWords/RankAction.lean | codex/gw-cardinals-20270102-results | 7aa972b35d5f | jobs/2026-12-27-cardinals-lean/Cardinals/GreedyWords/RankAction.lean | f4d808c98b071b5f5366fce206dd54f359cf3b0e | 2027-01-02 | draft |
+| Cardinals/GreedyWords/RankCode.lean | codex/gw-cardinals-20270102-results | 7aa972b35d5f | jobs/2026-12-27-cardinals-lean/Cardinals/GreedyWords/RankCode.lean | 83e60c1e6c78ed0c05b0c9e749e57a70b9445b3f | 2027-01-02 | draft |
+| Cardinals/GreedyWords/Rigidity.lean | codex/gw-cardinals-20270102-results | 7aa972b35d5f | jobs/2026-12-27-cardinals-lean/Cardinals/GreedyWords/Rigidity.lean | 9fdac9d79c26cdcbf8922347d448117dc8f9beae | 2027-01-02 | draft |
+| Cardinals/GreedyWords/Vopenka.lean | codex/gw-cardinals-20270102-results | 7aa972b35d5f | jobs/2026-12-27-cardinals-lean/Cardinals/GreedyWords/Vopenka.lean | 2110d244adb8e5b68afdf082bd3a14858a31d656 | 2027-01-02 | draft |
+| GWCardinalsAudit.lean | codex/gw-cardinals-20270102-results | 7aa972b35d5f | jobs/2026-12-27-cardinals-lean/GWCardinalsAudit.lean | c4ad3da1428df79515718d98ca6d0c1a38a1c191 | 2027-01-02 | draft |

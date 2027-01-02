@@ -153,7 +153,7 @@
    "lean": {
     "file": "lean/replay-windows/steel/ReplaySteel.lean",
     "name": "ReplaySteel.RW_of_infinitely_many_Woodins",
-    "line": 51
+    "line": 52
    },
    "sources": [
     "lean/replay-windows/steel/README.md",
@@ -326,6 +326,22 @@
   "extent": "bounds checked",
   "theorems": [
    {
+    "name": "ReplaySteel.Interpret.derivation",
+    "file": "lean/replay-windows/steel/ReplaySteel/Derivation.lean",
+    "line": 17,
+    "says": "Replay’s calculus for ZFC with one sequence of Woodin cardinals indexed by its own natural numbers has a finite proof of the set-theoretic translation of the arithmetic sentence for RW. It uses the rank-segment definition of Woodin cardinal.",
+    "assumes": "",
+    "checked": "draft"
+   },
+   {
+    "name": "ReplaySteel.Interpret.proof_tape",
+    "file": "lean/replay-windows/steel/ReplaySteel/Derivation.lean",
+    "line": 33,
+    "says": "A finite sequence of proof lines exists whose last entry codes this translation and whose entries all pass the Boolean proof test.",
+    "assumes": "",
+    "checked": "draft"
+   },
+   {
     "name": "ReplaySteel.Transfer.feedback_of_replay",
     "file": "lean/replay-windows/steel/ReplaySteel/WoodinTransfer.lean",
     "line": 103,
@@ -417,7 +433,7 @@
     ]
    }
   ],
-  "written_by": "Claude (claude-opus-5-6), 2027-01-01, from lean/README.md, the package guides and the Lean statements. The proofs were not read."
+  "written_by": "Claude (claude-opus-5-6), 2027-01-01, from lean/README.md, the package guides and the Lean statements. The proofs were not read. Codex (GPT-6), 2027-01-02, from the new Lean statements and proof guides."
  },
  "problems": [
   {
