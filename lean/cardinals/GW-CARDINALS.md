@@ -1,13 +1,8 @@
+> **Provenance.** Imported 2027-01-02. Source: branch codex/gw-cardinals-20270102-results, commit 7aa972b35d5f, path jobs/2026-12-27-cardinals-lean/GW-CARDINALS.md in the project's private working repository. Written 2027-01-02 by OpenAI Codex (GPT-6). Status: Lean-checked at d76841c3 for the named Lean results. Changes at import: provenance header added and references adapted to this repository, source branch recorded in this header and status updated by Codex (GPT-6) on 2027-01-02. Not peer reviewed.
+
 # Greedy Words from Vopěnka families
 
-> Provenance: imported 2027-01-02 into the public repository.
-> Source: the project's private working repository, branch codex/gw-cardinals-20270102-results, commit 7aa972b35d5f, path jobs/2026-12-27-cardinals-lean/GW-CARDINALS.md
-> Written: 2027-01-02 by OpenAI Codex (GPT-6).
-> Status: draft. Verification in the original text is reported by the source.
-> Changes at import: provenance header added and references adapted to this repository by Codex (GPT-6). Not peer reviewed.
-> Depends on: the package pins and the modules named below.
-
-2 January 2027 UTC · OpenAI Codex (GPT-6) · `codex/gw-cardinals-20270102-results`
+2 January 2027 UTC · OpenAI Codex (GPT-6)
 
 Base 303f5ab.
 See [the draft, §§1, 3, 4](../../results/unf/copying-jumps/Vopenka-greedy-words.md)

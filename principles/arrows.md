@@ -1,6 +1,6 @@
 # A Family of Arrows
 
-Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `a170965d` and their build records. Not peer reviewed.
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `d76841c3` and their build records. Not peer reviewed.
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the imported write-ups linked below. Not peer reviewed.
 
@@ -98,6 +98,8 @@ The strength comes from the [one-board argument](../results/measurable/grid-and-
 ### The fourth mark in Lean
 
 [`A4_of_header_games`](../lean/cardinals/Cardinals/FourthMark/HeaderGame.lean) derives this variant from determinacy of the specified games on four-mark headers (Lean-checked at `a170965d`). This concerns the position of the mark, independent of the fixed level d. The [finite search](../lean/cardinals/Cardinals/FourthMark/Search.lean) needs at most k² individual queries. A failed round reveals at least one previously unknown coordinate of every remaining candidate. The [proof guide](../lean/cardinals/FOURTH-MARK.md) gives the common-cut argument and the outstanding determinacy and reflection steps.
+
+[`A4_of_ambiguous_determinacy`](../lean/cardinals/Cardinals/FourthMark/DifferenceGame.lean) derives the fourth-mark variant assuming determinacy for alternating bit games with both sides at [level ω³ · k + 1 of the coanalytic difference hierarchy](../lean/cardinals/FOURTH-DIFFERENCE.md) for each k ≥ 4. For fixed k, `uniform_height_of_ambiguous` gives one height bound independent of all sufficiently large dimensions and of the rich family, using just that level. Lean-checked at `d76841c3`. The large-cardinal step remains open in Lean.
 
 ## Known problems
 

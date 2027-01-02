@@ -1,3 +1,4 @@
+// Codex (GPT-6), 2027-01-02, from Lean at d76841c3. Not peer reviewed.
 // Updated by Codex (GPT-6) on 2027-01-02 from the Lean proof guides at a170965d. Not peer reviewed.
 // Provenance: ported 2026-12-31 into the public repository from the project's local atlas, file catalog.js.
 // Written: 30-31 December 2026 by OpenAI Codex (GPT model). Ported by Claude (claude-opus-5-6).
@@ -566,8 +567,8 @@ export const principles = [
         "Provability & consistency",
         "Two Vopěnka cardinals suffice for GW₂.",
         "Over ZFC, the proposed reversal yields consistency of ZFC + one Vopěnka cardinal. A version over PA is only a plan. No soundness claim.",
-        "Read by two AI readers (Claude) in separate jobs; verdict: holds with repairs named. One gap in section 5 touches only the lower bound and has a short repair. Both bounds stay drafts.",
-        ["gw", "gwLean", "jumps"],
+        "Read by two AI readers (Claude) in separate jobs; verdict: holds with repairs named. One gap in section 5 touches only the lower bound and has a short repair. Both paper bounds stay drafts. Lean proves the implication from the Vopěnka family property.",
+        ["gw", "gwLean", "gwFamilies", "jumps"],
       ),
     ],
   ),
@@ -604,10 +605,10 @@ export const principles = [
         "ww",
         "w",
         "External upper · conditional lower",
-        "Infinitely many Woodins in Mathlib’s ZFM imply RW for standard naturals. In any nonempty small model of Replay’s axioms for a Woodin sequence, the arithmetic game sentence holds on the model’s own naturals (feedback_of_replay, Lean-checked). A formal derivation in set theory remains open.",
+        "Infinitely many Woodins in Mathlib’s ZFM imply RW for standard naturals. In any nonempty small model of Replay’s axioms for a Woodin sequence, the arithmetic game sentence holds on the model’s own naturals (feedback_of_replay, Lean-checked). ReplaySteel.Interpret.derivation gives a finite proof of its translation from ZFC with a sequence of rank-segment Woodin cardinals.",
         "W.lower needs a coded-model input. Given it, PA proves R* → Conᵦ(W₁ˢᵉᵍ) for the direct game encoding and rank-segment Woodin sentence.",
         "Kernel replay and axiom reports recorded. Two AI readers (Claude) compared the Lean statements with the prose in separate jobs; verdict: holds with repairs named. The repairs concern wording, not a Lean statement. They ran no build. The Koellner–Woodin input and comparison to class embeddings remain outside Lean.",
-        ["steel", "woodinTransfer", "one", "rwlean"],
+        ["steel", "woodinTransfer", "rwDerivation", "one", "rwlean"],
         { conditional: true, checked: "upper" },
       ),
     ],

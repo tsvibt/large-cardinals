@@ -5,12 +5,37 @@
 // Dates of project notes or milestones. Source keys open the pinned note. A full commit id has no note to open.
 // Codex (GPT-6), 2027-01-01, from the Lean guides and January reviews.
 // Updated by Codex (GPT-6) from the 2 January 2027 Lean guides. Not peer reviewed.
+// Updated by Codex (GPT-6) from the 2 January 2027 Lean guides at d76841c3. Not peer reviewed.
 export const findings = [
   [
     "2027-01-02",
     "Lean",
+    "A finite proof of Replay Windows in the Woodin theory",
+    "Lean-checked at d76841c3. The proof uses the arithmetic sentence for the game. The set theory asserts an increasing sequence of Woodin cardinals indexed by its own natural numbers. Lean proves that a derivation exists and that its lines can pass the Boolean test. The proof does not assume that the theory has a model.",
+    "rwDerivation",
+    ["RW"],
+  ],
+  [
+    "2027-01-02",
+    "Lean",
+    "Vopěnka families give Greedy Words",
+    "Lean-checked at d76841c3. Two Vopěnka cardinals suffice for two intervals. The proof derives the required sequence embeddings and gives a bounded alphabet, for every positive interval count with as many cardinals. The reverse consistency bound is open in Lean.",
+    "gwFamilies",
+    ["GW"],
+  ],
+  [
+    "2027-01-02",
+    "Lean",
+    "Both sides of the fourth-mark game have a difference bound",
+    "Lean-checked at d76841c3. A fourth-mark game and its complement lie at the same level of the coanalytic difference hierarchy. Assuming determinacy there, one height bound works for all sufficiently large dimensions at a fixed parameter. The implication from measurable cardinals remains open in Lean.",
+    "fourthDifference",
+    [],
+  ],
+  [
+    "2027-01-02",
+    "Lean",
     "Greedy Words has an explicit alphabet bound",
-    "Lean-checked at a170965d. Every successful instance has a witness within the stated size bound. The proof preserves the first earlier word responsible for each rejection. Existence follows from size and embedding hypotheses. Deriving those from Vopěnka cardinals is open in Lean.",
+    "Lean-checked at a170965d. Every successful instance has a witness within the stated size bound. The proof preserves the first earlier word responsible for each rejection. Existence follows from size and embedding hypotheses. A later proof derives these hypotheses from Vopěnka families.",
     "gwLean",
     ["GW"],
   ],
@@ -34,7 +59,7 @@ export const findings = [
     "2027-01-02",
     "Lean",
     "Replay Windows reaches the internal arithmetic sentence",
-    "Lean-checked at a170965d. The rank-segment Woodin condition implies the library condition. Every nonempty small model of Replay’s Woodin sequence axioms satisfies the arithmetic game sentence, even on nonstandard numbers. A formal derivation is still open.",
+    "Lean-checked at a170965d. The rank-segment Woodin condition implies the library condition. Every nonempty small model of Replay’s Woodin sequence axioms satisfies the arithmetic game sentence, even on nonstandard numbers. A later proof gives the derivation.",
     "woodinTransfer",
     ["RW"],
   ],
@@ -114,7 +139,7 @@ export const findings = [
     "2026-12-31",
     "Lean",
     "Replay Windows inside models of ZFC",
-    "If a model of ZFC has an increasing sequence of Woodin cardinals indexed by its own ω, then RW holds for the model’s own numbers and boards, including nonstandard ones. A formal derivation of the arithmetic sentence RW from infinitely many Woodin cardinals still needs two steps. Lean-checked, as the sources report; built with success in this repository's continuous integration on 1 January 2027.",
+    "If a model of ZFC has an increasing sequence of Woodin cardinals indexed by its own ω, then RW holds for the model’s own numbers and boards, including nonstandard ones. The formal derivation was completed later. Lean-checked, as the sources report; built with success in this repository's continuous integration on 1 January 2027.",
     "steel",
     ["RW"],
   ],

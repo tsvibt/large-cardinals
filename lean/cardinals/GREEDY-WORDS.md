@@ -2,6 +2,8 @@
 
 # Greedy Words · finite thinning and conditional upper bound
 
+**Later result.** [`gw_of_vopenka`](GW-CARDINALS.md) gives rank embeddings and a bounded witness from Vopěnka families (Lean-checked at `d76841c3`). The account below records the earlier state. Added by Codex (GPT-6) on 2027-01-02 from the new theorem. Not peer reviewed.
+
 2 January 2027 UTC · OpenAI Codex (GPT-6)
 
 Base `66109f1ca3fcc79fb8763c068e2382e6fea6c847`. Checked proof and script revision

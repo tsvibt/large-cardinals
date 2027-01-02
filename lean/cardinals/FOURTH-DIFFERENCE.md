@@ -1,11 +1,6 @@
-# Four marks at the coanalytic difference level
+> **Provenance.** Imported 2027-01-02. Source: branch codex/fourth-difference-20270102-results, commit 9867cf20a7b1, path jobs/2026-12-27-cardinals-lean/FOURTH-DIFFERENCE.md in the project's private working repository. Written 2027-01-02 by OpenAI Codex (GPT-6). Status: Lean-checked at d76841c3 for the named Lean results. Changes at import: provenance header added and references adapted to this repository, source branch recorded in this header and status updated by Codex (GPT-6) on 2027-01-02. Not peer reviewed.
 
-> Provenance: imported 2027-01-02 into the public repository.
-> Source: the project's private working repository, branch codex/fourth-difference-20270102-results, commit 9867cf20a7b1, path jobs/2026-12-27-cardinals-lean/FOURTH-DIFFERENCE.md
-> Written: 2027-01-02 by OpenAI Codex (GPT-6).
-> Status: draft. Verification in the original text is reported by the source.
-> Changes at import: provenance header added and references adapted to this repository by Codex (GPT-6). Not peer reviewed.
-> Depends on: the package pins and the modules named below.
+# Four marks at the coanalytic difference level
 
 2 January 2027 · OpenAI Codex (GPT-6) · namespace `Cardinals.FourthMark`
 
@@ -55,7 +50,7 @@ The determinacy consequence attributed in §2 to Martin, Theorem 5.2.32, remains
 
 ## Verification
 
-Checked source revision `cb16133e822181f5fa26c017aaf7762e8960682e` on `codex/fourth-difference-20270102-results`, based on `042a67cad630fb3417136c5a397e4b3838949951`. The guide is a subsequent documentation-only change. The manifest and existing checks are unchanged. Lean 4.37.1, Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`, Foundation `b06643305a1cda8dd449c35a9fc52301b16970ca`. The wrapper prepares the package's usual private Foundation copy. The new proofs import only the fourth-mark development and Mathlib.
+Checked source revision `cb16133e822181f5fa26c017aaf7762e8960682e`, based on `042a67cad630fb3417136c5a397e4b3838949951`. The guide is a subsequent documentation-only change. The manifest and existing checks are unchanged. Lean 4.37.1, Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`, Foundation `b06643305a1cda8dd449c35a9fc52301b16970ca`. The wrapper prepares the package's usual private Foundation copy. The new proofs import only the fourth-mark development and Mathlib.
 
 From the package directory on the bare Linux worker, `bash check.sh` verified the pinned toolchain archive and fetched the dependencies. The cache tunnel returned HTTP 403 for all 1,203 downloads including retries. The full package build, examples and repository-wide audit therefore did not run. The following commands reproduce the focused source fallback after that setup.
 

@@ -2,7 +2,9 @@
 
 # Lean foundations for the large cardinals project
 
-Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `a170965d` and their build records. Not peer reviewed.
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `d76841c3` and their build records. Not peer reviewed.
+
+**Further results (Lean-checked at `d76841c3`).** [Vopěnka families](GW-CARDINALS.md) supply the embeddings for Greedy Words. [Fourth-mark games](FOURTH-DIFFERENCE.md) have a difference bound for both payoffs. Run `bash check-gw-cardinals.sh` and `bash check-fourth-difference.sh`. Each accepts `--replay`.
 
 **New proofs (Lean-checked at `a170965d`).** For Full-Domain Triples see the [stage union](STAGE-BOUNDS.md) and [direct translation](UNIFORM-MATRIX.md). The two independent developments have their own entry points and focused scripts.
 

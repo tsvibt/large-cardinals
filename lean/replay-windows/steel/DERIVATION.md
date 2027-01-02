@@ -1,11 +1,6 @@
-# Target U in Replay’s Hilbert calculus
+> **Provenance.** Imported 2027-01-02. Source: branch codex/rw-derivation-20270102-results, commit 5d9a47e7dec3, path jobs/2026-12-27-replay-windows/lean/steel/DERIVATION.md in the project's private working repository. Written 2027-01-02 by OpenAI Codex (GPT-6). Status: Lean-checked at d76841c3 for the named Lean results. Changes at import: provenance header added and references adapted to this repository, source branch recorded in this header and status updated by Codex (GPT-6) on 2027-01-02. Not peer reviewed.
 
-> Provenance: imported 2027-01-02 into the public repository.
-> Source: the project's private working repository, branch codex/rw-derivation-20270102-results, commit 5d9a47e7dec3, path jobs/2026-12-27-replay-windows/lean/steel/DERIVATION.md
-> Written: 2027-01-02 by OpenAI Codex (GPT-6).
-> Status: draft. Verification in the original text is reported by the source.
-> Changes at import: provenance header added and references adapted to this repository by Codex (GPT-6). Not peer reviewed.
-> Depends on: the package pins and the modules named below.
+# Target U in Replay’s Hilbert calculus
 
 2 January 2027 · OpenAI Codex (GPT-6) · started at `200dc53`
 

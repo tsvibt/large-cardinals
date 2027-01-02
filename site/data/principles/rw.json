@@ -144,6 +144,27 @@
    "status": "proved",
    "side": "upper",
    "main": true,
+   "claim": "Replay’s calculus for ZFC with one sequence of Woodin cardinals indexed by its own natural numbers has a finite proof of the set-theoretic translation of the arithmetic sentence for RW. It uses the rank-segment definition of Woodin cardinal.",
+   "base_theory": null,
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "",
+   "at": "ww",
+   "lean": {
+    "file": "lean/replay-windows/steel/ReplaySteel/Derivation.lean",
+    "name": "ReplaySteel.Interpret.derivation",
+    "line": 17
+   },
+   "sources": [
+    "lean/replay-windows/steel/DERIVATION.md",
+    "principles/rw.md"
+   ],
+   "remark": "The result is existence of a derivation in the specified calculus. It has no assumption that the set theory has a model."
+  },
+  {
+   "status": "proved",
+   "side": "upper",
+   "main": true,
    "claim": "If Mathlib's universe of sets has infinitely many Woodin cardinals, then RW holds for the ordinary natural numbers.",
    "base_theory": null,
    "how": "Lean-checked",
@@ -189,7 +210,7 @@
    "how": "Lean-checked",
    "checked": "Lean-checked",
    "assumes": "",
-   "remark": "The named theorem uses a game defined inside the model. The new proof reaches the arithmetic sentence PA.feedback and transfers the rank-segment Woodin condition to the library condition (Lean-checked at a170965d). A formal derivation inside the set theory remains open.",
+   "remark": "The named theorem uses a game defined inside the model. The new proof reaches the arithmetic sentence PA.feedback and transfers the rank-segment Woodin condition to the library condition (Lean-checked at a170965d).",
    "at": "ww",
    "lean": {
     "file": "lean/replay-windows/steel/ReplaySteel/Boards.lean",
@@ -326,20 +347,12 @@
   "extent": "bounds checked",
   "theorems": [
    {
-    "name": "ReplaySteel.Interpret.derivation",
-    "file": "lean/replay-windows/steel/ReplaySteel/Derivation.lean",
-    "line": 17,
-    "says": "Replay’s calculus for ZFC with one sequence of Woodin cardinals indexed by its own natural numbers has a finite proof of the set-theoretic translation of the arithmetic sentence for RW. It uses the rank-segment definition of Woodin cardinal.",
-    "assumes": "",
-    "checked": "draft"
-   },
-   {
     "name": "ReplaySteel.Interpret.proof_tape",
     "file": "lean/replay-windows/steel/ReplaySteel/Derivation.lean",
     "line": 33,
     "says": "A finite sequence of proof lines exists whose last entry codes this translation and whose entries all pass the Boolean proof test.",
     "assumes": "",
-    "checked": "draft"
+    "checked": "Lean-checked"
    },
    {
     "name": "ReplaySteel.Transfer.feedback_of_replay",
@@ -408,13 +421,6 @@
   ],
   "open": [
    {
-    "text": "A formal derivation of the arithmetic sentence RW in ZFC with infinitely many Woodin cardinals.",
-    "sources": [
-     "lean/replay-windows/steel/WOODIN-TRANSFER.md",
-     "lean/replay-windows/steel/README.md#what-remains-for-target-u"
-    ]
-   },
-   {
     "text": "The hypothesis KW, which the lower bound by one Woodin cardinal uses.",
     "sources": [
      "lean/README.md#not-proved-1"
@@ -453,14 +459,6 @@
    "at": "ww",
    "sources": [
     "results/rw/replay-windows/research-status.md"
-   ]
-  },
-  {
-   "text": "Can a formal derivation of the arithmetic sentence RW from ZFC with infinitely many Woodin cardinals be completed in Lean?",
-   "at": "ww",
-   "sources": [
-    "lean/replay-windows/steel/README.md",
-    "lean/replay-windows/steel/WOODIN-TRANSFER.md"
    ]
   }
  ],

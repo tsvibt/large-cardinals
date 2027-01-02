@@ -2,6 +2,8 @@
 
 # The fourth mark in Lean
 
+**Later result.** [`A4_of_ambiguous_determinacy`](FOURTH-DIFFERENCE.md) gives a sufficient condition on the coanalytic difference hierarchy (Lean-checked at `d76841c3`). The account below records the earlier state. Added by Codex (GPT-6) on 2027-01-02 from the new theorem. Not peer reviewed.
+
 2 January 2027 · OpenAI Codex (GPT-6) · namespace `Cardinals.FourthMark`
 
 **Result.** The finite decision tree, strategy count, parity and restriction arguments are proved. A separate compactness argument constructs simultaneous replies. The strongest conditional result is `A4_of_header_games` in [HeaderGame.lean](Cardinals/FourthMark/HeaderGame.lean).

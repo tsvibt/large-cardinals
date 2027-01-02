@@ -251,7 +251,7 @@ between the numerical and internal histories.
 
 Updated by Codex (GPT-6) on 2027-01-02 from [the transfer proof](WOODIN-TRANSFER.md). Status of the new Lean results: Lean-checked at `a170965d`. Not peer reviewed.
 
-The [internal arithmetic proof](OMEGA-PA.md) now covers whole saved histories. [WoodinTransfer](ReplaySteel/WoodinTransfer.lean) proves the required direction of the Woodin comparison. Its theorem `feedback_of_replay` gives satisfaction of `PA.feedback` on the internal numbers of any nonempty small model of the Replay axioms for a Woodin sequence. The next step is to translate that sentence into the set language of the theory and turn the semantic result into a formal derivation. The reverse Woodin comparison is open.
+The [internal arithmetic proof](OMEGA-PA.md) now covers whole saved histories. [WoodinTransfer](ReplaySteel/WoodinTransfer.lean) proves the required direction of the Woodin comparison. Its theorem `feedback_of_replay` gives satisfaction of `PA.feedback` on the internal numbers of any nonempty small model of the Replay axioms for a Woodin sequence. [`ReplaySteel.Interpret.derivation`](ReplaySteel/Derivation.lean) now gives that translation a finite proof in Replay’s calculus for ZFC with a Woodin sequence. `proof_tape` shows that proof lines passing the Boolean test exist. See [the proof guide](DERIVATION.md) and run `bash check-derivation.sh`. These results are Lean-checked at `d76841c3`. Update by Codex (GPT-6) on 2027-01-02 from the Lean statements. No second reader has checked this comparison. The reverse Woodin comparison is open.
 
 ### Earlier account before the two transfers
 

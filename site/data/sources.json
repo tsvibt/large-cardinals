@@ -475,14 +475,20 @@
     "title": "Greedy Words · finite thinning and conditional upper bound",
     "branch": "codex/lean-gw-20270102-results",
     "commit": "303f5abd8de035d5636587092cf03fcb2ec4052e",
-    "path": "jobs/2026-12-27-cardinals-lean/GREEDY-WORDS.md"
+    "path": "jobs/2026-12-27-cardinals-lean/GREEDY-WORDS.md",
+    "later": [
+      "gwFamilies"
+    ]
   },
   "fourthLean": {
     "label": "Fourth mark in Lean",
     "title": "The fourth mark in Lean",
     "branch": "codex/lean-fourth-mark-20270102-results",
     "commit": "042a67cad630fb3417136c5a397e4b3838949951",
-    "path": "jobs/2026-12-27-cardinals-lean/FOURTH-MARK.md"
+    "path": "jobs/2026-12-27-cardinals-lean/FOURTH-MARK.md",
+    "later": [
+      "fourthDifference"
+    ]
   },
   "stageBounds": {
     "label": "Reflection for the union",
@@ -533,7 +539,10 @@
     "title": "From Replay rank witnesses to PA feedback",
     "branch": "codex/rw-woodin-transfer-20270102-results",
     "commit": "200dc5378f27488aa30de75b1d79252447488aab",
-    "path": "jobs/2026-12-27-replay-windows/lean/steel/WOODIN-TRANSFER.md"
+    "path": "jobs/2026-12-27-replay-windows/lean/steel/WOODIN-TRANSFER.md",
+    "later": [
+      "rwDerivation"
+    ]
   },
   "fourthPaper": {
     "label": "Fourth mark",
@@ -544,5 +553,26 @@
     "later": [
       "fourthLean"
     ]
+  },
+  "gwFamilies": {
+    "label": "Vopěnka families",
+    "title": "Greedy Words from Vopěnka families",
+    "branch": "codex/gw-cardinals-20270102-results",
+    "commit": "7aa972b35d5fff867ec0e8fe535424da65934d93",
+    "path": "jobs/2026-12-27-cardinals-lean/GW-CARDINALS.md"
+  },
+  "fourthDifference": {
+    "label": "Fourth-mark complexity",
+    "title": "Four marks at the coanalytic difference level",
+    "branch": "codex/fourth-difference-20270102-results",
+    "commit": "9867cf20a7b19eb947286e1fdb7ead5eb8266f17",
+    "path": "jobs/2026-12-27-cardinals-lean/FOURTH-DIFFERENCE.md"
+  },
+  "rwDerivation": {
+    "label": "Finite derivation",
+    "title": "Target U in Replay’s Hilbert calculus",
+    "branch": "codex/rw-derivation-20270102-results",
+    "commit": "5d9a47e7dec3b02857a37a0548d6b7f8044d5e7a",
+    "path": "jobs/2026-12-27-replay-windows/lean/steel/DERIVATION.md"
   }
 }

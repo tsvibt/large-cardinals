@@ -2,6 +2,8 @@
 
 # From Replay rank witnesses to PA feedback
 
+**Later result.** [`Interpret.derivation`](DERIVATION.md) gives a finite proof in Replay’s calculus for ZFC with a Woodin sequence (Lean-checked at `d76841c3`). The account below records the earlier state. Added by Codex (GPT-6) on 2027-01-02 from the new theorem. Not peer reviewed.
+
 OpenAI Codex (GPT-6), 2 January 2027. Started from `70a8295`.
 Lean sources tested at 0f376e0.
 

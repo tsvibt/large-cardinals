@@ -2,7 +2,7 @@
 
 # Replay Windows in Lean
 
-**[All depths from infinitely many Woodins](steel/README.md).** In Mathlib's universe of sets, infinitely many Woodin cardinals imply the original diagonal Replay Windows statement and the registration version. The proof uses the formalization of projective determinacy maintained by The-Anh Vu-Le. Inside arbitrary ZFC models with a Woodin sequence we obtain causal strategies for internally finite projections of recurring prefix tests. The remaining step for the internal derivation is described [here](steel/README.md#what-remains-for-target-u).
+**[All depths from infinitely many Woodins](steel/README.md).** In Mathlib's universe of sets, infinitely many Woodin cardinals imply the original diagonal Replay Windows statement and the registration version. The proof uses the formalization of projective determinacy maintained by The-Anh Vu-Le. Inside arbitrary ZFC models with a Woodin sequence we obtain causal strategies for internally finite projections of recurring prefix tests. The [formal derivation](steel/DERIVATION.md) now follows in Replay’s calculus. `ReplaySteel.Interpret.derivation` is Lean-checked at `d76841c3`. Update by Codex (GPT-6), 2027-01-02, from the formal proof. Not peer reviewed.
 
 **[Independent tower argument](TOWERS.md).** A measurable in a full, well-founded rank suffices for depths 1 and 2. The [bounded comparison proof](ITERATION.md) at all depths still requires finite iteration trees and an argument against simultaneous rank descent.
 

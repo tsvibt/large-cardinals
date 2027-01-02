@@ -68,5 +68,8 @@
   "matrixLean": {"public_path": "lean/cardinals/UNIFORM-MATRIX.md", "status": "Lean-checked", "entry": "F"},
   "omegaPA": {"public_path": "lean/replay-windows/steel/OMEGA-PA.md", "status": "Lean-checked", "entry": "RW"},
   "woodinTransfer": {"public_path": "lean/replay-windows/steel/WOODIN-TRANSFER.md", "status": "Lean-checked", "entry": "RW"},
-  "fourthPaper": {"public_path": "results/woodin/partial-swaps/singular.md", "status": "draft"}
+  "fourthPaper": {"public_path": "results/woodin/partial-swaps/singular.md", "status": "draft"},
+  "gwFamilies": {"public_path": "lean/cardinals/GW-CARDINALS.md", "status": "Lean-checked", "entry": "GW"},
+  "fourthDifference": {"public_path": "lean/cardinals/FOURTH-DIFFERENCE.md", "status": "Lean-checked"},
+  "rwDerivation": {"public_path": "lean/replay-windows/steel/DERIVATION.md", "status": "Lean-checked", "entry": "RW"}
 }

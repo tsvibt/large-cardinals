@@ -1,6 +1,6 @@
 # GW: Greedy Words
 
-Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `a170965d` and their build records. Not peer reviewed.
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `d76841c3` and their build records. Not peer reviewed.
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry GW, the note `results/unf/copying-jumps/Vopenka-greedy-words.md` and the write-ups under `results/vopenka/`. Not peer reviewed.
 
@@ -83,7 +83,8 @@ Kind of origin: **a large cardinal.** Below a Vopěnka cardinal there are elemen
 | The same lower bounds over PA | plan of a proof | open | [§9](../results/unf/copying-jumps/Vopenka-greedy-words.md#9-diagonal-calibration-and-formalization) |
 | GW_m holds exactly when a certain theory U_m of sets and classes is consistent, over ZFC. U_m lies strictly between "ZFC, the Vopěnka scheme and m−1 Vopěnka cardinals" and T_m in consistency strength. So GW_m sits exactly at neither m nor m−1 Vopěnka cardinals. That both steps are strict assumes that T_m is consistent. Added 2027-01-01. | paper proof | checked by a second reader, assuming the equivalence with the countable order below, which is itself checked by a second reader (three reports, all by Claude, claude-opus-5-6, the same model as the writer; the third one read the repaired text: [summary](../reviews/wider-greedy-kernels-exact-strength/summary.md)) | [greedy kernels, Theorem 1 and its corollaries](../results/vopenka/greedy-kernels/README.md) |
 | For each instance with a positive interval count, witness existence is equivalent to existence within the explicit alphabet bound. | Lean | Lean-checked at `a170965d` | [`numbered_iff`](../lean/cardinals/Cardinals/GreedyWords/Number.lean) |
-| Size and sequence-embedding hypotheses on a well-order give a bounded witness. Obtaining those hypotheses from Vopěnka cardinals remains open in Lean. | Lean | Lean-checked at `a170965d` | [`SequenceEmbeddings.numbered`](../lean/cardinals/Cardinals/GreedyWords/Size.lean) and [the proof guide](../lean/cardinals/GREEDY-WORDS.md) |
+| For positive m, an increasing sequence of m inaccessible cardinals with the [Vopěnka family property](../lean/cardinals/GW-CARDINALS.md) for countable languages yields GW for m intervals with an explicit alphabet bound. Internal provability in the stated set theory is separate. | Lean | Lean-checked at `d76841c3` | [`gw_of_vopenka`, `numbered_of_vopenka`](../lean/cardinals/Cardinals/GreedyWords/Vopenka.lean) |
+| Size and sequence-embedding hypotheses on a well-order give a bounded witness. | Lean | Lean-checked at `a170965d` | [`SequenceEmbeddings.numbered`](../lean/cardinals/Cardinals/GreedyWords/Size.lean) and [the proof guide](../lean/cardinals/GREEDY-WORDS.md) |
 
 The lower bounds on paper concern consistency. No soundness statement is claimed.
 

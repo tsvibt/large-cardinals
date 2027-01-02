@@ -165,7 +165,7 @@
     "line": 90,
     "says": "The fourth-mark variant of A Family of Arrows follows from determinacy at the indicated difference levels. The proof places both sides of the game at those levels.",
     "assumes": "For each integer $k$ at least four, every alternating bit game is determined if the payoff and its complement both lie at level $\\omega^3 \\cdot k + 1$ of the difference hierarchy over coanalytic sets.",
-    "checked": "draft"
+    "checked": "Lean-checked"
    },
    {
     "name": "FourthMark.uniform_height_of_ambiguous",
@@ -173,7 +173,7 @@
     "line": 118,
     "says": "In the fourth-mark variant of A Family of Arrows, one height bound works in every sufficiently large dimension and for every rich family at the given $k$.",
     "assumes": "Fix $k$ at least four. Assume the same determinacy hypothesis at that one level.",
-    "checked": "draft"
+    "checked": "Lean-checked"
    },
    {
     "name": "FourthMark.A4_of_header_games",
@@ -203,7 +203,8 @@
    {
     "text": "For the variant with the fourth mark: the determinacy has not been derived from measurable cardinals in Lean, and its equivalence with reflection is not in Lean.",
     "sources": [
-     "lean/cardinals/FOURTH-MARK.md#first-open-step-and-scope"
+     "lean/cardinals/FOURTH-MARK.md#first-open-step-and-scope",
+     "lean/cardinals/FOURTH-DIFFERENCE.md#scope"
     ]
    }
   ],

@@ -76,7 +76,7 @@
     "principles/gw.md",
     "lean/cardinals/GREEDY-WORDS.md"
    ],
-   "remark": "The finite size bound and extraction from size and sequence-embedding hypotheses are Lean-checked at a170965d. Deriving those hypotheses from Vopěnka cardinals remains open in Lean."
+   "remark": "Lean derives Greedy Words from the Vopěnka family hypothesis. The paper claim concerns provability inside the stated theory."
   },
   {
    "status": "proved",
@@ -121,7 +121,7 @@
     "line": 49,
     "says": "For each positive number of intervals the Greedy Words principle follows in Lean from that many Vopěnka cardinals. Two suffice for this record.",
     "assumes": "An increasing sequence of that many inaccessible cardinals. At each such cardinal, every family of that size of distinct structures on sets below it in the rank hierarchy, in a common countable language, has an elementary embedding between distinct members.",
-    "checked": "draft"
+    "checked": "Lean-checked"
    },
    {
     "name": "GreedyWords.Vopenka.extendibility",
@@ -129,7 +129,7 @@
     "line": 15,
     "says": "The embedding property for families gives the rank embeddings preserving a predicate used for Greedy Words. A single critical point works at every higher source rank below the cardinal.",
     "assumes": "One inaccessible cardinal with the stated family property in countable languages.",
-    "checked": "draft"
+    "checked": "Lean-checked"
    },
    {
     "name": "GreedyWords.numbered_iff",
@@ -158,10 +158,9 @@
   ],
   "open": [
    {
-    "text": "The two properties have not been derived from Vopěnka cardinals in Lean. So Lean does not check the upper bound.",
+    "text": "The implication from Vopěnka families is in Lean. Formalizing the derivation inside the stated set theory remains open.",
     "sources": [
-     "lean/cardinals/GREEDY-WORDS.md#checks-and-limitations",
-     "lean/README.md#greedy-words"
+     "lean/cardinals/GW-CARDINALS.md#scope"
     ]
    },
    {
