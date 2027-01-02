@@ -54,6 +54,14 @@ The style sheets load in the order base, bar, map, math, selection, principle, s
 
 An address such as `#map/FC` names a view and an entry. Small letters do as well: `#map/fc` is the same entry. Three landmarks have the code of a principle as their id, in small letters: `#map/s`, `#map/ds` and `#map/sh` are the landmarks, and `#map/S`, `#map/DS` and `#map/SH` the principles. An address that names nothing known opens F.
 
+## What is published by itself
+
+A program builds the site from `main`, checks it and uploads it. It takes the content from the newest commit and the site code from the last commit that was read by the publishing side. Site code is everything under `site/` except this file and the `.js`, `.json` and `.md` files of `data/`, and everything under `tools/`.
+
+The scripts in `data/` are content as long as a change adds only data: texts, numbers, lists, objects, and calls of helper functions that the file already has. A new function, condition, loop, import or template text is code. Then nothing of that commit is published until it has been read.
+
+A change of `checks/` that the content needs, such as a new count, is code too. Put it in the same push and say so in a ledger entry.
+
 ## Add a principle
 
 1. Add an object to `principles` in `data/catalog.js`. Copy the shape of a neighbour. `top` and `bottom` in a range are ids of landmarks.
