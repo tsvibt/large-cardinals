@@ -1214,7 +1214,7 @@ check(panel().filter((n) => n.matches(".found")).map((n) => n.dataset.kind + " "
     check(part.length === 1 && bodyOf().children.indexOf(part[0]) === 2 && bodyOf().children[1].matches(".strengthPart"), p.id + ": the part on Lean is below the bounds");
     const text = shape(part[0]), top = all.find((n) => n.matches(".toLean"));
     count[lean?.extent ?? "none"] = (count[lean?.extent ?? "none"] ?? 0) + 1;
-    check((lean?.extent ?? undefined) === core.records[p.id].lean && (lean?.extent === "bounds checked") === proved.length > 0, p.id + ": how far the work in Lean goes");
+    check((lean?.extent ?? undefined) === core.records[p.id].leanExtent && (lean?.extent === "bounds checked") === proved.length > 0, p.id + ": how far the work in Lean goes");
     if (!lean) {
       check(text === "Lean" + noLean && !top, p.id + ": one line without work in Lean");
       continue;

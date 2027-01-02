@@ -154,7 +154,7 @@ def load(folder, tools):
         if "beautiful" in record:
             index[code]["beautiful"] = record["beautiful"]
         if extent(record):
-            index[code]["lean"] = extent(record)
+            index[code]["leanExtent"] = extent(record)
         if record["complexity"]["written"]:
             index[code]["class"] = record["complexity"]["written"]
         if record["source_line"]:

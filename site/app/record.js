@@ -75,7 +75,7 @@ export const leanWords = {
 export const noLean = "No Lean work yet.";
 // A small frame beside the name in the list and in the search, for work in Lean that the bounds do not show.
 export function leanTag(id) {
-  if (records[id]?.lean !== "partly formalized") return [];
+  if (records[id]?.leanExtent !== "partly formalized") return [];
   const tag = el("span", "leanTag", "Lean: part");
   tag.setAttribute("role", "img");
   tag.setAttribute("aria-label", leanWords["partly formalized"][0]);

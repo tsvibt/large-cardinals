@@ -92,7 +92,7 @@ function header(p) {
     head.append(from);
   }
   // Whoever looks for the formal status finds it under the name, and the details one press away.
-  const extent = records[p.id]?.lean;
+  const extent = records[p.id]?.leanExtent;
   if (extent) {
     const line = div("leanStatusLine");
     line.append(button(leanWords[extent][0] + " ›", () => show(top?.lean), "toLean"));
