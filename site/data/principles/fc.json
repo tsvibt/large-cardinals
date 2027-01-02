@@ -228,7 +228,7 @@
   "“One letter per quadruple” is read as one letter for each set of four marks."
  ],
  "lean": {
-  "extent": "drafts only",
+  "extent": "partly formalized",
   "theorems": [
    {
     "name": "ExpressionColors.fc_iff_f",
@@ -236,7 +236,7 @@
     "line": 11,
     "says": "For ordinary natural numbers, Expression Colors for all mark counts is equivalent to Full-Domain Triples for all mark counts. One extra mark suffices in the direction from colors to tables for at least three target marks.",
     "assumes": "",
-    "checked": "draft"
+    "checked": "Lean-checked"
    },
    {
     "name": "ExpressionColors.finite_cutoff",
@@ -244,7 +244,7 @@
     "line": 38,
     "says": "Some finite stage suffices. If a coloring passes that stage with one extra mark, there is a table meeting the explicit size bound.",
     "assumes": "Fix the palette size, an exhaustive listing and a target of at least three marks.",
-    "checked": "draft"
+    "checked": "Lean-checked"
    },
    {
     "name": "ExpressionColors.fc_iff_tests",
@@ -252,7 +252,7 @@
     "line": 91,
     "says": "For a fixed mark count the statement is equivalent to choosing a palette and mark colors for which a Boolean finite search succeeds at every stage.",
     "assumes": "",
-    "checked": "draft"
+    "checked": "Lean-checked"
    }
   ],
   "open": [

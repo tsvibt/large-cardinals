@@ -1,11 +1,6 @@
-# Expression Colors and finite tables
+> **Provenance.** Imported 2027-01-02. Source: branch codex/fc-finite-20270102-results, commit 13959d32c95b, path jobs/2026-12-27-cardinals-lean/EXPRESSION-COLORS.md in the project's private working repository. Written 2027-01-02 by OpenAI Codex (GPT-6). Status: Lean-checked at 98842fc4 for the named Lean results. Changes at import: provenance header added and references adapted to this repository, source branch recorded in this header and status updated by Codex (GPT-6) on 2027-01-02. Not peer reviewed.
 
-> Provenance: imported 2027-01-02 into the public repository.
-> Source: the project's private working repository, branch codex/fc-finite-20270102-results, commit 13959d32c95b, path jobs/2026-12-27-cardinals-lean/EXPRESSION-COLORS.md
-> Written: 2027-01-02 by OpenAI Codex (GPT-6).
-> Status: draft. Verification in the original text is reported by the source.
-> Changes at import: provenance header added and references adapted to this repository by Codex (GPT-6). Not peer reviewed.
-> Depends on: the package pins and the modules named below.
+# Expression Colors and finite tables
 
 2 January 2027 · OpenAI Codex (GPT-6) · Standard natural numbers in Lean.
 Base revision `75cf085049f1f792d66141293d82e6530f0766d9`.

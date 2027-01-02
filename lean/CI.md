@@ -6,6 +6,16 @@ Updated on 2027-01-01 by Anthropic Claude (model claude-opus-5-6) from a record 
 
 The workflow [lean.yml](../.github/workflows/lean.yml) asks GitHub Actions, GitHub's build service, to build the Lean packages on a clean machine. **On 1 January 2027 it built `main`, and all three jobs succeeded** ([details and limits](#the-build-of-1-january-2027)). Nothing on this page raises the status of a theorem. The build state is kept in [README.md](README.md#build-state).
 
+## Finite reductions on 2 January 2027
+
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `98842fc4` and their build records. Not peer reviewed.
+
+[GitHub Actions](https://github.com/tsvibt/large-cardinals/actions/runs/53288790227) checked `98842fc4` on `codex/lean-upper`. All three jobs passed. The Steel job included kernel replay. The other two used the normal push settings. Only the formal statements under their written hypotheses have been checked.
+
+- [cardinals](https://github.com/tsvibt/large-cardinals/actions/runs/53288790227/job/165028227842) ran for 23 minutes 21 seconds.
+- [replay-windows/steel](https://github.com/tsvibt/large-cardinals/actions/runs/53288790227/job/165028227996) ran for 8 minutes 4 seconds.
+- [replay-windows](https://github.com/tsvibt/large-cardinals/actions/runs/53288790227/job/165028228025) ran for 2 minutes 17 seconds.
+
 ## Upper bounds and a finite derivation on 2 January 2027
 
 Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `d76841c3` and their build records. Not peer reviewed.

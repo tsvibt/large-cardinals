@@ -1,6 +1,6 @@
 # F: Full-Domain Triples
 
-Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `a170965d` and their build records. Not peer reviewed.
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `98842fc4` and their build records. Not peer reviewed.
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the atlas entry F, the write-ups under `results/f/` and the Lean package `lean/cardinals/`. Not peer reviewed.
 
@@ -99,6 +99,8 @@ F itself is **open**: no proof of F in ZFC alone and no refutation is known here
 | From F, PA derives reflection for ZFC with a second diagonal Mahlo iteration. Its base at each cardinal is the entire first diagonal there. Strict increase in consistency strength is open. | Lean-checked | [Second diagonal](../lean/cardinals/MAHLO.md#second-diagonal), `f_implies_secondReflection` in [SecondInternal.lean](../lean/cardinals/Cardinals/Triples/SecondInternal.lean) |
 | From F, PA derives one arithmetic reflection sentence for ZFC with all finite diagonal stages. It covers proofs with no fixed bound on the stage indices. Strictness remains open. | Lean-checked at `a170965d` | [Stage union](../lean/cardinals/STAGE-BOUNDS.md), `StageUnion.f_implies_reflection` in [StageBounds.lean](../lean/cardinals/Cardinals/Triples/StageBounds.lean) |
 | PA proves: F implies the one-column principle C of the lower-bound proof | Lean-checked | `OneColumn.f_implies_c` in [OneColumn.lean](../lean/cardinals/Cardinals/Triples/OneColumn.lean) |
+
+A separate result on arithmetic translation is Lean-checked at `98842fc4`. With the specified presentation of a theory extending Zermelo, [`UniformWidth.forward`](../lean/cardinals/Cardinals/Triples/UniformWidthForward.lean) proves the [forward comparison](../lean/cardinals/UNIFORM-WIDTH.md) in PA for existential sentences with bounded matrices. The reverse comparison remains separate.
 
 See the [build record and hypotheses](../lean/README.md#build-state) for the Lean results. A [Mahlo](../definitions/mahlo.md) cardinal is an inaccessible κ such that every closed unbounded subset of κ contains an inaccessible. See also [diagonal Mahlo](../definitions/diagonal-mahlo.md).
 

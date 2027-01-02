@@ -80,6 +80,27 @@
   },
   {
    "status": "proved",
+   "side": "upper",
+   "main": true,
+   "claim": "For each positive number of intervals the Greedy Words principle follows in Lean from that many Vopěnka cardinals. Two suffice for this record.",
+   "base_theory": null,
+   "how": "Lean-checked",
+   "checked": "Lean-checked",
+   "assumes": "An increasing sequence of that many inaccessible cardinals. At each such cardinal, every family of that size of distinct structures on sets below it in the rank hierarchy, in a common countable language, has an elementary embedding between distinct members.",
+   "at": "vv",
+   "lean": {
+    "file": "lean/cardinals/Cardinals/GreedyWords/Vopenka.lean",
+    "name": "GreedyWords.gw_of_vopenka",
+    "line": 49
+   },
+   "sources": [
+    "lean/cardinals/GW-CARDINALS.md",
+    "principles/gw.md"
+   ],
+   "remark": "An implication in Lean for ordinary finite words. A formal derivation inside ZFC with these axioms remains separate."
+  },
+  {
+   "status": "proved",
    "side": "lower",
    "main": true,
    "claim": "For every $m\\ge1$, $\\mathsf{GW}_m$ implies the consistency of ZFC with at least $m-1$ Vopěnka cardinals. So GW implies the consistency of ZFC with one Vopěnka cardinal.",
@@ -113,16 +134,8 @@
   }
  ],
  "lean": {
-  "extent": "partly formalized",
+  "extent": "bounds checked",
   "theorems": [
-   {
-    "name": "GreedyWords.gw_of_vopenka",
-    "file": "lean/cardinals/Cardinals/GreedyWords/Vopenka.lean",
-    "line": 49,
-    "says": "For each positive number of intervals the Greedy Words principle follows in Lean from that many Vopěnka cardinals. Two suffice for this record.",
-    "assumes": "An increasing sequence of that many inaccessible cardinals. At each such cardinal, every family of that size of distinct structures on sets below it in the rank hierarchy, in a common countable language, has an elementary embedding between distinct members.",
-    "checked": "Lean-checked"
-   },
    {
     "name": "GreedyWords.Vopenka.extendibility",
     "file": "lean/cardinals/Cardinals/GreedyWords/Vopenka.lean",

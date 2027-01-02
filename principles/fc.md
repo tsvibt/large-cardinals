@@ -49,6 +49,8 @@ Kind of origin: **a reformulation of an earlier principle.** FC comes from F, in
 
 ## Status and bounds
 
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `98842fc4` and their build records. Not peer reviewed.
+
 FC has no bounds of its own. It inherits those of F through the equivalence.
 
 | bound | kind | status | source |
@@ -57,7 +59,7 @@ FC has no bounds of its own. It inherits those of F through the equivalence.
 | The same, with a proof that stays inside PA, does not use ACA₀, and bounds the table. It closes the gap named in the review note below. | paper proof | checked by a second reader (two reports, both by Claude, claude-opus-5-6, the same model as the writer): [summary](../reviews/fc-to-f-in-pa/summary.md) | [finiteness in PA, part A](../results/f/words-and-cuts/finiteness-in-PA.md) |
 | ZFC + one almost 2-huge cardinal proves FC | paper proof, through F | draft | [upper argument for F](../results/f/exact-structural-reflection/F-almost-2-huge-upper.md) |
 | PA + FC proves R(ZFC + an almost huge cardinal) | paper proof, through F | draft, with the dependencies of F | [almost huge](../results/f/exact-structural-reflection/F-almost-huge.md) |
-| Lean | none | none for the equivalence. The Lean results on F do not cover FC. | |
+| Over ordinary natural numbers, Expression Colors and F are equivalent when required for all mark counts. For k ≥ 3, k+1 marks give a table with k marks, and a table gives a coloring with the same marks. | Lean | Lean-checked at `98842fc4`. Formal derivation in PA is separate. | [`fc_iff_f`, `finite_cutoff`](../lean/cardinals/Cardinals/ExpressionColors/Reduction.lean), [size bound](../lean/cardinals/EXPRESSION-COLORS.md) |
 
 FC itself is **open**, like F. Whether one huge cardinal suffices is open as well.
 

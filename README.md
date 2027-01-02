@@ -21,25 +21,26 @@ The two bounds usually differ, and then the exact strength is unknown. A princip
 
 ## Where the work stands on 2 January 2027
 
-Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `d76841c3` and their build records. Not peer reviewed.
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `98842fc4` and their build records. Not peer reviewed.
 
 | what | how much | status |
 |---|---|---|
 | [Principles](principles/README.md) with a page | 31: 29 of this project, 2 from the literature | most bounds are draft; some are checked by a second reader (an AI system) |
 | [Write-ups](results/README.md) and their scripts | 688 imported files in 15 topics | by file: 668 draft, 10 open, 7 checked by a second reader (an AI system), 2 refuted, 1 retracted. Some files marked draft hold single claims that are checked |
-| [Lean proofs](lean/README.md) | 3 packages covering four principles and close variants | [Four recent results](lean/README.md#four-results-and-their-limits), Lean-checked at `a170965d` |
+| [Lean proofs](lean/README.md) | 3 packages covering seven principles and close variants | [Formal results](lean/README.md#finite-reductions), Lean-checked at `98842fc4` |
 | [Claims reviewed in this repository](reviews/INDEX.md) | 104, each read by at least two AI readers (Claude models) | combined verdicts: 89 "holds as written", 15 "holds with repairs named". More reviews are being added; the linked table has the current count |
 
 **Draft** means a written argument that nobody has independently checked. It may be wrong. "Holds as written" is the verdict of a report and not a status: some claims with that verdict stay draft, because they rest on other drafts. The status words are explained in [the results page](results/README.md#status-words).
 
-**What Lean covers.** Each theorem below has hypotheses. See the [theorem guide](lean/README.md#four-results-and-their-limits) and the [build at d76841c3](https://github.com/tsvibt/large-cardinals/actions/runs/53282586395).
+**What Lean covers.** See the [finite reductions](lean/README.md#finite-reductions), the [upper bounds and hypotheses](lean/README.md#four-results-and-their-limits) and the [build at 98842fc4](https://github.com/tsvibt/large-cardinals/actions/runs/53288790227).
 
 - A cardinal assumption near "2-huge" proves F. In the other direction, F implies that ZFC with an iterated form of Mahlo cardinals is sound for statements that a search succeeds. These two bounds are very far apart.
 - Infinitely many Woodin cardinals give RW. In the other direction, RW implies that ZFC with one Woodin cardinal is consistent, but **only if** a theorem of Koellner and Woodin is taken as an unproved hypothesis.
 - For [Greedy Words](principles/gw.md), [two Vopěnka cardinals suffice](lean/cardinals/GW-CARDINALS.md) for the two intervals. More generally the proof uses one such cardinal per interval. It gives a finite witness within an explicit size bound.
 - The [fourth-mark version of A Family of Arrows](principles/arrows.md#variants) follows from [determinacy at specified difference levels](lean/cardinals/FOURTH-DIFFERENCE.md). Deriving that premise from measurable cardinals remains open in Lean.
+- [Expression Colors](lean/cardinals/EXPRESSION-COLORS.md) and F are equivalent for ordinary natural numbers. [Deletion](lean/cardinals/DELETION.md) gives Unique Normal Forms with exactly the requested number of roots. The proofs in Lean leave internal derivability in PA separate.
 
-**Two further steps for F and RW.** F yields [one reflection theorem for the union of all finite diagonal stages](lean/cardinals/STAGE-BOUNDS.md). For RW, [a finite derivation](lean/replay-windows/steel/DERIVATION.md) of the translated arithmetic sentence exists in the project’s calculus for ZFC with a Woodin sequence. These results are Lean-checked at `d76841c3`.
+**Further steps for F and RW.** F yields [one reflection theorem for the union of all finite diagonal stages](lean/cardinals/STAGE-BOUNDS.md). PA also proves the [forward comparison of translations](lean/cardinals/UNIFORM-WIDTH.md) for bounded matrices. For RW, [a finite derivation](lean/replay-windows/steel/DERIVATION.md) of the translated arithmetic sentence exists in the project’s calculus for ZFC with a Woodin sequence. These results are Lean-checked at `98842fc4`.
 
 **On paper**, [RW is equivalent over PA](results/rw/replay-windows/rw-fixed-depth-converse.md) to arithmetic Σ₁ soundness of second-order arithmetic with projective determinacy. A [separate proof](results/rw/replay-windows/coded-koellner-woodin.md) gives Π⁰₂ soundness for ZFC with one Woodin cardinal assuming Koellner and Woodin’s Theorem 6.10. Both are checked by a second reader ([equivalence](reviews/rw-fixed-depth-converse/summary.md), [soundness](reviews/rw-coded-woodin/summary.md)).
 

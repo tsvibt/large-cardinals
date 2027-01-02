@@ -6,7 +6,32 @@
 // Codex (GPT-6), 2027-01-01, from the Lean guides and January reviews.
 // Updated by Codex (GPT-6) from the 2 January 2027 Lean guides. Not peer reviewed.
 // Updated by Codex (GPT-6) from the 2 January 2027 Lean guides at d76841c3. Not peer reviewed.
+// Updated by Codex (GPT-6) from the 2 January 2027 Lean guides at 98842fc4. Not peer reviewed.
 export const findings = [
+  [
+    "2027-01-02",
+    "Lean",
+    "Expression Colors and finite tables are equivalent",
+    "Lean-checked at 98842fc4. For ordinary natural numbers the two principles are equivalent over all mark counts. A table gives colors without losing marks. In the other direction, one extra mark suffices from three target marks onward. The proof in PA is separate.",
+    "colorTables",
+    ["FC", "F"],
+  ],
+  [
+    "2027-01-02",
+    "Lean",
+    "Deletion gives exactly the requested roots",
+    "Lean-checked at 98842fc4. Deletion gives Unique Normal Forms. For any positive number of roots the construction needs twice that many rounds minus one. A single infinite family also suffices. The reduction in Lean concerns ordinary natural numbers.",
+    "deletionLean",
+    ["UNF"],
+  ],
+  [
+    "2027-01-02",
+    "Lean",
+    "The direct comparison now handles bounded quantifiers",
+    "Lean-checked at 98842fc4. PA proves the forward comparison for existential sentences with bounded matrices. The proof tracks how many variables can occur under each quantifier and works even with nonstandard formula codes. The reverse comparison remains open here.",
+    "widthLean",
+    ["F"],
+  ],
   [
     "2027-01-02",
     "Lean",
@@ -67,7 +92,7 @@ export const findings = [
     "2027-01-02",
     "Lean",
     "Direct translation covers quantifier-free formulas",
-    "Lean-checked at a170965d. The proof works on internal codes, even when the model regards a formula as having nonstandard depth. The comparison of truth values with bounded quantifiers is still open.",
+    "Lean-checked at a170965d. The proof works on internal codes, even when the model regards a formula as having nonstandard depth. A later proof covers the forward comparison for bounded matrices.",
     "matrixLean",
     ["F"],
   ],

@@ -2,15 +2,15 @@
 
 Written by Claude (claude-opus-5-6) on 2026-12-31 from the Lean packages in this folder, their guides, and survey notes on the project's private working repository. Not peer reviewed.
 
-Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `d76841c3` and their build records. Not peer reviewed.
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `98842fc4` and their build records. Not peer reviewed.
 
-Lean is a proof assistant. Its kernel checks the formal steps of a proof. The three packages here cover **Full-Domain Triples (F)**, **Replay Windows (RW)**, **Greedy Words (GW)** and the **fourth-mark variant of A Family of Arrows**. OpenAI Codex wrote the proofs under the direction of Tsvi Benson-Tilsen. The additions of January 2027 use GPT-6. The earlier sources do not specify the model.
+Lean is a proof assistant. Its kernel checks the formal steps of a proof. The three packages here cover **Full-Domain Triples (F)**, **Replay Windows (RW)**, **Greedy Words (GW)**, the **fourth-mark variant of A Family of Arrows**, **Expression Colors (FC)**, **Deletion (D)** and **Unique Normal Forms (UNF)**. OpenAI Codex wrote the proofs under the direction of Tsvi Benson-Tilsen. The additions of January 2027 use GPT-6. The earlier sources do not specify the model.
 
-Start with [the four new results](#four-results-and-their-limits). Each large-cardinal implication needs its stated assumptions. A finite reduction can leave the step from a large cardinal open.
+Start with [the finite reductions](#finite-reductions) and [the earlier results](#four-results-and-their-limits). Each large-cardinal implication needs its stated assumptions. A finite reduction can leave the step from a large cardinal open.
 
 | package | folder | about | Lean files | lines |
 |---|---|---|---|---|
-| `cardinals` | [cardinals/](cardinals/README.md) | F, Greedy Words and fourth-mark Arrows | 1,130 | 125,355 |
+| `cardinals` | [cardinals/](cardinals/README.md) | F, Greedy Words, fourth-mark Arrows, Expression Colors and Deletion to UNF | 1,176 | 130,138 |
 | `replay` | [replay-windows/](replay-windows/README.md) | RW, Replay Windows | 255 | 35,241 |
 | `replaySteel` | [replay-windows/steel/](replay-windows/steel/README.md) | RW from infinitely many Woodin cardinals | 74 | 8,079 |
 
@@ -18,17 +18,29 @@ Start with [the four new results](#four-results-and-their-limits). Each large-ca
 
 These three lines are the reference for the build state. Change them when a later build changes the result.
 
-CI: `cardinals`: Build at d76841c3 passed on 2027-01-02, including the focused checks for the new modules. No separate kernel replay in this run.
+CI: `cardinals`: Build at 98842fc4 passed on 2027-01-02, including the focused checks for the new modules. No separate kernel replay in this run.
 
-CI: `replay`: Build at d76841c3 passed on 2027-01-02. No separate kernel replay in this run.
+CI: `replay`: Build at 98842fc4 passed on 2027-01-02. No separate kernel replay in this run.
 
-CI: `replaySteel`: Build at d76841c3 passed on 2027-01-02, including axiom reports and kernel replay.
+CI: `replaySteel`: Build at 98842fc4 passed on 2027-01-02, including axiom reports and kernel replay.
 
-The [three jobs at d76841c3](https://github.com/tsvibt/large-cardinals/actions/runs/53282586395) built the packages with their pinned dependencies. The Steel job also ran kernel replay. No human has reviewed the Lean statements. See the [build record](CI.md) for earlier runs and limits.
+The [three jobs at 98842fc4](https://github.com/tsvibt/large-cardinals/actions/runs/53288790227) built the packages with their pinned dependencies. The Steel job also ran kernel replay. No human has reviewed the Lean statements. See the [build record](CI.md) for earlier runs and limits.
+
+## Finite reductions
+
+The following results are **Lean-checked** at `98842fc4` over ordinary natural numbers. Neither a derivation in PA nor an independent comparison of these new Lean statements with the prose is claimed.
+
+### Expression Colors
+
+[`fc_iff_f`](cardinals/Cardinals/ExpressionColors/Reduction.lean) proves that [Expression Colors](../principles/fc.md) for all mark counts is equivalent to Full-Domain Triples for all mark counts. A single palette and marked colors must work through every finite stage. The coloring at each stage can change. A table gives a global coloring with as many marks. For a table with k marks, k ≥ 3, [`bounded_reduction`](cardinals/Cardinals/ExpressionColors/Forward.lean) needs k+1 marks and gives a size bound. Four marks also suffice for the smaller targets. The proof uses a quotient by agreement in every one-hole context. [`finite_cutoff`](cardinals/EXPRESSION-COLORS.md) supplies an existential cutoff for a fixed palette size and enumeration.
+
+### Deletion and Unique Normal Forms
+
+[`D_to_UNF` and `D_to_strong`](cardinals/Cardinals/Deletion/Reduction.lean) derive [Unique Normal Forms](../principles/unf.md) from [Deletion](../principles/deletion.md). For any positive n, a surviving index after 2n−1 rounds gives a system with exactly n roots. Each round starts from the same preceding set of survivors for all the requests. The minimum N allowing two rounds is [exactly ten](cardinals/Cardinals/Deletion/Sharp.lean) by `Family.twoRounds_iff`. [`infinite_to_UNF`](cardinals/DELETION.md) starts with a family on all natural numbers obeying the deletion law and the first-round supply condition at each positive index. Obtaining such a family from a large cardinal and deriving the supercompact reflection bound remain separate problems in Lean.
 
 ## Four results and their limits
 
-The named results are **Lean-checked** at `d76841c3`. These are summaries of the hypotheses in the Lean files. They have no second-reader report. The map retains the original large-cardinal landmarks.
+The named results are **Lean-checked** at `98842fc4`. These are summaries of the hypotheses in the Lean files. They have no second-reader report. The map retains the original large-cardinal landmarks.
 
 ### Greedy Words
 
@@ -44,7 +56,7 @@ In [the fourth-mark problem](../results/woodin/partial-swaps/singular.md#1-the-f
 
 [`StageUnion.f_implies_reflection`](cardinals/Cardinals/Triples/StageBounds.lean) is one derivation in PA from F of arithmetic reflection for [ZFC with all finite diagonal stages](cardinals/STAGE-BOUNDS.md). Proofs in the theory can use any finite selection of stage axioms. The derivation works with internal proof codes, using the project's partial truth predicate. Strict increase in consistency strength remains open.
 
-The separate [direct translation](cardinals/UNIFORM-MATRIX.md) proves [`matrix_imp_qf`](cardinals/Cardinals/Triples/UniformOmegaComparison.lean) for internally quantifier-free matrices with one free argument, including nonstandard codes, for the given presented theory extending Zermelo. Recognition of bounded syntax goes further than the comparison of truth values. The latter remains open for arbitrary bounded quantifiers.
+The separate [direct translation](cardinals/UNIFORM-MATRIX.md) proves [`matrix_imp_qf`](cardinals/Cardinals/Triples/UniformOmegaComparison.lean) for internally quantifier-free matrices with one free argument, including nonstandard codes, for the given presented theory extending Zermelo. [`UniformWidth.forward`](cardinals/Cardinals/Triples/UniformWidthForward.lean) now proves the [forward comparison](cardinals/UNIFORM-WIDTH.md) in PA for prenex existential sentences with bounded matrices. It converts provability in the given set theory of the direct translation into provability there of the fixed assertion applied to the code. It needs the specified axiom presentation and inclusion of Zermelo set theory. No soundness assumption enters. The proof handles nonstandard codes by allowing the number of variable slots to grow under binders. The reverse comparison and conversion to prenex form are separate.
 
 ### Replay Windows
 
@@ -69,7 +81,7 @@ The Lean files and pins in that import match the reported revisions byte for byt
 
 ## The two principles in brief
 
-The original packages cover F and RW. The two newer principles have [their own summaries](#four-results-and-their-limits).
+The original packages cover F and RW. The later reductions have [their own section](#finite-reductions) and the other two principles have [summaries](#four-results-and-their-limits).
 
 **F** asks, for every n, for a finite table with one operation. The operation is left distributive: x(yz) = (xy)(xz). It must have n marked elements in increasing order, and for every three marks some row must visit them in turn. When a fourth, higher mark is given, such a row must also keep every label below the third mark under the fourth. The exact rules are in [cardinals/TRIPLES.md](cardinals/TRIPLES.md#the-finite-question), and the Lean definition is `Table.IsF` in [Basic.lean](cardinals/Cardinals/Triples/Basic.lean). **Q** in this package is a stronger version, with exponent four in place of three.
 
@@ -123,7 +135,7 @@ The [package guide](cardinals/README.md#run-it) lists the other focused scripts.
 
 ### Main theorems
 
-Status of every row: Lean-checked at `d76841c3` ([build record](#build-state)). Names are inside the namespace `Cardinals.Triples` unless the note under the table says otherwise. F is a hypothesis wherever the statement says "F implies".
+Status of every row: Lean-checked at `98842fc4` ([build record](#build-state)). Names are inside the namespace `Cardinals.Triples` unless the note under the table says otherwise. F is a hypothesis wherever the statement says "F implies".
 
 | file | theorem | in plain words | assumes |
 |---|---|---|---|
@@ -185,7 +197,7 @@ The second line downloads only the compiled Mathlib files that are needed. [chec
 
 ### Main theorems
 
-Status of every row: Lean-checked at `d76841c3` ([build record](#build-state)). A conditional row is checked only as an implication from its hypothesis. In the table, `W.` stands for `Replay.Refutation.Hilbert.W.` and `PA.` for `Replay.Host.PA.`. The other names are inside `Replay`.
+Status of every row: Lean-checked at `98842fc4` ([build record](#build-state)). A conditional row is checked only as an implication from its hypothesis. In the table, `W.` stands for `Replay.Refutation.Hilbert.W.` and `PA.` for `Replay.Host.PA.`. The other names are inside `Replay`.
 
 "The calculus" is the package's two-sorted theory of numbers and sets of numbers. It has comprehension, induction and determinacy of bit games. [The package guide](replay-windows/README.md#the-deductive-system) defines it.
 
@@ -247,7 +259,7 @@ bash check.sh
 
 ### Main theorems
 
-Status of every row: Lean-checked at `d76841c3` ([build record](#build-state)). Names are inside `ReplaySteel`.
+Status of every row: Lean-checked at `98842fc4` ([build record](#build-state)). Names are inside `ReplaySteel`.
 
 | file | theorem | in plain words | assumes |
 |---|---|---|---|
@@ -266,11 +278,11 @@ Status of every row: Lean-checked at `d76841c3` ([build record](#build-state)). 
 
 | package | `sorry` | `axiom` declarations | the word "axiom" in comments or messages |
 |---|---|---|---|
-| `cardinals` | **0** | **0** | 98 uses in 57 files |
+| `cardinals` | **0** | **0** | 104 uses in 60 files |
 | `replay` | **0** | **0** | 33 uses in 25 files |
 | `replaySteel` | **0** | **0** | 1 use in 1 file |
 
-- In `cardinals`, 64 of the 98 uses are in messages printed by the 32 audit files. The other 34 are in comments.
+- In `cardinals`, 70 of the 104 uses are in messages printed by the 35 audit files. The other 34 are in comments.
 - Three comment lines begin with the word "axiom", so a simple search may list them: [AssignmentSchemes.lean](cardinals/Cardinals/Triples/AssignmentSchemes.lean) line 9, [RefFinite.lean](replay-windows/Replay/RefFinite.lean) line 74 and [RefSetTheory.lean](replay-windows/Replay/RefSetTheory.lean) line 10.
 - `admit` is another placeholder in Lean. In `cardinals` it occurs in code only as the name of project theorems. It also occurs as an English word in comments.
 - `native_decide`, `unsafe`, `implemented_by` and `extern`, which can bypass the kernel or hide code from it, do not occur. `opaque` occurs only as an English word in comments.

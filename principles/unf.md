@@ -84,10 +84,13 @@ The source notion is the Vopěnka cardinal. Below such a cardinal there are many
 
 ## Status and bounds
 
-The import header of the main note gives the principle the status **open**. Nothing about it is checked in Lean. The notes as imported record no independent review. Five claims have since been read here by second readers, as the table and the paragraph below it say.
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `98842fc4` and their build records. Not peer reviewed.
+
+The import header of the main note gives the principle the status **open**. The notes as imported record no independent review. Five claims have since been read here by second readers, as the table and the paragraph below it say.
 
 | bound | kind | status | where |
 |---|---|---|---|
+| [Deletion](deletion.md) gives UNF over ordinary natural numbers, with exactly the requested number of roots. | Lean | Lean-checked at `98842fc4` | [`D_to_UNF`, `D_to_strong`](../lean/cardinals/Cardinals/Deletion/Reduction.lean), [guide and hypotheses](../lean/cardinals/DELETION.md) |
 | One Vopěnka cardinal suffices | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming a published theorem of Hamkins: [summary of two reports](../reviews/2026-12-31-claude-unf-upper-vopenka-summary.md) | [Normal forms, section 4](../results/unf/copying-jumps/Normal-forms.md#4-upper-bound-from-a-vopěnka-cardinal) |
 | PA with UNF proves uniform $\Pi^0_2$ reflection for ZFC with a proper class of strong cardinals and a proper class of Woodin cardinals, and for ZFC with infinitely many Woodin cardinals | paper proof | checked by a second reader (Claude, claude-opus-5-6), assuming a published theorem of Jensen, Schimmerling, Schindler and Steel: [summary of two reports](../reviews/2026-12-31-claude-unf-lower-strong-woodin-summary.md) | [two successive collapses](../results/unf/copying-jumps/UNF-squares.md#1-proposed-result) |
 | The same for two theories that contain the scheme "the ordinals are essentially subtle": ZF with at least $k$ weakly supercompact cardinals for each standard $k$, and ZFC with at least $k$ measurable cardinals for each standard $k$ | paper proof | checked by a second reader (Claude, claude-opus-5-6): [summary of two reports](../reviews/2026-12-31-claude-unf-lower-small-embeddings-summary.md) | [small embeddings](../results/unf/copying-jumps/UNF-embeddings.md) |

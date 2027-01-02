@@ -2,7 +2,9 @@
 
 # Lean foundations for the large cardinals project
 
-Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `d76841c3` and their build records. Not peer reviewed.
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `98842fc4` and their build records. Not peer reviewed.
+
+**Finite reductions (Lean-checked at `98842fc4`).** See [Expression Colors](EXPRESSION-COLORS.md) and [Deletion](DELETION.md). The independent checks are `bash check-expression-colors.sh` and `bash check-deletion.sh`. The [forward comparison](UNIFORM-WIDTH.md) uses `bash check-uniform-width.sh`.
 
 **Further results (Lean-checked at `d76841c3`).** [Vopěnka families](GW-CARDINALS.md) supply the embeddings for Greedy Words. [Fourth-mark games](FOURTH-DIFFERENCE.md) have a difference bound for both payoffs. Run `bash check-gw-cardinals.sh` and `bash check-fourth-difference.sh`. Each accepts `--replay`.
 

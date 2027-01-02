@@ -28,9 +28,9 @@ To work on an open question, try [what one huge cardinal gives for F](results/f/
 
 ## Path 2: checking the Lean proofs
 
-Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `a170965d` and their build records. Not peer reviewed.
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `98842fc4` and their build records. Not peer reviewed.
 
-Start with the [four recent results](lean/README.md#four-results-and-their-limits). The guides for [Greedy Words](lean/cardinals/GREEDY-WORDS.md) and [fourth-mark Arrows](lean/cardinals/FOURTH-MARK.md) distinguish finite proofs from the extra hypotheses needed for existence. The [stage union for F](lean/cardinals/STAGE-BOUNDS.md) and [Woodin transfer for RW](lean/replay-windows/steel/WOODIN-TRANSFER.md) extend the earlier results below.
+Start with the [finite reductions](lean/README.md#finite-reductions) and [upper bounds](lean/README.md#four-results-and-their-limits). The guides show exactly where each assumption enters. See the [Vopěnka construction](lean/cardinals/GW-CARDINALS.md) for Greedy Words, [fourth-mark games](lean/cardinals/FOURTH-DIFFERENCE.md), the [forward comparison in PA](lean/cardinals/UNIFORM-WIDTH.md) for F, and the [formal derivation](lean/replay-windows/steel/DERIVATION.md) for RW.
 
 "Lean-checked" on this path first repeated what the sources report. **On 1 January 2027 all three packages were also built in this repository's continuous integration, with success** ([what the run shows](lean/CI.md#the-build-of-1-january-2027)). F and RW themselves are not proved in Lean. What is checked is what implies them and what they imply.
 

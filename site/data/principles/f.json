@@ -597,7 +597,7 @@
     "line": 87,
     "says": "PA proves one direction of the comparison for prenex existential sentences with a bounded matrix. A proof in the set theory of the direct translation yields a proof there of the fixed assertion applied to the sentence code. The comparison includes nonstandard proof codes.",
     "assumes": "A set theory extending Zermelo with the specified presentation of its axioms at the first existential level of the arithmetic hierarchy.",
-    "checked": "draft"
+    "checked": "Lean-checked"
    },
    {
     "name": "StageUnion.f_implies_reflection",
@@ -670,10 +670,11 @@
     ]
    },
    {
-    "text": "That reflection through partial truth agrees inside PA with reflection in words, for all codes at once. The comparison in Lean covers formulas without quantifiers. Bounded quantifiers are open.",
+    "text": "The reverse comparison for existential sentences with bounded matrices and the passage from general codes to prenex form. The forward comparison is proved inside PA.",
     "sources": [
      "lean/cardinals/UNIFORM-MATRIX.md",
-     "lean/README.md#full-domain-triples"
+     "lean/README.md#full-domain-triples",
+     "lean/cardinals/UNIFORM-WIDTH.md"
     ]
    }
   ],

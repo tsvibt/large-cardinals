@@ -71,5 +71,8 @@
   "fourthPaper": {"public_path": "results/woodin/partial-swaps/singular.md", "status": "draft"},
   "gwFamilies": {"public_path": "lean/cardinals/GW-CARDINALS.md", "status": "Lean-checked", "entry": "GW"},
   "fourthDifference": {"public_path": "lean/cardinals/FOURTH-DIFFERENCE.md", "status": "Lean-checked"},
-  "rwDerivation": {"public_path": "lean/replay-windows/steel/DERIVATION.md", "status": "Lean-checked", "entry": "RW"}
+  "rwDerivation": {"public_path": "lean/replay-windows/steel/DERIVATION.md", "status": "Lean-checked", "entry": "RW"},
+  "colorTables": {"public_path": "lean/cardinals/EXPRESSION-COLORS.md", "status": "Lean-checked", "entry": "FC"},
+  "deletionLean": {"public_path": "lean/cardinals/DELETION.md", "status": "Lean-checked", "entry": "UNF"},
+  "widthLean": {"public_path": "lean/cardinals/UNIFORM-WIDTH.md", "status": "Lean-checked", "entry": "F"}
 }

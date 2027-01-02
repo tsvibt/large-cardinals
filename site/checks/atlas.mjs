@@ -1232,7 +1232,7 @@ check(panel().filter((n) => n.matches(".found")).map((n) => n.dataset.kind + " "
     check(lean.packages.length && text.endsWith("No human has reviewed the Lean statements."), p.id + ": nobody has reviewed the statements");
     top.onclick();
   }
-  check(JSON.stringify(Object.entries(count).sort()) === JSON.stringify([["bounds checked", 3], ["drafts only", 2], ["none", 65], ["partly formalized", 1], ["related statement only", 1]]), "work in Lean: " + JSON.stringify(count));
+  check(JSON.stringify(Object.entries(count).sort()) === JSON.stringify([["bounds checked", 4], ["none", 65], ["partly formalized", 2], ["related statement only", 1]]), "work in Lean: " + JSON.stringify(count));
   load("#map/GW");
   const lean = panel().find((n) => n.matches(".leanPart")), names = lean.all().filter((n) => n.tag === "code").map((n) => n.textContent).join(" ");
   check(/numbered_iff.*gw_two_of_sequences/.test(names) && shape(lean).includes("Not in Lean") && shape(lean).includes("Vopěnka"), "GW: its theorems, and what is open");
@@ -1241,10 +1241,10 @@ check(panel().filter((n) => n.matches(".found")).map((n) => n.dataset.kind + " "
   check(key.includes("No Lean work yet") && $("#mapKey").all().filter((n) => n.matches(".leanTag")).length === 1, "key: no work in Lean, and the small frame");
   const framed = (list) => list.filter((n) => n.all().some((x) => x.matches(".leanTag"))).map((n) => n.matches(".listed") ? n.dataset.entry : n.textContent || shape(n));
   load("#list/F/bounds/down/plg");
-  check(framed(query(".listed")).join() === "GW", "list: the small frame");
+  check(framed(query(".listed")).sort().join() === "FC,UNF", "list: the small frame");
   $("#find").onclick();
   const found = framed($("#content").all().filter((n) => n.matches(".jump")));
-  check(found.length === 1 && found[0].includes("GW"), "search: the small frame");
+  check(found.length === 2 && ["FC", "UNF"].every((id) => found.some((name) => name.includes(id))), "search: the small frame");
   $("#close").onclick();
 }
 // The class of each statement beside its name, in the panel, in the lists and in the search. An entry has one, or its

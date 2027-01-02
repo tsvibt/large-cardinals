@@ -1,3 +1,4 @@
+// Codex (GPT-6), 2027-01-02, from Lean at 98842fc4. Not peer reviewed.
 // Codex (GPT-6), 2027-01-02, from Lean at d76841c3. Not peer reviewed.
 // Updated by Codex (GPT-6) on 2027-01-02 from the Lean proof guides at a170965d. Not peer reviewed.
 // Provenance: ported 2026-12-31 into the public repository from the project's local atlas, file catalog.js.
@@ -231,7 +232,7 @@ const fLean = lean(
   "ZFC + H(2) proves the arithmetic sentence F via Q. The cut Q → F is checked in IΣ₁.",
   "The bar marks reflection for the first diagonal Mahlo iteration. PA derives more from F in one proof covering the union of all finite diagonal stages (StageUnion.f_implies_reflection in StageBounds.lean, Lean-checked). Strict increase in consistency strength is open.",
   "Two Claude readers checked the wording of the earlier statements for F and requested repairs to the prose. The original bar uses the partial truth test. The separate comparison of truth definitions in Lean covers internally quantifier-free inputs. The general bounded case is open.",
-  ["two", "mahloNote", "stageBounds", "matrixLean", "internal", "high"],
+  ["two", "mahloNote", "stageBounds", "matrixLean", "widthLean", "internal", "high"],
   { checked: "both" },
 );
 const wPaper = paper(
@@ -339,7 +340,7 @@ export const principles = [
       "Evaluation in a finite F table gives the coloring. The displayed prefix is Π⁰₃. A single palette must work for every finite list of constraints.",
       "A proof in PA bounds the recovered table directly. The proposed Σ₁ reflection lower bound is inherited from F.",
       "The equivalence in PA is checked by a second reader (Claude). The transfers of the bounds through F are still listed as draft. The alternative one-row inequality keeps a Π⁰₂ statement.",
-      ["expressions", "quant", "joint"],
+      ["expressions", "colorTables", "quant", "joint"],
     )],
   ),
   principle(
@@ -570,6 +571,16 @@ export const principles = [
         "Read by two AI readers (Claude) in separate jobs; verdict: holds with repairs named. One gap in section 5 touches only the lower bound and has a short repair. Both paper bounds stay drafts. Lean proves the implication from the Vopěnka family property.",
         ["gw", "gwLean", "gwFamilies", "jumps"],
       ),
+      lean(
+        "vv",
+        null,
+        "Vopěnka families",
+        "Two Vopěnka cardinals suffice for two intervals. More generally, one such cardinal for each interval supplies the finite witness.",
+        "",
+        "Lean proves the implication using the family property for countable languages. An internal derivation in the set theory and the reverse consistency bound remain open in Lean.",
+        ["gwFamilies", "gwLean"],
+        { checked: "upper" },
+      ),
     ],
   ),
   principle(
@@ -587,7 +598,7 @@ export const principles = [
         "One Vopěnka cardinal suffices for the finite jump systems.",
         "UNF gives uniform Π⁰₂ reflection for ZFC with proper classes of strong and Woodin cardinals. The same argument gives reflection for infinitely many Woodins.",
         "Read by two AI readers (Claude) in separate jobs; verdict: holds as written, for both bounds and for the small embeddings they use. The upper bound assumes a published theorem of Hamkins. The lower bound assumes one of Jensen, Schimmerling, Schindler and Steel. The supercompact alternative is unresolved.",
-        ["unf", "squares", "jumps"],
+        ["unf", "deletionLean", "squares", "jumps"],
         { checked: "both" },
       ),
     ],

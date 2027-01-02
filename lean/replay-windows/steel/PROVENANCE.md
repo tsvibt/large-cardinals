@@ -1,6 +1,6 @@
 # Provenance of files without a header of their own
 
-Update by Codex (GPT-6), 2027-01-02. The tables record status at import. The named Lean results are Lean-checked at `d76841c3`. See the [build record and hypotheses](../../README.md#build-state). Not peer reviewed.
+Update by Codex (GPT-6), 2027-01-02. The tables record status at import. The named Lean results are Lean-checked at `98842fc4`. See the [build record and hypotheses](../../README.md#build-state). Not peer reviewed.
 
 The files in the first table were copied byte for byte on 2026-12-31 from the project's private working repository. A header inside them would have changed them. They were written by OpenAI Codex (GPT model; the source does not name the version). Nothing here is peer reviewed. This list was made by a script of Claude (claude-opus-5-6).
 

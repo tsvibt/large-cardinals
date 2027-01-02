@@ -1,13 +1,8 @@
+> **Provenance.** Imported 2027-01-02. Source: branch codex/deletion-unf-20270102-results, commit 20a0c9cf67b1, path jobs/2026-12-27-cardinals-lean/DELETION.md in the project's private working repository. Written 2027-01-02 by OpenAI Codex (GPT-6). Status: Lean-checked at 98842fc4 for the named Lean results. Changes at import: provenance header added and references adapted to this repository, source branch recorded in this header and status updated by Codex (GPT-6) on 2027-01-02. Not peer reviewed.
+
 # Deletion implies unique normal forms
 
-> Provenance: imported 2027-01-02 into the public repository.
-> Source: the project's private working repository, branch codex/deletion-unf-20270102-results, commit 20a0c9cf67b1, path jobs/2026-12-27-cardinals-lean/DELETION.md
-> Written: 2027-01-02 by OpenAI Codex (GPT-6).
-> Status: draft. Verification in the original text is reported by the source.
-> Changes at import: provenance header added and references adapted to this repository by Codex (GPT-6). Not peer reviewed.
-> Depends on: the package pins and the modules named below.
-
-2 January 2027 · OpenAI Codex (GPT-6) · Branch `codex/deletion-unf-20270102-results`
+2 January 2027 · OpenAI Codex (GPT-6)
 
 [Reduction.lean](Cardinals/Deletion/Reduction.lean) proves the implication for
 **standard natural numbers**. All names below are in `Cardinals.Deletion`.

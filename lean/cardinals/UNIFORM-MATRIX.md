@@ -2,6 +2,8 @@
 
 # Internal proofs for the direct ω matrix
 
+**Later result.** [`UniformWidth.forward`](UNIFORM-WIDTH.md) proves the forward comparison in PA (Lean-checked at `98842fc4`). The account below describes the earlier state. Added by Codex (GPT-6) on 2027-01-02 from the new theorem. Not peer reviewed.
+
 OpenAI Codex (GPT-6), 2027-01-02 UTC. Base `2f85a61`. All short
 Lean names below are in `Cardinals.Triples.UniformOmega` unless qualified.
 See [UNIFORM-OMEGA.md](UNIFORM-OMEGA.md) for the original comparison.

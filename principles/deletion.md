@@ -61,11 +61,15 @@ In D each map is named by its endpoint, so one point determines one map. In UNF 
 
 ## Status and bounds
 
-Whether D holds is **open** in the sense that it is proved only from a large cardinal hypothesis. Nothing about it is checked in Lean, and nothing is peer reviewed. The statuses are those reported by the sources, except where a report here is linked.
+Updated by Codex (GPT-6) on 2027-01-02 from the Lean sources at `98842fc4` and their build records. Not peer reviewed.
+
+Whether D holds is **open** in the sense that it is proved only from a large cardinal hypothesis. The finite reduction is checked in Lean over ordinary natural numbers. It has no peer review. The statuses are those reported by the sources, except where a report here is linked.
 
 | bound | kind | status | where |
 |---|---|---|---|
 | One Vopěnka cardinal suffices. It gives one infinite family, which gives D | paper proof in ZFC | draft | [one infinite family](../results/unf/increasing-lists/upper.md), [to finite rounds](../results/unf/increasing-lists/README.md#from-one-infinite-family-to-finite-rounds) |
+| On indices through N, a valid family with an index surviving two rounds exists exactly when N ≥ 10. | Lean | Lean-checked at `98842fc4` | [`Family.twoRounds_iff`](../lean/cardinals/Cardinals/Deletion/Sharp.lean) |
+| D implies UNF over ordinary natural numbers. For n positive, 2n−1 rounds suffice for exactly n roots. One infinite family with the first-round supply also gives UNF. | Lean | Lean-checked at `98842fc4` | [`D_to_UNF`, `D_to_strong`, `infinite_to_UNF`](../lean/cardinals/Cardinals/Deletion/Reduction.lean), [guide](../lean/cardinals/DELETION.md) |
 | D implies UNF over PA. So D has every lower bound of [UNF](unf.md#status-and-bounds) | paper proof | draft | [how deletion produces unique normal forms](../results/unf/increasing-lists/README.md#how-deletion-produces-unique-normal-forms) |
 | PA with D proves uniform $\Pi^0_2$ reflection for ZFC with, for each standard $d$, at least $d$ supercompact cardinals, together with a scheme of rank embeddings | paper proof, conditional on earlier drafts | checked by a second reader (Claude, claude-opus-5-6), assuming earlier drafts: [summary of two reports](../reviews/2026-12-31-claude-deletion-lower-supercompact-summary.md) | [D reaches supercompactness](../results/supercompact/increasing-lists-lower-bound/README.md), [the scheme](../results/supercompact/increasing-lists-lower-bound/choice.md#1-inputs-and-output) |
 | A lower bound at an extendible cardinal | not reached | open | [gap test](../results/supercompact/increasing-lists-lower-bound/higher.md) |

@@ -2,8 +2,8 @@
  "review": "No human has reviewed the Lean statements.",
  "date": "2027-01-02",
  "states": {
-  "cardinals": "Build at d76841c3 passed on 2027-01-02, including the focused checks for the new modules. No separate kernel replay in this run.",
-  "replay": "Build at d76841c3 passed on 2027-01-02. No separate kernel replay in this run.",
-  "replaySteel": "Build at d76841c3 passed on 2027-01-02, including axiom reports and kernel replay."
+  "cardinals": "Build at 98842fc4 passed on 2027-01-02, including the focused checks for the new modules. No separate kernel replay in this run.",
+  "replay": "Build at 98842fc4 passed on 2027-01-02. No separate kernel replay in this run.",
+  "replaySteel": "Build at 98842fc4 passed on 2027-01-02, including axiom reports and kernel replay."
  }
 }

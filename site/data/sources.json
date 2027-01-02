@@ -253,7 +253,10 @@
     "title": "F as a coloring of expressions",
     "branch": "quantifiers-and-simple-matrices",
     "commit": "027c76eb8746957ac060504280735ed1166d0dbc",
-    "path": "jobs/2026-12-30-quantifier-tradeoffs/F.md"
+    "path": "jobs/2026-12-30-quantifier-tradeoffs/F.md",
+    "later": [
+      "colorTables"
+    ]
   },
   "scale": {
     "label": "Scale last",
@@ -358,7 +361,10 @@
     "title": "Copying jumps with unique normal forms",
     "branch": "vopenka-copying-jumps",
     "commit": "14730b01e7697942c7590408ec4af07683a559c9",
-    "path": "jobs/2026-12-28-vopenka-copying-jumps/Normal-forms.md"
+    "path": "jobs/2026-12-28-vopenka-copying-jumps/Normal-forms.md",
+    "later": [
+      "deletionLean"
+    ]
   },
   "squares": {
     "label": "Two collapses",
@@ -522,7 +528,10 @@
     "title": "Internal proofs for the direct ω matrix",
     "branch": "codex/f-matrix-20270102-results",
     "commit": "1f5e8dc7617a75b6db314d745019b4a9947f6fa9",
-    "path": "jobs/2026-12-27-cardinals-lean/UNIFORM-MATRIX.md"
+    "path": "jobs/2026-12-27-cardinals-lean/UNIFORM-MATRIX.md",
+    "later": [
+      "widthLean"
+    ]
   },
   "omegaPA": {
     "label": "Internal arithmetic",
@@ -574,5 +583,26 @@
     "branch": "codex/rw-derivation-20270102-results",
     "commit": "5d9a47e7dec3b02857a37a0548d6b7f8044d5e7a",
     "path": "jobs/2026-12-27-replay-windows/lean/steel/DERIVATION.md"
+  },
+  "colorTables": {
+    "label": "Colors and tables",
+    "title": "Expression Colors and finite tables",
+    "branch": "codex/fc-finite-20270102-results",
+    "commit": "13959d32c95b281f6339afbc311f0dd11c2e46a8",
+    "path": "jobs/2026-12-27-cardinals-lean/EXPRESSION-COLORS.md"
+  },
+  "deletionLean": {
+    "label": "Deletion to normal forms",
+    "title": "Deletion implies unique normal forms",
+    "branch": "codex/deletion-unf-20270102-results",
+    "commit": "20a0c9cf67b103f5f019f53facbd041e87c068a9",
+    "path": "jobs/2026-12-27-cardinals-lean/DELETION.md"
+  },
+  "widthLean": {
+    "label": "Bounded matrices",
+    "title": "Internal width in the forward comparison",
+    "branch": "codex/f-width-20270102-results",
+    "commit": "f8b8df8477e5e7da32f6dc054f5e5725812378fe",
+    "path": "jobs/2026-12-27-cardinals-lean/UNIFORM-WIDTH.md"
   }
 }
